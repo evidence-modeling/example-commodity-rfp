@@ -1285,22 +1285,23 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_sign_contract_commodity-order_direct-order_sign_1": {
+                "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
+                  "summary": "direct-order#reject-price-override",
+                  "value": {
+                    "id": "direct-order-reject-price-override",
+                    "quantity": 3,
+                    "sku": "cotton-01",
+                    "total_amount_minor": 1,
+                    "unit_price_minor": 1500
+                  }
+                },
+                "route_sign_contract_commodity-order_direct-order_sign_2": {
                   "summary": "direct-order#sign",
                   "value": {
                     "id": "direct-order-sign",
                     "quantity": 3,
                     "sku": "cotton-01",
                     "unit_price_minor": 1500
-                  }
-                },
-                "route_sign_contract_commodity-order_order-from-quotation_sign_2": {
-                  "summary": "order-from-quotation#sign",
-                  "value": {
-                    "id": "order-from-quotation-sign",
-                    "quantity": 12,
-                    "sku": "cotton-01",
-                    "unit_price_minor": 1250
                   }
                 }
               },
@@ -1365,7 +1366,7 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_sign_contract_commodity-order_direct-order_sign_1": {
+                  "route_sign_contract_commodity-order_direct-order_sign_2": {
                     "summary": "direct-order#sign",
                     "value": {
                       "_links": {
@@ -1390,33 +1391,6 @@
                       "sku": "cotton-01",
                       "total_amount_minor": 4500,
                       "unit_price_minor": 1500
-                    }
-                  },
-                  "route_sign_contract_commodity-order_order-from-quotation_sign_2": {
-                    "summary": "order-from-quotation#sign",
-                    "value": {
-                      "_links": {
-                        "next:request.delivery": {
-                          "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "next:request.payment": {
-                          "href": "/commodity-orders/{contractId}/payment",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/commodity-orders/{contractId}",
-                          "templated": true
-                        }
-                      },
-                      "id": "order-from-quotation-sign",
-                      "quantity": 12,
-                      "signed_at": "2026-07-02T12:00:00Z",
-                      "sku": "cotton-01",
-                      "total_amount_minor": 15000,
-                      "unit_price_minor": 1250
                     }
                   }
                 },
@@ -1457,6 +1431,19 @@
             "description": "业务窗口已关闭或资源状态冲突"
           },
           "422": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
+                    "summary": "direct-order#reject-price-override",
+                    "value": {
+                      "error": "INVALID_INPUT"
+                    }
+                  }
+                },
+                "schema": {}
+              }
+            },
             "description": "输入内容或业务角色不成立"
           }
         },
@@ -1482,6 +1469,18 @@
         "x-evidence-service": "service.commodity-order",
         "x-evidence-stamped": [
           "signed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "negative",
+            "storyId": "direct-order"
+          },
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "direct-order"
+          }
         ]
       }
     },
@@ -1861,6 +1860,18 @@
         "x-evidence-service": "service.commodity-order",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "direct-order"
+          },
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "order-from-quotation"
+          }
         ]
       }
     },
@@ -2027,6 +2038,18 @@
         "x-evidence-service": "service.commodity-order",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "direct-order"
+          },
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "order-from-quotation"
+          }
         ]
       }
     },
@@ -2281,6 +2304,18 @@
         "x-evidence-service": "service.commodity-order",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "direct-order"
+          },
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "order-from-quotation"
+          }
         ]
       }
     },
@@ -2449,6 +2484,18 @@
         "x-evidence-service": "service.commodity-order",
         "x-evidence-stamped": [
           "confirmed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "direct-order"
+          },
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "order-from-quotation"
+          }
         ]
       }
     },
@@ -2772,6 +2819,13 @@
         "x-evidence-service": "service.procurement-negotiation",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "order-from-quotation"
+          }
         ]
       }
     },
@@ -3082,6 +3136,13 @@
         "x-evidence-service": "service.procurement-negotiation",
         "x-evidence-stamped": [
           "started_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "order-from-quotation"
+          }
         ]
       }
     },
@@ -3102,13 +3163,14 @@
           "content": {
             "application/json": {
               "examples": {
-                "route_sign-from-proposal_quotation_contract_commodity-order_direct-order_sign_1": {
-                  "summary": "direct-order#sign",
+                "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
+                  "summary": "order-from-quotation#reject-price-override",
                   "value": {
-                    "id": "direct-order-sign",
-                    "quantity": 3,
+                    "id": "order-from-quotation-reject-price-override",
+                    "quantity": 12,
                     "sku": "cotton-01",
-                    "unit_price_minor": 1500
+                    "total_amount_minor": 1,
+                    "unit_price_minor": 1250
                   }
                 },
                 "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2": {
@@ -3182,33 +3244,6 @@
             "content": {
               "application/hal+json": {
                 "examples": {
-                  "route_sign-from-proposal_quotation_contract_commodity-order_direct-order_sign_1": {
-                    "summary": "direct-order#sign",
-                    "value": {
-                      "_links": {
-                        "next:request.delivery": {
-                          "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "next:request.payment": {
-                          "href": "/commodity-orders/{contractId}/payment",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/commodity-orders/{contractId}",
-                          "templated": true
-                        }
-                      },
-                      "id": "direct-order-sign",
-                      "quantity": 3,
-                      "signed_at": "2026-07-05T12:00:00Z",
-                      "sku": "cotton-01",
-                      "total_amount_minor": 4500,
-                      "unit_price_minor": 1500
-                    }
-                  },
                   "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2": {
                     "summary": "order-from-quotation#sign",
                     "value": {
@@ -3274,6 +3309,19 @@
             "description": "业务窗口已关闭或资源状态冲突"
           },
           "422": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
+                    "summary": "order-from-quotation#reject-price-override",
+                    "value": {
+                      "error": "INVALID_INPUT"
+                    }
+                  }
+                },
+                "schema": {}
+              }
+            },
             "description": "输入内容或业务角色不成立"
           }
         },
@@ -3299,6 +3347,18 @@
         "x-evidence-service": "service.commodity-order",
         "x-evidence-stamped": [
           "signed_at"
+        ],
+        "x-evidence-stories": [
+          {
+            "kind": "primary",
+            "role": "negative",
+            "storyId": "order-from-quotation"
+          },
+          {
+            "kind": "primary",
+            "role": "primary",
+            "storyId": "order-from-quotation"
+          }
         ]
       }
     },
