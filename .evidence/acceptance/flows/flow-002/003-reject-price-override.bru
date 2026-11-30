@@ -1,0 +1,37 @@
+meta {
+  name: order-from-quotation#reject-price-override
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/inquiries/{{capture_2_1_1}}/quotation/commodity-orders
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: role.buyer
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {
+    "id": "order-from-quotation-reject-price-override",
+    "quantity": 12,
+    "sku": "cotton-01",
+    "total_amount_minor": 1,
+    "unit_price_minor": 1250
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.error: eq "INVALID_INPUT"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

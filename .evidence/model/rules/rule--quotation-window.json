@@ -1,0 +1,18 @@
+{
+  "type": "rule",
+  "id": "rule.quotation-window",
+  "kind": "precondition",
+  "label": "供应方在询价有效期内报价",
+  "description": "供应方在询价有效期内报价",
+  "contextRef": "context.procurement-negotiation",
+  "bindings": {
+    "inquiry": {
+      "ref": "rfp.inquiry"
+    },
+    "offer": {
+      "ref": "proposal.quotation"
+    }
+  },
+  "expression": "offer.started_at >= inquiry.started_at && offer.started_at <= inquiry.expired_at",
+  "resultType": "bool"
+}

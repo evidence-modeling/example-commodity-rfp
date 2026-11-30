@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.proposal.quotation-deadline",
+  "kind": "derivation",
+  "label": "商品报价单自发起起 48 小时有效",
+  "description": "商品报价单自发起起 48 小时有效",
+  "contextRef": "context.procurement-negotiation",
+  "bindings": {
+    "self": {
+      "ref": "proposal.quotation"
+    }
+  },
+  "expression": "self.started_at + duration(\"48h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "proposal.quotation",
+    "attribute": "expired_at"
+  }
+}

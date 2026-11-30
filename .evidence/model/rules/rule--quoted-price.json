@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.quoted-price",
+  "kind": "precondition",
+  "label": "经报价签署的订单沿用有效报价的单价",
+  "description": "经报价签署的订单沿用有效报价的单价",
+  "contextRef": "context.commodity-order",
+  "bindings": {
+    "order": {
+      "ref": "contract.commodity-order"
+    },
+    "quotes": {
+      "ref": "proposal.quotation",
+      "cardinality": "many"
+    }
+  },
+  "expression": "quotes.all(q, order.signed_at >= q.started_at && order.signed_at <= q.expired_at && order.unit_price_minor == q.unit_price_minor)",
+  "resultType": "bool"
+}

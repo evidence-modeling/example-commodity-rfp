@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.delivery-confirmation.payment",
+  "kind": "references",
+  "sourceRef": "request.delivery",
+  "targetRef": "confirmation.payment",
+  "label": "凭该订单的付款回执交付",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

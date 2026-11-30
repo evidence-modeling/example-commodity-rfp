@@ -1,0 +1,162 @@
+{
+  "type": "story",
+  "id": "order-from-quotation",
+  "title": "经询价报价签约",
+  "kind": "primary",
+  "steps": [
+    {
+      "id": "inquire",
+      "sequence": 1,
+      "actorRef": "role.buyer",
+      "activity": "向供应方询问指定货号的价格",
+      "workObjectRef": "rfp.inquiry",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-02T09:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "order-from-quotation-inquire",
+        "sku": "cotton-01",
+        "quantity": 12,
+        "started_at": "2026-07-02T09:00:00Z",
+        "expired_at": "2026-07-05T09:00:00Z"
+      }
+    },
+    {
+      "id": "quote",
+      "sequence": 2,
+      "actorRef": "role.supplier",
+      "activity": "就询价书提交限时报价",
+      "workObjectRef": "proposal.quotation",
+      "targetActorRef": "role.buyer",
+      "asOf": "2026-07-02T11:00:00Z",
+      "basedOn": [
+        "inquire"
+      ],
+      "values": {
+        "id": "order-from-quotation-quote",
+        "unit_price_minor": 1250,
+        "started_at": "2026-07-02T11:00:00Z",
+        "expired_at": "2026-07-04T11:00:00Z"
+      }
+    },
+    {
+      "id": "reject-price-override",
+      "sequence": 3,
+      "actorRef": "role.buyer",
+      "activity": "尝试以自填总价签约",
+      "workObjectRef": "contract.commodity-order",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-02T12:00:00Z",
+      "basedOn": [
+        "quote"
+      ],
+      "values": {
+        "id": "order-from-quotation-reject-price-override",
+        "sku": "cotton-01",
+        "quantity": 12,
+        "unit_price_minor": 1250,
+        "total_amount_minor": 15000,
+        "signed_at": "2026-07-02T12:00:00Z"
+      },
+      "expectedStatus": 422,
+      "inputs": {
+        "id": "order-from-quotation-reject-price-override",
+        "sku": "cotton-01",
+        "quantity": 12,
+        "unit_price_minor": 1250,
+        "total_amount_minor": 1
+      },
+      "expect": {
+        "$.error": "INVALID_INPUT"
+      }
+    },
+    {
+      "id": "sign",
+      "sequence": 4,
+      "actorRef": "role.buyer",
+      "activity": "签订商品订单",
+      "workObjectRef": "contract.commodity-order",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-02T12:00:00Z",
+      "basedOn": [
+        "quote"
+      ],
+      "values": {
+        "id": "order-from-quotation-sign",
+        "sku": "cotton-01",
+        "quantity": 12,
+        "unit_price_minor": 1250,
+        "total_amount_minor": 15000,
+        "signed_at": "2026-07-02T12:00:00Z"
+      }
+    },
+    {
+      "id": "bill",
+      "sequence": 5,
+      "actorRef": "role.supplier",
+      "activity": "申请收取订单货款",
+      "workObjectRef": "request.payment",
+      "targetActorRef": "role.buyer",
+      "asOf": "2026-07-02T13:00:00Z",
+      "basedOn": [
+        "sign"
+      ],
+      "values": {
+        "id": "order-from-quotation-bill",
+        "started_at": "2026-07-02T13:00:00Z",
+        "expired_at": "2026-07-03T13:00:00Z"
+      }
+    },
+    {
+      "id": "pay",
+      "sequence": 6,
+      "actorRef": "role.buyer",
+      "activity": "确认按合同付款",
+      "workObjectRef": "confirmation.payment",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-02T14:00:00Z",
+      "basedOn": [
+        "bill"
+      ],
+      "values": {
+        "id": "order-from-quotation-pay",
+        "paid_minor": 15000,
+        "confirmed_at": "2026-07-02T14:00:00Z"
+      }
+    },
+    {
+      "id": "ship",
+      "sequence": 7,
+      "actorRef": "role.buyer",
+      "activity": "申请交付已付款商品",
+      "workObjectRef": "request.delivery",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-02T15:00:00Z",
+      "basedOn": [
+        "pay"
+      ],
+      "values": {
+        "id": "order-from-quotation-ship",
+        "started_at": "2026-07-02T15:00:00Z",
+        "expired_at": "2026-07-05T15:00:00Z"
+      }
+    },
+    {
+      "id": "deliver",
+      "sequence": 8,
+      "actorRef": "role.supplier",
+      "activity": "登记实际交付件数",
+      "workObjectRef": "confirmation.delivery",
+      "targetActorRef": "role.buyer",
+      "asOf": "2026-07-03T09:00:00Z",
+      "basedOn": [
+        "ship"
+      ],
+      "values": {
+        "id": "order-from-quotation-deliver",
+        "delivered_quantity": 12,
+        "confirmed_at": "2026-07-03T09:00:00Z"
+      }
+    }
+  ]
+}

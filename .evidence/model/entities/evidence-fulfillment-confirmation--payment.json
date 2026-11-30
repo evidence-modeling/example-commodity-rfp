@@ -1,0 +1,35 @@
+{
+  "type": "entity",
+  "id": "confirmation.payment",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "货款支付回执（Payment Receipt）",
+  "contextRef": "context.commodity-order",
+  "responsibleRoleRef": "role.buyer",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "paid_minor",
+      "label": "应付货款",
+      "meaning": "应付货款，单位为人民币分",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.payment-total"
+    }
+  ]
+}

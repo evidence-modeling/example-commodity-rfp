@@ -1,0 +1,11 @@
+{
+  "type": "entity",
+  "id": "context.procurement-negotiation",
+  "category": "context",
+  "kind": "pre_contract",
+  "label": "商品询价磋商（Procurement Negotiation）",
+  "parentContextRef": "context.commodity-order",
+  "rootRefs": [
+    "rfp.inquiry"
+  ]
+}

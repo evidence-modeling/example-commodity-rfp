@@ -1,0 +1,34 @@
+{
+  "type": "entity",
+  "id": "confirmation.delivery",
+  "category": "evidence",
+  "kind": "fulfillment_confirmation",
+  "label": "商品交付回执（Delivery Receipt）",
+  "contextRef": "context.commodity-order",
+  "responsibleRoleRef": "role.supplier",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "confirmed_at",
+      "label": "确认时间",
+      "meaning": "确认时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "delivered_quantity",
+      "label": "实际交付件数",
+      "meaning": "实际交付件数",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

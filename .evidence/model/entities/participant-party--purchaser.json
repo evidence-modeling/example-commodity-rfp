@@ -1,0 +1,7 @@
+{
+  "type": "entity",
+  "id": "party.purchaser",
+  "category": "participant",
+  "kind": "party",
+  "label": "采购企业（Purchasing Company）"
+}

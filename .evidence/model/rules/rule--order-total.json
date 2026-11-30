@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.order-total",
+  "kind": "derivation",
+  "label": "订单总价按合同数量乘每件单价计算",
+  "description": "订单总价按合同数量乘每件单价计算",
+  "contextRef": "context.commodity-order",
+  "bindings": {
+    "order": {
+      "ref": "contract.commodity-order"
+    }
+  },
+  "expression": "order.quantity * order.unit_price_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "contract.commodity-order",
+    "attribute": "total_amount_minor"
+  }
+}

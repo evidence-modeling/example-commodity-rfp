@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.supplier",
+  "category": "role",
+  "kind": "party",
+  "label": "供货方（Supplier）",
+  "contextRef": "context.commodity-order"
+}

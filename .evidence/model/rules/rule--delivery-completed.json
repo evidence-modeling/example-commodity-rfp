@@ -1,0 +1,21 @@
+{
+  "type": "rule",
+  "id": "rule.delivery-completed",
+  "kind": "completion",
+  "label": "实交件数达到订购数量且在交付窗口内",
+  "description": "实交件数达到订购数量且在交付窗口内",
+  "contextRef": "context.commodity-order",
+  "bindings": {
+    "order": {
+      "ref": "contract.commodity-order"
+    },
+    "req": {
+      "ref": "request.delivery"
+    },
+    "result": {
+      "ref": "confirmation.delivery"
+    }
+  },
+  "expression": "result.delivered_quantity == order.quantity && result.confirmed_at >= req.started_at && result.confirmed_at <= req.expired_at",
+  "resultType": "bool"
+}

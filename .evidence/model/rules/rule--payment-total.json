@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.payment-total",
+  "kind": "derivation",
+  "label": "按合同总价支付货款",
+  "description": "按合同总价支付货款",
+  "contextRef": "context.commodity-order",
+  "bindings": {
+    "order": {
+      "ref": "contract.commodity-order"
+    }
+  },
+  "expression": "order.total_amount_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "confirmation.payment",
+    "attribute": "paid_minor"
+  }
+}

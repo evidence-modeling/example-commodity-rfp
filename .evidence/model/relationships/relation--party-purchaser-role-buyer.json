@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.purchaser-role.buyer",
+  "kind": "plays_role",
+  "sourceRef": "party.purchaser",
+  "targetRef": "role.buyer",
+  "label": "担任采购方"
+}

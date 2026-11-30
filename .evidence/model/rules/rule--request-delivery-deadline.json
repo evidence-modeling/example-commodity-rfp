@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.delivery-deadline",
+  "kind": "derivation",
+  "label": "商品交付申请自发起起 72 小时有效",
+  "description": "商品交付申请自发起起 72 小时有效",
+  "contextRef": "context.commodity-order",
+  "bindings": {
+    "self": {
+      "ref": "request.delivery"
+    }
+  },
+  "expression": "self.started_at + duration(\"72h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.delivery",
+    "attribute": "expired_at"
+  }
+}

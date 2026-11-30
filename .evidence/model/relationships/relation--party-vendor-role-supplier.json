@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.vendor-role.supplier",
+  "kind": "plays_role",
+  "sourceRef": "party.vendor",
+  "targetRef": "role.supplier",
+  "label": "担任供货方"
+}

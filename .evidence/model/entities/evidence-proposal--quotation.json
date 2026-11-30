@@ -1,0 +1,44 @@
+{
+  "type": "entity",
+  "id": "proposal.quotation",
+  "category": "evidence",
+  "kind": "proposal",
+  "label": "商品报价单（Commodity Quotation）",
+  "contextRef": "context.procurement-negotiation",
+  "responsibleRoleRef": "role.supplier",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.proposal.quotation-deadline"
+    },
+    {
+      "name": "unit_price_minor",
+      "label": "每件单价",
+      "meaning": "每件单价，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

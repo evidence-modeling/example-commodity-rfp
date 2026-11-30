@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.rfp.inquiry-deadline",
+  "kind": "derivation",
+  "label": "商品询价书自发起起 72 小时有效",
+  "description": "商品询价书自发起起 72 小时有效",
+  "contextRef": "context.procurement-negotiation",
+  "bindings": {
+    "self": {
+      "ref": "rfp.inquiry"
+    }
+  },
+  "expression": "self.started_at + duration(\"72h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "rfp.inquiry",
+    "attribute": "expired_at"
+  }
+}

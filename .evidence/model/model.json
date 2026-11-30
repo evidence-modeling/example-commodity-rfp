@@ -1,0 +1,12 @@
+{
+  "type": "fm_model",
+  "schemaVersion": "7.0",
+  "id": "commodity-rfp",
+  "name": "商品询价与订单签约",
+  "description": "同一份商品订单可经询价报价或直接签署，服务器按数量和单价确定应付总额。",
+  "version": "1.0.0",
+  "ruleLanguage": "CEL",
+  "entryContextRefs": [
+    "context.commodity-order"
+  ]
+}

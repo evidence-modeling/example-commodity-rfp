@@ -1,0 +1,59 @@
+{
+  "type": "entity",
+  "id": "contract.commodity-order",
+  "category": "evidence",
+  "kind": "contract",
+  "label": "商品订单合同（Commodity Order）",
+  "contextRef": "context.commodity-order",
+  "roleRefs": [
+    "role.buyer",
+    "role.supplier"
+  ],
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "signed_at",
+      "label": "签订时间",
+      "meaning": "签订时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "sku",
+      "label": "订购货号",
+      "meaning": "订购货号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "quantity",
+      "label": "订购数量",
+      "meaning": "按件计量的订购数量",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "unit_price_minor",
+      "label": "每件单价",
+      "meaning": "每件单价，单位为人民币分",
+      "valueType": "int",
+      "required": true
+    },
+    {
+      "name": "total_amount_minor",
+      "label": "订单总价",
+      "meaning": "订单总价，单位为人民币分",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.order-total"
+    }
+  ]
+}

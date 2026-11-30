@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "context.commodity-order",
+  "category": "context",
+  "kind": "contract",
+  "label": "商品销售订单（Commodity Sale）",
+  "rootRefs": [
+    "contract.commodity-order"
+  ]
+}

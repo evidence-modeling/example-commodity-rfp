@@ -1,0 +1,123 @@
+{
+  "type": "story",
+  "id": "direct-order",
+  "title": "直接签约",
+  "kind": "primary",
+  "steps": [
+    {
+      "id": "reject-price-override",
+      "sequence": 1,
+      "actorRef": "role.buyer",
+      "activity": "尝试以自填总价签约",
+      "workObjectRef": "contract.commodity-order",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-05T12:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "direct-order-reject-price-override",
+        "sku": "cotton-01",
+        "quantity": 3,
+        "unit_price_minor": 1500,
+        "total_amount_minor": 4500,
+        "signed_at": "2026-07-05T12:00:00Z"
+      },
+      "expectedStatus": 422,
+      "inputs": {
+        "id": "direct-order-reject-price-override",
+        "sku": "cotton-01",
+        "quantity": 3,
+        "unit_price_minor": 1500,
+        "total_amount_minor": 1
+      },
+      "expect": {
+        "$.error": "INVALID_INPUT"
+      }
+    },
+    {
+      "id": "sign",
+      "sequence": 2,
+      "actorRef": "role.buyer",
+      "activity": "签订商品订单",
+      "workObjectRef": "contract.commodity-order",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-05T12:00:00Z",
+      "basedOn": [],
+      "values": {
+        "id": "direct-order-sign",
+        "sku": "cotton-01",
+        "quantity": 3,
+        "unit_price_minor": 1500,
+        "total_amount_minor": 4500,
+        "signed_at": "2026-07-05T12:00:00Z"
+      }
+    },
+    {
+      "id": "bill",
+      "sequence": 3,
+      "actorRef": "role.supplier",
+      "activity": "申请收取订单货款",
+      "workObjectRef": "request.payment",
+      "targetActorRef": "role.buyer",
+      "asOf": "2026-07-05T13:00:00Z",
+      "basedOn": [
+        "sign"
+      ],
+      "values": {
+        "id": "direct-order-bill",
+        "started_at": "2026-07-05T13:00:00Z",
+        "expired_at": "2026-07-06T13:00:00Z"
+      }
+    },
+    {
+      "id": "pay",
+      "sequence": 4,
+      "actorRef": "role.buyer",
+      "activity": "确认按合同付款",
+      "workObjectRef": "confirmation.payment",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-05T14:00:00Z",
+      "basedOn": [
+        "bill"
+      ],
+      "values": {
+        "id": "direct-order-pay",
+        "paid_minor": 4500,
+        "confirmed_at": "2026-07-05T14:00:00Z"
+      }
+    },
+    {
+      "id": "ship",
+      "sequence": 5,
+      "actorRef": "role.buyer",
+      "activity": "申请交付已付款商品",
+      "workObjectRef": "request.delivery",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-05T15:00:00Z",
+      "basedOn": [
+        "pay"
+      ],
+      "values": {
+        "id": "direct-order-ship",
+        "started_at": "2026-07-05T15:00:00Z",
+        "expired_at": "2026-07-08T15:00:00Z"
+      }
+    },
+    {
+      "id": "deliver",
+      "sequence": 6,
+      "actorRef": "role.supplier",
+      "activity": "登记实际交付件数",
+      "workObjectRef": "confirmation.delivery",
+      "targetActorRef": "role.buyer",
+      "asOf": "2026-07-06T09:00:00Z",
+      "basedOn": [
+        "ship"
+      ],
+      "values": {
+        "id": "direct-order-deliver",
+        "delivered_quantity": 3,
+        "confirmed_at": "2026-07-06T09:00:00Z"
+      }
+    }
+  ]
+}

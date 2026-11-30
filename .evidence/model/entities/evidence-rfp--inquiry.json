@@ -1,0 +1,51 @@
+{
+  "type": "entity",
+  "id": "rfp.inquiry",
+  "category": "evidence",
+  "kind": "rfp",
+  "label": "商品询价书（Commodity RFP）",
+  "contextRef": "context.procurement-negotiation",
+  "responsibleRoleRef": "role.buyer",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.rfp.inquiry-deadline"
+    },
+    {
+      "name": "sku",
+      "label": "订购货号",
+      "meaning": "订购货号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "quantity",
+      "label": "订购数量",
+      "meaning": "按件计量的订购数量",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

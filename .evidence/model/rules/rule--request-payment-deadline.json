@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.payment-deadline",
+  "kind": "derivation",
+  "label": "货款支付申请自发起起 24 小时有效",
+  "description": "货款支付申请自发起起 24 小时有效",
+  "contextRef": "context.commodity-order",
+  "bindings": {
+    "self": {
+      "ref": "request.payment"
+    }
+  },
+  "expression": "self.started_at + duration(\"24h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.payment",
+    "attribute": "expired_at"
+  }
+}

@@ -1,0 +1,1500 @@
+{
+  "projection": {
+    "flows": [
+      {
+        "id": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$.error": "INVALID_INPUT"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "direct-order-reject-price-override",
+              "quantity": 3,
+              "sku": "cotton-01",
+              "total_amount_minor": 1,
+              "unit_price_minor": 1500
+            },
+            "parameters": {},
+            "ref": "direct-order#reject-price-override",
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders"
+            },
+            "status": 422
+          },
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_2_0": "$.id"
+            },
+            "inputs": {
+              "id": "direct-order-sign",
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "签署商品订单合同（Commodity Order），双方权责自此成立",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}"
+                    }
+                  },
+                  "id": "direct-order-sign",
+                  "quantity": 3,
+                  "signed_at": "2026-07-05T12:00:00Z",
+                  "sku": "cotton-01",
+                  "total_amount_minor": 4500,
+                  "unit_price_minor": 1500
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}"
+                    }
+                  },
+                  "id": "order-from-quotation-sign",
+                  "quantity": 12,
+                  "signed_at": "2026-07-02T12:00:00Z",
+                  "sku": "cotton-01",
+                  "total_amount_minor": 15000,
+                  "unit_price_minor": 1250
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "quantity": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "按件计量的订购数量",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "sku": {
+                  "description": "订购货号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "total_amount_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "订单总价，单位为人民币分",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.order-total",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.order-total"
+                },
+                "unit_price_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "每件单价，单位为人民币分",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "sku",
+                "quantity",
+                "unit_price_minor",
+                "total_amount_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.supplier",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "direct-order-bill"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "direct-order#bill",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起货款支付申请（Payment Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/payment"
+                    }
+                  },
+                  "expired_at": "2026-07-06T13:00:00Z",
+                  "id": "direct-order-bill",
+                  "started_at": "2026-07-05T13:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/payment"
+                    }
+                  },
+                  "expired_at": "2026-07-03T13:00:00Z",
+                  "id": "order-from-quotation-bill",
+                  "started_at": "2026-07-02T13:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.payment-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.payment-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500
+            },
+            "captures": {},
+            "inputs": {
+              "id": "direct-order-pay"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "direct-order#pay",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/payments/{paymentId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-05T14:00:00Z",
+                  "id": "direct-order-pay",
+                  "paid_minor": 4500
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/payments/{paymentId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-02T14:00:00Z",
+                  "id": "order-from-quotation-pay",
+                  "paid_minor": 15000
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "paid_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "应付货款，单位为人民币分",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.payment-total",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.payment-total"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "paid_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "direct-order-ship"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "direct-order#ship",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起商品交付申请（Delivery Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/delivery"
+                    }
+                  },
+                  "expired_at": "2026-07-08T15:00:00Z",
+                  "id": "direct-order-ship",
+                  "started_at": "2026-07-05T15:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/delivery"
+                    }
+                  },
+                  "expired_at": "2026-07-05T15:00:00Z",
+                  "id": "order-from-quotation-ship",
+                  "started_at": "2026-07-02T15:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.delivery-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.delivery-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.supplier",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "inputs": {
+              "delivered_quantity": 3,
+              "id": "direct-order-deliver"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "direct-order#deliver",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/deliveries/{deliveryId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-06T09:00:00Z",
+                  "delivered_quantity": 3,
+                  "id": "direct-order-deliver"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/deliveries/{deliveryId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-03T09:00:00Z",
+                  "delivered_quantity": 12,
+                  "id": "order-from-quotation-deliver"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "delivered_quantity": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "实际交付件数",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "delivered_quantity",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          }
+        ]
+      },
+      {
+        "id": "order-from-quotation",
+        "steps": [
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "inputs": {
+              "id": "order-from-quotation-inquire",
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/inquiries/{inquiryId}"
+                    }
+                  },
+                  "expired_at": "2026-07-05T09:00:00Z",
+                  "id": "order-from-quotation-inquire",
+                  "quantity": 12,
+                  "sku": "cotton-01",
+                  "started_at": "2026-07-02T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.rfp.inquiry-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.rfp.inquiry-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "quantity": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "按件计量的订购数量",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "sku": {
+                  "description": "订购货号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "sku",
+                "quantity",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/inquiries"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.supplier",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
+              "$[\"id\"]": "order-from-quotation-quote",
+              "$[\"started_at\"]": "2026-07-02T11:00:00Z",
+              "$[\"unit_price_minor\"]": 1250
+            },
+            "captures": {},
+            "inputs": {
+              "id": "order-from-quotation-quote",
+              "unit_price_minor": 1250
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/inquiries/{inquiryId}/quotation"
+                    }
+                  },
+                  "expired_at": "2026-07-04T11:00:00Z",
+                  "id": "order-from-quotation-quote",
+                  "started_at": "2026-07-02T11:00:00Z",
+                  "unit_price_minor": 1250
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.proposal.quotation-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.proposal.quotation-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "unit_price_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "每件单价，单位为人民币分",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "unit_price_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {
+              "$.error": "INVALID_INPUT"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "order-from-quotation-reject-price-override",
+              "quantity": 12,
+              "sku": "cotton-01",
+              "total_amount_minor": 1,
+              "unit_price_minor": 1250
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#reject-price-override",
+            "route": {
+              "method": "POST",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "status": 422
+          },
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "order-from-quotation-sign",
+              "$[\"quantity\"]": 12,
+              "$[\"signed_at\"]": "2026-07-02T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 15000,
+              "$[\"unit_price_minor\"]": 1250
+            },
+            "captures": {
+              "capture_4_0": "$.id"
+            },
+            "inputs": {
+              "id": "order-from-quotation-sign",
+              "quantity": 12,
+              "sku": "cotton-01",
+              "unit_price_minor": 1250
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#sign",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "签署商品订单合同（Commodity Order），双方权责自此成立",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}"
+                    }
+                  },
+                  "id": "direct-order-sign",
+                  "quantity": 3,
+                  "signed_at": "2026-07-05T12:00:00Z",
+                  "sku": "cotton-01",
+                  "total_amount_minor": 4500,
+                  "unit_price_minor": 1500
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}"
+                    }
+                  },
+                  "id": "order-from-quotation-sign",
+                  "quantity": 12,
+                  "signed_at": "2026-07-02T12:00:00Z",
+                  "sku": "cotton-01",
+                  "total_amount_minor": 15000,
+                  "unit_price_minor": 1250
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "quantity": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "按件计量的订购数量",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "signed_at": {
+                  "description": "签订时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "sku": {
+                  "description": "订购货号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "total_amount_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "订单总价，单位为人民币分",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.order-total",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.order-total"
+                },
+                "unit_price_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "每件单价，单位为人民币分",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "signed_at",
+                "sku",
+                "quantity",
+                "unit_price_minor",
+                "total_amount_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.supplier",
+            "asOf": "2026-07-02T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-03T13:00:00Z",
+              "$[\"id\"]": "order-from-quotation-bill",
+              "$[\"started_at\"]": "2026-07-02T13:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "order-from-quotation-bill"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "order-from-quotation#bill",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起货款支付申请（Payment Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/payment"
+                    }
+                  },
+                  "expired_at": "2026-07-06T13:00:00Z",
+                  "id": "direct-order-bill",
+                  "started_at": "2026-07-05T13:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/payment"
+                    }
+                  },
+                  "expired_at": "2026-07-03T13:00:00Z",
+                  "id": "order-from-quotation-bill",
+                  "started_at": "2026-07-02T13:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.payment-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.payment-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-02T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-02T14:00:00Z",
+              "$[\"id\"]": "order-from-quotation-pay",
+              "$[\"paid_minor\"]": 15000
+            },
+            "captures": {},
+            "inputs": {
+              "id": "order-from-quotation-pay"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "order-from-quotation#pay",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/payments/{paymentId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-05T14:00:00Z",
+                  "id": "direct-order-pay",
+                  "paid_minor": 4500
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/payments/{paymentId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-02T14:00:00Z",
+                  "id": "order-from-quotation-pay",
+                  "paid_minor": 15000
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "paid_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "应付货款，单位为人民币分",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.payment-total",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.payment-total"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "paid_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-02T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T15:00:00Z",
+              "$[\"id\"]": "order-from-quotation-ship",
+              "$[\"started_at\"]": "2026-07-02T15:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "order-from-quotation-ship"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "order-from-quotation#ship",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起商品交付申请（Delivery Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/delivery"
+                    }
+                  },
+                  "expired_at": "2026-07-08T15:00:00Z",
+                  "id": "direct-order-ship",
+                  "started_at": "2026-07-05T15:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/delivery"
+                    }
+                  },
+                  "expired_at": "2026-07-05T15:00:00Z",
+                  "id": "order-from-quotation-ship",
+                  "started_at": "2026-07-02T15:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.delivery-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.delivery-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.supplier",
+            "asOf": "2026-07-03T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-03T09:00:00Z",
+              "$[\"delivered_quantity\"]": 12,
+              "$[\"id\"]": "order-from-quotation-deliver"
+            },
+            "captures": {},
+            "inputs": {
+              "delivered_quantity": 12,
+              "id": "order-from-quotation-deliver"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "order-from-quotation#deliver",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/deliveries/{deliveryId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-06T09:00:00Z",
+                  "delivered_quantity": 3,
+                  "id": "direct-order-deliver"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/deliveries/{deliveryId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-03T09:00:00Z",
+                  "delivered_quantity": 12,
+                  "id": "order-from-quotation-deliver"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "delivered_quantity": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "实际交付件数",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "delivered_quantity",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          }
+        ]
+      }
+    ],
+    "modelId": "commodity-rfp"
+  },
+  "version": 1
+}
