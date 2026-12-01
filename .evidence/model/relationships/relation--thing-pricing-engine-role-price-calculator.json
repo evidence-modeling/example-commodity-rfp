@@ -1,8 +1,0 @@
-{
-  "type": "relationship",
-  "id": "relation.thing.pricing-engine-role.price-calculator",
-  "kind": "plays_role",
-  "sourceRef": "thing.pricing-engine",
-  "targetRef": "role.price-calculator",
-  "label": "按询价数量核算报价金额"
-}

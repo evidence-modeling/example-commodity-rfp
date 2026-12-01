@@ -1,0 +1,9 @@
+{
+  "type": "entity",
+  "id": "thing.sku",
+  "category": "participant",
+  "kind": "thing",
+  "name": "Stock Keeping Unit",
+  "label": "商品规格",
+  "contextRef": "context.commodity-pricing"
+}

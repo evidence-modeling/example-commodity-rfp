@@ -5,7 +5,5 @@
   "kind": "domain",
   "name": "Commodity Pricing",
   "label": "商品定价",
-  "rootRefs": [
-    "thing.pricing-engine"
-  ]
+  "rootRefs": ["thing.sku"]
 }

@@ -1,12 +1,10 @@
 {
   "type": "fm_model",
-  "schemaVersion": "7.0",
+  "schemaVersion": "8.0",
   "id": "commodity-rfp",
   "name": "商品询价与订单签约",
   "description": "采购企业可按报价或直接签署订单，凭渠道流水核对付款、凭仓储发货单验收交付，再凭税务回执核对电子发票。",
   "version": "1.0.0",
   "ruleLanguage": "CEL",
-  "entryContextRefs": [
-    "context.commodity-order"
-  ]
+  "entryContextRefs": ["context.commodity-order"]
 }
