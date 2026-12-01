@@ -3,7 +3,8 @@
   "id": "proposal.quotation",
   "category": "evidence",
   "kind": "proposal",
-  "label": "商品报价单（Commodity Quotation）",
+  "name": "Commodity Quotation",
+  "label": "商品报价单",
   "contextRef": "context.procurement-negotiation",
   "responsibleRoleRef": "role.supplier",
   "attributes": [

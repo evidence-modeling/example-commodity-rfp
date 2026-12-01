@@ -3,7 +3,8 @@
   "id": "confirmation.delivery",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "商品交付回执（Delivery Receipt）",
+  "name": "Delivery Receipt",
+  "label": "商品交付回执",
   "contextRef": "context.commodity-order",
   "responsibleRoleRef": "role.supplier",
   "attributes": [

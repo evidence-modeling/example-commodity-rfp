@@ -3,6 +3,7 @@
   "id": "role.price-calculator",
   "category": "role",
   "kind": "domain",
-  "label": "价格计算器（Price Calculator）",
+  "name": "Price Calculator",
+  "label": "价格计算器",
   "contextRef": "context.procurement-negotiation"
 }

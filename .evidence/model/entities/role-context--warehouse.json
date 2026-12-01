@@ -3,6 +3,7 @@
   "id": "role.warehouse",
   "category": "role",
   "kind": "context",
-  "label": "仓储履约服务（Warehouse Fulfillment Service）",
+  "name": "Warehouse Fulfillment Service",
+  "label": "仓储履约服务",
   "contextRef": "context.commodity-order"
 }

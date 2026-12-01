@@ -3,7 +3,8 @@
   "id": "rfp.inquiry",
   "category": "evidence",
   "kind": "rfp",
-  "label": "商品询价书（Commodity RFP）",
+  "name": "Commodity RFP",
+  "label": "商品询价书",
   "contextRef": "context.procurement-negotiation",
   "responsibleRoleRef": "role.buyer",
   "attributes": [

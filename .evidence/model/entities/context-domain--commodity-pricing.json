@@ -3,7 +3,8 @@
   "id": "context.commodity-pricing",
   "category": "context",
   "kind": "domain",
-  "label": "商品定价（Commodity Pricing）",
+  "name": "Commodity Pricing",
+  "label": "商品定价",
   "rootRefs": [
     "thing.pricing-engine"
   ]

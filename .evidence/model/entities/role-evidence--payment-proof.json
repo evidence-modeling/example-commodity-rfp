@@ -3,6 +3,7 @@
   "id": "role.payment-proof",
   "category": "role",
   "kind": "evidence",
-  "label": "支付凭证（Payment Proof）",
+  "name": "Payment Proof",
+  "label": "支付凭证",
   "contextRef": "context.commodity-order"
 }

@@ -3,7 +3,8 @@
   "id": "context.procurement-negotiation",
   "category": "context",
   "kind": "pre_contract",
-  "label": "商品询价磋商（Procurement Negotiation）",
+  "name": "Procurement Negotiation",
+  "label": "商品询价磋商",
   "parentContextRef": "context.commodity-order",
   "rootRefs": [
     "rfp.inquiry"

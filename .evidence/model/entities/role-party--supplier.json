@@ -3,6 +3,7 @@
   "id": "role.supplier",
   "category": "role",
   "kind": "party",
-  "label": "供货方（Supplier）",
+  "name": "Supplier",
+  "label": "供货方",
   "contextRef": "context.commodity-order"
 }

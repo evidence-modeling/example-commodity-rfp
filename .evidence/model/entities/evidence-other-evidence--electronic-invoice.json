@@ -3,7 +3,8 @@
   "id": "evidence.electronic-invoice",
   "category": "evidence",
   "kind": "other_evidence",
-  "label": "电子发票（Electronic Invoice）",
+  "name": "Electronic Invoice",
+  "label": "电子发票",
   "contextRef": "context.commodity-order",
   "responsibleRoleRef": "role.supplier",
   "attributes": [

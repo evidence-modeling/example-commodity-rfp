@@ -3,7 +3,8 @@
   "id": "evidence.dispatch-note",
   "category": "evidence",
   "kind": "other_evidence",
-  "label": "发货单（Dispatch Note）",
+  "name": "Dispatch Note",
+  "label": "发货单",
   "contextRef": "context.commodity-order",
   "responsibleRoleRef": "role.supplier",
   "attributes": [

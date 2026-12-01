@@ -3,7 +3,8 @@
   "id": "contract.commodity-order",
   "category": "evidence",
   "kind": "contract",
-  "label": "商品订单合同（Commodity Order）",
+  "name": "Commodity Order",
+  "label": "商品订单合同",
   "contextRef": "context.commodity-order",
   "roleRefs": [
     "role.buyer",

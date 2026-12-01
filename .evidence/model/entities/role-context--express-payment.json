@@ -3,6 +3,7 @@
   "id": "role.express-payment",
   "category": "role",
   "kind": "context",
-  "label": "快捷支付渠道（Express Payment Channel）",
+  "name": "Express Payment Channel",
+  "label": "快捷支付渠道",
   "contextRef": "context.commodity-order"
 }

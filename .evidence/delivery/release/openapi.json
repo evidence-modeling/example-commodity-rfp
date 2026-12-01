@@ -526,7 +526,7 @@
       },
       "contract_commodity-order": {
         "additionalProperties": false,
-        "description": "签署商品订单合同（Commodity Order），双方权责自此成立",
+        "description": "签署商品订单合同，双方权责自此成立",
         "examples": [
           {
             "_links": {
@@ -1311,7 +1311,7 @@
       },
       "request_delivery": {
         "additionalProperties": false,
-        "description": "发起商品交付申请（Delivery Request），开启一个有截止时间的履约窗口",
+        "description": "发起商品交付申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1393,7 +1393,7 @@
       },
       "request_invoice": {
         "additionalProperties": false,
-        "description": "发起发票开具申请（Invoice Request），开启一个有截止时间的履约窗口",
+        "description": "发起发票开具申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -1475,7 +1475,7 @@
       },
       "request_payment": {
         "additionalProperties": false,
-        "description": "发起货款支付申请（Payment Request），开启一个有截止时间的履约窗口",
+        "description": "发起货款支付申请，开启一个有截止时间的履约窗口",
         "examples": [
           {
             "_links": {
@@ -2230,7 +2230,7 @@
                 }
               }
             },
-            "description": "签署商品订单合同（Commodity Order），双方权责自此成立",
+            "description": "签署商品订单合同，双方权责自此成立",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2262,7 +2262,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "签署商品订单合同（Commodity Order），双方权责自此成立",
+        "summary": "签署商品订单合同，双方权责自此成立",
         "tags": [
           "flow:signing"
         ],
@@ -2649,7 +2649,7 @@
                 }
               }
             },
-            "description": "发起商品交付申请（Delivery Request），开启一个有截止时间的履约窗口",
+            "description": "发起商品交付申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2668,7 +2668,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起商品交付申请（Delivery Request），开启一个有截止时间的履约窗口",
+        "summary": "发起商品交付申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -2841,7 +2841,7 @@
                 }
               }
             },
-            "description": "登记商品交付回执（Delivery Receipt）",
+            "description": "登记商品交付回执",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -2860,7 +2860,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记商品交付回执（Delivery Receipt）",
+        "summary": "登记商品交付回执",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3103,7 +3103,7 @@
                 }
               }
             },
-            "description": "发起发票开具申请（Invoice Request），开启一个有截止时间的履约窗口",
+            "description": "发起发票开具申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3122,7 +3122,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起发票开具申请（Invoice Request），开启一个有截止时间的履约窗口",
+        "summary": "发起发票开具申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3277,7 +3277,7 @@
                 }
               }
             },
-            "description": "登记发票开具确认（Invoice Issuance Confirmation）",
+            "description": "登记发票开具确认",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3296,7 +3296,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记发票开具确认（Invoice Issuance Confirmation）",
+        "summary": "登记发票开具确认",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3547,7 +3547,7 @@
                 }
               }
             },
-            "description": "发起货款支付申请（Payment Request），开启一个有截止时间的履约窗口",
+            "description": "发起货款支付申请，开启一个有截止时间的履约窗口",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3566,7 +3566,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "发起货款支付申请（Payment Request），开启一个有截止时间的履约窗口",
+        "summary": "发起货款支付申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
         ],
@@ -3751,7 +3751,7 @@
                 }
               }
             },
-            "description": "登记货款支付回执（Payment Receipt）",
+            "description": "登记货款支付回执",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -3770,7 +3770,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "登记货款支付回执（Payment Receipt）",
+        "summary": "登记货款支付回执",
         "tags": [
           "flow:fulfillment"
         ],
@@ -4287,7 +4287,7 @@
                 }
               }
             },
-            "description": "发起商品询价书（Commodity RFP），向对方征询方案",
+            "description": "发起商品询价书，向对方征询方案",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -4300,7 +4300,7 @@
             }
           }
         },
-        "summary": "发起商品询价书（Commodity RFP），向对方征询方案",
+        "summary": "发起商品询价书，向对方征询方案",
         "tags": [
           "flow:pre_contract"
         ],
@@ -4604,7 +4604,7 @@
                 }
               }
             },
-            "description": "提交商品报价单（Commodity Quotation），回应商品询价书（Commodity RFP）",
+            "description": "提交商品报价单，回应商品询价书",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -4623,7 +4623,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "提交商品报价单（Commodity Quotation），回应商品询价书（Commodity RFP）",
+        "summary": "提交商品报价单，回应商品询价书",
         "tags": [
           "flow:pre_contract"
         ],
@@ -4814,7 +4814,7 @@
                 }
               }
             },
-            "description": "接受商品报价单（Commodity Quotation）并签署商品订单合同（Commodity Order）",
+            "description": "接受商品报价单并签署商品订单合同",
             "headers": {
               "Location": {
                 "description": "新凭证地址",
@@ -4846,7 +4846,7 @@
             "description": "输入内容或业务角色不成立"
           }
         },
-        "summary": "接受商品报价单（Commodity Quotation）并签署商品订单合同（Commodity Order）",
+        "summary": "接受商品报价单并签署商品订单合同",
         "tags": [
           "flow:signing"
         ],

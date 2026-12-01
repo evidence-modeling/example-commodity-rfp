@@ -3,5 +3,6 @@
   "id": "party.vendor",
   "category": "participant",
   "kind": "party",
-  "label": "供货企业（Supply Company）"
+  "name": "Supply Company",
+  "label": "供货企业"
 }

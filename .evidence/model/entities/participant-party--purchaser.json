@@ -3,5 +3,6 @@
   "id": "party.purchaser",
   "category": "participant",
   "kind": "party",
-  "label": "采购企业（Purchasing Company）"
+  "name": "Purchasing Company",
+  "label": "采购企业"
 }

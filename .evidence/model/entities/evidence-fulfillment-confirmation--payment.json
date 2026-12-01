@@ -3,7 +3,8 @@
   "id": "confirmation.payment",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
-  "label": "货款支付回执（Payment Receipt）",
+  "name": "Payment Receipt",
+  "label": "货款支付回执",
   "contextRef": "context.commodity-order",
   "responsibleRoleRef": "role.buyer",
   "attributes": [

@@ -50,7 +50,7 @@
             "ref": "direct-order#sign",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署商品订单合同（Commodity Order），双方权责自此成立",
+              "description": "签署商品订单合同，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -210,7 +210,7 @@
             "ref": "direct-order#bill",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起货款支付申请（Payment Request），开启一个有截止时间的履约窗口",
+              "description": "发起货款支付申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -438,7 +438,7 @@
             "ref": "direct-order#ship",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起商品交付申请（Delivery Request），开启一个有截止时间的履约窗口",
+              "description": "发起商品交付申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -664,7 +664,7 @@
             "ref": "direct-order#invoice",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起发票开具申请（Invoice Request），开启一个有截止时间的履约窗口",
+              "description": "发起发票开具申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1189,7 +1189,7 @@
             "ref": "order-from-quotation#sign",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "签署商品订单合同（Commodity Order），双方权责自此成立",
+              "description": "签署商品订单合同，双方权责自此成立",
               "examples": [
                 {
                   "_links": {
@@ -1349,7 +1349,7 @@
             "ref": "order-from-quotation#bill",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起货款支付申请（Payment Request），开启一个有截止时间的履约窗口",
+              "description": "发起货款支付申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1577,7 +1577,7 @@
             "ref": "order-from-quotation#ship",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起商品交付申请（Delivery Request），开启一个有截止时间的履约窗口",
+              "description": "发起商品交付申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {
@@ -1803,7 +1803,7 @@
             "ref": "order-from-quotation#invoice",
             "responseSchema": {
               "additionalProperties": false,
-              "description": "发起发票开具申请（Invoice Request），开启一个有截止时间的履约窗口",
+              "description": "发起发票开具申请，开启一个有截止时间的履约窗口",
               "examples": [
                 {
                   "_links": {

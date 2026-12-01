@@ -3,7 +3,8 @@
   "id": "thing.pricing-engine",
   "category": "participant",
   "kind": "thing",
-  "label": "定价引擎（Pricing Engine）",
+  "name": "Pricing Engine",
+  "label": "定价引擎",
   "contextRef": "context.commodity-pricing",
   "domainRole": "calculator",
   "attributes": [
