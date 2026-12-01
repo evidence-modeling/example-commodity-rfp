@@ -11,6 +11,8 @@
               "$.error": "INVALID_INPUT"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [],
             "inputs": {
               "id": "direct-order-reject-price-override",
               "quantity": 3,
@@ -18,12 +20,18 @@
               "total_amount_minor": 1,
               "unit_price_minor": 1500
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
             "parameters": {},
             "ref": "direct-order#reject-price-override",
+            "requiredLinkRels": [],
             "route": {
               "method": "POST",
               "path": "/commodity-orders"
             },
+            "serviceId": "service.commodity-order",
             "status": 422
           },
           {
@@ -40,14 +48,27 @@
             "captures": {
               "capture_2_0": "$.id"
             },
+            "contextRef": "context.commodity-order",
+            "dependencies": [],
             "inputs": {
               "id": "direct-order-sign",
               "quantity": 3,
               "sku": "cotton-01",
               "unit_price_minor": 1500
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
             "parameters": {},
             "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "next:request.delivery",
+              "next:request.invoice",
+              "next:request.payment"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -190,6 +211,7 @@
               "method": "POST",
               "path": "/commodity-orders"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -201,13 +223,27 @@
               "$[\"started_at\"]": "2026-07-05T13:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "direct-order#sign"
+            ],
             "inputs": {
               "id": "direct-order-bill"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "rel": "next:request.payment"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.payment"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -294,6 +330,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/payment"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -306,14 +343,29 @@
               "$[\"payment_proof_id\"]": "direct-order-payment-trace"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "direct-order#bill"
+            ],
             "inputs": {
               "id": "direct-order-pay",
               "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.payment"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "next:request.delivery",
+              "next:request.invoice"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -418,6 +470,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/payment/confirmation"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -429,13 +482,27 @@
               "$[\"started_at\"]": "2026-07-05T15:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "direct-order#pay"
+            ],
             "inputs": {
               "id": "direct-order-ship"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "next:request.delivery"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.delivery"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -522,6 +589,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/delivery"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -534,15 +602,28 @@
               "$[\"id\"]": "direct-order-deliver"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "direct-order#ship"
+            ],
             "inputs": {
               "delivered_quantity": 3,
               "dispatch_note_id": "direct-order-dispatch-note",
               "id": "direct-order-deliver"
             },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.delivery"
+            },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -644,6 +725,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/delivery/confirmation"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -655,13 +737,28 @@
               "$[\"started_at\"]": "2026-07-06T10:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
             "inputs": {
               "id": "direct-order-invoice"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "next:request.invoice"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "direct-order#invoice",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.invoice"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -748,6 +845,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/invoice"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -760,14 +858,27 @@
               "$[\"invoiced_minor\"]": 4500
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "direct-order#invoice"
+            ],
             "inputs": {
               "id": "direct-order-issued",
               "invoice_number": "direct-order-invoice"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#invoice",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.invoice"
             },
             "parameters": {
               "contractId": "capture_2_0"
             },
             "ref": "direct-order#issued",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -872,6 +983,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/invoice/confirmation"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           }
         ]
@@ -892,13 +1004,24 @@
             "captures": {
               "capture_1_0": "$.id"
             },
+            "contextRef": "context.procurement-negotiation",
+            "dependencies": [],
             "inputs": {
               "id": "order-from-quotation-inquire",
               "quantity": 12,
               "sku": "cotton-01"
             },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
             "parameters": {},
             "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "next:proposal.quotation"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1001,6 +1124,7 @@
               "method": "POST",
               "path": "/inquiries"
             },
+            "serviceId": "service.procurement-negotiation",
             "status": 201
           },
           {
@@ -1014,14 +1138,28 @@
               "$[\"unit_price_minor\"]": 1250
             },
             "captures": {},
+            "contextRef": "context.procurement-negotiation",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
             "inputs": {
               "id": "order-from-quotation-quote",
               "unit_price_minor": 1250
+            },
+            "navigation": {
+              "fromStepRef": "order-from-quotation#inquire",
+              "kind": "follow-hal",
+              "rel": "next:proposal.quotation"
             },
             "parameters": {
               "inquiryId": "capture_1_0"
             },
             "ref": "order-from-quotation#quote",
+            "requiredLinkRels": [
+              "self",
+              "next:contract.commodity-order"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1137,6 +1275,7 @@
               "method": "POST",
               "path": "/inquiries/{inquiryId}/quotation"
             },
+            "serviceId": "service.procurement-negotiation",
             "status": 201
           },
           {
@@ -1146,6 +1285,10 @@
               "$.error": "INVALID_INPUT"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "order-from-quotation#quote"
+            ],
             "inputs": {
               "id": "order-from-quotation-reject-price-override",
               "quantity": 12,
@@ -1153,14 +1296,21 @@
               "total_amount_minor": 1,
               "unit_price_minor": 1250
             },
+            "navigation": {
+              "fromStepRef": "order-from-quotation#quote",
+              "kind": "follow-hal",
+              "rel": "next:contract.commodity-order"
+            },
             "parameters": {
               "inquiryId": "capture_1_0"
             },
             "ref": "order-from-quotation#reject-price-override",
+            "requiredLinkRels": [],
             "route": {
               "method": "POST",
               "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
             },
+            "serviceId": "service.commodity-order",
             "status": 422
           },
           {
@@ -1177,16 +1327,32 @@
             "captures": {
               "capture_4_0": "$.id"
             },
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "order-from-quotation#quote"
+            ],
             "inputs": {
               "id": "order-from-quotation-sign",
               "quantity": 12,
               "sku": "cotton-01",
               "unit_price_minor": 1250
             },
+            "navigation": {
+              "fromStepRef": "order-from-quotation#quote",
+              "kind": "follow-hal",
+              "rel": "next:contract.commodity-order"
+            },
             "parameters": {
               "inquiryId": "capture_1_0"
             },
             "ref": "order-from-quotation#sign",
+            "requiredLinkRels": [
+              "self",
+              "next:request.delivery",
+              "next:request.invoice",
+              "next:request.payment"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1329,6 +1495,7 @@
               "method": "POST",
               "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -1340,13 +1507,27 @@
               "$[\"started_at\"]": "2026-07-02T13:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "order-from-quotation#sign"
+            ],
             "inputs": {
               "id": "order-from-quotation-bill"
+            },
+            "navigation": {
+              "fromStepRef": "order-from-quotation#sign",
+              "kind": "follow-hal",
+              "rel": "next:request.payment"
             },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "order-from-quotation#bill",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.payment"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1433,6 +1614,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/payment"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -1445,14 +1627,29 @@
               "$[\"payment_proof_id\"]": "order-from-quotation-payment-trace"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "order-from-quotation#bill"
+            ],
             "inputs": {
               "id": "order-from-quotation-pay",
               "payment_proof_id": "order-from-quotation-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "order-from-quotation#bill",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.payment"
             },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "order-from-quotation#pay",
+            "requiredLinkRels": [
+              "self",
+              "next:request.delivery",
+              "next:request.invoice"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1557,6 +1754,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/payment/confirmation"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -1568,13 +1766,27 @@
               "$[\"started_at\"]": "2026-07-02T15:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "order-from-quotation#pay"
+            ],
             "inputs": {
               "id": "order-from-quotation-ship"
+            },
+            "navigation": {
+              "fromStepRef": "order-from-quotation#pay",
+              "kind": "follow-hal",
+              "rel": "next:request.delivery"
             },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "order-from-quotation#ship",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.delivery"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1661,6 +1873,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/delivery"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -1673,15 +1886,28 @@
               "$[\"id\"]": "order-from-quotation-deliver"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "order-from-quotation#ship"
+            ],
             "inputs": {
               "delivered_quantity": 12,
               "dispatch_note_id": "order-from-quotation-dispatch-note",
               "id": "order-from-quotation-deliver"
             },
+            "navigation": {
+              "fromStepRef": "order-from-quotation#ship",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.delivery"
+            },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "order-from-quotation#deliver",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1783,6 +2009,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/delivery/confirmation"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -1794,13 +2021,28 @@
               "$[\"started_at\"]": "2026-07-03T10:00:00Z"
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "order-from-quotation#pay",
+              "order-from-quotation#deliver"
+            ],
             "inputs": {
               "id": "order-from-quotation-invoice"
+            },
+            "navigation": {
+              "fromStepRef": "order-from-quotation#pay",
+              "kind": "follow-hal",
+              "rel": "next:request.invoice"
             },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "order-from-quotation#invoice",
+            "requiredLinkRels": [
+              "self",
+              "next:confirmation.invoice"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -1887,6 +2129,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/invoice"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           },
           {
@@ -1899,14 +2142,27 @@
               "$[\"invoiced_minor\"]": 15000
             },
             "captures": {},
+            "contextRef": "context.commodity-order",
+            "dependencies": [
+              "order-from-quotation#invoice"
+            ],
             "inputs": {
               "id": "order-from-quotation-issued",
               "invoice_number": "order-from-quotation-invoice"
+            },
+            "navigation": {
+              "fromStepRef": "order-from-quotation#invoice",
+              "kind": "follow-hal",
+              "rel": "next:confirmation.invoice"
             },
             "parameters": {
               "contractId": "capture_4_0"
             },
             "ref": "order-from-quotation#issued",
+            "requiredLinkRels": [
+              "self"
+            ],
+            "requiresLocation": true,
             "responseSchema": {
               "additionalProperties": false,
               "description": "读取资源详情",
@@ -2011,6 +2267,7 @@
               "method": "POST",
               "path": "/commodity-orders/{contractId}/invoice/confirmation"
             },
+            "serviceId": "service.commodity-order",
             "status": 201
           }
         ]
@@ -2018,5 +2275,5 @@
     ],
     "modelId": "commodity-rfp"
   },
-  "version": 1
+  "version": 9
 }

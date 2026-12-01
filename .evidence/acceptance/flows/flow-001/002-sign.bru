@@ -11,6 +11,7 @@ post {
 }
 
 headers {
+  Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: role.buyer
   x-evidence-asof: {{asOf}}
@@ -27,6 +28,12 @@ body:json {
 
 vars:post-response {
   capture_1_2_1: res.body?.id
+  address_1_2: req.getUrl()
+  address_1_2_1: res.body?._links?.["self"]
+  address_1_2_2: res.body?._links?.["next:request.delivery"]
+  address_1_2_3: res.body?._links?.["next:request.invoice"]
+  address_1_2_4: res.body?._links?.["next:request.payment"]
+  address_1_2_5: res.getHeader("location")
 }
 
 assert {
@@ -37,6 +44,24 @@ assert {
   res.body?.sku: eq "cotton-01"
   res.body?.total_amount_minor: eq 4500
   res.body?.unit_price_minor: eq 1500
+}
+
+tests {
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link self", function () {
+    expect(res.body?._links?.["self"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.delivery", function () {
+    expect(res.body?._links?.["next:request.delivery"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.invoice", function () {
+    expect(res.body?._links?.["next:request.invoice"]?.href).to.be.a("string").and.match(/\S/);
+  });
+  test("HAL link next:request.payment", function () {
+    expect(res.body?._links?.["next:request.payment"]?.href).to.be.a("string").and.match(/\S/);
+  });
 }
 
 settings {
