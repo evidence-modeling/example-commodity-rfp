@@ -1,0 +1,22 @@
+{
+  "type": "rule",
+  "id": "rule.quoted-total",
+  "kind": "derivation",
+  "label": "按询价数量和报价单价核算整单金额",
+  "description": "按询价数量和报价单价核算整单金额",
+  "contextRef": "context.procurement-negotiation",
+  "bindings": {
+    "inquiry": {
+      "ref": "rfp.inquiry"
+    },
+    "quote": {
+      "ref": "proposal.quotation"
+    }
+  },
+  "expression": "inquiry.quantity * quote.unit_price_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "proposal.quotation",
+    "attribute": "quoted_total_minor"
+  }
+}

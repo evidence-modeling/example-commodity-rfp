@@ -39,6 +39,14 @@
       "meaning": "每件单价，单位为人民币分",
       "valueType": "int",
       "required": true
+    },
+    {
+      "name": "quoted_total_minor",
+      "label": "整单报价金额（分）",
+      "meaning": "整单报价金额（分）",
+      "valueType": "int",
+      "required": true,
+      "derivedByRuleRef": "rule.quoted-total"
     }
   ]
 }

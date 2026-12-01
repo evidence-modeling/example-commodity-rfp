@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.price-calculator",
+  "category": "role",
+  "kind": "domain",
+  "label": "价格计算器（Price Calculator）",
+  "contextRef": "context.procurement-negotiation"
+}

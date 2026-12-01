@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.evidence.dispatch-note-confirmation.delivery",
+  "kind": "references",
+  "sourceRef": "evidence.dispatch-note",
+  "targetRef": "confirmation.delivery",
+  "label": "发货单证明本次商品交付",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

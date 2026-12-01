@@ -30,6 +30,13 @@
       "valueType": "int",
       "required": true,
       "derivedByRuleRef": "rule.payment-total"
+    },
+    {
+      "name": "payment_proof_id",
+      "label": "渠道支付凭证编号",
+      "meaning": "渠道支付凭证编号",
+      "valueType": "id",
+      "required": true
     }
   ]
 }

@@ -36,7 +36,8 @@
         "id": "order-from-quotation-quote",
         "unit_price_minor": 1250,
         "started_at": "2026-07-02T11:00:00Z",
-        "expired_at": "2026-07-04T11:00:00Z"
+        "expired_at": "2026-07-04T11:00:00Z",
+        "quoted_total_minor": 15000
       }
     },
     {
@@ -121,7 +122,8 @@
       "values": {
         "id": "order-from-quotation-pay",
         "paid_minor": 15000,
-        "confirmed_at": "2026-07-02T14:00:00Z"
+        "confirmed_at": "2026-07-02T14:00:00Z",
+        "payment_proof_id": "order-from-quotation-payment-trace"
       }
     },
     {
@@ -155,7 +157,44 @@
       "values": {
         "id": "order-from-quotation-deliver",
         "delivered_quantity": 12,
-        "confirmed_at": "2026-07-03T09:00:00Z"
+        "confirmed_at": "2026-07-03T09:00:00Z",
+        "dispatch_note_id": "order-from-quotation-dispatch-note"
+      }
+    },
+    {
+      "id": "invoice",
+      "sequence": 9,
+      "actorRef": "role.buyer",
+      "activity": "按本单实付货款申请电子发票",
+      "workObjectRef": "request.invoice",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-03T10:00:00Z",
+      "basedOn": [
+        "pay",
+        "deliver"
+      ],
+      "values": {
+        "id": "order-from-quotation-invoice",
+        "started_at": "2026-07-03T10:00:00Z",
+        "expired_at": "2026-07-05T10:00:00Z"
+      }
+    },
+    {
+      "id": "issued",
+      "sequence": 10,
+      "actorRef": "role.tax-invoicing",
+      "activity": "回传税务电子发票号码与票面金额",
+      "workObjectRef": "confirmation.invoice",
+      "targetActorRef": "role.buyer",
+      "asOf": "2026-07-03T11:00:00Z",
+      "basedOn": [
+        "invoice"
+      ],
+      "values": {
+        "id": "order-from-quotation-issued",
+        "invoice_number": "order-from-quotation-invoice",
+        "invoiced_minor": 15000,
+        "confirmed_at": "2026-07-03T11:00:00Z"
       }
     }
   ]

@@ -1,0 +1,10 @@
+{
+  "type": "entity",
+  "id": "context.commodity-pricing",
+  "category": "context",
+  "kind": "domain",
+  "label": "商品定价（Commodity Pricing）",
+  "rootRefs": [
+    "thing.pricing-engine"
+  ]
+}

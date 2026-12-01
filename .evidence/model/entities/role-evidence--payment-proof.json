@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.payment-proof",
+  "category": "role",
+  "kind": "evidence",
+  "label": "支付凭证（Payment Proof）",
+  "contextRef": "context.commodity-order"
+}

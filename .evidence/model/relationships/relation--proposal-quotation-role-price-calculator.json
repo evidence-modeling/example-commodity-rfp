@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.proposal.quotation-role.price-calculator",
+  "kind": "references",
+  "sourceRef": "proposal.quotation",
+  "targetRef": "role.price-calculator",
+  "label": "报价调用定价引擎"
+}

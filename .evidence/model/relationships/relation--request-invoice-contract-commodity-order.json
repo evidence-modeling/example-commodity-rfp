@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.request.invoice-contract.commodity-order",
+  "kind": "references",
+  "sourceRef": "request.invoice",
+  "targetRef": "contract.commodity-order",
+  "label": "按采购合同申请开票",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

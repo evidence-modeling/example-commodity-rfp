@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.tax-invoicing",
+  "category": "role",
+  "kind": "third_party",
+  "label": "税务开票服务（Tax Invoicing Service）",
+  "contextRef": "context.commodity-order"
+}

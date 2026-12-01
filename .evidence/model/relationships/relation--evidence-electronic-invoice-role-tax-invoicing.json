@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.evidence.electronic-invoice-role.tax-invoicing",
+  "kind": "references",
+  "sourceRef": "evidence.electronic-invoice",
+  "targetRef": "role.tax-invoicing",
+  "label": "电子发票由税务开票服务出具"
+}

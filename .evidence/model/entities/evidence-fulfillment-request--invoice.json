@@ -1,0 +1,38 @@
+{
+  "type": "entity",
+  "id": "request.invoice",
+  "category": "evidence",
+  "kind": "fulfillment_request",
+  "label": "发票开具申请（Invoice Request）",
+  "contextRef": "context.commodity-order",
+  "responsibleRoleRef": "role.buyer",
+  "fulfillmentAction": "按实付货款开具电子发票",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "started_at",
+      "label": "发起时间",
+      "meaning": "发起时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "start"
+    },
+    {
+      "name": "expired_at",
+      "label": "截止时间",
+      "meaning": "截止时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "deadline",
+      "derivedByRuleRef": "rule.request.invoice-deadline"
+    }
+  ]
+}

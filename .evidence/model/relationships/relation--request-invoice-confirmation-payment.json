@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.request.invoice-confirmation.payment",
+  "kind": "references",
+  "sourceRef": "request.invoice",
+  "targetRef": "confirmation.payment",
+  "label": "就已核对的货款申请开票"
+}

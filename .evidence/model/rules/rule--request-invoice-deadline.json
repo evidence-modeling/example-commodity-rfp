@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.request.invoice-deadline",
+  "kind": "derivation",
+  "label": "发票开具申请自发起起 48 小时有效",
+  "description": "发票开具申请自发起起 48 小时有效",
+  "contextRef": "context.commodity-order",
+  "bindings": {
+    "self": {
+      "ref": "request.invoice"
+    }
+  },
+  "expression": "self.started_at + duration(\"48h\")",
+  "resultType": "timestamp",
+  "target": {
+    "entityRef": "request.invoice",
+    "attribute": "expired_at"
+  }
+}

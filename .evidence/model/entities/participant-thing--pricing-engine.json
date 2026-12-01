@@ -1,0 +1,18 @@
+{
+  "type": "entity",
+  "id": "thing.pricing-engine",
+  "category": "participant",
+  "kind": "thing",
+  "label": "定价引擎（Pricing Engine）",
+  "contextRef": "context.commodity-pricing",
+  "domainRole": "calculator",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "定价引擎编号",
+      "meaning": "定价引擎编号",
+      "valueType": "id",
+      "required": true
+    }
+  ]
+}

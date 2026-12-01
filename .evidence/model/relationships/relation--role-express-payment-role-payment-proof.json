@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.role.express-payment-role.payment-proof",
+  "kind": "plays_role",
+  "sourceRef": "role.express-payment",
+  "targetRef": "role.payment-proof",
+  "label": "快捷支付渠道提供交易流水"
+}

@@ -82,7 +82,8 @@
       "values": {
         "id": "direct-order-pay",
         "paid_minor": 4500,
-        "confirmed_at": "2026-07-05T14:00:00Z"
+        "confirmed_at": "2026-07-05T14:00:00Z",
+        "payment_proof_id": "direct-order-payment-trace"
       }
     },
     {
@@ -116,7 +117,44 @@
       "values": {
         "id": "direct-order-deliver",
         "delivered_quantity": 3,
-        "confirmed_at": "2026-07-06T09:00:00Z"
+        "confirmed_at": "2026-07-06T09:00:00Z",
+        "dispatch_note_id": "direct-order-dispatch-note"
+      }
+    },
+    {
+      "id": "invoice",
+      "sequence": 7,
+      "actorRef": "role.buyer",
+      "activity": "按本单实付货款申请电子发票",
+      "workObjectRef": "request.invoice",
+      "targetActorRef": "role.supplier",
+      "asOf": "2026-07-06T10:00:00Z",
+      "basedOn": [
+        "pay",
+        "deliver"
+      ],
+      "values": {
+        "id": "direct-order-invoice",
+        "started_at": "2026-07-06T10:00:00Z",
+        "expired_at": "2026-07-08T10:00:00Z"
+      }
+    },
+    {
+      "id": "issued",
+      "sequence": 8,
+      "actorRef": "role.tax-invoicing",
+      "activity": "回传税务电子发票号码与票面金额",
+      "workObjectRef": "confirmation.invoice",
+      "targetActorRef": "role.buyer",
+      "asOf": "2026-07-06T11:00:00Z",
+      "basedOn": [
+        "invoice"
+      ],
+      "values": {
+        "id": "direct-order-issued",
+        "invoice_number": "direct-order-invoice",
+        "invoiced_minor": 4500,
+        "confirmed_at": "2026-07-06T11:00:00Z"
       }
     }
   ]

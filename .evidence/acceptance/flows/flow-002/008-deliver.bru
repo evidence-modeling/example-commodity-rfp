@@ -13,12 +13,13 @@ post {
 headers {
   Content-Type: application/json
   x-evidence-role: role.supplier
-  x-evidence-asof: {{asOf_12}}
+  x-evidence-asof: {{asOf_14}}
 }
 
 body:json {
   {
     "delivered_quantity": 12,
+    "dispatch_note_id": "order-from-quotation-dispatch-note",
     "id": "order-from-quotation-deliver"
   }
 }
@@ -27,6 +28,7 @@ assert {
   res.status: eq 201
   res.body?.confirmed_at: eq "2026-07-03T09:00:00Z"
   res.body?.delivered_quantity: eq 12
+  res.body?.dispatch_note_id: eq "order-from-quotation-dispatch-note"
   res.body?.id: eq "order-from-quotation-deliver"
 }
 

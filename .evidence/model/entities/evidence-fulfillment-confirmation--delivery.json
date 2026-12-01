@@ -29,6 +29,13 @@
       "meaning": "实际交付件数",
       "valueType": "int",
       "required": true
+    },
+    {
+      "name": "dispatch_note_id",
+      "label": "仓储发货单编号",
+      "meaning": "仓储发货单编号",
+      "valueType": "id",
+      "required": true
     }
   ]
 }

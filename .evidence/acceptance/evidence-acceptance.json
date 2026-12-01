@@ -302,11 +302,13 @@
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
               "$[\"id\"]": "direct-order-pay",
-              "$[\"paid_minor\"]": 4500
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
             },
             "captures": {},
             "inputs": {
-              "id": "direct-order-pay"
+              "id": "direct-order-pay",
+              "payment_proof_id": "direct-order-payment-trace"
             },
             "parameters": {
               "contractId": "capture_2_0"
@@ -324,7 +326,8 @@
                   },
                   "confirmed_at": "2026-07-05T14:00:00Z",
                   "id": "direct-order-pay",
-                  "paid_minor": 4500
+                  "paid_minor": 4500,
+                  "payment_proof_id": "direct-order-payment-trace"
                 },
                 {
                   "_links": {
@@ -334,7 +337,8 @@
                   },
                   "confirmed_at": "2026-07-02T14:00:00Z",
                   "id": "order-from-quotation-pay",
-                  "paid_minor": 15000
+                  "paid_minor": 15000,
+                  "payment_proof_id": "order-from-quotation-payment-trace"
                 }
               ],
               "properties": {
@@ -393,12 +397,19 @@
                   "x-evidence-derived-by-rule": "rule.payment-total",
                   "x-evidence-origin": "derived",
                   "x-evidence-rule": "rule.payment-total"
+                },
+                "payment_proof_id": {
+                  "description": "渠道支付凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
                 }
               },
               "required": [
                 "id",
                 "confirmed_at",
                 "paid_minor",
+                "payment_proof_id",
                 "_links"
               ],
               "type": "object"
@@ -519,11 +530,13 @@
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
               "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
               "$[\"id\"]": "direct-order-deliver"
             },
             "captures": {},
             "inputs": {
               "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note",
               "id": "direct-order-deliver"
             },
             "parameters": {
@@ -542,6 +555,7 @@
                   },
                   "confirmed_at": "2026-07-06T09:00:00Z",
                   "delivered_quantity": 3,
+                  "dispatch_note_id": "direct-order-dispatch-note",
                   "id": "direct-order-deliver"
                 },
                 {
@@ -552,6 +566,7 @@
                   },
                   "confirmed_at": "2026-07-03T09:00:00Z",
                   "delivered_quantity": 12,
+                  "dispatch_note_id": "order-from-quotation-dispatch-note",
                   "id": "order-from-quotation-deliver"
                 }
               ],
@@ -603,6 +618,12 @@
                   "x-evidence-caller-input": true,
                   "x-evidence-origin": "caller"
                 },
+                "dispatch_note_id": {
+                  "description": "仓储发货单编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
                 "id": {
                   "description": "凭证编号",
                   "type": "string",
@@ -614,6 +635,7 @@
                 "id",
                 "confirmed_at",
                 "delivered_quantity",
+                "dispatch_note_id",
                 "_links"
               ],
               "type": "object"
@@ -621,6 +643,234 @@
             "route": {
               "method": "POST",
               "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T10:00:00Z",
+              "$[\"id\"]": "direct-order-invoice",
+              "$[\"started_at\"]": "2026-07-06T10:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "direct-order-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "direct-order#invoice",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起发票开具申请（Invoice Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/invoice"
+                    }
+                  },
+                  "expired_at": "2026-07-08T10:00:00Z",
+                  "id": "direct-order-invoice",
+                  "started_at": "2026-07-06T10:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/invoice"
+                    }
+                  },
+                  "expired_at": "2026-07-05T10:00:00Z",
+                  "id": "order-from-quotation-invoice",
+                  "started_at": "2026-07-03T10:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.invoice-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.invoice-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.tax-invoicing",
+            "asOf": "2026-07-06T11:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T11:00:00Z",
+              "$[\"id\"]": "direct-order-issued",
+              "$[\"invoice_number\"]": "direct-order-invoice",
+              "$[\"invoiced_minor\"]": 4500
+            },
+            "captures": {},
+            "inputs": {
+              "id": "direct-order-issued",
+              "invoice_number": "direct-order-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_2_0"
+            },
+            "ref": "direct-order#issued",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/invoices/{invoiceId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-06T11:00:00Z",
+                  "id": "direct-order-issued",
+                  "invoice_number": "direct-order-invoice",
+                  "invoiced_minor": 4500
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/invoices/{invoiceId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-03T11:00:00Z",
+                  "id": "order-from-quotation-issued",
+                  "invoice_number": "order-from-quotation-invoice",
+                  "invoiced_minor": 15000
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "invoice_number": {
+                  "description": "电子发票号码",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "invoiced_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "票面金额（分）",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.invoice-amount",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.invoice-amount"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "invoice_number",
+                "invoiced_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
             },
             "status": 201
           }
@@ -759,6 +1009,7 @@
             "assertions": {
               "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
               "$[\"id\"]": "order-from-quotation-quote",
+              "$[\"quoted_total_minor\"]": 15000,
               "$[\"started_at\"]": "2026-07-02T11:00:00Z",
               "$[\"unit_price_minor\"]": 1250
             },
@@ -783,6 +1034,7 @@
                   },
                   "expired_at": "2026-07-04T11:00:00Z",
                   "id": "order-from-quotation-quote",
+                  "quoted_total_minor": 15000,
                   "started_at": "2026-07-02T11:00:00Z",
                   "unit_price_minor": 1250
                 }
@@ -827,6 +1079,25 @@
                   "x-evidence-caller-input": true,
                   "x-evidence-origin": "caller"
                 },
+                "quoted_total_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "整单报价金额（分）",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.quoted-total",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.quoted-total"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -857,6 +1128,7 @@
                 "started_at",
                 "expired_at",
                 "unit_price_minor",
+                "quoted_total_minor",
                 "_links"
               ],
               "type": "object"
@@ -1169,11 +1441,13 @@
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-02T14:00:00Z",
               "$[\"id\"]": "order-from-quotation-pay",
-              "$[\"paid_minor\"]": 15000
+              "$[\"paid_minor\"]": 15000,
+              "$[\"payment_proof_id\"]": "order-from-quotation-payment-trace"
             },
             "captures": {},
             "inputs": {
-              "id": "order-from-quotation-pay"
+              "id": "order-from-quotation-pay",
+              "payment_proof_id": "order-from-quotation-payment-trace"
             },
             "parameters": {
               "contractId": "capture_4_0"
@@ -1191,7 +1465,8 @@
                   },
                   "confirmed_at": "2026-07-05T14:00:00Z",
                   "id": "direct-order-pay",
-                  "paid_minor": 4500
+                  "paid_minor": 4500,
+                  "payment_proof_id": "direct-order-payment-trace"
                 },
                 {
                   "_links": {
@@ -1201,7 +1476,8 @@
                   },
                   "confirmed_at": "2026-07-02T14:00:00Z",
                   "id": "order-from-quotation-pay",
-                  "paid_minor": 15000
+                  "paid_minor": 15000,
+                  "payment_proof_id": "order-from-quotation-payment-trace"
                 }
               ],
               "properties": {
@@ -1260,12 +1536,19 @@
                   "x-evidence-derived-by-rule": "rule.payment-total",
                   "x-evidence-origin": "derived",
                   "x-evidence-rule": "rule.payment-total"
+                },
+                "payment_proof_id": {
+                  "description": "渠道支付凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
                 }
               },
               "required": [
                 "id",
                 "confirmed_at",
                 "paid_minor",
+                "payment_proof_id",
                 "_links"
               ],
               "type": "object"
@@ -1386,11 +1669,13 @@
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-03T09:00:00Z",
               "$[\"delivered_quantity\"]": 12,
+              "$[\"dispatch_note_id\"]": "order-from-quotation-dispatch-note",
               "$[\"id\"]": "order-from-quotation-deliver"
             },
             "captures": {},
             "inputs": {
               "delivered_quantity": 12,
+              "dispatch_note_id": "order-from-quotation-dispatch-note",
               "id": "order-from-quotation-deliver"
             },
             "parameters": {
@@ -1409,6 +1694,7 @@
                   },
                   "confirmed_at": "2026-07-06T09:00:00Z",
                   "delivered_quantity": 3,
+                  "dispatch_note_id": "direct-order-dispatch-note",
                   "id": "direct-order-deliver"
                 },
                 {
@@ -1419,6 +1705,7 @@
                   },
                   "confirmed_at": "2026-07-03T09:00:00Z",
                   "delivered_quantity": 12,
+                  "dispatch_note_id": "order-from-quotation-dispatch-note",
                   "id": "order-from-quotation-deliver"
                 }
               ],
@@ -1470,6 +1757,12 @@
                   "x-evidence-caller-input": true,
                   "x-evidence-origin": "caller"
                 },
+                "dispatch_note_id": {
+                  "description": "仓储发货单编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
                 "id": {
                   "description": "凭证编号",
                   "type": "string",
@@ -1481,6 +1774,7 @@
                 "id",
                 "confirmed_at",
                 "delivered_quantity",
+                "dispatch_note_id",
                 "_links"
               ],
               "type": "object"
@@ -1488,6 +1782,234 @@
             "route": {
               "method": "POST",
               "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.buyer",
+            "asOf": "2026-07-03T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T10:00:00Z",
+              "$[\"id\"]": "order-from-quotation-invoice",
+              "$[\"started_at\"]": "2026-07-03T10:00:00Z"
+            },
+            "captures": {},
+            "inputs": {
+              "id": "order-from-quotation-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "order-from-quotation#invoice",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "发起发票开具申请（Invoice Request），开启一个有截止时间的履约窗口",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/invoice"
+                    }
+                  },
+                  "expired_at": "2026-07-08T10:00:00Z",
+                  "id": "direct-order-invoice",
+                  "started_at": "2026-07-06T10:00:00Z"
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/commodity-orders/{contractId}/invoice"
+                    }
+                  },
+                  "expired_at": "2026-07-05T10:00:00Z",
+                  "id": "order-from-quotation-invoice",
+                  "started_at": "2026-07-03T10:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.request.invoice-deadline",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.request.invoice-deadline"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.tax-invoicing",
+            "asOf": "2026-07-03T11:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-03T11:00:00Z",
+              "$[\"id\"]": "order-from-quotation-issued",
+              "$[\"invoice_number\"]": "order-from-quotation-invoice",
+              "$[\"invoiced_minor\"]": 15000
+            },
+            "captures": {},
+            "inputs": {
+              "id": "order-from-quotation-issued",
+              "invoice_number": "order-from-quotation-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_4_0"
+            },
+            "ref": "order-from-quotation#issued",
+            "responseSchema": {
+              "additionalProperties": false,
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/invoices/{invoiceId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-06T11:00:00Z",
+                  "id": "direct-order-issued",
+                  "invoice_number": "direct-order-invoice",
+                  "invoiced_minor": 4500
+                },
+                {
+                  "_links": {
+                    "self": {
+                      "href": "/invoices/{invoiceId}"
+                    }
+                  },
+                  "confirmed_at": "2026-07-03T11:00:00Z",
+                  "id": "order-from-quotation-issued",
+                  "invoice_number": "order-from-quotation-invoice",
+                  "invoiced_minor": 15000
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "additionalProperties": {
+                    "properties": {
+                      "href": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "required": [
+                    "self"
+                  ],
+                  "type": "object"
+                },
+                "confirmed_at": {
+                  "description": "确认时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string",
+                  "x-evidence-caller-input": false,
+                  "x-evidence-origin": "service-time"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "invoice_number": {
+                  "description": "电子发票号码",
+                  "type": "string",
+                  "x-evidence-caller-input": true,
+                  "x-evidence-origin": "caller"
+                },
+                "invoiced_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "票面金额（分）",
+                  "readOnly": true,
+                  "x-evidence-caller-input": false,
+                  "x-evidence-derived-by-rule": "rule.invoice-amount",
+                  "x-evidence-origin": "derived",
+                  "x-evidence-rule": "rule.invoice-amount"
+                }
+              },
+              "required": [
+                "id",
+                "confirmed_at",
+                "invoice_number",
+                "invoiced_minor",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
             },
             "status": 201
           }

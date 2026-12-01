@@ -1,0 +1,34 @@
+{
+  "type": "entity",
+  "id": "evidence.dispatch-note",
+  "category": "evidence",
+  "kind": "other_evidence",
+  "label": "发货单（Dispatch Note）",
+  "contextRef": "context.commodity-order",
+  "responsibleRoleRef": "role.supplier",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "created_at",
+      "label": "出具时间",
+      "meaning": "出具时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "delivered_quantity",
+      "label": "实发件数",
+      "meaning": "实发件数",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

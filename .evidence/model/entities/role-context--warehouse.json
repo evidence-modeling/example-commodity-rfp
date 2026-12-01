@@ -1,0 +1,8 @@
+{
+  "type": "entity",
+  "id": "role.warehouse",
+  "category": "role",
+  "kind": "context",
+  "label": "仓储履约服务（Warehouse Fulfillment Service）",
+  "contextRef": "context.commodity-order"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.payment-role.payment-proof",
+  "kind": "references",
+  "sourceRef": "confirmation.payment",
+  "targetRef": "role.payment-proof",
+  "label": "凭外部支付流水核对货款",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

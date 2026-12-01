@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.evidence.dispatch-note-role.warehouse",
+  "kind": "references",
+  "sourceRef": "evidence.dispatch-note",
+  "targetRef": "role.warehouse",
+  "label": "发货单由仓储履约服务提供"
+}

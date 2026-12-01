@@ -1,0 +1,19 @@
+{
+  "type": "rule",
+  "id": "rule.invoice-amount",
+  "kind": "derivation",
+  "label": "电子发票按本单实付货款开具",
+  "description": "电子发票按本单实付货款开具",
+  "contextRef": "context.commodity-order",
+  "bindings": {
+    "payment": {
+      "ref": "confirmation.payment"
+    }
+  },
+  "expression": "payment.paid_minor",
+  "resultType": "int",
+  "target": {
+    "entityRef": "confirmation.invoice",
+    "attribute": "invoiced_minor"
+  }
+}

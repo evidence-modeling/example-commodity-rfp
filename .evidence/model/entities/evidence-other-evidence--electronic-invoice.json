@@ -1,0 +1,41 @@
+{
+  "type": "entity",
+  "id": "evidence.electronic-invoice",
+  "category": "evidence",
+  "kind": "other_evidence",
+  "label": "电子发票（Electronic Invoice）",
+  "contextRef": "context.commodity-order",
+  "responsibleRoleRef": "role.supplier",
+  "attributes": [
+    {
+      "name": "id",
+      "label": "凭证编号",
+      "meaning": "凭证编号",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "created_at",
+      "label": "出具时间",
+      "meaning": "出具时间",
+      "valueType": "timestamp",
+      "required": true,
+      "keyData": true,
+      "timeRole": "occurrence"
+    },
+    {
+      "name": "invoice_number",
+      "label": "电子发票号码",
+      "meaning": "电子发票号码",
+      "valueType": "id",
+      "required": true
+    },
+    {
+      "name": "invoiced_minor",
+      "label": "票面金额（分）",
+      "meaning": "票面金额（分）",
+      "valueType": "int",
+      "required": true
+    }
+  ]
+}

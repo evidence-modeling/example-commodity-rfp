@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.confirmation.invoice-request.invoice",
+  "kind": "references",
+  "sourceRef": "confirmation.invoice",
+  "targetRef": "request.invoice",
+  "label": "登记本次开票结果",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 1,
+    "max": 1
+  }
+}

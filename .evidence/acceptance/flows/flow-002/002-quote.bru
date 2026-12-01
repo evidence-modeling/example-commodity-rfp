@@ -13,7 +13,7 @@ post {
 headers {
   Content-Type: application/json
   x-evidence-role: role.supplier
-  x-evidence-asof: {{asOf_7}}
+  x-evidence-asof: {{asOf_9}}
 }
 
 body:json {
@@ -27,6 +27,7 @@ assert {
   res.status: eq 201
   res.body?.expired_at: eq "2026-07-04T11:00:00Z"
   res.body?.id: eq "order-from-quotation-quote"
+  res.body?.quoted_total_minor: eq 15000
   res.body?.started_at: eq "2026-07-02T11:00:00Z"
   res.body?.unit_price_minor: eq 1250
 }
