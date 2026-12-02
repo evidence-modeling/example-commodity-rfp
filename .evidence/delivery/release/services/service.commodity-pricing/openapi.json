@@ -203,9 +203,9 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [],
-        "x-evidence-context": "context.commodity-pricing",
+        "x-evidence-context": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.sku",
+        "x-evidence-entity": "338acb15-acfe-5034-abe7-87c3693f26fc",
         "x-evidence-exposure": "internal",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.commodity-pricing",
@@ -258,9 +258,9 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [],
-        "x-evidence-context": "context.commodity-pricing",
+        "x-evidence-context": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
         "x-evidence-derived": [],
-        "x-evidence-entity": "thing.sku",
+        "x-evidence-entity": "338acb15-acfe-5034-abe7-87c3693f26fc",
         "x-evidence-exposure": "internal",
         "x-evidence-purpose": "read",
         "x-evidence-service": "service.commodity-pricing",
@@ -281,15 +281,15 @@
   "x-evidence-service": "service.commodity-pricing",
   "x-evidence-services": [
     {
-      "contextRef": "context.commodity-pricing",
+      "contextRef": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
       "id": "service.commodity-pricing",
       "kind": "domain",
       "routePrefixes": [
         "/skus"
       ],
       "routes": [
-        "route.list.thing.sku",
-        "route.read.thing.sku"
+        "route.list.338acb15-acfe-5034-abe7-87c3693f26fc",
+        "route.read.338acb15-acfe-5034-abe7-87c3693f26fc"
       ]
     }
   ],

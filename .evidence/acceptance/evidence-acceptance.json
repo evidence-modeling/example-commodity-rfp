@@ -5,13 +5,13 @@
         "id": "direct-order",
         "steps": [
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T12:00:00Z",
             "assertions": {
               "$.error": "INVALID_INPUT"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [],
             "inputs": {
               "id": "direct-order-reject-price-override",
@@ -35,7 +35,7 @@
             "status": 422
           },
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T12:00:00Z",
             "assertions": {
               "$[\"id\"]": "direct-order-sign",
@@ -48,7 +48,7 @@
             "captures": {
               "capture_2_0": "$.id"
             },
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [],
             "inputs": {
               "id": "direct-order-sign",
@@ -314,7 +314,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.supplier",
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-05T13:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
@@ -322,7 +322,7 @@
               "$[\"started_at\"]": "2026-07-05T13:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "direct-order#sign"
             ],
@@ -532,7 +532,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T14:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
@@ -541,7 +541,7 @@
               "$[\"payment_proof_id\"]": "direct-order-payment-trace"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "direct-order#bill"
             ],
@@ -771,7 +771,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T15:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
@@ -779,7 +779,7 @@
               "$[\"started_at\"]": "2026-07-05T15:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "direct-order#pay"
             ],
@@ -989,7 +989,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.supplier",
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-06T09:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
@@ -998,7 +998,7 @@
               "$[\"id\"]": "direct-order-deliver"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "direct-order#ship"
             ],
@@ -1224,7 +1224,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-06T10:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-08T10:00:00Z",
@@ -1232,7 +1232,7 @@
               "$[\"started_at\"]": "2026-07-06T10:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "direct-order#pay",
               "direct-order#deliver"
@@ -1443,7 +1443,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.tax-invoicing",
+            "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
             "asOf": "2026-07-06T11:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-06T11:00:00Z",
@@ -1452,7 +1452,7 @@
               "$[\"invoiced_minor\"]": 4500
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "direct-order#invoice"
             ],
@@ -1685,7 +1685,7 @@
         "id": "order-from-quotation",
         "steps": [
           {
-            "actingRoleRef": "role.inquirer",
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T09:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
@@ -1697,7 +1697,7 @@
             "captures": {
               "capture_1_0": "$.id"
             },
-            "contextRef": "context.procurement-negotiation",
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [],
             "inputs": {
               "id": "order-from-quotation-inquire",
@@ -1912,7 +1912,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.quoter",
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
             "asOf": "2026-07-02T11:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
@@ -1922,7 +1922,7 @@
               "$[\"unit_price_minor\"]": 1250
             },
             "captures": {},
-            "contextRef": "context.procurement-negotiation",
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
               "order-from-quotation#inquire"
             ],
@@ -2154,13 +2154,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
               "$.error": "INVALID_INPUT"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "order-from-quotation#quote"
             ],
@@ -2189,7 +2189,7 @@
             "status": 422
           },
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
               "$[\"id\"]": "order-from-quotation-sign",
@@ -2202,7 +2202,7 @@
             "captures": {
               "capture_4_0": "$.id"
             },
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "order-from-quotation#quote"
             ],
@@ -2473,7 +2473,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.supplier",
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-02T13:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-03T13:00:00Z",
@@ -2481,7 +2481,7 @@
               "$[\"started_at\"]": "2026-07-02T13:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "order-from-quotation#sign"
             ],
@@ -2691,7 +2691,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-02T14:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-02T14:00:00Z",
@@ -2700,7 +2700,7 @@
               "$[\"payment_proof_id\"]": "order-from-quotation-payment-trace"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "order-from-quotation#bill"
             ],
@@ -2930,7 +2930,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-02T15:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-05T15:00:00Z",
@@ -2938,7 +2938,7 @@
               "$[\"started_at\"]": "2026-07-02T15:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "order-from-quotation#pay"
             ],
@@ -3148,7 +3148,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.supplier",
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-03T09:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-03T09:00:00Z",
@@ -3157,7 +3157,7 @@
               "$[\"id\"]": "order-from-quotation-deliver"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "order-from-quotation#ship"
             ],
@@ -3383,7 +3383,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-03T10:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-05T10:00:00Z",
@@ -3391,7 +3391,7 @@
               "$[\"started_at\"]": "2026-07-03T10:00:00Z"
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "order-from-quotation#pay",
               "order-from-quotation#deliver"
@@ -3602,7 +3602,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.tax-invoicing",
+            "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
             "asOf": "2026-07-03T11:00:00Z",
             "assertions": {
               "$[\"confirmed_at\"]": "2026-07-03T11:00:00Z",
@@ -3611,7 +3611,7 @@
               "$[\"invoiced_minor\"]": 15000
             },
             "captures": {},
-            "contextRef": "context.commodity-order",
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "order-from-quotation#invoice"
             ],
