@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.vendor-role.quoter",
+  "kind": "plays_role",
+  "sourceRef": "party.vendor",
+  "targetRef": "role.quoter",
+  "label": "供货企业扮演报价方"
+}

@@ -7,10 +7,10 @@
     {
       "id": "inquire",
       "sequence": 1,
-      "actorRef": "role.buyer",
+      "actorRef": "role.inquirer",
       "activity": "向供应方询问指定货号的价格",
       "workObjectRef": "rfp.inquiry",
-      "targetActorRef": "role.supplier",
+      "targetActorRef": "role.quoter",
       "asOf": "2026-07-02T09:00:00Z",
       "basedOn": [],
       "values": {
@@ -24,10 +24,10 @@
     {
       "id": "quote",
       "sequence": 2,
-      "actorRef": "role.supplier",
+      "actorRef": "role.quoter",
       "activity": "就询价书提交限时报价",
       "workObjectRef": "proposal.quotation",
-      "targetActorRef": "role.buyer",
+      "targetActorRef": "role.inquirer",
       "asOf": "2026-07-02T11:00:00Z",
       "basedOn": [
         "inquire"

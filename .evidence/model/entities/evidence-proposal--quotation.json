@@ -6,7 +6,7 @@
   "name": "Commodity Quotation",
   "label": "商品报价单",
   "contextRef": "context.procurement-negotiation",
-  "responsibleRoleRef": "role.supplier",
+  "responsibleRoleRef": "role.quoter",
   "attributes": [
     {
       "name": "id",

@@ -1685,7 +1685,7 @@
         "id": "order-from-quotation",
         "steps": [
           {
-            "actingRoleRef": "role.buyer",
+            "actingRoleRef": "role.inquirer",
             "asOf": "2026-07-02T09:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
@@ -1912,7 +1912,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.supplier",
+            "actingRoleRef": "role.quoter",
             "asOf": "2026-07-02T11:00:00Z",
             "assertions": {
               "$[\"expired_at\"]": "2026-07-04T11:00:00Z",

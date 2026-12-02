@@ -1,0 +1,9 @@
+{
+  "type": "entity",
+  "id": "role.inquirer",
+  "category": "role",
+  "kind": "party",
+  "name": "Inquirer",
+  "label": "询价方",
+  "contextRef": "context.procurement-negotiation"
+}

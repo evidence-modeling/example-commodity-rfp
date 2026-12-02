@@ -4745,8 +4745,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.buyer",
-          "role.supplier"
+          "role.inquirer",
+          "role.quoter"
         ],
         "x-evidence-context": "context.procurement-negotiation",
         "x-evidence-derived": [
@@ -4893,7 +4893,7 @@
           "flow:pre_contract"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.buyer"
+          "role.inquirer"
         ],
         "x-evidence-context": "context.procurement-negotiation",
         "x-evidence-derived": [
@@ -4997,8 +4997,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.buyer",
-          "role.supplier"
+          "role.inquirer",
+          "role.quoter"
         ],
         "x-evidence-context": "context.procurement-negotiation",
         "x-evidence-derived": [
@@ -5095,8 +5095,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.buyer",
-          "role.supplier"
+          "role.inquirer",
+          "role.quoter"
         ],
         "x-evidence-context": "context.procurement-negotiation",
         "x-evidence-derived": [
@@ -5255,7 +5255,7 @@
           "flow:pre_contract"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.supplier"
+          "role.quoter"
         ],
         "x-evidence-context": "context.procurement-negotiation",
         "x-evidence-derived": [

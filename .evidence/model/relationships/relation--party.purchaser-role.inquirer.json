@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.party.purchaser-role.inquirer",
+  "kind": "plays_role",
+  "sourceRef": "party.purchaser",
+  "targetRef": "role.inquirer",
+  "label": "采购企业扮演询价方"
+}

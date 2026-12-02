@@ -1,0 +1,9 @@
+{
+  "type": "entity",
+  "id": "role.quoter",
+  "category": "role",
+  "kind": "party",
+  "name": "Quotation Provider",
+  "label": "报价方",
+  "contextRef": "context.procurement-negotiation"
+}
