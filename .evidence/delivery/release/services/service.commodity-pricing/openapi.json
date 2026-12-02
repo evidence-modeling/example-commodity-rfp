@@ -2,32 +2,110 @@
   "components": {
     "examples": {},
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "thing_sku": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           }
         },
         "required": [
@@ -41,7 +119,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "skus": {
+              "ev:skus": {
                 "items": {
                   "$ref": "#/components/schemas/thing_skuSummary"
                 },
@@ -49,32 +127,12 @@
               }
             },
             "required": [
-              "skus"
+              "ev:skus"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -92,27 +150,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           }
         },
         "required": [
@@ -141,9 +179,15 @@
                   "$ref": "#/components/schemas/thing_skuCollection"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
-                    "href": "/skus",
-                    "templated": false
+                    "href": "/skus"
                   }
                 }
               }
@@ -189,6 +233,13 @@
                   "$ref": "#/components/schemas/thing_sku"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/skus/{skuId}",
                     "templated": true
@@ -224,6 +275,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "commodity-rfp",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.commodity-pricing",

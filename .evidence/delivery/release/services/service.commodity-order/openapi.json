@@ -5,8 +5,16 @@
         "summary": "direct-order#deliver",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}"
+              "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-07-06T09:00:00Z",
@@ -19,8 +27,16 @@
         "summary": "order-from-quotation#deliver",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}"
+              "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-07-03T09:00:00Z",
@@ -33,8 +49,16 @@
         "summary": "direct-order#issued",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}"
+              "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-07-06T11:00:00Z",
@@ -47,8 +71,16 @@
         "summary": "order-from-quotation#issued",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}"
+              "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-07-03T11:00:00Z",
@@ -61,8 +93,16 @@
         "summary": "direct-order#pay",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}"
+              "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-07-05T14:00:00Z",
@@ -75,8 +115,16 @@
         "summary": "order-from-quotation#pay",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}"
+              "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+              "templated": true
             }
           },
           "confirmed_at": "2026-07-02T14:00:00Z",
@@ -89,8 +137,16 @@
         "summary": "direct-order#sign",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}"
+              "href": "/commodity-orders/{contractId}",
+              "templated": true
             }
           },
           "id": "direct-order-sign",
@@ -105,8 +161,16 @@
         "summary": "order-from-quotation#sign",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}"
+              "href": "/commodity-orders/{contractId}",
+              "templated": true
             }
           },
           "id": "order-from-quotation-sign",
@@ -121,8 +185,16 @@
         "summary": "direct-order#ship",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/delivery"
+              "href": "/commodity-orders/{contractId}/delivery",
+              "templated": true
             }
           },
           "expired_at": "2026-07-08T15:00:00Z",
@@ -134,8 +206,16 @@
         "summary": "order-from-quotation#ship",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/delivery"
+              "href": "/commodity-orders/{contractId}/delivery",
+              "templated": true
             }
           },
           "expired_at": "2026-07-05T15:00:00Z",
@@ -147,8 +227,16 @@
         "summary": "direct-order#invoice",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/invoice"
+              "href": "/commodity-orders/{contractId}/invoice",
+              "templated": true
             }
           },
           "expired_at": "2026-07-08T10:00:00Z",
@@ -160,8 +248,16 @@
         "summary": "order-from-quotation#invoice",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/invoice"
+              "href": "/commodity-orders/{contractId}/invoice",
+              "templated": true
             }
           },
           "expired_at": "2026-07-05T10:00:00Z",
@@ -173,8 +269,16 @@
         "summary": "direct-order#bill",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/payment"
+              "href": "/commodity-orders/{contractId}/payment",
+              "templated": true
             }
           },
           "expired_at": "2026-07-06T13:00:00Z",
@@ -186,8 +290,16 @@
         "summary": "order-from-quotation#bill",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/commodity-orders/{contractId}/payment"
+              "href": "/commodity-orders/{contractId}/payment",
+              "templated": true
             }
           },
           "expired_at": "2026-07-03T13:00:00Z",
@@ -197,14 +309,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "confirmation_delivery": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}"
+                "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-07-06T09:00:00Z",
@@ -214,8 +432,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}"
+                "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-07-03T09:00:00Z",
@@ -226,27 +452,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "confirmed_at": {
             "description": "确认时间",
@@ -300,8 +506,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}"
+                "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-07-06T11:00:00Z",
@@ -311,8 +525,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}"
+                "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-07-03T11:00:00Z",
@@ -323,27 +545,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "confirmed_at": {
             "description": "确认时间",
@@ -400,8 +602,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}"
+                "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-07-05T14:00:00Z",
@@ -411,8 +621,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}"
+                "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                "templated": true
               }
             },
             "confirmed_at": "2026-07-02T14:00:00Z",
@@ -423,27 +641,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "confirmed_at": {
             "description": "确认时间",
@@ -500,8 +698,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}"
+                "href": "/commodity-orders/{contractId}",
+                "templated": true
               }
             },
             "id": "direct-order-sign",
@@ -513,8 +719,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}"
+                "href": "/commodity-orders/{contractId}",
+                "templated": true
               }
             },
             "id": "order-from-quotation-sign",
@@ -527,27 +741,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "凭证编号",
@@ -638,7 +832,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "commodity-orders": {
+              "ev:commodity-orders": {
                 "items": {
                   "$ref": "#/components/schemas/contract_commodity-orderSummary"
                 },
@@ -646,32 +840,12 @@
               }
             },
             "required": [
-              "commodity-orders"
+              "ev:commodity-orders"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -689,27 +863,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "id": {
             "description": "凭证编号",
@@ -795,27 +949,7 @@
         "description": "读取资源详情",
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "created_at": {
             "description": "出具时间",
@@ -862,7 +996,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "dispatch-notes": {
+              "ev:dispatch-notes": {
                 "items": {
                   "$ref": "#/components/schemas/evidence_dispatch-noteSummary"
                 },
@@ -870,32 +1004,12 @@
               }
             },
             "required": [
-              "dispatch-notes"
+              "ev:dispatch-notes"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -913,27 +1027,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "created_at": {
             "description": "出具时间",
@@ -977,27 +1071,7 @@
         "description": "读取资源详情",
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "created_at": {
             "description": "出具时间",
@@ -1051,7 +1125,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "electronic-invoices": {
+              "ev:electronic-invoices": {
                 "items": {
                   "$ref": "#/components/schemas/evidence_electronic-invoiceSummary"
                 },
@@ -1059,32 +1133,12 @@
               }
             },
             "required": [
-              "electronic-invoices"
+              "ev:electronic-invoices"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -1102,27 +1156,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "created_at": {
             "description": "出具时间",
@@ -1174,8 +1208,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/delivery"
+                "href": "/commodity-orders/{contractId}/delivery",
+                "templated": true
               }
             },
             "expired_at": "2026-07-08T15:00:00Z",
@@ -1184,8 +1226,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/delivery"
+                "href": "/commodity-orders/{contractId}/delivery",
+                "templated": true
               }
             },
             "expired_at": "2026-07-05T15:00:00Z",
@@ -1195,27 +1245,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -1256,8 +1286,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/invoice"
+                "href": "/commodity-orders/{contractId}/invoice",
+                "templated": true
               }
             },
             "expired_at": "2026-07-08T10:00:00Z",
@@ -1266,8 +1304,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/invoice"
+                "href": "/commodity-orders/{contractId}/invoice",
+                "templated": true
               }
             },
             "expired_at": "2026-07-05T10:00:00Z",
@@ -1277,27 +1323,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -1338,8 +1364,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/payment"
+                "href": "/commodity-orders/{contractId}/payment",
+                "templated": true
               }
             },
             "expired_at": "2026-07-06T13:00:00Z",
@@ -1348,8 +1382,16 @@
           },
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/commodity-orders/{contractId}/payment"
+                "href": "/commodity-orders/{contractId}/payment",
+                "templated": true
               }
             },
             "expired_at": "2026-07-03T13:00:00Z",
@@ -1359,27 +1401,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -1436,9 +1458,16 @@
                     "summary": "direct-order#sign",
                     "value": {
                       "_embedded": {
-                        "commodity-orders": [
+                        "ev:commodity-orders": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/commodity-orders/{contractId}",
                                 "templated": true
@@ -1454,24 +1483,27 @@
                         ]
                       },
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.payment": {
+                        "ev:request-payment": {
                           "href": "/commodity-orders/{contractId}/payment",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/commodity-orders",
-                          "templated": false
+                          "href": "/commodity-orders"
                         }
                       },
                       "total": 1
@@ -1481,9 +1513,16 @@
                     "summary": "order-from-quotation#sign",
                     "value": {
                       "_embedded": {
-                        "commodity-orders": [
+                        "ev:commodity-orders": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/commodity-orders/{contractId}",
                                 "templated": true
@@ -1499,24 +1538,27 @@
                         ]
                       },
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.payment": {
+                        "ev:request-payment": {
                           "href": "/commodity-orders/{contractId}/payment",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/commodity-orders",
-                          "templated": false
+                          "href": "/commodity-orders"
                         }
                       },
                       "total": 1
@@ -1527,24 +1569,27 @@
                   "$ref": "#/components/schemas/contract_commodity-orderCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.delivery": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-delivery": {
                     "href": "/commodity-orders/{contractId}/delivery",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.invoice": {
+                  "ev:request-invoice": {
                     "href": "/commodity-orders/{contractId}/invoice",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.payment": {
+                  "ev:request-payment": {
                     "href": "/commodity-orders/{contractId}/payment",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
-                    "href": "/commodity-orders",
-                    "templated": false
+                    "href": "/commodity-orders"
                   }
                 }
               }
@@ -1671,19 +1716,23 @@
                     "summary": "direct-order#sign",
                     "value": {
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.payment": {
+                        "ev:request-payment": {
                           "href": "/commodity-orders/{contractId}/payment",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1704,19 +1753,23 @@
                   "$ref": "#/components/schemas/contract_commodity-order"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.delivery": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-delivery": {
                     "href": "/commodity-orders/{contractId}/delivery",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.invoice": {
+                  "ev:request-invoice": {
                     "href": "/commodity-orders/{contractId}/invoice",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.payment": {
+                  "ev:request-payment": {
                     "href": "/commodity-orders/{contractId}/payment",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1818,19 +1871,23 @@
                     "summary": "direct-order#sign",
                     "value": {
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.payment": {
+                        "ev:request-payment": {
                           "href": "/commodity-orders/{contractId}/payment",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1850,19 +1907,23 @@
                     "summary": "order-from-quotation#sign",
                     "value": {
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.payment": {
+                        "ev:request-payment": {
                           "href": "/commodity-orders/{contractId}/payment",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -1883,19 +1944,23 @@
                   "$ref": "#/components/schemas/contract_commodity-order"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.delivery": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-delivery": {
                     "href": "/commodity-orders/{contractId}/delivery",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.invoice": {
+                  "ev:request-invoice": {
                     "href": "/commodity-orders/{contractId}/invoice",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.payment": {
+                  "ev:request-payment": {
                     "href": "/commodity-orders/{contractId}/payment",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -1966,11 +2031,20 @@
                     "summary": "direct-order#deliver",
                     "value": {
                       "_links": {
-                        "request:request.delivery": {
-                          "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/delivery",
+                            "name": "request.delivery",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
                           "templated": true
@@ -1986,11 +2060,20 @@
                     "summary": "order-from-quotation#deliver",
                     "value": {
                       "_links": {
-                        "request:request.delivery": {
-                          "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/delivery",
+                            "name": "request.delivery",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
                           "templated": true
@@ -2007,11 +2090,20 @@
                   "$ref": "#/components/schemas/confirmation_delivery"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.delivery": {
-                    "href": "/commodity-orders/{contractId}/delivery",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/commodity-orders/{contractId}/delivery",
+                      "name": "request.delivery",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
                     "templated": true
@@ -2030,6 +2122,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.buyer",
           "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
@@ -2076,11 +2169,20 @@
                     "summary": "direct-order#issued",
                     "value": {
                       "_links": {
-                        "request:request.invoice": {
-                          "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/invoice",
+                            "name": "request.invoice",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
                           "templated": true
@@ -2096,11 +2198,20 @@
                     "summary": "order-from-quotation#issued",
                     "value": {
                       "_links": {
-                        "request:request.invoice": {
-                          "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/invoice",
+                            "name": "request.invoice",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
                           "templated": true
@@ -2117,11 +2228,20 @@
                   "$ref": "#/components/schemas/confirmation_invoice"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.invoice": {
-                    "href": "/commodity-orders/{contractId}/invoice",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/commodity-orders/{contractId}/invoice",
+                      "name": "request.invoice",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
                     "templated": true
@@ -2140,6 +2260,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.buyer",
           "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
@@ -2191,19 +2312,26 @@
                     "summary": "direct-order#pay",
                     "value": {
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/payment",
+                            "name": "request.payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.payment": {
-                          "href": "/commodity-orders/{contractId}/payment",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -2221,19 +2349,26 @@
                     "summary": "order-from-quotation#pay",
                     "value": {
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/payment",
+                            "name": "request.payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.payment": {
-                          "href": "/commodity-orders/{contractId}/payment",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -2252,19 +2387,26 @@
                   "$ref": "#/components/schemas/confirmation_payment"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.delivery": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/commodity-orders/{contractId}/payment",
+                      "name": "request.payment",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-delivery": {
                     "href": "/commodity-orders/{contractId}/delivery",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.invoice": {
+                  "ev:request-invoice": {
                     "href": "/commodity-orders/{contractId}/invoice",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.payment": {
-                    "href": "/commodity-orders/{contractId}/payment",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -2285,7 +2427,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.buyer"
+          "role.buyer",
+          "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
         "x-evidence-contract": "contract.commodity-order",
@@ -2328,9 +2471,20 @@
                     "summary": "direct-order#ship",
                     "value": {
                       "_links": {
-                        "next:confirmation.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                          "name": "confirmation.delivery",
                           "templated": true
                         },
                         "self": {
@@ -2347,9 +2501,20 @@
                     "summary": "order-from-quotation#ship",
                     "value": {
                       "_links": {
-                        "next:confirmation.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                          "name": "confirmation.delivery",
                           "templated": true
                         },
                         "self": {
@@ -2367,9 +2532,20 @@
                   "$ref": "#/components/schemas/request_delivery"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.delivery": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-delivery": {
                     "href": "/commodity-orders/{contractId}/delivery/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                    "name": "confirmation.delivery",
                     "templated": true
                   },
                   "self": {
@@ -2390,7 +2566,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.buyer"
+          "role.buyer",
+          "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
         "x-evidence-contract": "contract.commodity-order",
@@ -2465,9 +2642,15 @@
                     "summary": "direct-order#ship",
                     "value": {
                       "_links": {
-                        "next:confirmation.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2484,9 +2667,15 @@
                     "summary": "order-from-quotation#ship",
                     "value": {
                       "_links": {
-                        "next:confirmation.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2504,9 +2693,15 @@
                   "$ref": "#/components/schemas/request_delivery"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.delivery": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-delivery": {
                     "href": "/commodity-orders/{contractId}/delivery/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -2656,11 +2851,20 @@
                     "summary": "direct-order#deliver",
                     "value": {
                       "_links": {
-                        "request:request.delivery": {
-                          "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/delivery",
+                            "name": "request.delivery",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
                           "templated": true
@@ -2676,11 +2880,20 @@
                     "summary": "order-from-quotation#deliver",
                     "value": {
                       "_links": {
-                        "request:request.delivery": {
-                          "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/delivery",
+                            "name": "request.delivery",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
                           "templated": true
@@ -2697,11 +2910,20 @@
                   "$ref": "#/components/schemas/confirmation_delivery"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.delivery": {
-                    "href": "/commodity-orders/{contractId}/delivery",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/commodity-orders/{contractId}/delivery",
+                      "name": "request.delivery",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
                     "templated": true
@@ -2784,9 +3006,20 @@
                     "summary": "direct-order#invoice",
                     "value": {
                       "_links": {
-                        "next:confirmation.invoice": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                          "name": "confirmation.invoice",
                           "templated": true
                         },
                         "self": {
@@ -2803,9 +3036,20 @@
                     "summary": "order-from-quotation#invoice",
                     "value": {
                       "_links": {
-                        "next:confirmation.invoice": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                          "name": "confirmation.invoice",
                           "templated": true
                         },
                         "self": {
@@ -2823,9 +3067,20 @@
                   "$ref": "#/components/schemas/request_invoice"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.invoice": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-invoice": {
                     "href": "/commodity-orders/{contractId}/invoice/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                    "name": "confirmation.invoice",
                     "templated": true
                   },
                   "self": {
@@ -2846,7 +3101,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.buyer"
+          "role.buyer",
+          "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
         "x-evidence-contract": "contract.commodity-order",
@@ -2921,9 +3177,15 @@
                     "summary": "direct-order#invoice",
                     "value": {
                       "_links": {
-                        "next:confirmation.invoice": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2940,9 +3202,15 @@
                     "summary": "order-from-quotation#invoice",
                     "value": {
                       "_links": {
-                        "next:confirmation.invoice": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -2960,9 +3228,15 @@
                   "$ref": "#/components/schemas/request_invoice"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.invoice": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-invoice": {
                     "href": "/commodity-orders/{contractId}/invoice/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -3094,11 +3368,20 @@
                     "summary": "direct-order#issued",
                     "value": {
                       "_links": {
-                        "request:request.invoice": {
-                          "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/invoice",
+                            "name": "request.invoice",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
                           "templated": true
@@ -3114,11 +3397,20 @@
                     "summary": "order-from-quotation#issued",
                     "value": {
                       "_links": {
-                        "request:request.invoice": {
-                          "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "GET",
-                          "templated": true
-                        },
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/invoice",
+                            "name": "request.invoice",
+                            "templated": true
+                          }
+                        ],
                         "self": {
                           "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
                           "templated": true
@@ -3135,11 +3427,20 @@
                   "$ref": "#/components/schemas/confirmation_invoice"
                 },
                 "x-evidence-link-templates": {
-                  "request:request.invoice": {
-                    "href": "/commodity-orders/{contractId}/invoice",
-                    "method": "GET",
-                    "templated": true
-                  },
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/commodity-orders/{contractId}/invoice",
+                      "name": "request.invoice",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
                     "templated": true
@@ -3230,9 +3531,20 @@
                     "summary": "direct-order#bill",
                     "value": {
                       "_links": {
-                        "next:confirmation.payment": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-payment": {
                           "href": "/commodity-orders/{contractId}/payment/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                          "name": "confirmation.payment",
                           "templated": true
                         },
                         "self": {
@@ -3249,9 +3561,20 @@
                     "summary": "order-from-quotation#bill",
                     "value": {
                       "_links": {
-                        "next:confirmation.payment": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-payment": {
                           "href": "/commodity-orders/{contractId}/payment/confirmation",
-                          "method": "POST",
+                          "templated": true
+                        },
+                        "ev:result": {
+                          "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                          "name": "confirmation.payment",
                           "templated": true
                         },
                         "self": {
@@ -3269,9 +3592,20 @@
                   "$ref": "#/components/schemas/request_payment"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.payment": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-payment": {
                     "href": "/commodity-orders/{contractId}/payment/confirmation",
-                    "method": "POST",
+                    "templated": true
+                  },
+                  "ev:result": {
+                    "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                    "name": "confirmation.payment",
                     "templated": true
                   },
                   "self": {
@@ -3292,6 +3626,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.buyer",
           "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
@@ -3367,9 +3702,15 @@
                     "summary": "direct-order#bill",
                     "value": {
                       "_links": {
-                        "next:confirmation.payment": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-payment": {
                           "href": "/commodity-orders/{contractId}/payment/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -3386,9 +3727,15 @@
                     "summary": "order-from-quotation#bill",
                     "value": {
                       "_links": {
-                        "next:confirmation.payment": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:confirm-payment": {
                           "href": "/commodity-orders/{contractId}/payment/confirmation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -3406,9 +3753,15 @@
                   "$ref": "#/components/schemas/request_payment"
                 },
                 "x-evidence-link-templates": {
-                  "next:confirmation.payment": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:confirm-payment": {
                     "href": "/commodity-orders/{contractId}/payment/confirmation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -3540,19 +3893,26 @@
                     "summary": "direct-order#pay",
                     "value": {
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/payment",
+                            "name": "request.payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.payment": {
-                          "href": "/commodity-orders/{contractId}/payment",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -3570,19 +3930,26 @@
                     "summary": "order-from-quotation#pay",
                     "value": {
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request": [
+                          {
+                            "href": "/commodity-orders/{contractId}/payment",
+                            "name": "request.payment",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
-                          "templated": true
-                        },
-                        "request:request.payment": {
-                          "href": "/commodity-orders/{contractId}/payment",
-                          "method": "GET",
                           "templated": true
                         },
                         "self": {
@@ -3601,19 +3968,26 @@
                   "$ref": "#/components/schemas/confirmation_payment"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.delivery": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request": [
+                    {
+                      "href": "/commodity-orders/{contractId}/payment",
+                      "name": "request.payment",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-delivery": {
                     "href": "/commodity-orders/{contractId}/delivery",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.invoice": {
+                  "ev:request-invoice": {
                     "href": "/commodity-orders/{contractId}/invoice",
-                    "method": "POST",
-                    "templated": true
-                  },
-                  "request:request.payment": {
-                    "href": "/commodity-orders/{contractId}/payment",
-                    "method": "GET",
                     "templated": true
                   },
                   "self": {
@@ -3693,9 +4067,15 @@
                   "$ref": "#/components/schemas/evidence_dispatch-noteCollection"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
-                    "href": "/dispatch-notes",
-                    "templated": false
+                    "href": "/dispatch-notes"
                   }
                 }
               }
@@ -3711,6 +4091,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.buyer",
           "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
@@ -3745,6 +4126,13 @@
                   "$ref": "#/components/schemas/evidence_dispatch-note"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/dispatch-notes/{noteId}",
                     "templated": true
@@ -3763,6 +4151,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.buyer",
           "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
@@ -3788,9 +4177,15 @@
                   "$ref": "#/components/schemas/evidence_electronic-invoiceCollection"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
-                    "href": "/electronic-invoices",
-                    "templated": false
+                    "href": "/electronic-invoices"
                   }
                 }
               }
@@ -3806,6 +4201,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.buyer",
           "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
@@ -3840,6 +4236,13 @@
                   "$ref": "#/components/schemas/evidence_electronic-invoice"
                 },
                 "x-evidence-link-templates": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
                   "self": {
                     "href": "/electronic-invoices/{invoiceId}",
                     "templated": true
@@ -3858,6 +4261,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.buyer",
           "role.supplier"
         ],
         "x-evidence-context": "context.commodity-order",
@@ -3973,19 +4377,23 @@
                     "summary": "order-from-quotation#sign",
                     "value": {
                       "_links": {
-                        "next:request.delivery": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:request-delivery": {
                           "href": "/commodity-orders/{contractId}/delivery",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.invoice": {
+                        "ev:request-invoice": {
                           "href": "/commodity-orders/{contractId}/invoice",
-                          "method": "POST",
                           "templated": true
                         },
-                        "next:request.payment": {
+                        "ev:request-payment": {
                           "href": "/commodity-orders/{contractId}/payment",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -4006,19 +4414,23 @@
                   "$ref": "#/components/schemas/contract_commodity-order"
                 },
                 "x-evidence-link-templates": {
-                  "next:request.delivery": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:request-delivery": {
                     "href": "/commodity-orders/{contractId}/delivery",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.invoice": {
+                  "ev:request-invoice": {
                     "href": "/commodity-orders/{contractId}/invoice",
-                    "method": "POST",
                     "templated": true
                   },
-                  "next:request.payment": {
+                  "ev:request-payment": {
                     "href": "/commodity-orders/{contractId}/payment",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -4116,6 +4528,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "commodity-rfp",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.commodity-order",

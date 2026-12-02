@@ -5,8 +5,16 @@
         "summary": "order-from-quotation#quote",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/inquiries/{inquiryId}/quotation"
+              "href": "/inquiries/{inquiryId}/quotation",
+              "templated": true
             }
           },
           "expired_at": "2026-07-04T11:00:00Z",
@@ -20,8 +28,16 @@
         "summary": "order-from-quotation#inquire",
         "value": {
           "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
             "self": {
-              "href": "/inquiries/{inquiryId}"
+              "href": "/inquiries/{inquiryId}",
+              "templated": true
             }
           },
           "expired_at": "2026-07-05T09:00:00Z",
@@ -33,14 +49,120 @@
       }
     },
     "schemas": {
+      "HALLink": {
+        "additionalProperties": false,
+        "properties": {
+          "deprecation": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "string"
+          },
+          "templated": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "href"
+        ],
+        "type": "object"
+      },
+      "HALLinks": {
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/HALLink"
+            },
+            {
+              "items": {
+                "$ref": "#/components/schemas/HALLink"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "properties": {
+          "curies": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "enum": [
+                    true
+                  ],
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href",
+                "templated",
+                "name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "self": {
+            "$ref": "#/components/schemas/HALLink"
+          }
+        },
+        "required": [
+          "self"
+        ],
+        "type": "object"
+      },
       "proposal_quotation": {
         "additionalProperties": false,
         "description": "读取资源详情",
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/inquiries/{inquiryId}/quotation"
+                "href": "/inquiries/{inquiryId}/quotation",
+                "templated": true
               }
             },
             "expired_at": "2026-07-04T11:00:00Z",
@@ -52,27 +174,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -150,8 +252,16 @@
         "examples": [
           {
             "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
               "self": {
-                "href": "/inquiries/{inquiryId}"
+                "href": "/inquiries/{inquiryId}",
+                "templated": true
               }
             },
             "expired_at": "2026-07-05T09:00:00Z",
@@ -163,27 +273,7 @@
         ],
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -248,7 +338,7 @@
           "_embedded": {
             "additionalProperties": false,
             "properties": {
-              "inquiries": {
+              "ev:inquiries": {
                 "items": {
                   "$ref": "#/components/schemas/rfp_inquirySummary"
                 },
@@ -256,32 +346,12 @@
               }
             },
             "required": [
-              "inquiries"
+              "ev:inquiries"
             ],
             "type": "object"
           },
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "total": {
             "minimum": 0,
@@ -299,27 +369,7 @@
         "additionalProperties": false,
         "properties": {
           "_links": {
-            "additionalProperties": {
-              "properties": {
-                "href": {
-                  "type": "string"
-                },
-                "method": {
-                  "type": "string"
-                },
-                "templated": {
-                  "type": "boolean"
-                }
-              },
-              "required": [
-                "href"
-              ],
-              "type": "object"
-            },
-            "required": [
-              "self"
-            ],
-            "type": "object"
+            "$ref": "#/components/schemas/HALLinks"
           },
           "expired_at": {
             "description": "截止时间",
@@ -397,9 +447,16 @@
                     "summary": "order-from-quotation#inquire",
                     "value": {
                       "_embedded": {
-                        "inquiries": [
+                        "ev:inquiries": [
                           {
                             "_links": {
+                              "curies": [
+                                {
+                                  "href": "https://evidence.local/rels/{rel}",
+                                  "name": "ev",
+                                  "templated": true
+                                }
+                              ],
                               "self": {
                                 "href": "/inquiries/{inquiryId}",
                                 "templated": true
@@ -414,14 +471,19 @@
                         ]
                       },
                       "_links": {
-                        "next:proposal.quotation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:propose-quotation": {
                           "href": "/inquiries/{inquiryId}/quotation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
-                          "href": "/inquiries",
-                          "templated": false
+                          "href": "/inquiries"
                         }
                       },
                       "total": 1
@@ -432,14 +494,19 @@
                   "$ref": "#/components/schemas/rfp_inquiryCollection"
                 },
                 "x-evidence-link-templates": {
-                  "next:proposal.quotation": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:propose-quotation": {
                     "href": "/inquiries/{inquiryId}/quotation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
-                    "href": "/inquiries",
-                    "templated": false
+                    "href": "/inquiries"
                   }
                 }
               }
@@ -455,7 +522,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.buyer"
+          "role.buyer",
+          "role.supplier"
         ],
         "x-evidence-context": "context.procurement-negotiation",
         "x-evidence-derived": [
@@ -537,9 +605,15 @@
                     "summary": "order-from-quotation#inquire",
                     "value": {
                       "_links": {
-                        "next:proposal.quotation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:propose-quotation": {
                           "href": "/inquiries/{inquiryId}/quotation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -559,9 +633,15 @@
                   "$ref": "#/components/schemas/rfp_inquiry"
                 },
                 "x-evidence-link-templates": {
-                  "next:proposal.quotation": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:propose-quotation": {
                     "href": "/inquiries/{inquiryId}/quotation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -637,9 +717,15 @@
                     "summary": "order-from-quotation#inquire",
                     "value": {
                       "_links": {
-                        "next:proposal.quotation": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:propose-quotation": {
                           "href": "/inquiries/{inquiryId}/quotation",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -659,9 +745,15 @@
                   "$ref": "#/components/schemas/rfp_inquiry"
                 },
                 "x-evidence-link-templates": {
-                  "next:proposal.quotation": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:propose-quotation": {
                     "href": "/inquiries/{inquiryId}/quotation",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -682,7 +774,8 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
-          "role.buyer"
+          "role.buyer",
+          "role.supplier"
         ],
         "x-evidence-context": "context.procurement-negotiation",
         "x-evidence-derived": [
@@ -722,9 +815,15 @@
                     "summary": "order-from-quotation#quote",
                     "value": {
                       "_links": {
-                        "next:contract.commodity-order": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-commodity-order": {
                           "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -744,9 +843,15 @@
                   "$ref": "#/components/schemas/proposal_quotation"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.commodity-order": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:sign-commodity-order": {
                     "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -767,6 +872,7 @@
           "flow:queries"
         ],
         "x-evidence-allowed-party-roles": [
+          "role.buyer",
           "role.supplier"
         ],
         "x-evidence-context": "context.procurement-negotiation",
@@ -855,9 +961,15 @@
                     "summary": "order-from-quotation#quote",
                     "value": {
                       "_links": {
-                        "next:contract.commodity-order": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-commodity-order": {
                           "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
-                          "method": "POST",
                           "templated": true
                         },
                         "self": {
@@ -877,9 +989,15 @@
                   "$ref": "#/components/schemas/proposal_quotation"
                 },
                 "x-evidence-link-templates": {
-                  "next:contract.commodity-order": {
+                  "curies": [
+                    {
+                      "href": "https://evidence.local/rels/{rel}",
+                      "name": "ev",
+                      "templated": true
+                    }
+                  ],
+                  "ev:sign-commodity-order": {
                     "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
-                    "method": "POST",
                     "templated": true
                   },
                   "self": {
@@ -956,6 +1074,7 @@
       "x-displayName": "台账与详情查询"
     }
   ],
+  "x-evidence-hypermedia-format": "hal",
   "x-evidence-model": "commodity-rfp",
   "x-evidence-model-version": "1.0.0",
   "x-evidence-service": "service.procurement-negotiation",
