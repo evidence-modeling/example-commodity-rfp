@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.express-payment",
+  "id": "36e49d3e-6388-5e75-81b7-79a716a9d589",
   "category": "role",
   "kind": "context",
   "name": "Express Payment Channel",
   "label": "快捷支付渠道",
-  "contextRef": "context.commodity-order"
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "key": "role.express-payment"
 }

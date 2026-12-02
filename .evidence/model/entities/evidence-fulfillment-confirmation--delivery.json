@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "confirmation.delivery",
+  "id": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
   "name": "Delivery Receipt",
   "label": "商品交付回执",
-  "contextRef": "context.commodity-order",
-  "responsibleRoleRef": "role.supplier",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "responsibleRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
   "attributes": [
     {
       "name": "id",
@@ -38,5 +38,6 @@
       "valueType": "id",
       "required": true
     }
-  ]
+  ],
+  "key": "confirmation.delivery"
 }

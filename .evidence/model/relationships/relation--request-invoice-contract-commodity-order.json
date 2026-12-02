@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.invoice-contract.commodity-order",
   "kind": "references",
-  "sourceRef": "request.invoice",
-  "targetRef": "contract.commodity-order",
+  "sourceRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+  "targetRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
   "label": "按采购合同申请开票",
   "sourceCardinality": {
     "min": 0,

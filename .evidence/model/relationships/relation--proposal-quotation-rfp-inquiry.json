@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.proposal.quotation-rfp.inquiry",
   "kind": "references",
-  "sourceRef": "proposal.quotation",
-  "targetRef": "rfp.inquiry",
+  "sourceRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+  "targetRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
   "label": "在有效询价窗口内回应采购需求",
   "sourceCardinality": {
     "min": 0,

@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.tax-invoicing",
+  "id": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
   "category": "role",
   "kind": "third_party",
   "name": "Tax Invoicing Service",
   "label": "税务开票服务",
-  "contextRef": "context.commodity-order"
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "key": "role.tax-invoicing"
 }

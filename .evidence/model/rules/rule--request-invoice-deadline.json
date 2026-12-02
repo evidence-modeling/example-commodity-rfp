@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "发票开具申请自发起起 48 小时有效",
   "description": "发票开具申请自发起起 48 小时有效",
-  "contextRef": "context.commodity-order",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
   "bindings": {
     "self": {
-      "ref": "request.invoice"
+      "ref": "7396b080-fd2e-5593-b77e-e6100c2181da"
     }
   },
   "expression": "self.started_at + duration(\"48h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.invoice",
+    "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
     "attribute": "expired_at"
   }
 }

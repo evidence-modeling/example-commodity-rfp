@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.warehouse",
+  "id": "281dcc88-8da1-5e5d-a4e1-ab5145229dd1",
   "category": "role",
   "kind": "context",
   "name": "Warehouse Fulfillment Service",
   "label": "仓储履约服务",
-  "contextRef": "context.commodity-order"
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "key": "role.warehouse"
 }

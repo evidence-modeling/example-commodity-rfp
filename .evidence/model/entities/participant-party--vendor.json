@@ -1,8 +1,9 @@
 {
   "type": "entity",
-  "id": "party.vendor",
+  "id": "63a40e12-8562-5cb5-8213-8bd4befc8c78",
   "category": "participant",
   "kind": "party",
   "name": "Supply Company",
-  "label": "供货企业"
+  "label": "供货企业",
+  "key": "party.vendor"
 }

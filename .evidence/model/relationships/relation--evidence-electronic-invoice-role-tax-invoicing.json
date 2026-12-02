@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.evidence.electronic-invoice-role.tax-invoicing",
   "kind": "references",
-  "sourceRef": "evidence.electronic-invoice",
-  "targetRef": "role.tax-invoicing",
+  "sourceRef": "571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+  "targetRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
   "label": "电子发票由税务开票服务出具"
 }

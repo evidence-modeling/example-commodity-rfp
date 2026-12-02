@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.vendor-role.quoter",
   "kind": "plays_role",
-  "sourceRef": "party.vendor",
-  "targetRef": "role.quoter",
+  "sourceRef": "63a40e12-8562-5cb5-8213-8bd4befc8c78",
+  "targetRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
   "label": "供货企业扮演报价方"
 }

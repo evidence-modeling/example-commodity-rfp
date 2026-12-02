@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.evidence.dispatch-note-role.warehouse",
   "kind": "references",
-  "sourceRef": "evidence.dispatch-note",
-  "targetRef": "role.warehouse",
+  "sourceRef": "097a0739-31bf-554a-8d62-8b3013fdd667",
+  "targetRef": "281dcc88-8da1-5e5d-a4e1-ab5145229dd1",
   "label": "发货单由仓储履约服务提供"
 }

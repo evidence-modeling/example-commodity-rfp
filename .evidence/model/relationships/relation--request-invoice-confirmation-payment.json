@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.request.invoice-confirmation.payment",
   "kind": "references",
-  "sourceRef": "request.invoice",
-  "targetRef": "confirmation.payment",
+  "sourceRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+  "targetRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
   "label": "就已核对的货款申请开票"
 }

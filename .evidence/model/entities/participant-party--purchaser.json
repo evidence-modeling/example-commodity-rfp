@@ -1,8 +1,9 @@
 {
   "type": "entity",
-  "id": "party.purchaser",
+  "id": "7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
   "category": "participant",
   "kind": "party",
   "name": "Purchasing Company",
-  "label": "采购企业"
+  "label": "采购企业",
+  "key": "party.purchaser"
 }

@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.invoice",
+  "id": "7396b080-fd2e-5593-b77e-e6100c2181da",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Invoice Request",
   "label": "发票开具申请",
-  "contextRef": "context.commodity-order",
-  "responsibleRoleRef": "role.buyer",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "responsibleRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
   "fulfillmentAction": "按实付货款开具电子发票",
   "attributes": [
     {
@@ -35,5 +35,6 @@
       "timeRole": "deadline",
       "derivedByRuleRef": "rule.request.invoice-deadline"
     }
-  ]
+  ],
+  "key": "request.invoice"
 }

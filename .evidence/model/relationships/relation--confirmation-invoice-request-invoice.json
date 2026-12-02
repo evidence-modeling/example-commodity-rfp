@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.invoice-request.invoice",
   "kind": "references",
-  "sourceRef": "confirmation.invoice",
-  "targetRef": "request.invoice",
+  "sourceRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+  "targetRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
   "label": "登记本次开票结果",
   "sourceCardinality": {
     "min": 0,

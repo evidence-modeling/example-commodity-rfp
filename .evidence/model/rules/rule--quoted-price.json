@@ -4,13 +4,13 @@
   "kind": "precondition",
   "label": "经报价签署的订单沿用有效报价的单价",
   "description": "经报价签署的订单沿用有效报价的单价",
-  "contextRef": "context.commodity-order",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
   "bindings": {
     "order": {
-      "ref": "contract.commodity-order"
+      "ref": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
     },
     "quotes": {
-      "ref": "proposal.quotation",
+      "ref": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
       "cardinality": "many"
     }
   },

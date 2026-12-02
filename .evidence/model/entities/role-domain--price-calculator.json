@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.price-calculator",
+  "id": "01627e19-0787-5fac-bfa8-13a251d8c045",
   "category": "role",
   "kind": "domain",
   "name": "Price Calculator",
   "label": "价格计算器",
-  "contextRef": "context.procurement-negotiation"
+  "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+  "key": "role.price-calculator"
 }

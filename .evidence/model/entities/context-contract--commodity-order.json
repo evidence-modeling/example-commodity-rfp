@@ -1,11 +1,12 @@
 {
   "type": "entity",
-  "id": "context.commodity-order",
+  "id": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
   "category": "context",
   "kind": "contract",
   "name": "Commodity Sale",
   "label": "商品销售订单",
   "rootRefs": [
-    "contract.commodity-order"
-  ]
+    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+  ],
+  "key": "context.commodity-order"
 }

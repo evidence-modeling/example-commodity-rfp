@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.purchaser-role.buyer",
   "kind": "plays_role",
-  "sourceRef": "party.purchaser",
-  "targetRef": "role.buyer",
+  "sourceRef": "7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+  "targetRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
   "label": "担任采购方"
 }

@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.request.payment-contract.commodity-order",
   "kind": "references",
-  "sourceRef": "request.payment",
-  "targetRef": "contract.commodity-order",
+  "sourceRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+  "targetRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
   "label": "依据已签订的合同发起申请",
   "sourceCardinality": {
     "min": 0,

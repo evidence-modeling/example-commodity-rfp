@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.evidence.dispatch-note-confirmation.delivery",
   "kind": "references",
-  "sourceRef": "evidence.dispatch-note",
-  "targetRef": "confirmation.delivery",
+  "sourceRef": "097a0739-31bf-554a-8d62-8b3013fdd667",
+  "targetRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
   "label": "发货单证明本次商品交付",
   "sourceCardinality": {
     "min": 0,

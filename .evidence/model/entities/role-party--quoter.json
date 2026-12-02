@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.quoter",
+  "id": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
   "category": "role",
   "kind": "party",
   "name": "Quotation Provider",
   "label": "报价方",
-  "contextRef": "context.procurement-negotiation"
+  "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+  "key": "role.quoter"
 }

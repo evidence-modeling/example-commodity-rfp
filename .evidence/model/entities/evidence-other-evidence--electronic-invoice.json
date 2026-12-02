@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "evidence.electronic-invoice",
+  "id": "571aa01c-46b4-5710-8171-3fc0b9dce2c3",
   "category": "evidence",
   "kind": "other_evidence",
   "name": "Electronic Invoice",
   "label": "电子发票",
-  "contextRef": "context.commodity-order",
-  "responsibleRoleRef": "role.supplier",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "responsibleRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
   "attributes": [
     {
       "name": "id",
@@ -38,5 +38,6 @@
       "valueType": "int",
       "required": true
     }
-  ]
+  ],
+  "key": "evidence.electronic-invoice"
 }

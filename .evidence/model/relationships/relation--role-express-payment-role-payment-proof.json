@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.role.express-payment-role.payment-proof",
   "kind": "plays_role",
-  "sourceRef": "role.express-payment",
-  "targetRef": "role.payment-proof",
+  "sourceRef": "36e49d3e-6388-5e75-81b7-79a716a9d589",
+  "targetRef": "a9bf96aa-e093-5739-9b85-a667a2946092",
   "label": "快捷支付渠道提供交易流水"
 }

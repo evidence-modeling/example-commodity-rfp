@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "电子发票按本单实付货款开具",
   "description": "电子发票按本单实付货款开具",
-  "contextRef": "context.commodity-order",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
   "bindings": {
     "payment": {
-      "ref": "confirmation.payment"
+      "ref": "bbe6000e-09f7-5523-bd9c-5882059d572f"
     }
   },
   "expression": "payment.paid_minor",
   "resultType": "int",
   "target": {
-    "entityRef": "confirmation.invoice",
+    "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
     "attribute": "invoiced_minor"
   }
 }

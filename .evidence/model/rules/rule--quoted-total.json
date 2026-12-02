@@ -4,19 +4,19 @@
   "kind": "derivation",
   "label": "按询价数量和报价单价核算整单金额",
   "description": "按询价数量和报价单价核算整单金额",
-  "contextRef": "context.procurement-negotiation",
+  "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
   "bindings": {
     "inquiry": {
-      "ref": "rfp.inquiry"
+      "ref": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
     },
     "quote": {
-      "ref": "proposal.quotation"
+      "ref": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
     }
   },
   "expression": "inquiry.quantity * quote.unit_price_minor",
   "resultType": "int",
   "target": {
-    "entityRef": "proposal.quotation",
+    "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
     "attribute": "quoted_total_minor"
   }
 }

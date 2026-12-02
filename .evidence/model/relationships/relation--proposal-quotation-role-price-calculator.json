@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.proposal.quotation-role.price-calculator",
   "kind": "references",
-  "sourceRef": "proposal.quotation",
-  "targetRef": "role.price-calculator",
+  "sourceRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+  "targetRef": "01627e19-0787-5fac-bfa8-13a251d8c045",
   "label": "报价调用定价引擎"
 }

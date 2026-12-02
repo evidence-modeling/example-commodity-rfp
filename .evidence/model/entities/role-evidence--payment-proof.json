@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "role.payment-proof",
+  "id": "a9bf96aa-e093-5739-9b85-a667a2946092",
   "category": "role",
   "kind": "evidence",
   "name": "Payment Proof",
   "label": "支付凭证",
-  "contextRef": "context.commodity-order"
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "key": "role.payment-proof"
 }

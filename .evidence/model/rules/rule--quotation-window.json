@@ -4,13 +4,13 @@
   "kind": "precondition",
   "label": "供应方在询价有效期内报价",
   "description": "供应方在询价有效期内报价",
-  "contextRef": "context.procurement-negotiation",
+  "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
   "bindings": {
     "inquiry": {
-      "ref": "rfp.inquiry"
+      "ref": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
     },
     "offer": {
-      "ref": "proposal.quotation"
+      "ref": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
     }
   },
   "expression": "offer.started_at >= inquiry.started_at && offer.started_at <= inquiry.expired_at",

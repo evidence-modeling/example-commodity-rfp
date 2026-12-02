@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "rfp.inquiry",
+  "id": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
   "category": "evidence",
   "kind": "rfp",
   "name": "Commodity RFP",
   "label": "商品询价书",
-  "contextRef": "context.procurement-negotiation",
-  "responsibleRoleRef": "role.inquirer",
+  "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+  "responsibleRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
   "attributes": [
     {
       "name": "id",
@@ -48,5 +48,6 @@
       "valueType": "int",
       "required": true
     }
-  ]
+  ],
+  "key": "rfp.inquiry"
 }

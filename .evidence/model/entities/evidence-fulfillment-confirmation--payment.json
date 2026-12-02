@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "confirmation.payment",
+  "id": "bbe6000e-09f7-5523-bd9c-5882059d572f",
   "category": "evidence",
   "kind": "fulfillment_confirmation",
   "name": "Payment Receipt",
   "label": "货款支付回执",
-  "contextRef": "context.commodity-order",
-  "responsibleRoleRef": "role.buyer",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "responsibleRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
   "attributes": [
     {
       "name": "id",
@@ -39,5 +39,6 @@
       "valueType": "id",
       "required": true
     }
-  ]
+  ],
+  "key": "confirmation.payment"
 }

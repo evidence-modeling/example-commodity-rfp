@@ -1,12 +1,13 @@
 {
   "type": "entity",
-  "id": "context.procurement-negotiation",
+  "id": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
   "category": "context",
   "kind": "pre_contract",
   "name": "Procurement Negotiation",
   "label": "商品询价磋商",
-  "parentContextRef": "context.commodity-order",
+  "parentContextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
   "rootRefs": [
-    "rfp.inquiry"
-  ]
+    "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+  ],
+  "key": "context.procurement-negotiation"
 }

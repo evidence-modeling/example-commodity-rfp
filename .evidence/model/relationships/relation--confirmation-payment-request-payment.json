@@ -2,8 +2,8 @@
   "type": "relationship",
   "id": "relation.confirmation.payment-request.payment",
   "kind": "references",
-  "sourceRef": "confirmation.payment",
-  "targetRef": "request.payment",
+  "sourceRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+  "targetRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
   "label": "对本次申请出具回执",
   "sourceCardinality": {
     "min": 0,

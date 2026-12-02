@@ -7,10 +7,10 @@
     {
       "id": "inquire",
       "sequence": 1,
-      "actorRef": "role.inquirer",
+      "actorRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
       "activity": "向供应方询问指定货号的价格",
-      "workObjectRef": "rfp.inquiry",
-      "targetActorRef": "role.quoter",
+      "workObjectRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "targetActorRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
       "asOf": "2026-07-02T09:00:00Z",
       "basedOn": [],
       "values": {
@@ -24,10 +24,10 @@
     {
       "id": "quote",
       "sequence": 2,
-      "actorRef": "role.quoter",
+      "actorRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
       "activity": "就询价书提交限时报价",
-      "workObjectRef": "proposal.quotation",
-      "targetActorRef": "role.inquirer",
+      "workObjectRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "targetActorRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
       "asOf": "2026-07-02T11:00:00Z",
       "basedOn": [
         "inquire"
@@ -43,10 +43,10 @@
     {
       "id": "reject-price-override",
       "sequence": 3,
-      "actorRef": "role.buyer",
+      "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "尝试以自填总价签约",
-      "workObjectRef": "contract.commodity-order",
-      "targetActorRef": "role.supplier",
+      "workObjectRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-02T12:00:00Z",
       "basedOn": [
         "quote"
@@ -74,10 +74,10 @@
     {
       "id": "sign",
       "sequence": 4,
-      "actorRef": "role.buyer",
+      "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "签订商品订单",
-      "workObjectRef": "contract.commodity-order",
-      "targetActorRef": "role.supplier",
+      "workObjectRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-02T12:00:00Z",
       "basedOn": [
         "quote"
@@ -94,10 +94,10 @@
     {
       "id": "bill",
       "sequence": 5,
-      "actorRef": "role.supplier",
+      "actorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "activity": "申请收取订单货款",
-      "workObjectRef": "request.payment",
-      "targetActorRef": "role.buyer",
+      "workObjectRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "targetActorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "asOf": "2026-07-02T13:00:00Z",
       "basedOn": [
         "sign"
@@ -111,10 +111,10 @@
     {
       "id": "pay",
       "sequence": 6,
-      "actorRef": "role.buyer",
+      "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "确认按合同付款",
-      "workObjectRef": "confirmation.payment",
-      "targetActorRef": "role.supplier",
+      "workObjectRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-02T14:00:00Z",
       "basedOn": [
         "bill"
@@ -129,10 +129,10 @@
     {
       "id": "ship",
       "sequence": 7,
-      "actorRef": "role.buyer",
+      "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "申请交付已付款商品",
-      "workObjectRef": "request.delivery",
-      "targetActorRef": "role.supplier",
+      "workObjectRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-02T15:00:00Z",
       "basedOn": [
         "pay"
@@ -146,10 +146,10 @@
     {
       "id": "deliver",
       "sequence": 8,
-      "actorRef": "role.supplier",
+      "actorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "activity": "登记实际交付件数",
-      "workObjectRef": "confirmation.delivery",
-      "targetActorRef": "role.buyer",
+      "workObjectRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "targetActorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "asOf": "2026-07-03T09:00:00Z",
       "basedOn": [
         "ship"
@@ -164,10 +164,10 @@
     {
       "id": "invoice",
       "sequence": 9,
-      "actorRef": "role.buyer",
+      "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "按本单实付货款申请电子发票",
-      "workObjectRef": "request.invoice",
-      "targetActorRef": "role.supplier",
+      "workObjectRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+      "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-03T10:00:00Z",
       "basedOn": [
         "pay",
@@ -182,10 +182,10 @@
     {
       "id": "issued",
       "sequence": 10,
-      "actorRef": "role.tax-invoicing",
+      "actorRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
       "activity": "回传税务电子发票号码与票面金额",
-      "workObjectRef": "confirmation.invoice",
-      "targetActorRef": "role.buyer",
+      "workObjectRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "targetActorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "asOf": "2026-07-03T11:00:00Z",
       "basedOn": [
         "invoice"

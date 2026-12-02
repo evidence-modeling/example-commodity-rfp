@@ -4,16 +4,16 @@
   "kind": "derivation",
   "label": "货款支付申请自发起起 24 小时有效",
   "description": "货款支付申请自发起起 24 小时有效",
-  "contextRef": "context.commodity-order",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
   "bindings": {
     "self": {
-      "ref": "request.payment"
+      "ref": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
     }
   },
   "expression": "self.started_at + duration(\"24h\")",
   "resultType": "timestamp",
   "target": {
-    "entityRef": "request.payment",
+    "entityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
     "attribute": "expired_at"
   }
 }

@@ -2,7 +2,7 @@
   "type": "relationship",
   "id": "relation.party.purchaser-role.inquirer",
   "kind": "plays_role",
-  "sourceRef": "party.purchaser",
-  "targetRef": "role.inquirer",
+  "sourceRef": "7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+  "targetRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
   "label": "采购企业扮演询价方"
 }

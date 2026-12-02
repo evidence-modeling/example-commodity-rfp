@@ -1,9 +1,10 @@
 {
   "type": "entity",
-  "id": "thing.sku",
+  "id": "338acb15-acfe-5034-abe7-87c3693f26fc",
   "category": "participant",
   "kind": "thing",
   "name": "Stock Keeping Unit",
   "label": "商品规格",
-  "contextRef": "context.commodity-pricing"
+  "contextRef": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
+  "key": "thing.sku"
 }

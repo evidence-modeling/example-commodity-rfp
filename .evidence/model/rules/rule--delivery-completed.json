@@ -4,16 +4,16 @@
   "kind": "completion",
   "label": "实交件数达到订购数量且在交付窗口内",
   "description": "实交件数达到订购数量且在交付窗口内",
-  "contextRef": "context.commodity-order",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
   "bindings": {
     "order": {
-      "ref": "contract.commodity-order"
+      "ref": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
     },
     "req": {
-      "ref": "request.delivery"
+      "ref": "ef856da5-0362-5997-ba39-b1a54a6fdb70"
     },
     "result": {
-      "ref": "confirmation.delivery"
+      "ref": "f99ee3f1-ece4-559c-b8f9-a484898c705e"
     }
   },
   "expression": "result.delivered_quantity == order.quantity && result.confirmed_at >= req.started_at && result.confirmed_at <= req.expired_at",

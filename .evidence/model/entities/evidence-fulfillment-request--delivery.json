@@ -1,12 +1,12 @@
 {
   "type": "entity",
-  "id": "request.delivery",
+  "id": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
   "category": "evidence",
   "kind": "fulfillment_request",
   "name": "Delivery Request",
   "label": "商品交付申请",
-  "contextRef": "context.commodity-order",
-  "responsibleRoleRef": "role.buyer",
+  "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "responsibleRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
   "fulfillmentAction": "交付约定数量的商品",
   "attributes": [
     {
@@ -35,5 +35,6 @@
       "timeRole": "deadline",
       "derivedByRuleRef": "rule.request.delivery-deadline"
     }
-  ]
+  ],
+  "key": "request.delivery"
 }
