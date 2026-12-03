@@ -21,7 +21,7 @@
 ```sh
 pnpm nx build cli
 pnpm evidence check --workspace examples/commodity-rfp --scope c4ba2d7b-cf05-58b9-95e4-d24365c36c34
-pnpm evidence story --workspace examples/commodity-rfp --flow order-from-quotation --no-ai
+pnpm evidence story --workspace examples/commodity-rfp --flow order-from-quotation
 pnpm evidence export --workspace examples/commodity-rfp --verify
 ```
 
