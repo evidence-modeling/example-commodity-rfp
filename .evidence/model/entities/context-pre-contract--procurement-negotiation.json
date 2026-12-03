@@ -5,7 +5,6 @@
   "kind": "pre_contract",
   "name": "Procurement Negotiation",
   "label": "商品询价磋商",
-  "parentContextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
   "rootRefs": [
     "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
   ],
