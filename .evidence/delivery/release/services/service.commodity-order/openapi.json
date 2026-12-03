@@ -2,6 +2,7 @@
   "components": {
     "examples": {
       "route_read_confirmation_delivery_direct-order_deliver_1": {
+        "description": "供货方依《商品交付申请》交付这笔直签订单的三件商品，向采购方出具《商品交付回执》，记录实交件数和仓储发货单号。采购方可把回执与合同订购数量对照，再凭本单付款回执及交付凭据发起开票申请，请供货方按实际支付的货款办理。",
         "summary": "direct-order#deliver",
         "value": {
           "_links": {
@@ -24,6 +25,7 @@
         }
       },
       "route_read_confirmation_delivery_order-from-quotation_deliver_2": {
+        "description": "供货方按《商品交付申请》交付十二件商品，在《商品交付回执》上登记实际件数和仓储发货单号，并交采购方核对。回执把实际交付对应到已经付款的订单。采购方可将这份交付凭据与付款回执一并作为申请开票的依据，便于核对票款和交货记录。",
         "summary": "order-from-quotation#deliver",
         "value": {
           "_links": {
@@ -46,6 +48,7 @@
         }
       },
       "route_read_confirmation_invoice_direct-order_issued_1": {
+        "description": "税务开票服务按《发票开具申请》登记《发票开具确认》，向采购方回传电子发票号码与四十五元票面金额。这张确认给采购方留下可对照的开票凭据，能够与同一订单下的付款回执、交付回执相互核对，查明实际付款、实交件数和开票所指的是同一笔交易。",
         "summary": "direct-order#issued",
         "value": {
           "_links": {
@@ -68,6 +71,7 @@
         }
       },
       "route_read_confirmation_invoice_order-from-quotation_issued_2": {
+        "description": "税务开票服务按《发票开具申请》向采购方回传《发票开具确认》，登记电子发票号码和一百五十元票面金额。采购方可凭确认对照该单的实际付款，也可沿订单找到中选报价和交付回执，核对报价、签约、实付、交货和开票都指向同一笔采购。",
         "summary": "order-from-quotation#issued",
         "value": {
           "_links": {
@@ -90,6 +94,7 @@
         }
       },
       "route_read_confirmation_payment_direct-order_pay_1": {
+        "description": "采购方依据供货方的《货款支付申请》支付四十五元，并向供货方登记《货款支付回执》。回执保留支付渠道流水，双方可据此将实付金额与合同约定的整单价款核对。这次到账记录供采购方接续申请交付三件商品，之后也用于核对开票金额。",
         "summary": "direct-order#pay",
         "value": {
           "_links": {
@@ -112,6 +117,7 @@
         }
       },
       "route_read_confirmation_payment_order-from-quotation_pay_2": {
+        "description": "采购方根据《货款支付申请》付清一百五十元，向供货方登记《货款支付回执》，留下本次支付对应的渠道流水。双方可对照合同及请款单核对这笔到账。采购方接着凭付款回执申请十二件商品交付，这笔实付金额也会作为之后申请开票的凭据。",
         "summary": "order-from-quotation#pay",
         "value": {
           "_links": {
@@ -134,6 +140,7 @@
         }
       },
       "route_read_contract_commodity-order_direct-order_sign_1": {
+        "description": "采购方和供货方直接签订《商品订单合同》，以每件十五元订购指定货号的三件商品，整单价款为四十五元。合同记下双方这次确认的订购数量和价格，为后续履约提供依据。接下来由供货方按合同发出付款申请，采购方据此核对该付哪一笔货款。",
         "summary": "direct-order#sign",
         "value": {
           "_links": {
@@ -158,6 +165,7 @@
         }
       },
       "route_read_contract_commodity-order_order-from-quotation_sign_2": {
+        "description": "采购方与供货方依据选中的《商品报价单》签订《商品订单合同》，确认按每件十二元五角采购十二件商品，整单价款一百五十元。合同保留所采纳的报价作为签约依据，双方可追溯至原询价。接下来由供货方按这份合同发出付款申请。",
         "summary": "order-from-quotation#sign",
         "value": {
           "_links": {
@@ -182,6 +190,7 @@
         }
       },
       "route_read_request_delivery_direct-order_ship_1": {
+        "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请对方交付订单上已付款的三件商品。申请自发起起七十二小时内有效。供货方接续安排交付，并在回执上登记实际交付件数和仓储发货单据，让双方能用交付凭据核对订单数量。",
         "summary": "direct-order#ship",
         "value": {
           "_links": {
@@ -203,6 +212,7 @@
         }
       },
       "route_read_request_delivery_order-from-quotation_ship_2": {
+        "description": "采购方收到《货款支付回执》后，向供货方提交《商品交付申请》，请交付经报价签约的十二件商品。该申请自发起起七十二小时内有效。供货方接续安排交货，并按实际交付情况出具回执，保留仓储发货单据，供采购方与订单约定的数量核对。",
         "summary": "order-from-quotation#ship",
         "value": {
           "_links": {
@@ -224,6 +234,7 @@
         }
       },
       "route_read_request_invoice_direct-order_invoice_1": {
+        "description": "采购方已取得《货款支付回执》和《商品交付回执》，向供货方提交《发票开具申请》，请按本单实付的四十五元开具电子发票。申请在提出后四十八小时内有效。税务开票服务接续返回发票号码和票面金额，供采购方与这笔订单的实付价款核对。",
         "summary": "direct-order#invoice",
         "value": {
           "_links": {
@@ -245,6 +256,7 @@
         }
       },
       "route_read_request_invoice_order-from-quotation_invoice_2": {
+        "description": "采购方凭《货款支付回执》和《商品交付回执》发出《发票开具申请》，请供货方按该笔订单实付的一百五十元开票。申请自发起起四十八小时内有效。接下来由税务开票服务回传电子发票号码和票面金额，采购方据此核对发票对应的是本次付款。",
         "summary": "order-from-quotation#invoice",
         "value": {
           "_links": {
@@ -266,6 +278,7 @@
         }
       },
       "route_read_request_payment_direct-order_bill_1": {
+        "description": "供货方按《商品订单合同》向采购方发出《货款支付申请》，请对方支付三件商品的整单货款四十五元。付款申请从发出起二十四小时内有效。采购方接续办理付款，并以能对应本次订单的渠道流水确认实付金额，供双方对账和继续办理交货。",
         "summary": "direct-order#bill",
         "value": {
           "_links": {
@@ -287,6 +300,7 @@
         }
       },
       "route_read_request_payment_order-from-quotation_bill_2": {
+        "description": "供货方凭经报价签订的《商品订单合同》发出《货款支付申请》，请采购方支付十二件商品的整单价款一百五十元。申请自发出起二十四小时内有效。采购方接续按单付款，并登记相应的渠道流水，供供货方核对本单实收款项和后续交付。",
         "summary": "order-from-quotation#bill",
         "value": {
           "_links": {
@@ -1455,6 +1469,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_list_contract_commodity-order_direct-order_sign_1": {
+                    "description": "采购方和供货方直接签订《商品订单合同》，以每件十五元订购指定货号的三件商品，整单价款为四十五元。合同记下双方这次确认的订购数量和价格，为后续履约提供依据。接下来由供货方按合同发出付款申请，采购方据此核对该付哪一笔货款。",
                     "summary": "direct-order#sign",
                     "value": {
                       "_embedded": {
@@ -1510,6 +1525,7 @@
                     }
                   },
                   "route_list_contract_commodity-order_order-from-quotation_sign_2": {
+                    "description": "采购方与供货方依据选中的《商品报价单》签订《商品订单合同》，确认按每件十二元五角采购十二件商品，整单价款一百五十元。合同保留所采纳的报价作为签约依据，双方可追溯至原询价。接下来由供货方按这份合同发出付款申请。",
                     "summary": "order-from-quotation#sign",
                     "value": {
                       "_embedded": {
@@ -1632,6 +1648,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
+                  "description": "采购方按三件、每件十五元尝试直接向供货方提交《商品订单合同》，同时自行把整单价款填为一分。合同总价应由订购数量和单价得出，因此这次签约预期不予受理。该单未成立，双方不能据这次提交发起收款、确认付款或安排交付。",
                   "summary": "direct-order#reject-price-override",
                   "value": {
                     "id": "direct-order-reject-price-override",
@@ -1642,6 +1659,7 @@
                   }
                 },
                 "route_sign_contract_commodity-order_direct-order_sign_2": {
+                  "description": "采购方和供货方直接签订《商品订单合同》，以每件十五元订购指定货号的三件商品，整单价款为四十五元。合同记下双方这次确认的订购数量和价格，为后续履约提供依据。接下来由供货方按合同发出付款申请，采购方据此核对该付哪一笔货款。",
                   "summary": "direct-order#sign",
                   "value": {
                     "id": "direct-order-sign",
@@ -1713,6 +1731,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign_contract_commodity-order_direct-order_sign_2": {
+                    "description": "采购方和供货方直接签订《商品订单合同》，以每件十五元订购指定货号的三件商品，整单价款为四十五元。合同记下双方这次确认的订购数量和价格，为后续履约提供依据。接下来由供货方按合同发出付款申请，采购方据此核对该付哪一笔货款。",
                     "summary": "direct-order#sign",
                     "value": {
                       "_links": {
@@ -1800,6 +1819,7 @@
               "application/json": {
                 "examples": {
                   "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
+                    "description": "采购方按三件、每件十五元尝试直接向供货方提交《商品订单合同》，同时自行把整单价款填为一分。合同总价应由订购数量和单价得出，因此这次签约预期不予受理。该单未成立，双方不能据这次提交发起收款、确认付款或安排交付。",
                     "summary": "direct-order#reject-price-override",
                     "value": {
                       "error": "INVALID_INPUT"
@@ -1868,6 +1888,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_contract_commodity-order_direct-order_sign_1": {
+                    "description": "采购方和供货方直接签订《商品订单合同》，以每件十五元订购指定货号的三件商品，整单价款为四十五元。合同记下双方这次确认的订购数量和价格，为后续履约提供依据。接下来由供货方按合同发出付款申请，采购方据此核对该付哪一笔货款。",
                     "summary": "direct-order#sign",
                     "value": {
                       "_links": {
@@ -1904,6 +1925,7 @@
                     }
                   },
                   "route_read_contract_commodity-order_order-from-quotation_sign_2": {
+                    "description": "采购方与供货方依据选中的《商品报价单》签订《商品订单合同》，确认按每件十二元五角采购十二件商品，整单价款一百五十元。合同保留所采纳的报价作为签约依据，双方可追溯至原询价。接下来由供货方按这份合同发出付款申请。",
                     "summary": "order-from-quotation#sign",
                     "value": {
                       "_links": {
@@ -2028,6 +2050,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_delivery_direct-order_deliver_1": {
+                    "description": "供货方依《商品交付申请》交付这笔直签订单的三件商品，向采购方出具《商品交付回执》，记录实交件数和仓储发货单号。采购方可把回执与合同订购数量对照，再凭本单付款回执及交付凭据发起开票申请，请供货方按实际支付的货款办理。",
                     "summary": "direct-order#deliver",
                     "value": {
                       "_links": {
@@ -2057,6 +2080,7 @@
                     }
                   },
                   "route_read_confirmation_delivery_order-from-quotation_deliver_2": {
+                    "description": "供货方按《商品交付申请》交付十二件商品，在《商品交付回执》上登记实际件数和仓储发货单号，并交采购方核对。回执把实际交付对应到已经付款的订单。采购方可将这份交付凭据与付款回执一并作为申请开票的依据，便于核对票款和交货记录。",
                     "summary": "order-from-quotation#deliver",
                     "value": {
                       "_links": {
@@ -2166,6 +2190,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_invoice_direct-order_issued_1": {
+                    "description": "税务开票服务按《发票开具申请》登记《发票开具确认》，向采购方回传电子发票号码与四十五元票面金额。这张确认给采购方留下可对照的开票凭据，能够与同一订单下的付款回执、交付回执相互核对，查明实际付款、实交件数和开票所指的是同一笔交易。",
                     "summary": "direct-order#issued",
                     "value": {
                       "_links": {
@@ -2195,6 +2220,7 @@
                     }
                   },
                   "route_read_confirmation_invoice_order-from-quotation_issued_2": {
+                    "description": "税务开票服务按《发票开具申请》向采购方回传《发票开具确认》，登记电子发票号码和一百五十元票面金额。采购方可凭确认对照该单的实际付款，也可沿订单找到中选报价和交付回执，核对报价、签约、实付、交货和开票都指向同一笔采购。",
                     "summary": "order-from-quotation#issued",
                     "value": {
                       "_links": {
@@ -2309,6 +2335,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_confirmation_payment_direct-order_pay_1": {
+                    "description": "采购方依据供货方的《货款支付申请》支付四十五元，并向供货方登记《货款支付回执》。回执保留支付渠道流水，双方可据此将实付金额与合同约定的整单价款核对。这次到账记录供采购方接续申请交付三件商品，之后也用于核对开票金额。",
                     "summary": "direct-order#pay",
                     "value": {
                       "_links": {
@@ -2346,6 +2373,7 @@
                     }
                   },
                   "route_read_confirmation_payment_order-from-quotation_pay_2": {
+                    "description": "采购方根据《货款支付申请》付清一百五十元，向供货方登记《货款支付回执》，留下本次支付对应的渠道流水。双方可对照合同及请款单核对这笔到账。采购方接着凭付款回执申请十二件商品交付，这笔实付金额也会作为之后申请开票的凭据。",
                     "summary": "order-from-quotation#pay",
                     "value": {
                       "_links": {
@@ -2468,6 +2496,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_delivery_direct-order_ship_1": {
+                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请对方交付订单上已付款的三件商品。申请自发起起七十二小时内有效。供货方接续安排交付，并在回执上登记实际交付件数和仓储发货单据，让双方能用交付凭据核对订单数量。",
                     "summary": "direct-order#ship",
                     "value": {
                       "_links": {
@@ -2498,6 +2527,7 @@
                     }
                   },
                   "route_read_request_delivery_order-from-quotation_ship_2": {
+                    "description": "采购方收到《货款支付回执》后，向供货方提交《商品交付申请》，请交付经报价签约的十二件商品。该申请自发起起七十二小时内有效。供货方接续安排交货，并按实际交付情况出具回执，保留仓储发货单据，供采购方与订单约定的数量核对。",
                     "summary": "order-from-quotation#ship",
                     "value": {
                       "_links": {
@@ -2603,12 +2633,14 @@
             "application/json": {
               "examples": {
                 "route_request_request_delivery_direct-order_ship_1": {
+                  "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请对方交付订单上已付款的三件商品。申请自发起起七十二小时内有效。供货方接续安排交付，并在回执上登记实际交付件数和仓储发货单据，让双方能用交付凭据核对订单数量。",
                   "summary": "direct-order#ship",
                   "value": {
                     "id": "direct-order-ship"
                   }
                 },
                 "route_request_request_delivery_order-from-quotation_ship_2": {
+                  "description": "采购方收到《货款支付回执》后，向供货方提交《商品交付申请》，请交付经报价签约的十二件商品。该申请自发起起七十二小时内有效。供货方接续安排交货，并按实际交付情况出具回执，保留仓储发货单据，供采购方与订单约定的数量核对。",
                   "summary": "order-from-quotation#ship",
                   "value": {
                     "id": "order-from-quotation-ship"
@@ -2639,6 +2671,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_delivery_direct-order_ship_1": {
+                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请对方交付订单上已付款的三件商品。申请自发起起七十二小时内有效。供货方接续安排交付，并在回执上登记实际交付件数和仓储发货单据，让双方能用交付凭据核对订单数量。",
                     "summary": "direct-order#ship",
                     "value": {
                       "_links": {
@@ -2664,6 +2697,7 @@
                     }
                   },
                   "route_request_request_delivery_order-from-quotation_ship_2": {
+                    "description": "采购方收到《货款支付回执》后，向供货方提交《商品交付申请》，请交付经报价签约的十二件商品。该申请自发起起七十二小时内有效。供货方接续安排交货，并按实际交付情况出具回执，保留仓储发货单据，供采购方与订单约定的数量核对。",
                     "summary": "order-from-quotation#ship",
                     "value": {
                       "_links": {
@@ -2786,6 +2820,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_delivery_direct-order_deliver_1": {
+                  "description": "供货方依《商品交付申请》交付这笔直签订单的三件商品，向采购方出具《商品交付回执》，记录实交件数和仓储发货单号。采购方可把回执与合同订购数量对照，再凭本单付款回执及交付凭据发起开票申请，请供货方按实际支付的货款办理。",
                   "summary": "direct-order#deliver",
                   "value": {
                     "delivered_quantity": 3,
@@ -2794,6 +2829,7 @@
                   }
                 },
                 "route_confirm_confirmation_delivery_order-from-quotation_deliver_2": {
+                  "description": "供货方按《商品交付申请》交付十二件商品，在《商品交付回执》上登记实际件数和仓储发货单号，并交采购方核对。回执把实际交付对应到已经付款的订单。采购方可将这份交付凭据与付款回执一并作为申请开票的依据，便于核对票款和交货记录。",
                   "summary": "order-from-quotation#deliver",
                   "value": {
                     "delivered_quantity": 12,
@@ -2848,6 +2884,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_delivery_direct-order_deliver_1": {
+                    "description": "供货方依《商品交付申请》交付这笔直签订单的三件商品，向采购方出具《商品交付回执》，记录实交件数和仓储发货单号。采购方可把回执与合同订购数量对照，再凭本单付款回执及交付凭据发起开票申请，请供货方按实际支付的货款办理。",
                     "summary": "direct-order#deliver",
                     "value": {
                       "_links": {
@@ -2877,6 +2914,7 @@
                     }
                   },
                   "route_confirm_confirmation_delivery_order-from-quotation_deliver_2": {
+                    "description": "供货方按《商品交付申请》交付十二件商品，在《商品交付回执》上登记实际件数和仓储发货单号，并交采购方核对。回执把实际交付对应到已经付款的订单。采购方可将这份交付凭据与付款回执一并作为申请开票的依据，便于核对票款和交货记录。",
                     "summary": "order-from-quotation#deliver",
                     "value": {
                       "_links": {
@@ -3003,6 +3041,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_invoice_direct-order_invoice_1": {
+                    "description": "采购方已取得《货款支付回执》和《商品交付回执》，向供货方提交《发票开具申请》，请按本单实付的四十五元开具电子发票。申请在提出后四十八小时内有效。税务开票服务接续返回发票号码和票面金额，供采购方与这笔订单的实付价款核对。",
                     "summary": "direct-order#invoice",
                     "value": {
                       "_links": {
@@ -3033,6 +3072,7 @@
                     }
                   },
                   "route_read_request_invoice_order-from-quotation_invoice_2": {
+                    "description": "采购方凭《货款支付回执》和《商品交付回执》发出《发票开具申请》，请供货方按该笔订单实付的一百五十元开票。申请自发起起四十八小时内有效。接下来由税务开票服务回传电子发票号码和票面金额，采购方据此核对发票对应的是本次付款。",
                     "summary": "order-from-quotation#invoice",
                     "value": {
                       "_links": {
@@ -3138,12 +3178,14 @@
             "application/json": {
               "examples": {
                 "route_request_request_invoice_direct-order_invoice_1": {
+                  "description": "采购方已取得《货款支付回执》和《商品交付回执》，向供货方提交《发票开具申请》，请按本单实付的四十五元开具电子发票。申请在提出后四十八小时内有效。税务开票服务接续返回发票号码和票面金额，供采购方与这笔订单的实付价款核对。",
                   "summary": "direct-order#invoice",
                   "value": {
                     "id": "direct-order-invoice"
                   }
                 },
                 "route_request_request_invoice_order-from-quotation_invoice_2": {
+                  "description": "采购方凭《货款支付回执》和《商品交付回执》发出《发票开具申请》，请供货方按该笔订单实付的一百五十元开票。申请自发起起四十八小时内有效。接下来由税务开票服务回传电子发票号码和票面金额，采购方据此核对发票对应的是本次付款。",
                   "summary": "order-from-quotation#invoice",
                   "value": {
                     "id": "order-from-quotation-invoice"
@@ -3174,6 +3216,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_invoice_direct-order_invoice_1": {
+                    "description": "采购方已取得《货款支付回执》和《商品交付回执》，向供货方提交《发票开具申请》，请按本单实付的四十五元开具电子发票。申请在提出后四十八小时内有效。税务开票服务接续返回发票号码和票面金额，供采购方与这笔订单的实付价款核对。",
                     "summary": "direct-order#invoice",
                     "value": {
                       "_links": {
@@ -3199,6 +3242,7 @@
                     }
                   },
                   "route_request_request_invoice_order-from-quotation_invoice_2": {
+                    "description": "采购方凭《货款支付回执》和《商品交付回执》发出《发票开具申请》，请供货方按该笔订单实付的一百五十元开票。申请自发起起四十八小时内有效。接下来由税务开票服务回传电子发票号码和票面金额，采购方据此核对发票对应的是本次付款。",
                     "summary": "order-from-quotation#invoice",
                     "value": {
                       "_links": {
@@ -3321,6 +3365,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_invoice_direct-order_issued_1": {
+                  "description": "税务开票服务按《发票开具申请》登记《发票开具确认》，向采购方回传电子发票号码与四十五元票面金额。这张确认给采购方留下可对照的开票凭据，能够与同一订单下的付款回执、交付回执相互核对，查明实际付款、实交件数和开票所指的是同一笔交易。",
                   "summary": "direct-order#issued",
                   "value": {
                     "id": "direct-order-issued",
@@ -3328,6 +3373,7 @@
                   }
                 },
                 "route_confirm_confirmation_invoice_order-from-quotation_issued_2": {
+                  "description": "税务开票服务按《发票开具申请》向采购方回传《发票开具确认》，登记电子发票号码和一百五十元票面金额。采购方可凭确认对照该单的实际付款，也可沿订单找到中选报价和交付回执，核对报价、签约、实付、交货和开票都指向同一笔采购。",
                   "summary": "order-from-quotation#issued",
                   "value": {
                     "id": "order-from-quotation-issued",
@@ -3365,6 +3411,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_invoice_direct-order_issued_1": {
+                    "description": "税务开票服务按《发票开具申请》登记《发票开具确认》，向采购方回传电子发票号码与四十五元票面金额。这张确认给采购方留下可对照的开票凭据，能够与同一订单下的付款回执、交付回执相互核对，查明实际付款、实交件数和开票所指的是同一笔交易。",
                     "summary": "direct-order#issued",
                     "value": {
                       "_links": {
@@ -3394,6 +3441,7 @@
                     }
                   },
                   "route_confirm_confirmation_invoice_order-from-quotation_issued_2": {
+                    "description": "税务开票服务按《发票开具申请》向采购方回传《发票开具确认》，登记电子发票号码和一百五十元票面金额。采购方可凭确认对照该单的实际付款，也可沿订单找到中选报价和交付回执，核对报价、签约、实付、交货和开票都指向同一笔采购。",
                     "summary": "order-from-quotation#issued",
                     "value": {
                       "_links": {
@@ -3528,6 +3576,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_payment_direct-order_bill_1": {
+                    "description": "供货方按《商品订单合同》向采购方发出《货款支付申请》，请对方支付三件商品的整单货款四十五元。付款申请从发出起二十四小时内有效。采购方接续办理付款，并以能对应本次订单的渠道流水确认实付金额，供双方对账和继续办理交货。",
                     "summary": "direct-order#bill",
                     "value": {
                       "_links": {
@@ -3558,6 +3607,7 @@
                     }
                   },
                   "route_read_request_payment_order-from-quotation_bill_2": {
+                    "description": "供货方凭经报价签订的《商品订单合同》发出《货款支付申请》，请采购方支付十二件商品的整单价款一百五十元。申请自发出起二十四小时内有效。采购方接续按单付款，并登记相应的渠道流水，供供货方核对本单实收款项和后续交付。",
                     "summary": "order-from-quotation#bill",
                     "value": {
                       "_links": {
@@ -3663,12 +3713,14 @@
             "application/json": {
               "examples": {
                 "route_request_request_payment_direct-order_bill_1": {
+                  "description": "供货方按《商品订单合同》向采购方发出《货款支付申请》，请对方支付三件商品的整单货款四十五元。付款申请从发出起二十四小时内有效。采购方接续办理付款，并以能对应本次订单的渠道流水确认实付金额，供双方对账和继续办理交货。",
                   "summary": "direct-order#bill",
                   "value": {
                     "id": "direct-order-bill"
                   }
                 },
                 "route_request_request_payment_order-from-quotation_bill_2": {
+                  "description": "供货方凭经报价签订的《商品订单合同》发出《货款支付申请》，请采购方支付十二件商品的整单价款一百五十元。申请自发出起二十四小时内有效。采购方接续按单付款，并登记相应的渠道流水，供供货方核对本单实收款项和后续交付。",
                   "summary": "order-from-quotation#bill",
                   "value": {
                     "id": "order-from-quotation-bill"
@@ -3699,6 +3751,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_payment_direct-order_bill_1": {
+                    "description": "供货方按《商品订单合同》向采购方发出《货款支付申请》，请对方支付三件商品的整单货款四十五元。付款申请从发出起二十四小时内有效。采购方接续办理付款，并以能对应本次订单的渠道流水确认实付金额，供双方对账和继续办理交货。",
                     "summary": "direct-order#bill",
                     "value": {
                       "_links": {
@@ -3724,6 +3777,7 @@
                     }
                   },
                   "route_request_request_payment_order-from-quotation_bill_2": {
+                    "description": "供货方凭经报价签订的《商品订单合同》发出《货款支付申请》，请采购方支付十二件商品的整单价款一百五十元。申请自发出起二十四小时内有效。采购方接续按单付款，并登记相应的渠道流水，供供货方核对本单实收款项和后续交付。",
                     "summary": "order-from-quotation#bill",
                     "value": {
                       "_links": {
@@ -3846,6 +3900,7 @@
             "application/json": {
               "examples": {
                 "route_confirm_confirmation_payment_direct-order_pay_1": {
+                  "description": "采购方依据供货方的《货款支付申请》支付四十五元，并向供货方登记《货款支付回执》。回执保留支付渠道流水，双方可据此将实付金额与合同约定的整单价款核对。这次到账记录供采购方接续申请交付三件商品，之后也用于核对开票金额。",
                   "summary": "direct-order#pay",
                   "value": {
                     "id": "direct-order-pay",
@@ -3853,6 +3908,7 @@
                   }
                 },
                 "route_confirm_confirmation_payment_order-from-quotation_pay_2": {
+                  "description": "采购方根据《货款支付申请》付清一百五十元，向供货方登记《货款支付回执》，留下本次支付对应的渠道流水。双方可对照合同及请款单核对这笔到账。采购方接着凭付款回执申请十二件商品交付，这笔实付金额也会作为之后申请开票的凭据。",
                   "summary": "order-from-quotation#pay",
                   "value": {
                     "id": "order-from-quotation-pay",
@@ -3890,6 +3946,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_confirm_confirmation_payment_direct-order_pay_1": {
+                    "description": "采购方依据供货方的《货款支付申请》支付四十五元，并向供货方登记《货款支付回执》。回执保留支付渠道流水，双方可据此将实付金额与合同约定的整单价款核对。这次到账记录供采购方接续申请交付三件商品，之后也用于核对开票金额。",
                     "summary": "direct-order#pay",
                     "value": {
                       "_links": {
@@ -3927,6 +3984,7 @@
                     }
                   },
                   "route_confirm_confirmation_payment_order-from-quotation_pay_2": {
+                    "description": "采购方根据《货款支付申请》付清一百五十元，向供货方登记《货款支付回执》，留下本次支付对应的渠道流水。双方可对照合同及请款单核对这笔到账。采购方接着凭付款回执申请十二件商品交付，这笔实付金额也会作为之后申请开票的凭据。",
                     "summary": "order-from-quotation#pay",
                     "value": {
                       "_links": {
@@ -4293,6 +4351,7 @@
             "application/json": {
               "examples": {
                 "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
+                  "description": "采购方凭《商品报价单》尝试提交《商品订单合同》，沿用了十二件商品及每件十二元五角的报价，却自行把整单价款填成一分。整单价款须按这批商品的数量和单价得出，该次尝试预期不予受理。本次提交没有形成合同，也不能作为请款凭据。",
                   "summary": "order-from-quotation#reject-price-override",
                   "value": {
                     "id": "order-from-quotation-reject-price-override",
@@ -4303,6 +4362,7 @@
                   }
                 },
                 "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2": {
+                  "description": "采购方与供货方依据选中的《商品报价单》签订《商品订单合同》，确认按每件十二元五角采购十二件商品，整单价款一百五十元。合同保留所采纳的报价作为签约依据，双方可追溯至原询价。接下来由供货方按这份合同发出付款申请。",
                   "summary": "order-from-quotation#sign",
                   "value": {
                     "id": "order-from-quotation-sign",
@@ -4374,6 +4434,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2": {
+                    "description": "采购方与供货方依据选中的《商品报价单》签订《商品订单合同》，确认按每件十二元五角采购十二件商品，整单价款一百五十元。合同保留所采纳的报价作为签约依据，双方可追溯至原询价。接下来由供货方按这份合同发出付款申请。",
                     "summary": "order-from-quotation#sign",
                     "value": {
                       "_links": {
@@ -4461,6 +4522,7 @@
               "application/json": {
                 "examples": {
                   "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
+                    "description": "采购方凭《商品报价单》尝试提交《商品订单合同》，沿用了十二件商品及每件十二元五角的报价，却自行把整单价款填成一分。整单价款须按这批商品的数量和单价得出，该次尝试预期不予受理。本次提交没有形成合同，也不能作为请款凭据。",
                     "summary": "order-from-quotation#reject-price-override",
                     "value": {
                       "error": "INVALID_INPUT"

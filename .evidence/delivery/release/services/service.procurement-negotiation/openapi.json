@@ -2,6 +2,7 @@
   "components": {
     "examples": {
       "route_read_proposal_quotation_order-from-quotation_quote_1": {
+        "description": "报价方依据收到的《商品询价书》提交《商品报价单》，对十二件商品报出每件十二元五角，整批报价一百五十元。报价从提交起四十八小时内有效。询价方可在有效期内核对原询价的货号、数量与报价单据，选用这次报价作为后续签署订单的依据。",
         "summary": "order-from-quotation#quote",
         "value": {
           "_links": {
@@ -25,6 +26,7 @@
         }
       },
       "route_read_rfp_inquiry_order-from-quotation_inquire_1": {
+        "description": "询价方就指定货号的十二件商品向报价方发出《商品询价书》，请对方报出本批商品的供货价格。询价自发出起七十二小时内有效。报价方接续时需回应这份询价，让询价方能够把所需货号、数量和报价内容放在同一笔采购磋商中查看。",
         "summary": "order-from-quotation#inquire",
         "value": {
           "_links": {
@@ -444,6 +446,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_list_rfp_inquiry_order-from-quotation_inquire_1": {
+                    "description": "询价方就指定货号的十二件商品向报价方发出《商品询价书》，请对方报出本批商品的供货价格。询价自发出起七十二小时内有效。报价方接续时需回应这份询价，让询价方能够把所需货号、数量和报价内容放在同一笔采购磋商中查看。",
                     "summary": "order-from-quotation#inquire",
                     "value": {
                       "_embedded": {
@@ -548,6 +551,7 @@
             "application/json": {
               "examples": {
                 "route_open_rfp_inquiry_order-from-quotation_inquire_1": {
+                  "description": "询价方就指定货号的十二件商品向报价方发出《商品询价书》，请对方报出本批商品的供货价格。询价自发出起七十二小时内有效。报价方接续时需回应这份询价，让询价方能够把所需货号、数量和报价内容放在同一笔采购磋商中查看。",
                   "summary": "order-from-quotation#inquire",
                   "value": {
                     "id": "order-from-quotation-inquire",
@@ -602,6 +606,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_open_rfp_inquiry_order-from-quotation_inquire_1": {
+                    "description": "询价方就指定货号的十二件商品向报价方发出《商品询价书》，请对方报出本批商品的供货价格。询价自发出起七十二小时内有效。报价方接续时需回应这份询价，让询价方能够把所需货号、数量和报价内容放在同一笔采购磋商中查看。",
                     "summary": "order-from-quotation#inquire",
                     "value": {
                       "_links": {
@@ -714,6 +719,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_rfp_inquiry_order-from-quotation_inquire_1": {
+                    "description": "询价方就指定货号的十二件商品向报价方发出《商品询价书》，请对方报出本批商品的供货价格。询价自发出起七十二小时内有效。报价方接续时需回应这份询价，让询价方能够把所需货号、数量和报价内容放在同一笔采购磋商中查看。",
                     "summary": "order-from-quotation#inquire",
                     "value": {
                       "_links": {
@@ -812,6 +818,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_proposal_quotation_order-from-quotation_quote_1": {
+                    "description": "报价方依据收到的《商品询价书》提交《商品报价单》，对十二件商品报出每件十二元五角，整批报价一百五十元。报价从提交起四十八小时内有效。询价方可在有效期内核对原询价的货号、数量与报价单据，选用这次报价作为后续签署订单的依据。",
                     "summary": "order-from-quotation#quote",
                     "value": {
                       "_links": {
@@ -911,6 +918,7 @@
             "application/json": {
               "examples": {
                 "route_propose_proposal_quotation_order-from-quotation_quote_1": {
+                  "description": "报价方依据收到的《商品询价书》提交《商品报价单》，对十二件商品报出每件十二元五角，整批报价一百五十元。报价从提交起四十八小时内有效。询价方可在有效期内核对原询价的货号、数量与报价单据，选用这次报价作为后续签署订单的依据。",
                   "summary": "order-from-quotation#quote",
                   "value": {
                     "id": "order-from-quotation-quote",
@@ -958,6 +966,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_propose_proposal_quotation_order-from-quotation_quote_1": {
+                    "description": "报价方依据收到的《商品询价书》提交《商品报价单》，对十二件商品报出每件十二元五角，整批报价一百五十元。报价从提交起四十八小时内有效。询价方可在有效期内核对原询价的货号、数量与报价单据，选用这次报价作为后续签署订单的依据。",
                     "summary": "order-from-quotation#quote",
                     "value": {
                       "_links": {
