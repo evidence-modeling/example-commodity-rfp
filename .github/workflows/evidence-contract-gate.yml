@@ -42,7 +42,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: ["service.commodity-order","service.commodity-pricing","service.procurement-negotiation"]
+        service: ["service.commodity-order","service.procurement-negotiation"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,7 +93,7 @@ jobs:
           persist-credentials: false
       - name: Check for removed service contracts
         env:
-          CURRENT_SERVICES: '["service.commodity-order","service.commodity-pricing","service.procurement-negotiation"]'
+          CURRENT_SERVICES: '["service.commodity-order","service.procurement-negotiation"]'
         run: |
           shopt -s nullglob
           result=0

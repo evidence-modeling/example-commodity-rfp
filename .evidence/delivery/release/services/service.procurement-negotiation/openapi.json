@@ -1,55 +1,6 @@
 {
   "components": {
-    "examples": {
-      "route_read_proposal_quotation_order-from-quotation_quote_1": {
-        "description": "报价方依据收到的《商品询价书》提交《商品报价单》，对十二件商品报出每件十二元五角，整批报价一百五十元。报价从提交起四十八小时内有效。询价方可在有效期内核对原询价的货号、数量与报价单据，选用这次报价作为后续签署订单的依据。",
-        "summary": "order-from-quotation#quote",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/inquiries/{inquiryId}/quotation",
-              "templated": true
-            }
-          },
-          "expired_at": "2026-07-04T11:00:00Z",
-          "id": "order-from-quotation-quote",
-          "quoted_total_minor": 15000,
-          "started_at": "2026-07-02T11:00:00Z",
-          "unit_price_minor": 1250
-        }
-      },
-      "route_read_rfp_inquiry_order-from-quotation_inquire_1": {
-        "description": "询价方就指定货号的十二件商品向报价方发出《商品询价书》，请对方报出本批商品的供货价格。询价自发出起七十二小时内有效。报价方接续时需回应这份询价，让询价方能够把所需货号、数量和报价内容放在同一笔采购磋商中查看。",
-        "summary": "order-from-quotation#inquire",
-        "value": {
-          "_links": {
-            "curies": [
-              {
-                "href": "https://evidence.local/rels/{rel}",
-                "name": "ev",
-                "templated": true
-              }
-            ],
-            "self": {
-              "href": "/inquiries/{inquiryId}",
-              "templated": true
-            }
-          },
-          "expired_at": "2026-07-05T09:00:00Z",
-          "id": "order-from-quotation-inquire",
-          "quantity": 12,
-          "sku": "cotton-01",
-          "started_at": "2026-07-02T09:00:00Z"
-        }
-      }
-    },
+    "examples": {},
     "schemas": {
       "HALLink": {
         "additionalProperties": false,
@@ -151,7 +102,7 @@
       },
       "proposal_quotation": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "提交商品报价单，回应商品询价书",
         "examples": [
           {
             "_links": {
@@ -250,7 +201,7 @@
       },
       "rfp_inquiry": {
         "additionalProperties": false,
-        "description": "读取资源详情",
+        "description": "发起商品询价书，向对方征询方案",
         "examples": [
           {
             "_links": {
@@ -333,99 +284,6 @@
           "_links"
         ],
         "type": "object"
-      },
-      "rfp_inquiryCollection": {
-        "additionalProperties": false,
-        "properties": {
-          "_embedded": {
-            "additionalProperties": false,
-            "properties": {
-              "ev:inquiries": {
-                "items": {
-                  "$ref": "#/components/schemas/rfp_inquirySummary"
-                },
-                "type": "array"
-              }
-            },
-            "required": [
-              "ev:inquiries"
-            ],
-            "type": "object"
-          },
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "total": {
-            "minimum": 0,
-            "type": "integer"
-          }
-        },
-        "required": [
-          "_links",
-          "_embedded",
-          "total"
-        ],
-        "type": "object"
-      },
-      "rfp_inquirySummary": {
-        "additionalProperties": false,
-        "properties": {
-          "_links": {
-            "$ref": "#/components/schemas/HALLinks"
-          },
-          "expired_at": {
-            "description": "截止时间",
-            "format": "date-time",
-            "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.rfp.inquiry-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.rfp.inquiry-deadline"
-          },
-          "id": {
-            "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "quantity": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "按件计量的订购数量",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "sku": {
-            "description": "订购货号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
-          },
-          "started_at": {
-            "description": "发起时间",
-            "format": "date-time",
-            "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
-          }
-        },
-        "required": [
-          "_links",
-          "id",
-          "sku"
-        ],
-        "type": "object"
       }
     }
   },
@@ -437,112 +295,6 @@
   "openapi": "3.1.0",
   "paths": {
     "/inquiries": {
-      "get": {
-        "operationId": "listRfpInquiry",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_list_rfp_inquiry_order-from-quotation_inquire_1": {
-                    "description": "询价方就指定货号的十二件商品向报价方发出《商品询价书》，请对方报出本批商品的供货价格。询价自发出起七十二小时内有效。报价方接续时需回应这份询价，让询价方能够把所需货号、数量和报价内容放在同一笔采购磋商中查看。",
-                    "summary": "order-from-quotation#inquire",
-                    "value": {
-                      "_embedded": {
-                        "ev:inquiries": [
-                          {
-                            "_links": {
-                              "curies": [
-                                {
-                                  "href": "https://evidence.local/rels/{rel}",
-                                  "name": "ev",
-                                  "templated": true
-                                }
-                              ],
-                              "self": {
-                                "href": "/inquiries/{inquiryId}",
-                                "templated": true
-                              }
-                            },
-                            "expired_at": "2026-07-05T09:00:00Z",
-                            "id": "order-from-quotation-inquire",
-                            "quantity": 12,
-                            "sku": "cotton-01",
-                            "started_at": "2026-07-02T09:00:00Z"
-                          }
-                        ]
-                      },
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:propose-quotation": {
-                          "href": "/inquiries/{inquiryId}/quotation",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/inquiries"
-                        }
-                      },
-                      "total": 1
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/rfp_inquiryCollection"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:propose-quotation": {
-                    "href": "/inquiries/{inquiryId}/quotation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/inquiries"
-                  }
-                }
-              }
-            },
-            "description": "读取资源集合"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源集合",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "afcb98fa-15d1-5ab4-9b33-78b41085755d",
-          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
-        ],
-        "x-evidence-context": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.rfp.inquiry-deadline"
-          }
-        ],
-        "x-evidence-entity": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.procurement-negotiation",
-        "x-evidence-stamped": [
-          "started_at"
-        ]
-      },
       "post": {
         "operationId": "openRfpInquiry",
         "parameters": [],
@@ -700,207 +452,7 @@
         ]
       }
     },
-    "/inquiries/{inquiryId}": {
-      "get": {
-        "operationId": "readRfpInquiry",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "inquiryId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_rfp_inquiry_order-from-quotation_inquire_1": {
-                    "description": "询价方就指定货号的十二件商品向报价方发出《商品询价书》，请对方报出本批商品的供货价格。询价自发出起七十二小时内有效。报价方接续时需回应这份询价，让询价方能够把所需货号、数量和报价内容放在同一笔采购磋商中查看。",
-                    "summary": "order-from-quotation#inquire",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:propose-quotation": {
-                          "href": "/inquiries/{inquiryId}/quotation",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/inquiries/{inquiryId}",
-                          "templated": true
-                        }
-                      },
-                      "expired_at": "2026-07-05T09:00:00Z",
-                      "id": "order-from-quotation-inquire",
-                      "quantity": 12,
-                      "sku": "cotton-01",
-                      "started_at": "2026-07-02T09:00:00Z"
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/rfp_inquiry"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:propose-quotation": {
-                    "href": "/inquiries/{inquiryId}/quotation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/inquiries/{inquiryId}",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "afcb98fa-15d1-5ab4-9b33-78b41085755d",
-          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
-        ],
-        "x-evidence-context": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.rfp.inquiry-deadline"
-          }
-        ],
-        "x-evidence-entity": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.procurement-negotiation",
-        "x-evidence-stamped": [
-          "started_at"
-        ]
-      }
-    },
     "/inquiries/{inquiryId}/quotation": {
-      "get": {
-        "operationId": "readProposalQuotation",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "inquiryId",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/hal+json": {
-                "examples": {
-                  "route_read_proposal_quotation_order-from-quotation_quote_1": {
-                    "description": "报价方依据收到的《商品询价书》提交《商品报价单》，对十二件商品报出每件十二元五角，整批报价一百五十元。报价从提交起四十八小时内有效。询价方可在有效期内核对原询价的货号、数量与报价单据，选用这次报价作为后续签署订单的依据。",
-                    "summary": "order-from-quotation#quote",
-                    "value": {
-                      "_links": {
-                        "curies": [
-                          {
-                            "href": "https://evidence.local/rels/{rel}",
-                            "name": "ev",
-                            "templated": true
-                          }
-                        ],
-                        "ev:sign-commodity-order": {
-                          "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
-                          "templated": true
-                        },
-                        "self": {
-                          "href": "/inquiries/{inquiryId}/quotation",
-                          "templated": true
-                        }
-                      },
-                      "expired_at": "2026-07-04T11:00:00Z",
-                      "id": "order-from-quotation-quote",
-                      "quoted_total_minor": 15000,
-                      "started_at": "2026-07-02T11:00:00Z",
-                      "unit_price_minor": 1250
-                    }
-                  }
-                },
-                "schema": {
-                  "$ref": "#/components/schemas/proposal_quotation"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:sign-commodity-order": {
-                    "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/inquiries/{inquiryId}/quotation",
-                    "templated": true
-                  }
-                }
-              }
-            },
-            "description": "读取资源详情"
-          },
-          "404": {
-            "description": "资源不存在"
-          }
-        },
-        "summary": "读取资源详情",
-        "tags": [
-          "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "afcb98fa-15d1-5ab4-9b33-78b41085755d",
-          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
-        ],
-        "x-evidence-context": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.proposal.quotation-deadline"
-          },
-          {
-            "name": "quoted_total_minor",
-            "ruleRef": "rule.quoted-total"
-          }
-        ],
-        "x-evidence-entity": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.procurement-negotiation",
-        "x-evidence-stamped": [
-          "started_at"
-        ]
-      },
       "post": {
         "operationId": "proposeProposalQuotation",
         "parameters": [
@@ -1076,11 +628,6 @@
       "description": "发起征询与提交方案。",
       "name": "flow:pre_contract",
       "x-displayName": "签约前征询与提案"
-    },
-    {
-      "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
     }
   ],
   "x-evidence-hypermedia-format": "hal",
@@ -1096,11 +643,8 @@
         "/inquiries"
       ],
       "routes": [
-        "route.list.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
         "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-        "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-        "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-        "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+        "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
       ]
     }
   ],
@@ -1109,12 +653,6 @@
       "name": "正常业务流（Primary Flow）",
       "tags": [
         "flow:pre_contract"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
       ]
     }
   ]
