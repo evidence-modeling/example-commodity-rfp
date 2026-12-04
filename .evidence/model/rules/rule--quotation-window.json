@@ -2,6 +2,10 @@
   "type": "rule",
   "id": "rule.quotation-window",
   "kind": "precondition",
+  "trigger": {
+    "event": "before_emit",
+    "subjectRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+  },
   "label": "供应方在询价有效期内报价",
   "description": "供应方在询价有效期内报价",
   "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",

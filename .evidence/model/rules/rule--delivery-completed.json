@@ -2,6 +2,11 @@
   "type": "rule",
   "id": "rule.delivery-completed",
   "kind": "completion",
+  "trigger": {
+    "event": "on_emit",
+    "subjectRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+    "requestRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70"
+  },
   "label": "实交件数达到订购数量且在交付窗口内",
   "description": "实交件数达到订购数量且在交付窗口内",
   "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
