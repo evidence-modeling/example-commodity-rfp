@@ -34,6 +34,24 @@ pnpm evidence story --workspace examples/commodity-rfp --flow order-from-quotati
 pnpm evidence export --workspace examples/commodity-rfp --verify
 ```
 
+### 运行 HTTP 黑盒验收
+
+案例自带零依赖参考后端（[reference-server/server.mjs](reference-server/server.mjs)），实现全部 11 条 OpenAPI 路由与服务端派生校验，无需外部依赖即可在本地跑通 `evidence test`：
+
+```sh
+# 终端 1：启动零依赖参考后端（默认端口 8080）
+pnpm example:commodity-rfp:server
+
+# 终端 2：运行黑盒 HTTP 验收（含 422 拒收与 15,000 分总价断言）
+pnpm evidence test --workspace examples/commodity-rfp --target http://127.0.0.1:8080 --verbose
+```
+
+也可以运行一条自动化冒烟命令，在临时端口拉起参考后端并验证两条故事全绿：
+
+```sh
+pnpm example:commodity-rfp:accept
+```
+
 ## 在桌面端体验
 
 打开 `examples/commodity-rfp`，按 `Cmd/Ctrl+3` 进入业务流。分别播放 `order-from-quotation` 和 `direct-order`，比较两次签约的依据。选中交货申请，推演数量不足时哪张回执无法形成。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
