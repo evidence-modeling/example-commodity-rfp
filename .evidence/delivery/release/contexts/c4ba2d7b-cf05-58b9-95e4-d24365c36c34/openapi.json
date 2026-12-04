@@ -756,7 +756,7 @@
             "application/json": {
               "examples": {
                 "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
-                  "description": "采购方尝试与供货方签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
+                  "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
                   "summary": "direct-order#reject-price-override",
                   "value": {
                     "id": "direct-order-reject-price-override",
@@ -897,7 +897,7 @@
               "application/json": {
                 "examples": {
                   "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
-                    "description": "采购方尝试与供货方签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
+                    "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
                     "summary": "direct-order#reject-price-override",
                     "value": {
                       "error": "INVALID_INPUT"
@@ -1902,7 +1902,7 @@
             "application/json": {
               "examples": {
                 "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
-                  "description": "采购方尝试与供货方签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
+                  "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
                   "summary": "order-from-quotation#reject-price-override",
                   "value": {
                     "id": "order-from-quotation-reject-price-override",
@@ -2043,7 +2043,7 @@
               "application/json": {
                 "examples": {
                   "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
-                    "description": "采购方尝试与供货方签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
+                    "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
                     "summary": "order-from-quotation#reject-price-override",
                     "value": {
                       "error": "INVALID_INPUT"

@@ -367,7 +367,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:bf2424a4dcd5884617652a8d82266059489bd5addcba74cd848b15636f597ce3"
+    "model": "sha256:0a71abf27207334fdcca866237d0619cd445f915b43a3752c23d4150363cbe34"
   },
   "hypermedia": [
     {
@@ -1481,7 +1481,7 @@
               "application/json": {
                 "examples": {
                   "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
-                    "description": "采购方尝试与供货方签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
+                    "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
                     "summary": "direct-order#reject-price-override",
                     "value": {
                       "id": "direct-order-reject-price-override",
@@ -1622,7 +1622,7 @@
                 "application/json": {
                   "examples": {
                     "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
-                      "description": "采购方尝试与供货方签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
+                      "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
                       "summary": "direct-order#reject-price-override",
                       "value": {
                         "error": "INVALID_INPUT"
@@ -2618,7 +2618,7 @@
               "application/json": {
                 "examples": {
                   "route_open_rfp_inquiry_order-from-quotation_inquire_1": {
-                    "description": "询价方向报价方发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
+                    "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
                     "summary": "order-from-quotation#inquire",
                     "value": {
                       "id": "order-from-quotation-inquire",
@@ -2670,7 +2670,7 @@
                 "application/hal+json": {
                   "examples": {
                     "route_open_rfp_inquiry_order-from-quotation_inquire_1": {
-                      "description": "询价方向报价方发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
+                      "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
                       "summary": "order-from-quotation#inquire",
                       "value": {
                         "_links": {
@@ -2862,7 +2862,7 @@
               "application/json": {
                 "examples": {
                   "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
-                    "description": "采购方尝试与供货方签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
+                    "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
                     "summary": "order-from-quotation#reject-price-override",
                     "value": {
                       "id": "order-from-quotation-reject-price-override",
@@ -3003,7 +3003,7 @@
                 "application/json": {
                   "examples": {
                     "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
-                      "description": "采购方尝试与供货方签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
+                      "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
                       "summary": "order-from-quotation#reject-price-override",
                       "value": {
                         "error": "INVALID_INPUT"
@@ -4256,7 +4256,7 @@
       "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "examples": [
         {
-          "description": "采购方尝试与供货方签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
+          "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
           "expect": {
             "$.error": "INVALID_INPUT"
           },
@@ -4514,7 +4514,7 @@
       "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "examples": [
         {
-          "description": "采购方尝试与供货方签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
+          "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
           "expect": {
             "$.error": "INVALID_INPUT"
           },
@@ -4770,7 +4770,7 @@
       "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
       "examples": [
         {
-          "description": "询价方向报价方发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
+          "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
           "expectedStatus": 201,
           "label": "order-from-quotation#inquire",
           "stepId": "inquire",
