@@ -1234,6 +1234,15 @@
               "description": "凭证编号",
               "type": "string"
             },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
+              "type": "string"
+            },
             "started_at": {
               "description": "发起时间",
               "format": "date-time",
@@ -1304,6 +1313,15 @@
               "description": "凭证编号",
               "type": "string"
             },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
+              "type": "string"
+            },
             "started_at": {
               "description": "发起时间",
               "format": "date-time",
@@ -1372,6 +1390,15 @@
             },
             "id": {
               "description": "凭证编号",
+              "type": "string"
+            },
+            "requestState": {
+              "enum": [
+                "open",
+                "completed",
+                "breached"
+              ],
+              "readOnly": true,
               "type": "string"
             },
             "started_at": {
@@ -3134,6 +3161,15 @@
       "itemPath": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.delivery",
+      "operation": {
+        "breaches": [],
+        "completions": [
+          "rule.delivery-completed"
+        ],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationDelivery",
       "outputFields": [
         {
@@ -3216,6 +3252,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3306,6 +3343,15 @@
       "itemPath": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.invoice",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.invoice-amount"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationInvoice",
       "outputFields": [
         {
@@ -3383,6 +3429,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3470,6 +3517,15 @@
       "itemPath": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
       "method": "POST",
       "namingId": "route.confirm.confirmation.payment",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.payment-total"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "confirmConfirmationPayment",
       "outputFields": [
         {
@@ -3547,6 +3603,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3622,6 +3679,17 @@
       "itemPath": "/commodity-orders/{contractId}",
       "method": "GET",
       "namingId": "route.read.contract.commodity-order",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.order-total"
+        ],
+        "guards": [
+          "rule.quoted-price"
+        ],
+        "invariants": []
+      },
       "operationId": "readContractCommodityOrder",
       "outputFields": [
         {
@@ -3729,6 +3797,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -3806,6 +3875,15 @@
       "itemPath": "/commodity-orders/{contractId}/delivery",
       "method": "POST",
       "namingId": "route.request.request.delivery",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.delivery-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestDelivery",
       "outputFields": [
         {
@@ -3874,6 +3952,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -3951,6 +4030,15 @@
       "itemPath": "/commodity-orders/{contractId}/invoice",
       "method": "POST",
       "namingId": "route.request.request.invoice",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.invoice-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestInvoice",
       "outputFields": [
         {
@@ -4019,6 +4107,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -4096,6 +4185,15 @@
       "itemPath": "/commodity-orders/{contractId}/payment",
       "method": "POST",
       "namingId": "route.request.request.payment",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.payment-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "requestRequestPayment",
       "outputFields": [
         {
@@ -4164,6 +4262,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {
@@ -4282,6 +4381,17 @@
       "itemPath": "/commodity-orders/{contractId}",
       "method": "POST",
       "namingId": "route.sign-from-proposal.quotation.contract.commodity-order",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.order-total"
+        ],
+        "guards": [
+          "rule.quoted-price"
+        ],
+        "invariants": []
+      },
       "operationId": "sign-from-proposal.quotationContractCommodityOrder",
       "outputFields": [
         {
@@ -4394,6 +4504,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4512,6 +4623,17 @@
       "itemPath": "/commodity-orders/{contractId}",
       "method": "POST",
       "namingId": "route.sign.contract.commodity-order",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.order-total"
+        ],
+        "guards": [
+          "rule.quoted-price"
+        ],
+        "invariants": []
+      },
       "operationId": "signContractCommodityOrder",
       "outputFields": [
         {
@@ -4623,6 +4745,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4705,6 +4828,15 @@
       "itemPath": "/inquiries/{inquiryId}",
       "method": "POST",
       "namingId": "route.open.rfp.inquiry",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.rfp.inquiry-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
       "operationId": "openRfpInquiry",
       "outputFields": [
         {
@@ -4781,6 +4913,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "collection",
       "stamped": [
         {
@@ -4865,6 +4998,18 @@
       "itemPath": "/inquiries/{inquiryId}/quotation",
       "method": "POST",
       "namingId": "route.propose.proposal.quotation",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.proposal.quotation-deadline",
+          "rule.quoted-total"
+        ],
+        "guards": [
+          "rule.quotation-window"
+        ],
+        "invariants": []
+      },
       "operationId": "proposeProposalQuotation",
       "outputFields": [
         {
@@ -4987,6 +5132,7 @@
           }
         }
       ],
+      "serviceValues": [],
       "shape": "singleton",
       "stamped": [
         {

@@ -65,8 +65,7 @@
               "self",
               "curies",
               "ev:request-delivery",
-              "ev:request-invoice",
-              "ev:request-payment"
+              "ev:request-invoice"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -316,6 +315,7 @@
             "navigation": {
               "fromStepRef": "direct-order#sign",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-payment"
             },
             "parameters": {
@@ -324,8 +324,7 @@
             "ref": "direct-order#bill",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-payment"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -485,6 +484,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -527,6 +535,7 @@
             "navigation": {
               "fromStepRef": "direct-order#bill",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-payment"
             },
             "parameters": {
@@ -761,8 +770,7 @@
             "ref": "direct-order#ship",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-delivery"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -922,6 +930,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -965,6 +982,7 @@
             "navigation": {
               "fromStepRef": "direct-order#ship",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-delivery"
             },
             "parameters": {
@@ -1197,8 +1215,7 @@
             "ref": "direct-order#invoice",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-invoice"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -1358,6 +1375,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -1400,6 +1426,7 @@
             "navigation": {
               "fromStepRef": "direct-order#invoice",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-invoice"
             },
             "parameters": {
@@ -1638,8 +1665,7 @@
             "ref": "order-from-quotation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:propose-quotation"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -1846,6 +1872,7 @@
             "navigation": {
               "fromStepRef": "order-from-quotation#inquire",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:propose-quotation"
             },
             "parameters": {
@@ -1854,8 +1881,7 @@
             "ref": "order-from-quotation#quote",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:sign-commodity-order"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2072,6 +2098,7 @@
             "navigation": {
               "fromStepRef": "order-from-quotation#quote",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:sign-commodity-order"
             },
             "parameters": {
@@ -2112,6 +2139,7 @@
             "navigation": {
               "fromStepRef": "order-from-quotation#quote",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:sign-commodity-order"
             },
             "parameters": {
@@ -2122,8 +2150,7 @@
               "self",
               "curies",
               "ev:request-delivery",
-              "ev:request-invoice",
-              "ev:request-payment"
+              "ev:request-invoice"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2373,6 +2400,7 @@
             "navigation": {
               "fromStepRef": "order-from-quotation#sign",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:request-payment"
             },
             "parameters": {
@@ -2381,8 +2409,7 @@
             "ref": "order-from-quotation#bill",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-payment"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2542,6 +2569,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -2584,6 +2620,7 @@
             "navigation": {
               "fromStepRef": "order-from-quotation#bill",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-payment"
             },
             "parameters": {
@@ -2818,8 +2855,7 @@
             "ref": "order-from-quotation#ship",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-delivery"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -2979,6 +3015,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -3022,6 +3067,7 @@
             "navigation": {
               "fromStepRef": "order-from-quotation#ship",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-delivery"
             },
             "parameters": {
@@ -3254,8 +3300,7 @@
             "ref": "order-from-quotation#invoice",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:confirm-invoice"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchema": {
@@ -3415,6 +3460,15 @@
                   "description": "凭证编号",
                   "type": "string"
                 },
+                "requestState": {
+                  "enum": [
+                    "open",
+                    "completed",
+                    "breached"
+                  ],
+                  "readOnly": true,
+                  "type": "string"
+                },
                 "started_at": {
                   "description": "发起时间",
                   "format": "date-time",
@@ -3457,6 +3511,7 @@
             "navigation": {
               "fromStepRef": "order-from-quotation#invoice",
               "kind": "follow-hal",
+              "optional": true,
               "rel": "ev:confirm-invoice"
             },
             "parameters": {

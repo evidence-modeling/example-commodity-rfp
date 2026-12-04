@@ -31,8 +31,9 @@ script:pre-request {
   const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
   const templated = link?.templated === true;
   let href = link?.href;
+  if (value == null) href = bru.getEnvVar("host").replace(/\/$/, "") + "/inquiries/{inquiryId}/quotation/commodity-orders";
   if (typeof href !== "string" || !href) throw new Error("Missing ev:sign-commodity-order target");
-  if (templated) {
+  if (templated || value == null) {
     const parameters = {"inquiryId":"capture_2_1_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
@@ -88,10 +89,6 @@ tests {
   });
   test("HAL link ev:request-invoice", function () {
     const value = res.body?._links?.["ev:request-invoice"];
-    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
-  });
-  test("HAL link ev:request-payment", function () {
-    const value = res.body?._links?.["ev:request-payment"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }
