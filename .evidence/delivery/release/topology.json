@@ -1,0 +1,83 @@
+{
+  "contexts": [
+    {
+      "consumes": [
+        "a9bf96aa-e093-5739-9b85-a667a2946092"
+      ],
+      "evidenceRefs": [
+        "097a0739-31bf-554a-8d62-8b3013fdd667",
+        "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+        "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+      ],
+      "id": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "kind": "fulfillment",
+      "name": "商品销售订单",
+      "notes": "合同上下文：拥有独立的履约账本，异常走补偿履约而非回滚。",
+      "rootRefs": [
+        "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      ],
+      "routePrefixes": [
+        "/commodity-orders",
+        "/inquiries"
+      ],
+      "routes": [
+        "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      ],
+      "supplies": []
+    },
+    {
+      "consumes": [],
+      "evidenceRefs": [
+        "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      ],
+      "id": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "kind": "channel",
+      "name": "商品询价磋商",
+      "notes": "合同前上下文：并发高、无需强一致；签约后单向触发核心履约，不回写渠道状态。",
+      "rootRefs": [
+        "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      ],
+      "routePrefixes": [
+        "/inquiries"
+      ],
+      "routes": [
+        "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+      ],
+      "supplies": []
+    }
+  ],
+  "limitations": [
+    "派生属性 invoiced_minor、paid_minor、total_amount_minor、expired_at、expired_at、expired_at、total_amount_minor、total_amount_minor、expired_at、expired_at、quoted_total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+  ],
+  "links": [
+    {
+      "from": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "id": "link.signs.ea3e7c8c-c206-54ff-9e24-23a1437d3789.c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "kind": "signs",
+      "label": "签约商品订单合同",
+      "mode": "sync",
+      "to": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "viaRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+    }
+  ],
+  "modelId": "commodity-rfp",
+  "modelName": "商品询价与订单签约",
+  "modelVersion": "1.0.0",
+  "schemaVersion": "11.0"
+}

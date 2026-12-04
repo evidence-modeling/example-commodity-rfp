@@ -202,9 +202,7 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "delivered_quantity": {
             "anyOf": [
@@ -218,21 +216,15 @@
                 "type": "string"
               }
             ],
-            "description": "实际交付件数",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "实际交付件数"
           },
           "dispatch_note_id": {
             "description": "仓储发货单编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -295,21 +287,15 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "invoice_number": {
             "description": "电子发票号码",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "invoiced_minor": {
             "anyOf": [
@@ -324,11 +310,7 @@
               }
             ],
             "description": "票面金额（分）",
-            "readOnly": true,
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.invoice-amount",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.invoice-amount"
+            "readOnly": true
           }
         },
         "required": [
@@ -391,15 +373,11 @@
             "description": "确认时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "paid_minor": {
             "anyOf": [
@@ -414,17 +392,11 @@
               }
             ],
             "description": "应付货款，单位为人民币分",
-            "readOnly": true,
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.payment-total",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.payment-total"
+            "readOnly": true
           },
           "payment_proof_id": {
             "description": "渠道支付凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           }
         },
         "required": [
@@ -489,9 +461,7 @@
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "quantity": {
             "anyOf": [
@@ -505,23 +475,17 @@
                 "type": "string"
               }
             ],
-            "description": "按件计量的订购数量",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "按件计量的订购数量"
           },
           "signed_at": {
             "description": "签订时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           },
           "sku": {
             "description": "订购货号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "total_amount_minor": {
             "anyOf": [
@@ -536,11 +500,7 @@
               }
             ],
             "description": "订单总价，单位为人民币分",
-            "readOnly": true,
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.order-total",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.order-total"
+            "readOnly": true
           },
           "unit_price_minor": {
             "anyOf": [
@@ -554,9 +514,7 @@
                 "type": "string"
               }
             ],
-            "description": "每件单价，单位为人民币分",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "description": "每件单价，单位为人民币分"
           }
         },
         "required": [
@@ -619,25 +577,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.delivery-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.delivery-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -697,25 +647,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.invoice-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.invoice-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -775,25 +717,17 @@
             "description": "截止时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-derived-by-rule": "rule.request.payment-deadline",
-            "x-evidence-origin": "derived",
-            "x-evidence-rule": "rule.request.payment-deadline"
+            "type": "string"
           },
           "id": {
             "description": "凭证编号",
-            "type": "string",
-            "x-evidence-caller-input": true,
-            "x-evidence-origin": "caller"
+            "type": "string"
           },
           "started_at": {
             "description": "发起时间",
             "format": "date-time",
             "readOnly": true,
-            "type": "string",
-            "x-evidence-caller-input": false,
-            "x-evidence-origin": "service-time"
+            "type": "string"
           }
         },
         "required": [
@@ -848,8 +782,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "quantity": {
                     "anyOf": [
@@ -863,13 +796,11 @@
                         "type": "string"
                       }
                     ],
-                    "description": "按件计量的订购数量",
-                    "x-evidence-caller-input": true
+                    "description": "按件计量的订购数量"
                   },
                   "sku": {
                     "description": "订购货号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "unit_price_minor": {
                     "anyOf": [
@@ -883,8 +814,7 @@
                         "type": "string"
                       }
                     ],
-                    "description": "每件单价，单位为人民币分",
-                    "x-evidence-caller-input": true
+                    "description": "每件单价，单位为人民币分"
                   }
                 },
                 "required": [
@@ -944,31 +874,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/contract_commodity-order"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-delivery": {
-                    "href": "/commodity-orders/{contractId}/delivery",
-                    "templated": true
-                  },
-                  "ev:request-invoice": {
-                    "href": "/commodity-orders/{contractId}/invoice",
-                    "templated": true
-                  },
-                  "ev:request-payment": {
-                    "href": "/commodity-orders/{contractId}/payment",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/commodity-orders/{contractId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -980,8 +885,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/commodity-orders/{contractId}"
+                }
               }
             }
           },
@@ -1009,37 +913,6 @@
         "summary": "签署商品订单合同，双方权责自此成立",
         "tags": [
           "flow:signing"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "7e478f09-9208-5ddf-92c7-d48551a25827",
-          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
-        ],
-        "x-evidence-context": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-        "x-evidence-contract": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-derived": [
-          {
-            "name": "total_amount_minor",
-            "ruleRef": "rule.order-total"
-          }
-        ],
-        "x-evidence-entity": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "sign",
-        "x-evidence-service": "service.commodity-order",
-        "x-evidence-stamped": [
-          "signed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "negative",
-            "storyId": "direct-order"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-order"
-          }
         ]
       }
     },
@@ -1138,31 +1011,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/contract_commodity-order"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-delivery": {
-                    "href": "/commodity-orders/{contractId}/delivery",
-                    "templated": true
-                  },
-                  "ev:request-invoice": {
-                    "href": "/commodity-orders/{contractId}/invoice",
-                    "templated": true
-                  },
-                  "ev:request-payment": {
-                    "href": "/commodity-orders/{contractId}/payment",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/commodity-orders/{contractId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1175,25 +1023,6 @@
         "summary": "读取资源详情",
         "tags": [
           "flow:queries"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "7e478f09-9208-5ddf-92c7-d48551a25827",
-          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
-        ],
-        "x-evidence-context": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-        "x-evidence-contract": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-derived": [
-          {
-            "name": "total_amount_minor",
-            "ruleRef": "rule.order-total"
-          }
-        ],
-        "x-evidence-entity": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "read",
-        "x-evidence-service": "service.commodity-order",
-        "x-evidence-stamped": [
-          "signed_at"
         ]
       }
     },
@@ -1234,8 +1063,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1307,23 +1135,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_delivery"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-delivery": {
-                    "href": "/commodity-orders/{contractId}/delivery/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/commodity-orders/{contractId}/delivery",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1335,8 +1146,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/commodity-orders/{contractId}/delivery"
+                }
               }
             }
           },
@@ -1350,37 +1160,6 @@
         "summary": "发起商品交付申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "7e478f09-9208-5ddf-92c7-d48551a25827"
-        ],
-        "x-evidence-context": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-        "x-evidence-contract": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.delivery-deadline"
-          }
-        ],
-        "x-evidence-entity": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.commodity-order",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-order"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "order-from-quotation"
-          }
         ]
       }
     },
@@ -1435,18 +1214,15 @@
                         "type": "string"
                       }
                     ],
-                    "description": "实际交付件数",
-                    "x-evidence-caller-input": true
+                    "description": "实际交付件数"
                   },
                   "dispatch_note_id": {
                     "description": "仓储发货单编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1514,19 +1290,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_delivery"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1538,8 +1301,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}"
+                }
               }
             }
           },
@@ -1553,33 +1315,6 @@
         "summary": "登记商品交付回执",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
-        ],
-        "x-evidence-context": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-        "x-evidence-contract": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-derived": [],
-        "x-evidence-entity": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
-        "x-evidence-fulfillment-request": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.commodity-order",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-order"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "order-from-quotation"
-          }
         ]
       }
     },
@@ -1620,8 +1355,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1693,23 +1427,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_invoice"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-invoice": {
-                    "href": "/commodity-orders/{contractId}/invoice/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/commodity-orders/{contractId}/invoice",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1721,8 +1438,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/commodity-orders/{contractId}/invoice"
+                }
               }
             }
           },
@@ -1736,37 +1452,6 @@
         "summary": "发起发票开具申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "7e478f09-9208-5ddf-92c7-d48551a25827"
-        ],
-        "x-evidence-context": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-        "x-evidence-contract": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.invoice-deadline"
-          }
-        ],
-        "x-evidence-entity": "7396b080-fd2e-5593-b77e-e6100c2181da",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "7396b080-fd2e-5593-b77e-e6100c2181da",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.commodity-order",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-order"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "order-from-quotation"
-          }
         ]
       }
     },
@@ -1809,13 +1494,11 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "invoice_number": {
                     "description": "电子发票号码",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -1882,19 +1565,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_invoice"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "self": {
-                    "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -1906,8 +1576,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}"
+                }
               }
             }
           },
@@ -1921,41 +1590,6 @@
         "summary": "登记发票开具确认",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-callback-roles": [
-          "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
-        ],
-        "x-evidence-context": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-        "x-evidence-contract": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-derived": [
-          {
-            "name": "invoiced_minor",
-            "ruleRef": "rule.invoice-amount"
-          }
-        ],
-        "x-evidence-entity": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
-        "x-evidence-fulfillment-request": "7396b080-fd2e-5593-b77e-e6100c2181da",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.commodity-order",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-order"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "order-from-quotation"
-          }
         ]
       }
     },
@@ -1996,8 +1630,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -2069,23 +1702,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/request_payment"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:confirm-payment": {
-                    "href": "/commodity-orders/{contractId}/payment/confirmation",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/commodity-orders/{contractId}/payment",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -2097,8 +1713,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/commodity-orders/{contractId}/payment"
+                }
               }
             }
           },
@@ -2112,37 +1727,6 @@
         "summary": "发起货款支付申请，开启一个有截止时间的履约窗口",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
-        ],
-        "x-evidence-context": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-        "x-evidence-contract": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-derived": [
-          {
-            "name": "expired_at",
-            "ruleRef": "rule.request.payment-deadline"
-          }
-        ],
-        "x-evidence-entity": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-request": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
-        "x-evidence-purpose": "request",
-        "x-evidence-service": "service.commodity-order",
-        "x-evidence-stamped": [
-          "started_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-order"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "order-from-quotation"
-          }
         ]
       }
     },
@@ -2185,13 +1769,11 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "payment_proof_id": {
                     "description": "渠道支付凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   }
                 },
                 "required": [
@@ -2274,27 +1856,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/confirmation_payment"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-delivery": {
-                    "href": "/commodity-orders/{contractId}/delivery",
-                    "templated": true
-                  },
-                  "ev:request-invoice": {
-                    "href": "/commodity-orders/{contractId}/invoice",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -2306,8 +1867,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}"
+                }
               }
             }
           },
@@ -2321,38 +1881,6 @@
         "summary": "登记货款支付回执",
         "tags": [
           "flow:fulfillment"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "7e478f09-9208-5ddf-92c7-d48551a25827"
-        ],
-        "x-evidence-context": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-        "x-evidence-contract": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-derived": [
-          {
-            "name": "paid_minor",
-            "ruleRef": "rule.payment-total"
-          }
-        ],
-        "x-evidence-entity": "bbe6000e-09f7-5523-bd9c-5882059d572f",
-        "x-evidence-exposure": "external",
-        "x-evidence-fulfillment-confirmation": "bbe6000e-09f7-5523-bd9c-5882059d572f",
-        "x-evidence-fulfillment-request": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
-        "x-evidence-purpose": "confirm",
-        "x-evidence-service": "service.commodity-order",
-        "x-evidence-stamped": [
-          "confirmed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "direct-order"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "order-from-quotation"
-          }
         ]
       }
     },
@@ -2400,8 +1928,7 @@
                 "properties": {
                   "id": {
                     "description": "凭证编号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "quantity": {
                     "anyOf": [
@@ -2415,13 +1942,11 @@
                         "type": "string"
                       }
                     ],
-                    "description": "按件计量的订购数量",
-                    "x-evidence-caller-input": true
+                    "description": "按件计量的订购数量"
                   },
                   "sku": {
                     "description": "订购货号",
-                    "type": "string",
-                    "x-evidence-caller-input": true
+                    "type": "string"
                   },
                   "unit_price_minor": {
                     "anyOf": [
@@ -2435,8 +1960,7 @@
                         "type": "string"
                       }
                     ],
-                    "description": "每件单价，单位为人民币分",
-                    "x-evidence-caller-input": true
+                    "description": "每件单价，单位为人民币分"
                   }
                 },
                 "required": [
@@ -2496,31 +2020,6 @@
                 },
                 "schema": {
                   "$ref": "#/components/schemas/contract_commodity-order"
-                },
-                "x-evidence-link-templates": {
-                  "curies": [
-                    {
-                      "href": "https://evidence.local/rels/{rel}",
-                      "name": "ev",
-                      "templated": true
-                    }
-                  ],
-                  "ev:request-delivery": {
-                    "href": "/commodity-orders/{contractId}/delivery",
-                    "templated": true
-                  },
-                  "ev:request-invoice": {
-                    "href": "/commodity-orders/{contractId}/invoice",
-                    "templated": true
-                  },
-                  "ev:request-payment": {
-                    "href": "/commodity-orders/{contractId}/payment",
-                    "templated": true
-                  },
-                  "self": {
-                    "href": "/commodity-orders/{contractId}",
-                    "templated": true
-                  }
                 }
               }
             },
@@ -2532,8 +2031,7 @@
                 "schema": {
                   "format": "uri-reference",
                   "type": "string"
-                },
-                "x-evidence-uri-template": "/commodity-orders/{contractId}"
+                }
               }
             }
           },
@@ -2561,37 +2059,6 @@
         "summary": "接受商品报价单并签署商品订单合同",
         "tags": [
           "flow:signing"
-        ],
-        "x-evidence-allowed-party-roles": [
-          "7e478f09-9208-5ddf-92c7-d48551a25827",
-          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
-        ],
-        "x-evidence-context": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-        "x-evidence-contract": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-derived": [
-          {
-            "name": "total_amount_minor",
-            "ruleRef": "rule.order-total"
-          }
-        ],
-        "x-evidence-entity": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "x-evidence-exposure": "external",
-        "x-evidence-purpose": "sign",
-        "x-evidence-service": "service.commodity-order",
-        "x-evidence-stamped": [
-          "signed_at"
-        ],
-        "x-evidence-stories": [
-          {
-            "kind": "primary",
-            "role": "negative",
-            "storyId": "order-from-quotation"
-          },
-          {
-            "kind": "primary",
-            "role": "primary",
-            "storyId": "order-from-quotation"
-          }
         ]
       }
     }
@@ -2611,32 +2078,6 @@
       "description": "读取凭证与领域资源详情、集合及关联台账。",
       "name": "flow:queries",
       "x-displayName": "台账与详情查询"
-    }
-  ],
-  "x-evidence-hypermedia-format": "hal",
-  "x-evidence-model": "commodity-rfp",
-  "x-evidence-model-version": "1.0.0",
-  "x-evidence-service": "service.commodity-order",
-  "x-evidence-services": [
-    {
-      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-      "id": "service.commodity-order",
-      "kind": "fulfillment",
-      "routePrefixes": [
-        "/commodity-orders",
-        "/inquiries"
-      ],
-      "routes": [
-        "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
-        "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
-        "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
-        "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
-        "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
-        "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
-        "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-        "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
-      ]
     }
   ],
   "x-tagGroups": [
