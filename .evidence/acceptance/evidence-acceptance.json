@@ -2,6 +2,7 @@
   "projection": {
     "flows": [
       {
+        "domainSeeds": [],
         "id": "direct-order",
         "steps": [
           {
@@ -1659,6 +1660,7 @@
         ]
       },
       {
+        "domainSeeds": [],
         "id": "order-from-quotation",
         "steps": [
           {
@@ -3779,5 +3781,5 @@
     "hypermediaFormat": "hal",
     "modelId": "commodity-rfp"
   },
-  "version": 11
+  "version": 12
 }
