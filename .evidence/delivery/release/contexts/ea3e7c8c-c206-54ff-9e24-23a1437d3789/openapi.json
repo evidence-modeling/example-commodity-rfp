@@ -186,6 +186,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "quoted_total_minor": {
@@ -272,6 +273,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "quantity": {
@@ -312,7 +314,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "商品询价磋商",
     "version": "1.0.0"
   },
@@ -330,7 +332,6 @@
                   "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
                   "summary": "order-from-quotation#inquire",
                   "value": {
-                    "id": "order-from-quotation-inquire",
                     "quantity": 12,
                     "sku": "cotton-01"
                   }
@@ -339,10 +340,6 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "quantity": {
                     "anyOf": [
                       {
@@ -363,7 +360,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "sku",
                   "quantity"
                 ],
@@ -423,6 +419,9 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
           }
         },
         "summary": "发起商品询价书，向对方征询方案",
@@ -515,22 +514,12 @@
                 "route_propose_proposal_quotation_order-from-quotation_quote_1": {
                   "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
                   "summary": "order-from-quotation#quote",
-                  "value": {
-                    "id": "order-from-quotation-quote"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }

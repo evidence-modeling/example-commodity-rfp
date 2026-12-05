@@ -2,13 +2,7 @@
   "affordances": [
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-delivery",
       "sourceRouteId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
       "target": "/commodity-orders/{contractId}/delivery",
@@ -18,13 +12,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-invoice",
       "sourceRouteId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
       "target": "/commodity-orders/{contractId}/invoice",
@@ -34,13 +22,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:propose-quotation",
       "sourceRouteId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
       "target": "/inquiries/{inquiryId}/quotation",
@@ -51,11 +33,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "sku",
           "prompt": "订购货号",
@@ -83,13 +60,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-delivery",
       "sourceRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
       "target": "/commodity-orders/{contractId}/delivery",
@@ -99,13 +70,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-invoice",
       "sourceRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
       "target": "/commodity-orders/{contractId}/invoice",
@@ -115,13 +80,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-delivery",
       "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/delivery",
@@ -131,13 +90,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-invoice",
       "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/invoice",
@@ -147,13 +100,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-payment",
       "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/payment",
@@ -164,11 +111,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "sku",
           "prompt": "订购货号",
@@ -198,11 +140,6 @@
       "contentType": "application/json",
       "properties": [
         {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
-        {
           "name": "delivered_quantity",
           "prompt": "实际交付件数",
           "required": true,
@@ -223,13 +160,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-invoice",
       "sourceRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
       "target": "/commodity-orders/{contractId}/invoice/confirmation",
@@ -240,11 +171,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "payment_proof_id",
           "prompt": "渠道支付凭证编号",
@@ -260,13 +186,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:propose-quotation",
       "sourceRouteId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
       "target": "/inquiries/{inquiryId}/quotation",
@@ -277,11 +197,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "delivered_quantity",
           "prompt": "实际交付件数",
@@ -303,13 +218,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:confirm-invoice",
       "sourceRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
       "target": "/commodity-orders/{contractId}/invoice/confirmation",
@@ -320,11 +229,6 @@
     {
       "contentType": "application/json",
       "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        },
         {
           "name": "payment_proof_id",
           "prompt": "渠道支付凭证编号",
@@ -340,13 +244,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-delivery",
       "sourceRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/delivery",
@@ -356,13 +254,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-invoice",
       "sourceRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/invoice",
@@ -372,13 +264,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-payment",
       "sourceRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/payment",
@@ -388,13 +274,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-delivery",
       "sourceRouteId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/delivery",
@@ -404,13 +284,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-invoice",
       "sourceRouteId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/invoice",
@@ -420,13 +294,7 @@
     },
     {
       "contentType": "application/json",
-      "properties": [
-        {
-          "name": "id",
-          "prompt": "凭证编号",
-          "required": true
-        }
-      ],
+      "properties": [],
       "rel": "ev:request-payment",
       "sourceRouteId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/payment",
@@ -516,7 +384,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:4f043de738d6256d977a266674f367c70fff176b4c3f9116855584fcdb41d5f5"
+    "model": "sha256:23bafd2d9d0d0b280b4e06f45496216c1ce326d545a584a02d1b9697cfdbc09e"
   },
   "hypermedia": [
     {
@@ -1530,6 +1398,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             }
           },
@@ -1597,6 +1466,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "invoice_number": {
@@ -1699,6 +1569,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "paid_minor": {
@@ -1783,6 +1654,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "quantity": {
@@ -1887,6 +1759,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "quoted_total_minor": {
@@ -1989,6 +1862,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -2068,6 +1942,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -2147,6 +2022,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "requestState": {
@@ -2210,6 +2086,7 @@
             },
             "id": {
               "description": "凭证编号",
+              "readOnly": true,
               "type": "string"
             },
             "quantity": {
@@ -2250,7 +2127,7 @@
       }
     },
     "info": {
-      "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+      "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
       "title": "商品询价与订单签约",
       "version": "1.0.0"
     },
@@ -2268,7 +2145,6 @@
                     "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
                     "summary": "direct-order#reject-price-override",
                     "value": {
-                      "id": "direct-order-reject-price-override",
                       "quantity": 3,
                       "sku": "cotton-01",
                       "total_amount_minor": 1,
@@ -2279,7 +2155,6 @@
                     "description": "采购方与供货方签署《商品订单合同》，直接订购3件货号为 cotton-01 的商品。合同单价为15元，合计45元。",
                     "summary": "direct-order#sign",
                     "value": {
-                      "id": "direct-order-sign",
                       "quantity": 3,
                       "sku": "cotton-01",
                       "unit_price_minor": 1500
@@ -2289,10 +2164,6 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    },
                     "quantity": {
                       "anyOf": [
                         {
@@ -2327,7 +2198,6 @@
                     }
                   },
                   "required": [
-                    "id",
                     "sku",
                     "quantity",
                     "unit_price_minor"
@@ -2563,29 +2433,17 @@
                   "route_request_request_delivery_direct-order_ship_1": {
                     "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
                     "summary": "direct-order#ship",
-                    "value": {
-                      "id": "direct-order-ship"
-                    }
+                    "value": {}
                   },
                   "route_request_request_delivery_order-from-quotation_ship_2": {
                     "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
                     "summary": "order-from-quotation#ship",
-                    "value": {
-                      "id": "order-from-quotation-ship"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -2702,8 +2560,7 @@
                     "summary": "direct-order#deliver",
                     "value": {
                       "delivered_quantity": 3,
-                      "dispatch_note_id": "direct-order-dispatch-note",
-                      "id": "direct-order-deliver"
+                      "dispatch_note_id": "direct-order-dispatch-note"
                     }
                   },
                   "route_confirm_confirmation_delivery_order-from-quotation_deliver_2": {
@@ -2711,8 +2568,7 @@
                     "summary": "order-from-quotation#deliver",
                     "value": {
                       "delivered_quantity": 12,
-                      "dispatch_note_id": "order-from-quotation-dispatch-note",
-                      "id": "order-from-quotation-deliver"
+                      "dispatch_note_id": "order-from-quotation-dispatch-note"
                     }
                   }
                 },
@@ -2736,14 +2592,9 @@
                     "dispatch_note_id": {
                       "description": "仓储发货单编号",
                       "type": "string"
-                    },
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
                     }
                   },
                   "required": [
-                    "id",
                     "delivered_quantity",
                     "dispatch_note_id"
                   ],
@@ -2869,29 +2720,17 @@
                   "route_request_request_invoice_direct-order_invoice_1": {
                     "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的45元开票。申请有效至7月8日 10:00（UTC）。",
                     "summary": "direct-order#invoice",
-                    "value": {
-                      "id": "direct-order-invoice"
-                    }
+                    "value": {}
                   },
                   "route_request_request_invoice_order-from-quotation_invoice_2": {
                     "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的150元开票。申请有效至7月5日 10:00（UTC）。",
                     "summary": "order-from-quotation#invoice",
-                    "value": {
-                      "id": "order-from-quotation-invoice"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -3006,29 +2845,17 @@
                   "route_confirm_confirmation_invoice_direct-order_issued_1": {
                     "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和45元票面金额。",
                     "summary": "direct-order#issued",
-                    "value": {
-                      "id": "direct-order-issued"
-                    }
+                    "value": {}
                   },
                   "route_confirm_confirmation_invoice_order-from-quotation_issued_2": {
                     "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和150元票面金额。",
                     "summary": "order-from-quotation#issued",
-                    "value": {
-                      "id": "order-from-quotation-issued"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -3231,29 +3058,17 @@
                   "route_request_request_payment_direct-order_bill_1": {
                     "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款45元。付款申请有效至7月6日 13:00（UTC）。",
                     "summary": "direct-order#bill",
-                    "value": {
-                      "id": "direct-order-bill"
-                    }
+                    "value": {}
                   },
                   "route_request_request_payment_order-from-quotation_bill_2": {
                     "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款150元。付款申请有效至7月3日 13:00（UTC）。",
                     "summary": "order-from-quotation#bill",
-                    "value": {
-                      "id": "order-from-quotation-bill"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -3369,7 +3184,6 @@
                     "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付45元及对应的支付流水。",
                     "summary": "direct-order#pay",
                     "value": {
-                      "id": "direct-order-pay",
                       "payment_proof_id": "direct-order-payment-trace"
                     }
                   },
@@ -3377,7 +3191,6 @@
                     "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付150元及对应的支付流水。",
                     "summary": "order-from-quotation#pay",
                     "value": {
-                      "id": "order-from-quotation-pay",
                       "payment_proof_id": "order-from-quotation-payment-trace"
                     }
                   }
@@ -3385,17 +3198,12 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    },
                     "payment_proof_id": {
                       "description": "渠道支付凭证编号",
                       "type": "string"
                     }
                   },
                   "required": [
-                    "id",
                     "payment_proof_id"
                   ],
                   "type": "object"
@@ -3738,7 +3546,6 @@
                     "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
                     "summary": "order-from-quotation#inquire",
                     "value": {
-                      "id": "order-from-quotation-inquire",
                       "quantity": 12,
                       "sku": "cotton-01"
                     }
@@ -3747,10 +3554,6 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    },
                     "quantity": {
                       "anyOf": [
                         {
@@ -3771,7 +3574,6 @@
                     }
                   },
                   "required": [
-                    "id",
                     "sku",
                     "quantity"
                   ],
@@ -3831,6 +3633,9 @@
                   }
                 }
               }
+            },
+            "422": {
+              "description": "输入内容或业务角色不成立"
             }
           },
           "summary": "发起商品询价书，向对方征询方案",
@@ -3923,22 +3728,12 @@
                   "route_propose_proposal_quotation_order-from-quotation_quote_1": {
                     "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
                     "summary": "order-from-quotation#quote",
-                    "value": {
-                      "id": "order-from-quotation-quote"
-                    }
+                    "value": {}
                   }
                 },
                 "schema": {
                   "additionalProperties": false,
-                  "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "id"
-                  ],
+                  "properties": {},
                   "type": "object"
                 }
               }
@@ -4094,7 +3889,6 @@
                     "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
                     "summary": "order-from-quotation#reject-price-override",
                     "value": {
-                      "id": "order-from-quotation-reject-price-override",
                       "quantity": 12,
                       "sku": "cotton-01",
                       "total_amount_minor": 1,
@@ -4105,7 +3899,6 @@
                     "description": "采购方与供货方签署《商品订单合同》，按《商品报价单》订购12件货号为 cotton-01 的商品。合同单价为12.50元，合计150元。",
                     "summary": "order-from-quotation#sign",
                     "value": {
-                      "id": "order-from-quotation-sign",
                       "quantity": 12,
                       "sku": "cotton-01",
                       "unit_price_minor": 1250
@@ -4115,10 +3908,6 @@
                 "schema": {
                   "additionalProperties": false,
                   "properties": {
-                    "id": {
-                      "description": "凭证编号",
-                      "type": "string"
-                    },
                     "quantity": {
                       "anyOf": [
                         {
@@ -4153,7 +3942,6 @@
                     }
                   },
                   "required": [
-                    "id",
                     "sku",
                     "quantity",
                     "unit_price_minor"
@@ -4840,14 +4628,6 @@
       "exposure": "external",
       "fields": [
         {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
           "label": "实际交付件数",
           "meaning": "实际交付件数",
           "name": "delivered_quantity",
@@ -4883,7 +4663,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -4957,6 +4737,16 @@
             "requestRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
             "subjectRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -5091,16 +4881,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
       "itemPath": "/invoice-confirmations/{invoiceConfirmationId}",
       "method": "POST",
@@ -5118,7 +4899,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5202,6 +4983,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [
         {
           "capability": {
@@ -5311,14 +5102,6 @@
       "exposure": "external",
       "fields": [
         {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
           "label": "渠道支付凭证编号",
           "meaning": "渠道支付凭证编号",
           "name": "payment_proof_id",
@@ -5346,7 +5129,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5415,6 +5198,16 @@
             "attribute": "paid_minor",
             "entityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -5494,7 +5287,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5563,6 +5356,16 @@
             "requestRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
             "subjectRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -5640,7 +5443,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5711,6 +5514,16 @@
         }
       ],
       "rules": [],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [
         {
           "capability": {
@@ -5839,7 +5652,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -5903,6 +5716,16 @@
             "attribute": "paid_minor",
             "entityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -5999,7 +5822,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6100,6 +5923,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -6186,7 +6019,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6242,6 +6075,16 @@
             "attribute": "expired_at",
             "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -6330,7 +6173,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6386,6 +6229,16 @@
             "attribute": "expired_at",
             "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -6474,7 +6327,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6530,6 +6383,16 @@
             "attribute": "expired_at",
             "entityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -6597,16 +6460,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
       "itemPath": "/delivery-requests/{deliveryRequestId}",
       "method": "POST",
@@ -6626,7 +6480,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6687,6 +6541,16 @@
             "attribute": "expired_at",
             "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -6754,16 +6618,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
       "itemPath": "/invoice-requests/{invoiceRequestId}",
       "method": "POST",
@@ -6783,7 +6638,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -6844,6 +6699,16 @@
             "attribute": "expired_at",
             "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -6911,16 +6776,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
       "itemPath": "/payment-requests/{paymentRequestId}",
       "method": "POST",
@@ -6940,7 +6796,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7003,6 +6859,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -7048,7 +6914,6 @@
           },
           "expectedStatus": 422,
           "inputs": {
-            "id": "order-from-quotation-reject-price-override",
             "quantity": 12,
             "sku": "cotton-01",
             "total_amount_minor": 1,
@@ -7086,14 +6951,6 @@
       ],
       "exposure": "external",
       "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
         {
           "label": "订购货号",
           "meaning": "订购货号",
@@ -7140,7 +6997,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7246,6 +7103,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "singleton",
       "stamped": [
@@ -7291,7 +7158,6 @@
           },
           "expectedStatus": 422,
           "inputs": {
-            "id": "direct-order-reject-price-override",
             "quantity": 3,
             "sku": "cotton-01",
             "total_amount_minor": 1,
@@ -7329,14 +7195,6 @@
       ],
       "exposure": "external",
       "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
         {
           "label": "订购货号",
           "meaning": "订购货号",
@@ -7383,7 +7241,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7488,6 +7346,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [],
       "shape": "collection",
       "stamped": [
@@ -7544,14 +7412,6 @@
       "exposure": "external",
       "fields": [
         {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        },
-        {
           "label": "订购货号",
           "meaning": "订购货号",
           "name": "sku",
@@ -7587,7 +7447,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7638,6 +7498,10 @@
           "description": "发起商品询价书，向对方征询方案",
           "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
           "status": 201
+        },
+        {
+          "description": "输入内容或业务角色不成立",
+          "status": 422
         }
       ],
       "rules": [
@@ -7655,6 +7519,16 @@
             "attribute": "expired_at",
             "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],
@@ -7778,16 +7652,7 @@
         }
       ],
       "exposure": "external",
-      "fields": [
-        {
-          "label": "凭证编号",
-          "meaning": "凭证编号",
-          "name": "id",
-          "reason": "caller",
-          "required": true,
-          "valueType": "id"
-        }
-      ],
+      "fields": [],
       "id": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
       "itemPath": "/quotations/{quotationId}",
       "method": "POST",
@@ -7810,7 +7675,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -7940,6 +7805,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [
         {
           "capability": {
@@ -8042,7 +7917,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8159,6 +8034,16 @@
           }
         }
       ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
       "serviceValues": [
         {
           "capability": {
@@ -8248,7 +8133,7 @@
           "label": "凭证编号",
           "meaning": "凭证编号",
           "name": "id",
-          "reason": "caller",
+          "reason": "service-id",
           "required": true,
           "valueType": "id"
         },
@@ -8320,6 +8205,16 @@
             "attribute": "expired_at",
             "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
           }
+        }
+      ],
+      "serviceIds": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "service-id",
+          "required": true,
+          "valueType": "id"
         }
       ],
       "serviceValues": [],

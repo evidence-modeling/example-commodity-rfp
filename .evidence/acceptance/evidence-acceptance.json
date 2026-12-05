@@ -15,7 +15,6 @@
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [],
             "inputs": {
-              "id": "direct-order-reject-price-override",
               "quantity": 3,
               "sku": "cotton-01",
               "total_amount_minor": 1,
@@ -50,8 +49,8 @@
             },
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [],
+            "generatedId": "direct-order-sign",
             "inputs": {
-              "id": "direct-order-sign",
               "quantity": 3,
               "sku": "cotton-01",
               "unit_price_minor": 1500
@@ -224,6 +223,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "quantity": {
@@ -310,9 +310,8 @@
             "dependencies": [
               "direct-order#sign"
             ],
-            "inputs": {
-              "id": "direct-order-bill"
-            },
+            "generatedId": "direct-order-bill",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "direct-order#sign",
               "kind": "follow-hal",
@@ -483,6 +482,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -529,8 +529,8 @@
             "dependencies": [
               "direct-order#bill"
             ],
+            "generatedId": "direct-order-pay",
             "inputs": {
-              "id": "direct-order-pay",
               "payment_proof_id": "direct-order-payment-trace"
             },
             "navigation": {
@@ -707,6 +707,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "paid_minor": {
@@ -757,9 +758,8 @@
             "dependencies": [
               "direct-order#pay"
             ],
-            "inputs": {
-              "id": "direct-order-ship"
-            },
+            "generatedId": "direct-order-ship",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "direct-order#pay",
               "kind": "follow-hal",
@@ -929,6 +929,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -975,10 +976,10 @@
             "dependencies": [
               "direct-order#ship"
             ],
+            "generatedId": "direct-order-deliver",
             "inputs": {
               "delivered_quantity": 3,
-              "dispatch_note_id": "direct-order-dispatch-note",
-              "id": "direct-order-deliver"
+              "dispatch_note_id": "direct-order-dispatch-note"
             },
             "navigation": {
               "fromStepRef": "direct-order#ship",
@@ -1170,6 +1171,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -1202,9 +1204,8 @@
               "direct-order#pay",
               "direct-order#deliver"
             ],
-            "inputs": {
-              "id": "direct-order-invoice"
-            },
+            "generatedId": "direct-order-invoice",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "direct-order#pay",
               "kind": "follow-hal",
@@ -1374,6 +1375,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -1429,9 +1431,8 @@
             "dependencies": [
               "direct-order#invoice"
             ],
-            "inputs": {
-              "id": "direct-order-issued"
-            },
+            "generatedId": "direct-order-issued",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "direct-order#invoice",
               "kind": "follow-hal",
@@ -1604,6 +1605,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "invoice_number": {
@@ -1678,8 +1680,8 @@
             },
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [],
+            "generatedId": "order-from-quotation-inquire",
             "inputs": {
-              "id": "order-from-quotation-inquire",
               "quantity": 12,
               "sku": "cotton-01"
             },
@@ -1833,6 +1835,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "quantity": {
@@ -1899,9 +1902,8 @@
             "dependencies": [
               "order-from-quotation#inquire"
             ],
-            "inputs": {
-              "id": "order-from-quotation-quote"
-            },
+            "generatedId": "order-from-quotation-quote",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "order-from-quotation#inquire",
               "kind": "follow-hal",
@@ -2056,6 +2058,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "quoted_total_minor": {
@@ -2123,7 +2126,6 @@
               "order-from-quotation#quote"
             ],
             "inputs": {
-              "id": "order-from-quotation-reject-price-override",
               "quantity": 12,
               "sku": "cotton-01",
               "total_amount_minor": 1,
@@ -2164,8 +2166,8 @@
             "dependencies": [
               "order-from-quotation#quote"
             ],
+            "generatedId": "order-from-quotation-sign",
             "inputs": {
-              "id": "order-from-quotation-sign",
               "quantity": 12,
               "sku": "cotton-01",
               "unit_price_minor": 1250
@@ -2342,6 +2344,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "quantity": {
@@ -2428,9 +2431,8 @@
             "dependencies": [
               "order-from-quotation#sign"
             ],
-            "inputs": {
-              "id": "order-from-quotation-bill"
-            },
+            "generatedId": "order-from-quotation-bill",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "order-from-quotation#sign",
               "kind": "follow-hal",
@@ -2601,6 +2603,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -2647,8 +2650,8 @@
             "dependencies": [
               "order-from-quotation#bill"
             ],
+            "generatedId": "order-from-quotation-pay",
             "inputs": {
-              "id": "order-from-quotation-pay",
               "payment_proof_id": "order-from-quotation-payment-trace"
             },
             "navigation": {
@@ -2825,6 +2828,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "paid_minor": {
@@ -2875,9 +2879,8 @@
             "dependencies": [
               "order-from-quotation#pay"
             ],
-            "inputs": {
-              "id": "order-from-quotation-ship"
-            },
+            "generatedId": "order-from-quotation-ship",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "order-from-quotation#pay",
               "kind": "follow-hal",
@@ -3047,6 +3050,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -3093,10 +3097,10 @@
             "dependencies": [
               "order-from-quotation#ship"
             ],
+            "generatedId": "order-from-quotation-deliver",
             "inputs": {
               "delivered_quantity": 12,
-              "dispatch_note_id": "order-from-quotation-dispatch-note",
-              "id": "order-from-quotation-deliver"
+              "dispatch_note_id": "order-from-quotation-dispatch-note"
             },
             "navigation": {
               "fromStepRef": "order-from-quotation#ship",
@@ -3288,6 +3292,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 }
               },
@@ -3320,9 +3325,8 @@
               "order-from-quotation#pay",
               "order-from-quotation#deliver"
             ],
-            "inputs": {
-              "id": "order-from-quotation-invoice"
-            },
+            "generatedId": "order-from-quotation-invoice",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "order-from-quotation#pay",
               "kind": "follow-hal",
@@ -3492,6 +3496,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "requestState": {
@@ -3547,9 +3552,8 @@
             "dependencies": [
               "order-from-quotation#invoice"
             ],
-            "inputs": {
-              "id": "order-from-quotation-issued"
-            },
+            "generatedId": "order-from-quotation-issued",
+            "inputs": {},
             "navigation": {
               "fromStepRef": "order-from-quotation#invoice",
               "kind": "follow-hal",
@@ -3722,6 +3726,7 @@
                 },
                 "id": {
                   "description": "凭证编号",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "invoice_number": {

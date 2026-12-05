@@ -63,7 +63,6 @@
       },
       "expectedStatus": 422,
       "inputs": {
-        "id": "order-from-quotation-reject-price-override",
         "sku": "cotton-01",
         "quantity": 12,
         "unit_price_minor": 1250,

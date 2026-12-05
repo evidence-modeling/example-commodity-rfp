@@ -542,6 +542,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           }
         },
@@ -609,6 +610,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "invoice_number": {
@@ -711,6 +713,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "paid_minor": {
@@ -795,6 +798,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "quantity": {
@@ -899,6 +903,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "quoted_total_minor": {
@@ -1001,6 +1006,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -1080,6 +1086,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -1159,6 +1166,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "requestState": {
@@ -1222,6 +1230,7 @@
           },
           "id": {
             "description": "凭证编号",
+            "readOnly": true,
             "type": "string"
           },
           "quantity": {
@@ -1262,7 +1271,7 @@
     }
   },
   "info": {
-    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n派生值由服务端计算，业务时间由服务端打点，调用方不能提交或回填。",
+    "description": "由履约模型直接投影的契约：业务上下文路径对应只可创建和读取的凭证，领域上下文为持久化主体与标的物聚合提供服务间只读支撑契约，其写生命周期由领域服务独立管理。\n凭证主键由服务端生成，业务时间由服务端打点，派生值由服务端计算，调用方不能提交或回填。",
     "title": "商品询价与订单签约",
     "version": "1.0.0"
   },
@@ -1280,7 +1289,6 @@
                   "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把3件单价15元商品的总价填为0.01元。按数量和单价计算应为45元，这次签约预期不予受理。",
                   "summary": "direct-order#reject-price-override",
                   "value": {
-                    "id": "direct-order-reject-price-override",
                     "quantity": 3,
                     "sku": "cotton-01",
                     "total_amount_minor": 1,
@@ -1291,7 +1299,6 @@
                   "description": "采购方与供货方签署《商品订单合同》，直接订购3件货号为 cotton-01 的商品。合同单价为15元，合计45元。",
                   "summary": "direct-order#sign",
                   "value": {
-                    "id": "direct-order-sign",
                     "quantity": 3,
                     "sku": "cotton-01",
                     "unit_price_minor": 1500
@@ -1301,10 +1308,6 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "quantity": {
                     "anyOf": [
                       {
@@ -1339,7 +1342,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "sku",
                   "quantity",
                   "unit_price_minor"
@@ -1575,29 +1577,17 @@
                 "route_request_request_delivery_direct-order_ship_1": {
                   "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
                   "summary": "direct-order#ship",
-                  "value": {
-                    "id": "direct-order-ship"
-                  }
+                  "value": {}
                 },
                 "route_request_request_delivery_order-from-quotation_ship_2": {
                   "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
                   "summary": "order-from-quotation#ship",
-                  "value": {
-                    "id": "order-from-quotation-ship"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -1714,8 +1704,7 @@
                   "summary": "direct-order#deliver",
                   "value": {
                     "delivered_quantity": 3,
-                    "dispatch_note_id": "direct-order-dispatch-note",
-                    "id": "direct-order-deliver"
+                    "dispatch_note_id": "direct-order-dispatch-note"
                   }
                 },
                 "route_confirm_confirmation_delivery_order-from-quotation_deliver_2": {
@@ -1723,8 +1712,7 @@
                   "summary": "order-from-quotation#deliver",
                   "value": {
                     "delivered_quantity": 12,
-                    "dispatch_note_id": "order-from-quotation-dispatch-note",
-                    "id": "order-from-quotation-deliver"
+                    "dispatch_note_id": "order-from-quotation-dispatch-note"
                   }
                 }
               },
@@ -1748,14 +1736,9 @@
                   "dispatch_note_id": {
                     "description": "仓储发货单编号",
                     "type": "string"
-                  },
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
                   }
                 },
                 "required": [
-                  "id",
                   "delivered_quantity",
                   "dispatch_note_id"
                 ],
@@ -1881,29 +1864,17 @@
                 "route_request_request_invoice_direct-order_invoice_1": {
                   "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的45元开票。申请有效至7月8日 10:00（UTC）。",
                   "summary": "direct-order#invoice",
-                  "value": {
-                    "id": "direct-order-invoice"
-                  }
+                  "value": {}
                 },
                 "route_request_request_invoice_order-from-quotation_invoice_2": {
                   "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的150元开票。申请有效至7月5日 10:00（UTC）。",
                   "summary": "order-from-quotation#invoice",
-                  "value": {
-                    "id": "order-from-quotation-invoice"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -2018,29 +1989,17 @@
                 "route_confirm_confirmation_invoice_direct-order_issued_1": {
                   "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和45元票面金额。",
                   "summary": "direct-order#issued",
-                  "value": {
-                    "id": "direct-order-issued"
-                  }
+                  "value": {}
                 },
                 "route_confirm_confirmation_invoice_order-from-quotation_issued_2": {
                   "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和150元票面金额。",
                   "summary": "order-from-quotation#issued",
-                  "value": {
-                    "id": "order-from-quotation-issued"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -2243,29 +2202,17 @@
                 "route_request_request_payment_direct-order_bill_1": {
                   "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款45元。付款申请有效至7月6日 13:00（UTC）。",
                   "summary": "direct-order#bill",
-                  "value": {
-                    "id": "direct-order-bill"
-                  }
+                  "value": {}
                 },
                 "route_request_request_payment_order-from-quotation_bill_2": {
                   "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款150元。付款申请有效至7月3日 13:00（UTC）。",
                   "summary": "order-from-quotation#bill",
-                  "value": {
-                    "id": "order-from-quotation-bill"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -2381,7 +2328,6 @@
                   "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付45元及对应的支付流水。",
                   "summary": "direct-order#pay",
                   "value": {
-                    "id": "direct-order-pay",
                     "payment_proof_id": "direct-order-payment-trace"
                   }
                 },
@@ -2389,7 +2335,6 @@
                   "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付150元及对应的支付流水。",
                   "summary": "order-from-quotation#pay",
                   "value": {
-                    "id": "order-from-quotation-pay",
                     "payment_proof_id": "order-from-quotation-payment-trace"
                   }
                 }
@@ -2397,17 +2342,12 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "payment_proof_id": {
                     "description": "渠道支付凭证编号",
                     "type": "string"
                   }
                 },
                 "required": [
-                  "id",
                   "payment_proof_id"
                 ],
                 "type": "object"
@@ -2750,7 +2690,6 @@
                   "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
                   "summary": "order-from-quotation#inquire",
                   "value": {
-                    "id": "order-from-quotation-inquire",
                     "quantity": 12,
                     "sku": "cotton-01"
                   }
@@ -2759,10 +2698,6 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "quantity": {
                     "anyOf": [
                       {
@@ -2783,7 +2718,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "sku",
                   "quantity"
                 ],
@@ -2843,6 +2777,9 @@
                 }
               }
             }
+          },
+          "422": {
+            "description": "输入内容或业务角色不成立"
           }
         },
         "summary": "发起商品询价书，向对方征询方案",
@@ -2935,22 +2872,12 @@
                 "route_propose_proposal_quotation_order-from-quotation_quote_1": {
                   "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
                   "summary": "order-from-quotation#quote",
-                  "value": {
-                    "id": "order-from-quotation-quote"
-                  }
+                  "value": {}
                 }
               },
               "schema": {
                 "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "id"
-                ],
+                "properties": {},
                 "type": "object"
               }
             }
@@ -3106,7 +3033,6 @@
                   "description": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。",
                   "summary": "order-from-quotation#reject-price-override",
                   "value": {
-                    "id": "order-from-quotation-reject-price-override",
                     "quantity": 12,
                     "sku": "cotton-01",
                     "total_amount_minor": 1,
@@ -3117,7 +3043,6 @@
                   "description": "采购方与供货方签署《商品订单合同》，按《商品报价单》订购12件货号为 cotton-01 的商品。合同单价为12.50元，合计150元。",
                   "summary": "order-from-quotation#sign",
                   "value": {
-                    "id": "order-from-quotation-sign",
                     "quantity": 12,
                     "sku": "cotton-01",
                     "unit_price_minor": 1250
@@ -3127,10 +3052,6 @@
               "schema": {
                 "additionalProperties": false,
                 "properties": {
-                  "id": {
-                    "description": "凭证编号",
-                    "type": "string"
-                  },
                   "quantity": {
                     "anyOf": [
                       {
@@ -3165,7 +3086,6 @@
                   }
                 },
                 "required": [
-                  "id",
                   "sku",
                   "quantity",
                   "unit_price_minor"
