@@ -186,6 +186,29 @@ try {
   const missingOrder = await fetch(`${url}/commodity-orders/nonexistent-id`);
   assert.equal(missingOrder.status, 404, 'Expected GET unknown order 404');
 
+  const inquiry = await fetch(`${url}/inquiries`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ id: 'unpriced', sku: 'unknown-sku', quantity: 1 }),
+  });
+  assert.equal(inquiry.status, 201);
+  const quotationUrl = `${url}/inquiries/unpriced/quotation`;
+  const noPrice = await fetch(quotationUrl, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ id: 'quote-unpriced' }),
+  });
+  assert.equal(noPrice.status, 409);
+  const rejection = await noPrice.json();
+  assert.equal(rejection.code, 'capability.rejected');
+  assert.deepEqual(rejection.capabilityRef, {
+    roleRef: '01627e19-0787-5fac-bfa8-13a251d8c045',
+    operation: 'calculate_quote_price',
+    errorCode: 'QUOTE_EXPIRED',
+    retryable: false,
+  });
+  assert.equal((await fetch(quotationUrl)).status, 404);
+
   const resetRes = await fetch(`${url}/__reset`, { method: 'POST' });
   assert.equal(resetRes.status, 200, 'Expected POST /__reset 200');
 

@@ -32,7 +32,14 @@
       "label": "电子发票号码",
       "meaning": "电子发票号码",
       "valueType": "id",
-      "required": true
+      "required": true,
+      "source": {
+        "kind": "capability-output",
+        "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+        "operation": "issue_electronic_invoice",
+        "output": "invoice_number"
+      },
+      "keyData": true
     },
     {
       "name": "invoiced_minor",
@@ -40,7 +47,27 @@
       "meaning": "票面金额（分）",
       "valueType": "int",
       "required": true,
-      "derivedByRuleRef": "rule.invoice-amount"
+      "source": {
+        "kind": "capability-output",
+        "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+        "operation": "issue_electronic_invoice",
+        "output": "invoiced_minor"
+      },
+      "keyData": true
+    },
+    {
+      "name": "tax_minor",
+      "label": "税额（分）",
+      "meaning": "税务通道提供的税额",
+      "valueType": "int",
+      "required": false,
+      "source": {
+        "kind": "capability-output",
+        "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+        "operation": "issue_electronic_invoice",
+        "output": "tax_minor"
+      },
+      "keyData": true
     }
   ],
   "key": "confirmation.invoice"

@@ -6,5 +6,53 @@
   "name": "Price Calculator",
   "label": "价格计算器",
   "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-  "key": "role.price-calculator"
+  "key": "role.price-calculator",
+  "capabilities": [
+    {
+      "name": "calculate_quote_price",
+      "label": "核定报价单价",
+      "description": "按商品、询价数量及报价时点适用的价目核定单价。",
+      "inputs": [
+        {
+          "name": "sku",
+          "label": "商品编码",
+          "meaning": "商品编码",
+          "valueType": "id",
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "label": "询价数量",
+          "meaning": "询价数量",
+          "valueType": "int",
+          "required": true
+        },
+        {
+          "name": "as_of",
+          "label": "报价基准时点",
+          "meaning": "报价基准时点",
+          "valueType": "timestamp",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "unit_price_minor",
+          "label": "核定单价（分）",
+          "meaning": "核定单价（分）",
+          "valueType": "int",
+          "required": true
+        }
+      ],
+      "errors": [
+        {
+          "code": "QUOTE_EXPIRED",
+          "label": "报价基准已失效",
+          "httpStatus": 409,
+          "retryable": false
+        }
+      ],
+      "idempotency": "natural-key"
+    }
+  ]
 }

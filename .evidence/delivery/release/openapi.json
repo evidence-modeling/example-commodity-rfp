@@ -295,6 +295,7 @@
           },
           "invoice_number": {
             "description": "电子发票号码",
+            "readOnly": true,
             "type": "string"
           },
           "invoiced_minor": {
@@ -310,6 +311,21 @@
               }
             ],
             "description": "票面金额（分）",
+            "readOnly": true
+          },
+          "tax_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "税务通道提供的税额",
             "readOnly": true
           }
         },
@@ -600,7 +616,8 @@
                 "type": "string"
               }
             ],
-            "description": "每件单价，单位为人民币分"
+            "description": "每件单价，单位为人民币分",
+            "readOnly": true
           }
         },
         "required": [
@@ -1662,16 +1679,14 @@
                   "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和45元票面金额。",
                   "summary": "direct-order#issued",
                   "value": {
-                    "id": "direct-order-issued",
-                    "invoice_number": "direct-order-invoice"
+                    "id": "direct-order-issued"
                   }
                 },
                 "route_confirm_confirmation_invoice_order-from-quotation_issued_2": {
                   "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和150元票面金额。",
                   "summary": "order-from-quotation#issued",
                   "value": {
-                    "id": "order-from-quotation-issued",
-                    "invoice_number": "order-from-quotation-invoice"
+                    "id": "order-from-quotation-issued"
                   }
                 }
               },
@@ -1681,15 +1696,10 @@
                   "id": {
                     "description": "凭证编号",
                     "type": "string"
-                  },
-                  "invoice_number": {
-                    "description": "电子发票号码",
-                    "type": "string"
                   }
                 },
                 "required": [
-                  "id",
-                  "invoice_number"
+                  "id"
                 ],
                 "type": "object"
               }
@@ -1771,11 +1781,91 @@
           },
           "422": {
             "description": "输入内容或业务角色不成立"
+          },
+          "502": {
+            "description": "能力提供方返回不符合契约的结果"
+          },
+          "503": {
+            "description": "能力服务暂时不可用"
           }
         },
         "summary": "登记发票开具确认",
         "tags": [
           "flow:fulfillment"
+        ],
+        "x-evidence-capabilities": [
+          {
+            "bindings": [
+              {
+                "attribute": "invoice_number",
+                "output": "invoice_number",
+                "required": true
+              },
+              {
+                "attribute": "invoiced_minor",
+                "output": "invoiced_minor",
+                "required": true
+              },
+              {
+                "attribute": "tax_minor",
+                "output": "tax_minor",
+                "required": false
+              }
+            ],
+            "description": "按实际收款金额开票并返回税务通道记录的发票信息。",
+            "errors": [
+              {
+                "code": "ISSUANCE_REJECTED",
+                "httpStatus": 422,
+                "label": "开票请求被拒绝",
+                "retryable": false
+              },
+              {
+                "code": "TAX_SERVICE_UNAVAILABLE",
+                "httpStatus": 503,
+                "label": "税务通道暂不可用",
+                "retryable": true
+              }
+            ],
+            "idempotency": "idempotency-key",
+            "inputs": [
+              {
+                "label": "实付金额（分）",
+                "meaning": "实付金额（分）",
+                "name": "paid_minor",
+                "required": true,
+                "valueType": "int"
+              }
+            ],
+            "label": "开具电子发票",
+            "operation": "issue_electronic_invoice",
+            "outputs": [
+              {
+                "label": "电子发票号码",
+                "meaning": "电子发票号码",
+                "name": "invoice_number",
+                "required": true,
+                "valueType": "id"
+              },
+              {
+                "label": "票面金额（分）",
+                "meaning": "票面金额（分）",
+                "name": "invoiced_minor",
+                "required": true,
+                "valueType": "int"
+              },
+              {
+                "label": "税额（分）",
+                "meaning": "税务通道提供的税额",
+                "name": "tax_minor",
+                "required": false,
+                "valueType": "int"
+              }
+            ],
+            "roleKey": "role.tax-invoicing",
+            "roleKind": "third_party",
+            "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+          }
         ]
       }
     },
@@ -2204,8 +2294,7 @@
                   "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
                   "summary": "order-from-quotation#quote",
                   "value": {
-                    "id": "order-from-quotation-quote",
-                    "unit_price_minor": 1250
+                    "id": "order-from-quotation-quote"
                   }
                 }
               },
@@ -2215,25 +2304,10 @@
                   "id": {
                     "description": "凭证编号",
                     "type": "string"
-                  },
-                  "unit_price_minor": {
-                    "anyOf": [
-                      {
-                        "maximum": 9007199254740991,
-                        "minimum": -9007199254740991,
-                        "type": "integer"
-                      },
-                      {
-                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                        "type": "string"
-                      }
-                    ],
-                    "description": "每件单价，单位为人民币分"
                   }
                 },
                 "required": [
-                  "id",
-                  "unit_price_minor"
+                  "id"
                 ],
                 "type": "object"
               }
@@ -2297,11 +2371,75 @@
           },
           "422": {
             "description": "输入内容或业务角色不成立"
+          },
+          "502": {
+            "description": "能力提供方返回不符合契约的结果"
+          },
+          "503": {
+            "description": "能力服务暂时不可用"
           }
         },
         "summary": "提交商品报价单，回应商品询价书",
         "tags": [
           "flow:pre_contract"
+        ],
+        "x-evidence-capabilities": [
+          {
+            "bindings": [
+              {
+                "attribute": "unit_price_minor",
+                "output": "unit_price_minor",
+                "required": true
+              }
+            ],
+            "description": "按商品、询价数量及报价时点适用的价目核定单价。",
+            "errors": [
+              {
+                "code": "QUOTE_EXPIRED",
+                "httpStatus": 409,
+                "label": "报价基准已失效",
+                "retryable": false
+              }
+            ],
+            "idempotency": "natural-key",
+            "inputs": [
+              {
+                "label": "商品编码",
+                "meaning": "商品编码",
+                "name": "sku",
+                "required": true,
+                "valueType": "id"
+              },
+              {
+                "label": "询价数量",
+                "meaning": "询价数量",
+                "name": "quantity",
+                "required": true,
+                "valueType": "int"
+              },
+              {
+                "label": "报价基准时点",
+                "meaning": "报价基准时点",
+                "name": "as_of",
+                "required": true,
+                "valueType": "timestamp"
+              }
+            ],
+            "label": "核定报价单价",
+            "operation": "calculate_quote_price",
+            "outputs": [
+              {
+                "label": "核定单价（分）",
+                "meaning": "核定单价（分）",
+                "name": "unit_price_minor",
+                "required": true,
+                "valueType": "int"
+              }
+            ],
+            "roleKey": "role.price-calculator",
+            "roleKind": "domain",
+            "roleRef": "01627e19-0787-5fac-bfa8-13a251d8c045"
+          }
         ]
       }
     },

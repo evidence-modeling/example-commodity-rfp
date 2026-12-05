@@ -172,7 +172,8 @@
                 "type": "string"
               }
             ],
-            "description": "每件单价，单位为人民币分"
+            "description": "每件单价，单位为人民币分",
+            "readOnly": true
           }
         },
         "required": [
@@ -402,8 +403,7 @@
                   "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
                   "summary": "order-from-quotation#quote",
                   "value": {
-                    "id": "order-from-quotation-quote",
-                    "unit_price_minor": 1250
+                    "id": "order-from-quotation-quote"
                   }
                 }
               },
@@ -413,25 +413,10 @@
                   "id": {
                     "description": "凭证编号",
                     "type": "string"
-                  },
-                  "unit_price_minor": {
-                    "anyOf": [
-                      {
-                        "maximum": 9007199254740991,
-                        "minimum": -9007199254740991,
-                        "type": "integer"
-                      },
-                      {
-                        "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                        "type": "string"
-                      }
-                    ],
-                    "description": "每件单价，单位为人民币分"
                   }
                 },
                 "required": [
-                  "id",
-                  "unit_price_minor"
+                  "id"
                 ],
                 "type": "object"
               }
@@ -495,11 +480,75 @@
           },
           "422": {
             "description": "输入内容或业务角色不成立"
+          },
+          "502": {
+            "description": "能力提供方返回不符合契约的结果"
+          },
+          "503": {
+            "description": "能力服务暂时不可用"
           }
         },
         "summary": "提交商品报价单，回应商品询价书",
         "tags": [
           "flow:pre_contract"
+        ],
+        "x-evidence-capabilities": [
+          {
+            "bindings": [
+              {
+                "attribute": "unit_price_minor",
+                "output": "unit_price_minor",
+                "required": true
+              }
+            ],
+            "description": "按商品、询价数量及报价时点适用的价目核定单价。",
+            "errors": [
+              {
+                "code": "QUOTE_EXPIRED",
+                "httpStatus": 409,
+                "label": "报价基准已失效",
+                "retryable": false
+              }
+            ],
+            "idempotency": "natural-key",
+            "inputs": [
+              {
+                "label": "商品编码",
+                "meaning": "商品编码",
+                "name": "sku",
+                "required": true,
+                "valueType": "id"
+              },
+              {
+                "label": "询价数量",
+                "meaning": "询价数量",
+                "name": "quantity",
+                "required": true,
+                "valueType": "int"
+              },
+              {
+                "label": "报价基准时点",
+                "meaning": "报价基准时点",
+                "name": "as_of",
+                "required": true,
+                "valueType": "timestamp"
+              }
+            ],
+            "label": "核定报价单价",
+            "operation": "calculate_quote_price",
+            "outputs": [
+              {
+                "label": "核定单价（分）",
+                "meaning": "核定单价（分）",
+                "name": "unit_price_minor",
+                "required": true,
+                "valueType": "int"
+              }
+            ],
+            "roleKey": "role.price-calculator",
+            "roleKind": "domain",
+            "roleRef": "01627e19-0787-5fac-bfa8-13a251d8c045"
+          }
         ]
       }
     }

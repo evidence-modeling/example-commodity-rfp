@@ -159,6 +159,7 @@ function createLedger() {
 
 export function createReferenceServer() {
   const ledger = createLedger();
+  const priceList = new Map([['cotton-01', 1250]]);
 
   function created(res, selfHref, fields, rels) {
     const body = halResource(selfHref, fields, rels);
@@ -316,9 +317,23 @@ export function createReferenceServer() {
       if (ledger.quotations.has(inquiryId)) {
         throw new HttpError(409, 'CONFLICT', 'Quotation already exists');
       }
-      assertExactKeys(body, ['id', 'unit_price_minor']);
+      assertExactKeys(body, ['id']);
       const id = requireString(body.id);
-      const unitPriceMinor = requireInt(body.unit_price_minor, 0);
+      const unitPriceMinor = priceList.get(inquiry.sku);
+      if (unitPriceMinor === undefined) {
+        sendJson(res, 409, {
+          code: 'capability.rejected',
+          error: 'capability.rejected',
+          message: 'No current price for this SKU',
+          capabilityRef: {
+            roleRef: '01627e19-0787-5fac-bfa8-13a251d8c045',
+            operation: 'calculate_quote_price',
+            errorCode: 'QUOTE_EXPIRED',
+            retryable: false,
+          },
+        });
+        return;
+      }
       const startedAt = clock;
       const expiredAt = addHours(startedAt, 48);
       const quotation = {
@@ -497,9 +512,9 @@ export function createReferenceServer() {
       ) {
         throw new HttpError(409, 'CONFLICT', 'Invoice window closed');
       }
-      assertExactKeys(body, ['id', 'invoice_number']);
+      assertExactKeys(body, ['id']);
       const id = requireString(body.id);
-      const invoiceNumber = requireString(body.invoice_number);
+      const invoiceNumber = invoiceReq.id;
       const confirmation = {
         id,
         confirmed_at: clock,

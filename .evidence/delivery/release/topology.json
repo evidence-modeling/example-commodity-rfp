@@ -63,7 +63,7 @@
     }
   ],
   "limitations": [
-    "派生属性 invoiced_minor、paid_minor、total_amount_minor、expired_at、expired_at、expired_at、total_amount_minor、total_amount_minor、expired_at、expired_at、quoted_total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 paid_minor、total_amount_minor、expired_at、expired_at、expired_at、total_amount_minor、total_amount_minor、expired_at、expired_at、quoted_total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {

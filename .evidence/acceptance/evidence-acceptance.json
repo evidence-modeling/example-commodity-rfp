@@ -1414,14 +1414,22 @@
               "$[\"invoice_number\"]": "direct-order-invoice",
               "$[\"invoiced_minor\"]": 4500
             },
+            "capabilityResults": {
+              "role.tax-invoicing.issue_electronic_invoice": {
+                "ok": true,
+                "outputs": {
+                  "invoice_number": "direct-order-invoice",
+                  "invoiced_minor": 4500
+                }
+              }
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "direct-order#invoice"
             ],
             "inputs": {
-              "id": "direct-order-issued",
-              "invoice_number": "direct-order-invoice"
+              "id": "direct-order-issued"
             },
             "navigation": {
               "fromStepRef": "direct-order#invoice",
@@ -1599,6 +1607,7 @@
                 },
                 "invoice_number": {
                   "description": "电子发票号码",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "invoiced_minor": {
@@ -1614,6 +1623,21 @@
                     }
                   ],
                   "description": "票面金额（分）",
+                  "readOnly": true
+                },
+                "tax_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "税务通道提供的税额",
                   "readOnly": true
                 }
               },
@@ -1860,14 +1884,21 @@
               "$[\"started_at\"]": "2026-07-02T11:00:00Z",
               "$[\"unit_price_minor\"]": 1250
             },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "ok": true,
+                "outputs": {
+                  "unit_price_minor": 1250
+                }
+              }
+            },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
               "order-from-quotation#inquire"
             ],
             "inputs": {
-              "id": "order-from-quotation-quote",
-              "unit_price_minor": 1250
+              "id": "order-from-quotation-quote"
             },
             "navigation": {
               "fromStepRef": "order-from-quotation#inquire",
@@ -2058,7 +2089,8 @@
                       "type": "string"
                     }
                   ],
-                  "description": "每件单价，单位为人民币分"
+                  "description": "每件单价，单位为人民币分",
+                  "readOnly": true
                 }
               },
               "required": [
@@ -3499,14 +3531,22 @@
               "$[\"invoice_number\"]": "order-from-quotation-invoice",
               "$[\"invoiced_minor\"]": 15000
             },
+            "capabilityResults": {
+              "role.tax-invoicing.issue_electronic_invoice": {
+                "ok": true,
+                "outputs": {
+                  "invoice_number": "order-from-quotation-invoice",
+                  "invoiced_minor": 15000
+                }
+              }
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
               "order-from-quotation#invoice"
             ],
             "inputs": {
-              "id": "order-from-quotation-issued",
-              "invoice_number": "order-from-quotation-invoice"
+              "id": "order-from-quotation-issued"
             },
             "navigation": {
               "fromStepRef": "order-from-quotation#invoice",
@@ -3684,6 +3724,7 @@
                 },
                 "invoice_number": {
                   "description": "电子发票号码",
+                  "readOnly": true,
                   "type": "string"
                 },
                 "invoiced_minor": {
@@ -3699,6 +3740,21 @@
                     }
                   ],
                   "description": "票面金额（分）",
+                  "readOnly": true
+                },
+                "tax_minor": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "税务通道提供的税额",
                   "readOnly": true
                 }
               },

@@ -6,5 +6,59 @@
   "name": "Tax Invoicing Service",
   "label": "税务开票服务",
   "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-  "key": "role.tax-invoicing"
+  "key": "role.tax-invoicing",
+  "capabilities": [
+    {
+      "name": "issue_electronic_invoice",
+      "label": "开具电子发票",
+      "description": "按实际收款金额开票并返回税务通道记录的发票信息。",
+      "inputs": [
+        {
+          "name": "paid_minor",
+          "label": "实付金额（分）",
+          "meaning": "实付金额（分）",
+          "valueType": "int",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "invoice_number",
+          "label": "电子发票号码",
+          "meaning": "电子发票号码",
+          "valueType": "id",
+          "required": true
+        },
+        {
+          "name": "invoiced_minor",
+          "label": "票面金额（分）",
+          "meaning": "票面金额（分）",
+          "valueType": "int",
+          "required": true
+        },
+        {
+          "name": "tax_minor",
+          "label": "税额（分）",
+          "meaning": "税务通道提供的税额",
+          "valueType": "int",
+          "required": false
+        }
+      ],
+      "errors": [
+        {
+          "code": "ISSUANCE_REJECTED",
+          "label": "开票请求被拒绝",
+          "httpStatus": 422,
+          "retryable": false
+        },
+        {
+          "code": "TAX_SERVICE_UNAVAILABLE",
+          "label": "税务通道暂不可用",
+          "httpStatus": 503,
+          "retryable": true
+        }
+      ],
+      "idempotency": "idempotency-key"
+    }
+  ]
 }

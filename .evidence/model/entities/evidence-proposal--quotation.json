@@ -39,7 +39,14 @@
       "label": "每件单价",
       "meaning": "每件单价，单位为人民币分",
       "valueType": "int",
-      "required": true
+      "required": true,
+      "source": {
+        "kind": "capability-output",
+        "roleRef": "01627e19-0787-5fac-bfa8-13a251d8c045",
+        "operation": "calculate_quote_price",
+        "output": "unit_price_minor"
+      },
+      "keyData": true
     },
     {
       "name": "quoted_total_minor",
