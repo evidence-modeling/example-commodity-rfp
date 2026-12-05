@@ -91,6 +91,38 @@
         }
       ],
       "rel": "ev:request-delivery",
+      "sourceRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "target": "/commodity-orders/{contractId}/delivery",
+      "targetRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "templateKey": "request-delivery",
+      "title": "发起商品交付申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:request-invoice",
+      "sourceRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "target": "/commodity-orders/{contractId}/invoice",
+      "targetRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "templateKey": "request-invoice",
+      "title": "发起发票开具申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:request-delivery",
       "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "target": "/commodity-orders/{contractId}/delivery",
       "targetRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
@@ -128,6 +160,119 @@
       "targetRouteId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
       "templateKey": "request-payment",
       "title": "发起货款支付申请，开启一个有截止时间的履约窗口"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        },
+        {
+          "name": "sku",
+          "prompt": "订购货号",
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "prompt": "订购数量",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "unit_price_minor",
+          "prompt": "每件单价",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "rel": "ev:sign-commodity-order",
+      "sourceRouteId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "target": "/inquiries/{inquiryId}/quotation/commodity-orders",
+      "targetRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "templateKey": "sign-commodity-order",
+      "title": "接受商品报价单并签署商品订单合同"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        },
+        {
+          "name": "delivered_quantity",
+          "prompt": "实际交付件数",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "dispatch_note_id",
+          "prompt": "仓储发货单编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:confirm-delivery",
+      "sourceRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "target": "/commodity-orders/{contractId}/delivery/confirmation",
+      "targetRouteId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "templateKey": "confirm-delivery",
+      "title": "登记商品交付回执"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:confirm-invoice",
+      "sourceRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "target": "/commodity-orders/{contractId}/invoice/confirmation",
+      "targetRouteId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "templateKey": "confirm-invoice",
+      "title": "登记发票开具确认"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        },
+        {
+          "name": "payment_proof_id",
+          "prompt": "渠道支付凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:confirm-payment",
+      "sourceRouteId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "target": "/commodity-orders/{contractId}/payment/confirmation",
+      "targetRouteId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "templateKey": "confirm-payment",
+      "title": "登记货款支付回执"
+    },
+    {
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "id",
+          "prompt": "凭证编号",
+          "required": true
+        }
+      ],
+      "rel": "ev:propose-quotation",
+      "sourceRouteId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "target": "/inquiries/{inquiryId}/quotation",
+      "targetRouteId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "templateKey": "propose-quotation",
+      "title": "提交商品报价单，回应商品询价书"
     },
     {
       "contentType": "application/json",
@@ -322,7 +467,13 @@
         "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
         "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
         "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
         "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
         "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
         "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
         "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
@@ -349,7 +500,9 @@
       ],
       "routes": [
         "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-        "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+        "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
       ],
       "supplies": []
     }
@@ -360,11 +513,220 @@
   },
   "hypermedia": [
     {
+      "cardinality": "many",
+      "href": "/commodity-orders/{contractId}/delivery",
+      "name": "request.delivery",
+      "rel": "ev:request",
+      "sourceRouteId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "targetRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+      "rel": "self",
+      "sourceRouteId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "targetRouteId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "templated": true
+    },
+    {
+      "cardinality": "many",
+      "href": "/commodity-orders/{contractId}/invoice",
+      "name": "request.invoice",
+      "rel": "ev:request",
+      "sourceRouteId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "targetRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+      "rel": "self",
+      "sourceRouteId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "targetRouteId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "templated": true
+    },
+    {
+      "cardinality": "many",
+      "href": "/commodity-orders/{contractId}/payment",
+      "name": "request.payment",
+      "rel": "ev:request",
+      "sourceRouteId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "targetRouteId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+      "rel": "self",
+      "sourceRouteId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "targetRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/inquiries/{inquiryId}",
+      "rel": "self",
+      "sourceRouteId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "targetRouteId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/inquiries/{inquiryId}/quotation",
+      "rel": "self",
+      "sourceRouteId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "targetRouteId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "templated": true
+    },
+    {
+      "cardinality": "many",
+      "href": "/commodity-orders/{contractId}/delivery",
+      "name": "request.delivery",
+      "rel": "ev:request",
+      "sourceRouteId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "targetRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+      "rel": "self",
+      "sourceRouteId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "targetRouteId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "templated": true
+    },
+    {
+      "cardinality": "many",
+      "href": "/commodity-orders/{contractId}/invoice",
+      "name": "request.invoice",
+      "rel": "ev:request",
+      "sourceRouteId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "targetRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+      "rel": "self",
+      "sourceRouteId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "targetRouteId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "templated": true
+    },
+    {
+      "cardinality": "many",
+      "href": "/commodity-orders/{contractId}/payment",
+      "name": "request.payment",
+      "rel": "ev:request",
+      "sourceRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "targetRouteId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+      "rel": "self",
+      "sourceRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "targetRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "templated": true
+    },
+    {
       "cardinality": "single",
       "href": "/commodity-orders/{contractId}",
       "rel": "self",
       "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "targetRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/inquiries/{inquiryId}/quotation",
+      "rel": "self",
+      "sourceRouteId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "targetRouteId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+      "name": "confirmation.delivery",
+      "rel": "ev:result",
+      "sourceRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "targetRouteId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/delivery",
+      "rel": "self",
+      "sourceRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "targetRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+      "name": "confirmation.invoice",
+      "rel": "ev:result",
+      "sourceRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "targetRouteId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/invoice",
+      "rel": "self",
+      "sourceRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "targetRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+      "name": "confirmation.payment",
+      "rel": "ev:result",
+      "sourceRouteId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "targetRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/payment",
+      "rel": "self",
+      "sourceRouteId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "targetRouteId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/inquiries/{inquiryId}",
+      "rel": "self",
+      "sourceRouteId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "targetRouteId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/delivery",
+      "rel": "self",
+      "sourceRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "targetRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/invoice",
+      "rel": "self",
+      "sourceRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "targetRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "templated": true
+    },
+    {
+      "cardinality": "single",
+      "href": "/commodity-orders/{contractId}/payment",
+      "rel": "self",
+      "sourceRouteId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "targetRouteId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
       "templated": true
     },
     {
@@ -536,7 +898,7 @@
     }
   ],
   "limitations": [
-    "派生属性 paid_minor、total_amount_minor、expired_at、expired_at、expired_at、total_amount_minor、total_amount_minor、expired_at、expired_at、quoted_total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 paid_minor、paid_minor、total_amount_minor、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、total_amount_minor、total_amount_minor、expired_at、expired_at、quoted_total_minor、expired_at、quoted_total_minor、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {
@@ -556,6 +918,144 @@
   "openapi": {
     "components": {
       "examples": {
+        "route_read_confirmation_delivery_direct-order_deliver_1": {
+          "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的3件商品和发货单号。",
+          "summary": "direct-order#deliver",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-06T09:00:00Z",
+            "delivered_quantity": 3,
+            "dispatch_note_id": "direct-order-dispatch-note",
+            "id": "direct-order-deliver"
+          }
+        },
+        "route_read_confirmation_delivery_order-from-quotation_deliver_2": {
+          "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的12件商品和发货单号。",
+          "summary": "order-from-quotation#deliver",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-03T09:00:00Z",
+            "delivered_quantity": 12,
+            "dispatch_note_id": "order-from-quotation-dispatch-note",
+            "id": "order-from-quotation-deliver"
+          }
+        },
+        "route_read_confirmation_invoice_direct-order_issued_1": {
+          "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和45元票面金额。",
+          "summary": "direct-order#issued",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-06T11:00:00Z",
+            "id": "direct-order-issued",
+            "invoice_number": "direct-order-invoice",
+            "invoiced_minor": 4500
+          }
+        },
+        "route_read_confirmation_invoice_order-from-quotation_issued_2": {
+          "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和150元票面金额。",
+          "summary": "order-from-quotation#issued",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-03T11:00:00Z",
+            "id": "order-from-quotation-issued",
+            "invoice_number": "order-from-quotation-invoice",
+            "invoiced_minor": 15000
+          }
+        },
+        "route_read_confirmation_payment_direct-order_pay_1": {
+          "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付45元及对应的支付流水。",
+          "summary": "direct-order#pay",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-05T14:00:00Z",
+            "id": "direct-order-pay",
+            "paid_minor": 4500,
+            "payment_proof_id": "direct-order-payment-trace"
+          }
+        },
+        "route_read_confirmation_payment_order-from-quotation_pay_2": {
+          "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付150元及对应的支付流水。",
+          "summary": "order-from-quotation#pay",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-02T14:00:00Z",
+            "id": "order-from-quotation-pay",
+            "paid_minor": 15000,
+            "payment_proof_id": "order-from-quotation-payment-trace"
+          }
+        },
         "route_read_contract_commodity-order_direct-order_sign_1": {
           "description": "采购方与供货方签署《商品订单合同》，直接订购3件货号为 cotton-01 的商品。合同单价为15元，合计45元。",
           "summary": "direct-order#sign",
@@ -604,6 +1104,186 @@
             "sku": "cotton-01",
             "total_amount_minor": 15000,
             "unit_price_minor": 1250
+          }
+        },
+        "route_read_proposal_quotation_order-from-quotation_quote_1": {
+          "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+          "summary": "order-from-quotation#quote",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/inquiries/{inquiryId}/quotation",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-04T11:00:00Z",
+            "id": "order-from-quotation-quote",
+            "quoted_total_minor": 15000,
+            "started_at": "2026-07-02T11:00:00Z",
+            "unit_price_minor": 1250
+          }
+        },
+        "route_read_request_delivery_direct-order_ship_1": {
+          "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
+          "summary": "direct-order#ship",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/delivery",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-08T15:00:00Z",
+            "id": "direct-order-ship",
+            "started_at": "2026-07-05T15:00:00Z"
+          }
+        },
+        "route_read_request_delivery_order-from-quotation_ship_2": {
+          "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
+          "summary": "order-from-quotation#ship",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/delivery",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-05T15:00:00Z",
+            "id": "order-from-quotation-ship",
+            "started_at": "2026-07-02T15:00:00Z"
+          }
+        },
+        "route_read_request_invoice_direct-order_invoice_1": {
+          "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的45元开票。申请有效至7月8日 10:00（UTC）。",
+          "summary": "direct-order#invoice",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/invoice",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-08T10:00:00Z",
+            "id": "direct-order-invoice",
+            "started_at": "2026-07-06T10:00:00Z"
+          }
+        },
+        "route_read_request_invoice_order-from-quotation_invoice_2": {
+          "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的150元开票。申请有效至7月5日 10:00（UTC）。",
+          "summary": "order-from-quotation#invoice",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/invoice",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-05T10:00:00Z",
+            "id": "order-from-quotation-invoice",
+            "started_at": "2026-07-03T10:00:00Z"
+          }
+        },
+        "route_read_request_payment_direct-order_bill_1": {
+          "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款45元。付款申请有效至7月6日 13:00（UTC）。",
+          "summary": "direct-order#bill",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/payment",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-06T13:00:00Z",
+            "id": "direct-order-bill",
+            "started_at": "2026-07-05T13:00:00Z"
+          }
+        },
+        "route_read_request_payment_order-from-quotation_bill_2": {
+          "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款150元。付款申请有效至7月3日 13:00（UTC）。",
+          "summary": "order-from-quotation#bill",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}/payment",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-03T13:00:00Z",
+            "id": "order-from-quotation-bill",
+            "started_at": "2026-07-02T13:00:00Z"
+          }
+        },
+        "route_read_rfp_inquiry_order-from-quotation_inquire_1": {
+          "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
+          "summary": "order-from-quotation#inquire",
+          "value": {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/inquiries/{inquiryId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-05T09:00:00Z",
+            "id": "order-from-quotation-inquire",
+            "quantity": 12,
+            "sku": "cotton-01",
+            "started_at": "2026-07-02T09:00:00Z"
           }
         }
       },
@@ -708,7 +1388,7 @@
         },
         "confirmation_delivery": {
           "additionalProperties": false,
-          "description": "登记商品交付回执",
+          "description": "读取资源详情",
           "examples": [
             {
               "_links": {
@@ -793,7 +1473,7 @@
         },
         "confirmation_invoice": {
           "additionalProperties": false,
-          "description": "登记发票开具确认",
+          "description": "读取资源详情",
           "examples": [
             {
               "_links": {
@@ -895,7 +1575,7 @@
         },
         "confirmation_payment": {
           "additionalProperties": false,
-          "description": "登记货款支付回执",
+          "description": "读取资源详情",
           "examples": [
             {
               "_links": {
@@ -1101,7 +1781,7 @@
         },
         "proposal_quotation": {
           "additionalProperties": false,
-          "description": "提交商品报价单，回应商品询价书",
+          "description": "读取资源详情",
           "examples": [
             {
               "_links": {
@@ -1187,7 +1867,7 @@
         },
         "request_delivery": {
           "additionalProperties": false,
-          "description": "发起商品交付申请，开启一个有截止时间的履约窗口",
+          "description": "读取资源详情",
           "examples": [
             {
               "_links": {
@@ -1266,7 +1946,7 @@
         },
         "request_invoice": {
           "additionalProperties": false,
-          "description": "发起发票开具申请，开启一个有截止时间的履约窗口",
+          "description": "读取资源详情",
           "examples": [
             {
               "_links": {
@@ -1345,7 +2025,7 @@
         },
         "request_payment": {
           "additionalProperties": false,
-          "description": "发起货款支付申请，开启一个有截止时间的履约窗口",
+          "description": "读取资源详情",
           "examples": [
             {
               "_links": {
@@ -1424,7 +2104,7 @@
         },
         "rfp_inquiry": {
           "additionalProperties": false,
-          "description": "发起商品询价书，向对方征询方案",
+          "description": "读取资源详情",
           "examples": [
             {
               "_links": {
@@ -1784,7 +2464,431 @@
           ]
         }
       },
+      "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}": {
+        "get": {
+          "operationId": "readConfirmationDelivery",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "contractId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "in": "path",
+              "name": "deliveryId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_confirmation_delivery_direct-order_deliver_1": {
+                      "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的3件商品和发货单号。",
+                      "summary": "direct-order#deliver",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/delivery",
+                              "name": "request.delivery",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-07-06T09:00:00Z",
+                        "delivered_quantity": 3,
+                        "dispatch_note_id": "direct-order-dispatch-note",
+                        "id": "direct-order-deliver"
+                      }
+                    },
+                    "route_read_confirmation_delivery_order-from-quotation_deliver_2": {
+                      "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的12件商品和发货单号。",
+                      "summary": "order-from-quotation#deliver",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/delivery",
+                              "name": "request.delivery",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-07-03T09:00:00Z",
+                        "delivered_quantity": 12,
+                        "dispatch_note_id": "order-from-quotation-dispatch-note",
+                        "id": "order-from-quotation-deliver"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/confirmation_delivery"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
+      "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}": {
+        "get": {
+          "operationId": "readConfirmationInvoice",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "contractId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "in": "path",
+              "name": "invoiceId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_confirmation_invoice_direct-order_issued_1": {
+                      "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和45元票面金额。",
+                      "summary": "direct-order#issued",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/invoice",
+                              "name": "request.invoice",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-07-06T11:00:00Z",
+                        "id": "direct-order-issued",
+                        "invoice_number": "direct-order-invoice",
+                        "invoiced_minor": 4500
+                      }
+                    },
+                    "route_read_confirmation_invoice_order-from-quotation_issued_2": {
+                      "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和150元票面金额。",
+                      "summary": "order-from-quotation#issued",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/invoice",
+                              "name": "request.invoice",
+                              "templated": true
+                            }
+                          ],
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-07-03T11:00:00Z",
+                        "id": "order-from-quotation-issued",
+                        "invoice_number": "order-from-quotation-invoice",
+                        "invoiced_minor": 15000
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/confirmation_invoice"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
+      "/commodity-orders/{contractId}/confirmations/payments/{paymentId}": {
+        "get": {
+          "operationId": "readConfirmationPayment",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "contractId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "in": "path",
+              "name": "paymentId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_confirmation_payment_direct-order_pay_1": {
+                      "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付45元及对应的支付流水。",
+                      "summary": "direct-order#pay",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/payment",
+                              "name": "request.payment",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-delivery": {
+                            "href": "/commodity-orders/{contractId}/delivery",
+                            "templated": true
+                          },
+                          "ev:request-invoice": {
+                            "href": "/commodity-orders/{contractId}/invoice",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-07-05T14:00:00Z",
+                        "id": "direct-order-pay",
+                        "paid_minor": 4500,
+                        "payment_proof_id": "direct-order-payment-trace"
+                      }
+                    },
+                    "route_read_confirmation_payment_order-from-quotation_pay_2": {
+                      "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付150元及对应的支付流水。",
+                      "summary": "order-from-quotation#pay",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/payment",
+                              "name": "request.payment",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request-delivery": {
+                            "href": "/commodity-orders/{contractId}/delivery",
+                            "templated": true
+                          },
+                          "ev:request-invoice": {
+                            "href": "/commodity-orders/{contractId}/invoice",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                            "templated": true
+                          }
+                        },
+                        "confirmed_at": "2026-07-02T14:00:00Z",
+                        "id": "order-from-quotation-pay",
+                        "paid_minor": 15000,
+                        "payment_proof_id": "order-from-quotation-payment-trace"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/confirmation_payment"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
       "/commodity-orders/{contractId}/delivery": {
+        "get": {
+          "operationId": "readRequestDelivery",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "contractId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_request_delivery_direct-order_ship_1": {
+                      "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
+                      "summary": "direct-order#ship",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-delivery": {
+                            "href": "/commodity-orders/{contractId}/delivery/confirmation",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                            "name": "confirmation.delivery",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/delivery",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-08T15:00:00Z",
+                        "id": "direct-order-ship",
+                        "started_at": "2026-07-05T15:00:00Z"
+                      }
+                    },
+                    "route_read_request_delivery_order-from-quotation_ship_2": {
+                      "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
+                      "summary": "order-from-quotation#ship",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-delivery": {
+                            "href": "/commodity-orders/{contractId}/delivery/confirmation",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                            "name": "confirmation.delivery",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/delivery",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-05T15:00:00Z",
+                        "id": "order-from-quotation-ship",
+                        "started_at": "2026-07-02T15:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/request_delivery"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        },
         "post": {
           "operationId": "requestRequestDelivery",
           "parameters": [
@@ -2011,6 +3115,13 @@
                               "templated": true
                             }
                           ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/delivery",
+                              "name": "request.delivery",
+                              "templated": true
+                            }
+                          ],
                           "self": {
                             "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
                             "templated": true
@@ -2031,6 +3142,13 @@
                             {
                               "href": "https://evidence.local/rels/{rel}",
                               "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/delivery",
+                              "name": "request.delivery",
                               "templated": true
                             }
                           ],
@@ -2077,6 +3195,102 @@
         }
       },
       "/commodity-orders/{contractId}/invoice": {
+        "get": {
+          "operationId": "readRequestInvoice",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "contractId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_request_invoice_direct-order_invoice_1": {
+                      "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的45元开票。申请有效至7月8日 10:00（UTC）。",
+                      "summary": "direct-order#invoice",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-invoice": {
+                            "href": "/commodity-orders/{contractId}/invoice/confirmation",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                            "name": "confirmation.invoice",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/invoice",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-08T10:00:00Z",
+                        "id": "direct-order-invoice",
+                        "started_at": "2026-07-06T10:00:00Z"
+                      }
+                    },
+                    "route_read_request_invoice_order-from-quotation_invoice_2": {
+                      "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的150元开票。申请有效至7月5日 10:00（UTC）。",
+                      "summary": "order-from-quotation#invoice",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-invoice": {
+                            "href": "/commodity-orders/{contractId}/invoice/confirmation",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                            "name": "confirmation.invoice",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/invoice",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-05T10:00:00Z",
+                        "id": "order-from-quotation-invoice",
+                        "started_at": "2026-07-03T10:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/request_invoice"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        },
         "post": {
           "operationId": "requestRequestInvoice",
           "parameters": [
@@ -2279,6 +3493,13 @@
                               "templated": true
                             }
                           ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/invoice",
+                              "name": "request.invoice",
+                              "templated": true
+                            }
+                          ],
                           "self": {
                             "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
                             "templated": true
@@ -2299,6 +3520,13 @@
                             {
                               "href": "https://evidence.local/rels/{rel}",
                               "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/invoice",
+                              "name": "request.invoice",
                               "templated": true
                             }
                           ],
@@ -2425,6 +3653,102 @@
         }
       },
       "/commodity-orders/{contractId}/payment": {
+        "get": {
+          "operationId": "readRequestPayment",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "contractId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_request_payment_direct-order_bill_1": {
+                      "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款45元。付款申请有效至7月6日 13:00（UTC）。",
+                      "summary": "direct-order#bill",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-payment": {
+                            "href": "/commodity-orders/{contractId}/payment/confirmation",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                            "name": "confirmation.payment",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/payment",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-06T13:00:00Z",
+                        "id": "direct-order-bill",
+                        "started_at": "2026-07-05T13:00:00Z"
+                      }
+                    },
+                    "route_read_request_payment_order-from-quotation_bill_2": {
+                      "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款150元。付款申请有效至7月3日 13:00（UTC）。",
+                      "summary": "order-from-quotation#bill",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:confirm-payment": {
+                            "href": "/commodity-orders/{contractId}/payment/confirmation",
+                            "templated": true
+                          },
+                          "ev:result": {
+                            "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                            "name": "confirmation.payment",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/commodity-orders/{contractId}/payment",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-03T13:00:00Z",
+                        "id": "order-from-quotation-bill",
+                        "started_at": "2026-07-02T13:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/request_payment"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        },
         "post": {
           "operationId": "requestRequestPayment",
           "parameters": [
@@ -2634,6 +3958,13 @@
                               "templated": true
                             }
                           ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/payment",
+                              "name": "request.payment",
+                              "templated": true
+                            }
+                          ],
                           "ev:request-delivery": {
                             "href": "/commodity-orders/{contractId}/delivery",
                             "templated": true
@@ -2662,6 +3993,13 @@
                             {
                               "href": "https://evidence.local/rels/{rel}",
                               "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:request": [
+                            {
+                              "href": "/commodity-orders/{contractId}/payment",
+                              "name": "request.payment",
                               "templated": true
                             }
                           ],
@@ -2828,7 +4166,133 @@
           ]
         }
       },
+      "/inquiries/{inquiryId}": {
+        "get": {
+          "operationId": "readRfpInquiry",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "inquiryId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_rfp_inquiry_order-from-quotation_inquire_1": {
+                      "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
+                      "summary": "order-from-quotation#inquire",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:propose-quotation": {
+                            "href": "/inquiries/{inquiryId}/quotation",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/inquiries/{inquiryId}",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-05T09:00:00Z",
+                        "id": "order-from-quotation-inquire",
+                        "quantity": 12,
+                        "sku": "cotton-01",
+                        "started_at": "2026-07-02T09:00:00Z"
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/rfp_inquiry"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        }
+      },
       "/inquiries/{inquiryId}/quotation": {
+        "get": {
+          "operationId": "readProposalQuotation",
+          "parameters": [
+            {
+              "in": "path",
+              "name": "inquiryId",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "content": {
+                "application/hal+json": {
+                  "examples": {
+                    "route_read_proposal_quotation_order-from-quotation_quote_1": {
+                      "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+                      "summary": "order-from-quotation#quote",
+                      "value": {
+                        "_links": {
+                          "curies": [
+                            {
+                              "href": "https://evidence.local/rels/{rel}",
+                              "name": "ev",
+                              "templated": true
+                            }
+                          ],
+                          "ev:sign-commodity-order": {
+                            "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
+                            "templated": true
+                          },
+                          "self": {
+                            "href": "/inquiries/{inquiryId}/quotation",
+                            "templated": true
+                          }
+                        },
+                        "expired_at": "2026-07-04T11:00:00Z",
+                        "id": "order-from-quotation-quote",
+                        "quoted_total_minor": 15000,
+                        "started_at": "2026-07-02T11:00:00Z",
+                        "unit_price_minor": 1250
+                      }
+                    }
+                  },
+                  "schema": {
+                    "$ref": "#/components/schemas/proposal_quotation"
+                  }
+                }
+              },
+              "description": "读取资源详情"
+            },
+            "404": {
+              "description": "资源不存在"
+            }
+          },
+          "summary": "读取资源详情",
+          "tags": [
+            "flow:queries"
+          ]
+        },
         "post": {
           "operationId": "proposeProposalQuotation",
           "parameters": [
@@ -3858,6 +5322,497 @@
         "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
       ],
       "capabilities": [],
+      "confirmationRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "contractRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "derived": [],
+      "entityKey": "confirmation.delivery",
+      "entityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "examples": [
+        {
+          "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的3件商品和发货单号。",
+          "expectedStatus": 200,
+          "label": "direct-order#deliver",
+          "stepId": "deliver",
+          "storyId": "direct-order",
+          "storyKind": "primary",
+          "value": {
+            "confirmed_at": "2026-07-06T09:00:00Z",
+            "delivered_quantity": 3,
+            "dispatch_note_id": "direct-order-dispatch-note",
+            "id": "direct-order-deliver"
+          }
+        },
+        {
+          "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的12件商品和发货单号。",
+          "expectedStatus": 200,
+          "label": "order-from-quotation#deliver",
+          "stepId": "deliver",
+          "storyId": "order-from-quotation",
+          "storyKind": "primary",
+          "value": {
+            "confirmed_at": "2026-07-03T09:00:00Z",
+            "delivered_quantity": 12,
+            "dispatch_note_id": "order-from-quotation-dispatch-note",
+            "id": "order-from-quotation-deliver"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [],
+      "id": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "itemPath": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+      "method": "GET",
+      "namingId": "route.read.confirmation.delivery",
+      "operation": {
+        "breaches": [],
+        "completions": [
+          "rule.delivery-completed"
+        ],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
+      "operationId": "readConfirmationDelivery",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "实际交付件数",
+          "meaning": "实际交付件数",
+          "name": "delivered_quantity",
+          "reason": "caller",
+          "required": true,
+          "valueType": "int"
+        },
+        {
+          "label": "仓储发货单编号",
+          "meaning": "仓储发货单编号",
+          "name": "dispatch_note_id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "parameterEntityRefs": {
+        "contractId": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "deliveryId": "f99ee3f1-ece4-559c-b8f9-a484898c705e"
+      },
+      "path": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+      "purpose": "read",
+      "requestRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "读取资源详情",
+          "entityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+          "status": 200
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "order": {
+              "ref": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+            },
+            "req": {
+              "ref": "ef856da5-0362-5997-ba39-b1a54a6fdb70"
+            },
+            "result": {
+              "ref": "f99ee3f1-ece4-559c-b8f9-a484898c705e"
+            }
+          },
+          "expression": "result.delivered_quantity == order.quantity && result.confirmed_at >= req.started_at && result.confirmed_at <= req.expired_at",
+          "id": "rule.delivery-completed",
+          "kind": "completion",
+          "resultType": "bool",
+          "trigger": {
+            "event": "on_emit",
+            "requestRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+            "subjectRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e"
+          }
+        }
+      ],
+      "serviceValues": [],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "读取资源详情"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "7e478f09-9208-5ddf-92c7-d48551a25827",
+        "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+      ],
+      "capabilities": [],
+      "confirmationRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "contractRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "derived": [],
+      "entityKey": "confirmation.invoice",
+      "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "examples": [
+        {
+          "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和45元票面金额。",
+          "expectedStatus": 200,
+          "label": "direct-order#issued",
+          "stepId": "issued",
+          "storyId": "direct-order",
+          "storyKind": "primary",
+          "value": {
+            "confirmed_at": "2026-07-06T11:00:00Z",
+            "id": "direct-order-issued",
+            "invoice_number": "direct-order-invoice",
+            "invoiced_minor": 4500
+          }
+        },
+        {
+          "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和150元票面金额。",
+          "expectedStatus": 200,
+          "label": "order-from-quotation#issued",
+          "stepId": "issued",
+          "storyId": "order-from-quotation",
+          "storyKind": "primary",
+          "value": {
+            "confirmed_at": "2026-07-03T11:00:00Z",
+            "id": "order-from-quotation-issued",
+            "invoice_number": "order-from-quotation-invoice",
+            "invoiced_minor": 15000
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [],
+      "id": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "itemPath": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+      "method": "GET",
+      "namingId": "route.read.confirmation.invoice",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [],
+        "guards": [],
+        "invariants": []
+      },
+      "operationId": "readConfirmationInvoice",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "capability": {
+            "operation": "issue_electronic_invoice",
+            "output": "invoice_number",
+            "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+          },
+          "label": "电子发票号码",
+          "meaning": "电子发票号码",
+          "name": "invoice_number",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "capability": {
+            "operation": "issue_electronic_invoice",
+            "output": "invoiced_minor",
+            "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+          },
+          "label": "票面金额（分）",
+          "meaning": "票面金额（分）",
+          "name": "invoiced_minor",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "int"
+        },
+        {
+          "capability": {
+            "operation": "issue_electronic_invoice",
+            "output": "tax_minor",
+            "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+          },
+          "label": "税额（分）",
+          "meaning": "税务通道提供的税额",
+          "name": "tax_minor",
+          "reason": "service-value",
+          "required": false,
+          "valueType": "int"
+        }
+      ],
+      "parameterEntityRefs": {
+        "contractId": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "invoiceId": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+      },
+      "path": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+      "purpose": "read",
+      "requestRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "读取资源详情",
+          "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+          "status": 200
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        }
+      ],
+      "rules": [],
+      "serviceValues": [
+        {
+          "capability": {
+            "operation": "issue_electronic_invoice",
+            "output": "invoice_number",
+            "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+          },
+          "label": "电子发票号码",
+          "meaning": "电子发票号码",
+          "name": "invoice_number",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "capability": {
+            "operation": "issue_electronic_invoice",
+            "output": "invoiced_minor",
+            "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+          },
+          "label": "票面金额（分）",
+          "meaning": "票面金额（分）",
+          "name": "invoiced_minor",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "int"
+        },
+        {
+          "capability": {
+            "operation": "issue_electronic_invoice",
+            "output": "tax_minor",
+            "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+          },
+          "label": "税额（分）",
+          "meaning": "税务通道提供的税额",
+          "name": "tax_minor",
+          "reason": "service-value",
+          "required": false,
+          "valueType": "int"
+        }
+      ],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "读取资源详情"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "7e478f09-9208-5ddf-92c7-d48551a25827",
+        "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+      ],
+      "capabilities": [],
+      "confirmationRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "contractRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "derived": [
+        {
+          "label": "应付货款",
+          "meaning": "应付货款，单位为人民币分",
+          "name": "paid_minor",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "order.total_amount_minor",
+          "ruleRef": "rule.payment-total",
+          "valueType": "int"
+        }
+      ],
+      "entityKey": "confirmation.payment",
+      "entityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "examples": [
+        {
+          "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付45元及对应的支付流水。",
+          "expectedStatus": 200,
+          "label": "direct-order#pay",
+          "stepId": "pay",
+          "storyId": "direct-order",
+          "storyKind": "primary",
+          "value": {
+            "confirmed_at": "2026-07-05T14:00:00Z",
+            "id": "direct-order-pay",
+            "paid_minor": 4500,
+            "payment_proof_id": "direct-order-payment-trace"
+          }
+        },
+        {
+          "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付150元及对应的支付流水。",
+          "expectedStatus": 200,
+          "label": "order-from-quotation#pay",
+          "stepId": "pay",
+          "storyId": "order-from-quotation",
+          "storyKind": "primary",
+          "value": {
+            "confirmed_at": "2026-07-02T14:00:00Z",
+            "id": "order-from-quotation-pay",
+            "paid_minor": 15000,
+            "payment_proof_id": "order-from-quotation-payment-trace"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [],
+      "id": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "itemPath": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+      "method": "GET",
+      "namingId": "route.read.confirmation.payment",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.payment-total"
+        ],
+        "guards": [],
+        "invariants": []
+      },
+      "operationId": "readConfirmationPayment",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "应付货款",
+          "meaning": "应付货款，单位为人民币分",
+          "name": "paid_minor",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "order.total_amount_minor",
+          "ruleRef": "rule.payment-total",
+          "valueType": "int"
+        },
+        {
+          "label": "渠道支付凭证编号",
+          "meaning": "渠道支付凭证编号",
+          "name": "payment_proof_id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        }
+      ],
+      "parameterEntityRefs": {
+        "contractId": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "paymentId": "bbe6000e-09f7-5523-bd9c-5882059d572f"
+      },
+      "path": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+      "purpose": "read",
+      "requestRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "读取资源详情",
+          "entityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "status": 200
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "order": {
+              "ref": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+            }
+          },
+          "expression": "order.total_amount_minor",
+          "id": "rule.payment-total",
+          "kind": "derivation",
+          "resultType": "int",
+          "target": {
+            "attribute": "paid_minor",
+            "entityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f"
+          }
+        }
+      ],
+      "serviceValues": [],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "确认时间",
+          "meaning": "确认时间",
+          "name": "confirmed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "读取资源详情"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "7e478f09-9208-5ddf-92c7-d48551a25827",
+        "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+      ],
+      "capabilities": [],
       "confirmationRef": null,
       "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
       "contractRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
@@ -4040,6 +5995,438 @@
           "label": "签订时间",
           "meaning": "签订时间",
           "name": "signed_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "读取资源详情"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "7e478f09-9208-5ddf-92c7-d48551a25827",
+        "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+      ],
+      "capabilities": [],
+      "confirmationRef": null,
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "contractRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"72h\")",
+          "ruleRef": "rule.request.delivery-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "entityKey": "request.delivery",
+      "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "examples": [
+        {
+          "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
+          "expectedStatus": 200,
+          "label": "direct-order#ship",
+          "stepId": "ship",
+          "storyId": "direct-order",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-07-08T15:00:00Z",
+            "id": "direct-order-ship",
+            "started_at": "2026-07-05T15:00:00Z"
+          }
+        },
+        {
+          "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
+          "expectedStatus": 200,
+          "label": "order-from-quotation#ship",
+          "stepId": "ship",
+          "storyId": "order-from-quotation",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-07-05T15:00:00Z",
+            "id": "order-from-quotation-ship",
+            "started_at": "2026-07-02T15:00:00Z"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [],
+      "id": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "itemPath": "/commodity-orders/{contractId}/delivery",
+      "method": "GET",
+      "namingId": "route.read.request.delivery",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.delivery-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
+      "operationId": "readRequestDelivery",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"72h\")",
+          "ruleRef": "rule.request.delivery-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "parameterEntityRefs": {
+        "contractId": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      "path": "/commodity-orders/{contractId}/delivery",
+      "purpose": "read",
+      "requestRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "读取资源详情",
+          "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "status": 200
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "ef856da5-0362-5997-ba39-b1a54a6fdb70"
+            }
+          },
+          "expression": "self.started_at + duration(\"72h\")",
+          "id": "rule.request.delivery-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70"
+          }
+        }
+      ],
+      "serviceValues": [],
+      "shape": "singleton",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "读取资源详情"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "7e478f09-9208-5ddf-92c7-d48551a25827",
+        "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+      ],
+      "capabilities": [],
+      "confirmationRef": null,
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "contractRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"48h\")",
+          "ruleRef": "rule.request.invoice-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "entityKey": "request.invoice",
+      "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+      "examples": [
+        {
+          "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的45元开票。申请有效至7月8日 10:00（UTC）。",
+          "expectedStatus": 200,
+          "label": "direct-order#invoice",
+          "stepId": "invoice",
+          "storyId": "direct-order",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-07-08T10:00:00Z",
+            "id": "direct-order-invoice",
+            "started_at": "2026-07-06T10:00:00Z"
+          }
+        },
+        {
+          "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的150元开票。申请有效至7月5日 10:00（UTC）。",
+          "expectedStatus": 200,
+          "label": "order-from-quotation#invoice",
+          "stepId": "invoice",
+          "storyId": "order-from-quotation",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-07-05T10:00:00Z",
+            "id": "order-from-quotation-invoice",
+            "started_at": "2026-07-03T10:00:00Z"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [],
+      "id": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "itemPath": "/commodity-orders/{contractId}/invoice",
+      "method": "GET",
+      "namingId": "route.read.request.invoice",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.invoice-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
+      "operationId": "readRequestInvoice",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"48h\")",
+          "ruleRef": "rule.request.invoice-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "parameterEntityRefs": {
+        "contractId": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      "path": "/commodity-orders/{contractId}/invoice",
+      "purpose": "read",
+      "requestRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "读取资源详情",
+          "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+          "status": 200
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "7396b080-fd2e-5593-b77e-e6100c2181da"
+            }
+          },
+          "expression": "self.started_at + duration(\"48h\")",
+          "id": "rule.request.invoice-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da"
+          }
+        }
+      ],
+      "serviceValues": [],
+      "shape": "singleton",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "读取资源详情"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "7e478f09-9208-5ddf-92c7-d48551a25827",
+        "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+      ],
+      "capabilities": [],
+      "confirmationRef": null,
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "contractRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"24h\")",
+          "ruleRef": "rule.request.payment-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "entityKey": "request.payment",
+      "entityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "examples": [
+        {
+          "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款45元。付款申请有效至7月6日 13:00（UTC）。",
+          "expectedStatus": 200,
+          "label": "direct-order#bill",
+          "stepId": "bill",
+          "storyId": "direct-order",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-07-06T13:00:00Z",
+            "id": "direct-order-bill",
+            "started_at": "2026-07-05T13:00:00Z"
+          }
+        },
+        {
+          "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款150元。付款申请有效至7月3日 13:00（UTC）。",
+          "expectedStatus": 200,
+          "label": "order-from-quotation#bill",
+          "stepId": "bill",
+          "storyId": "order-from-quotation",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-07-03T13:00:00Z",
+            "id": "order-from-quotation-bill",
+            "started_at": "2026-07-02T13:00:00Z"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [],
+      "id": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "itemPath": "/commodity-orders/{contractId}/payment",
+      "method": "GET",
+      "namingId": "route.read.request.payment",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.request.payment-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
+      "operationId": "readRequestPayment",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"24h\")",
+          "ruleRef": "rule.request.payment-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "parameterEntityRefs": {
+        "contractId": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      "path": "/commodity-orders/{contractId}/payment",
+      "purpose": "read",
+      "requestRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "读取资源详情",
+          "entityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+          "status": 200
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+            }
+          },
+          "expression": "self.started_at + duration(\"24h\")",
+          "id": "rule.request.payment-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+          }
+        }
+      ],
+      "serviceValues": [],
+      "shape": "singleton",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
           "reason": "service-time",
           "required": true,
           "valueType": "timestamp"
@@ -5464,6 +7851,374 @@
         }
       ],
       "summary": "提交商品报价单，回应商品询价书"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+        "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+      ],
+      "capabilities": [],
+      "confirmationRef": null,
+      "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "contractRef": null,
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"48h\")",
+          "ruleRef": "rule.proposal.quotation-deadline",
+          "valueType": "timestamp"
+        },
+        {
+          "label": "整单报价金额（分）",
+          "meaning": "整单报价金额（分）",
+          "name": "quoted_total_minor",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "inquiry.quantity * quote.unit_price_minor",
+          "ruleRef": "rule.quoted-total",
+          "valueType": "int"
+        }
+      ],
+      "entityKey": "proposal.quotation",
+      "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "examples": [
+        {
+          "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+          "expectedStatus": 200,
+          "label": "order-from-quotation#quote",
+          "stepId": "quote",
+          "storyId": "order-from-quotation",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-07-04T11:00:00Z",
+            "id": "order-from-quotation-quote",
+            "quoted_total_minor": 15000,
+            "started_at": "2026-07-02T11:00:00Z",
+            "unit_price_minor": 1250
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [],
+      "id": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "itemPath": "/inquiries/{inquiryId}/quotation",
+      "method": "GET",
+      "namingId": "route.read.proposal.quotation",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.proposal.quotation-deadline",
+          "rule.quoted-total"
+        ],
+        "guards": [
+          "rule.quotation-window"
+        ],
+        "invariants": []
+      },
+      "operationId": "readProposalQuotation",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"48h\")",
+          "ruleRef": "rule.proposal.quotation-deadline",
+          "valueType": "timestamp"
+        },
+        {
+          "capability": {
+            "operation": "calculate_quote_price",
+            "output": "unit_price_minor",
+            "roleRef": "01627e19-0787-5fac-bfa8-13a251d8c045"
+          },
+          "label": "每件单价",
+          "meaning": "每件单价，单位为人民币分",
+          "name": "unit_price_minor",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "int"
+        },
+        {
+          "label": "整单报价金额（分）",
+          "meaning": "整单报价金额（分）",
+          "name": "quoted_total_minor",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "inquiry.quantity * quote.unit_price_minor",
+          "ruleRef": "rule.quoted-total",
+          "valueType": "int"
+        }
+      ],
+      "parameterEntityRefs": {
+        "inquiryId": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      },
+      "path": "/inquiries/{inquiryId}/quotation",
+      "purpose": "read",
+      "requestRef": null,
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "读取资源详情",
+          "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+          "status": 200
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+            }
+          },
+          "expression": "self.started_at + duration(\"48h\")",
+          "id": "rule.proposal.quotation-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+          }
+        },
+        {
+          "bindings": {
+            "inquiry": {
+              "ref": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+            },
+            "offer": {
+              "ref": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+            }
+          },
+          "expression": "offer.started_at >= inquiry.started_at && offer.started_at <= inquiry.expired_at",
+          "id": "rule.quotation-window",
+          "kind": "precondition",
+          "resultType": "bool",
+          "trigger": {
+            "event": "before_emit",
+            "subjectRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+          }
+        },
+        {
+          "bindings": {
+            "inquiry": {
+              "ref": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+            },
+            "quote": {
+              "ref": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+            }
+          },
+          "expression": "inquiry.quantity * quote.unit_price_minor",
+          "id": "rule.quoted-total",
+          "kind": "derivation",
+          "resultType": "int",
+          "target": {
+            "attribute": "quoted_total_minor",
+            "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+          }
+        }
+      ],
+      "serviceValues": [
+        {
+          "capability": {
+            "operation": "calculate_quote_price",
+            "output": "unit_price_minor",
+            "roleRef": "01627e19-0787-5fac-bfa8-13a251d8c045"
+          },
+          "label": "每件单价",
+          "meaning": "每件单价，单位为人民币分",
+          "name": "unit_price_minor",
+          "reason": "service-value",
+          "required": true,
+          "valueType": "int"
+        }
+      ],
+      "shape": "singleton",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "读取资源详情"
+    },
+    {
+      "allowedPartyRoleRefs": [
+        "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+        "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+      ],
+      "capabilities": [],
+      "confirmationRef": null,
+      "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "contractRef": null,
+      "derived": [
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"72h\")",
+          "ruleRef": "rule.rfp.inquiry-deadline",
+          "valueType": "timestamp"
+        }
+      ],
+      "entityKey": "rfp.inquiry",
+      "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "examples": [
+        {
+          "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
+          "expectedStatus": 200,
+          "label": "order-from-quotation#inquire",
+          "stepId": "inquire",
+          "storyId": "order-from-quotation",
+          "storyKind": "primary",
+          "value": {
+            "expired_at": "2026-07-05T09:00:00Z",
+            "id": "order-from-quotation-inquire",
+            "quantity": 12,
+            "sku": "cotton-01",
+            "started_at": "2026-07-02T09:00:00Z"
+          }
+        }
+      ],
+      "exposure": "external",
+      "fields": [],
+      "id": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "itemPath": "/inquiries/{inquiryId}",
+      "method": "GET",
+      "namingId": "route.read.rfp.inquiry",
+      "operation": {
+        "breaches": [],
+        "completions": [],
+        "derivations": [
+          "rule.rfp.inquiry-deadline"
+        ],
+        "guards": [],
+        "invariants": []
+      },
+      "operationId": "readRfpInquiry",
+      "outputFields": [
+        {
+          "label": "凭证编号",
+          "meaning": "凭证编号",
+          "name": "id",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        },
+        {
+          "label": "截止时间",
+          "meaning": "截止时间",
+          "name": "expired_at",
+          "reason": "derived",
+          "required": true,
+          "ruleExpression": "self.started_at + duration(\"72h\")",
+          "ruleRef": "rule.rfp.inquiry-deadline",
+          "valueType": "timestamp"
+        },
+        {
+          "label": "订购货号",
+          "meaning": "订购货号",
+          "name": "sku",
+          "reason": "caller",
+          "required": true,
+          "valueType": "id"
+        },
+        {
+          "label": "订购数量",
+          "meaning": "按件计量的订购数量",
+          "name": "quantity",
+          "reason": "caller",
+          "required": true,
+          "valueType": "int"
+        }
+      ],
+      "parameterEntityRefs": {
+        "inquiryId": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      },
+      "path": "/inquiries/{inquiryId}",
+      "purpose": "read",
+      "requestRef": null,
+      "responseShape": "item",
+      "responses": [
+        {
+          "description": "读取资源详情",
+          "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+          "status": 200
+        },
+        {
+          "description": "资源不存在",
+          "status": 404
+        }
+      ],
+      "rules": [
+        {
+          "bindings": {
+            "self": {
+              "ref": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+            }
+          },
+          "expression": "self.started_at + duration(\"72h\")",
+          "id": "rule.rfp.inquiry-deadline",
+          "kind": "derivation",
+          "resultType": "timestamp",
+          "target": {
+            "attribute": "expired_at",
+            "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+          }
+        }
+      ],
+      "serviceValues": [],
+      "shape": "collection",
+      "stamped": [
+        {
+          "label": "发起时间",
+          "meaning": "发起时间",
+          "name": "started_at",
+          "reason": "service-time",
+          "required": true,
+          "valueType": "timestamp"
+        }
+      ],
+      "summary": "读取资源详情"
     }
   ],
   "schemaVersion": "12.0"

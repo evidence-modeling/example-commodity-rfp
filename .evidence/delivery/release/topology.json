@@ -30,7 +30,13 @@
         "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
         "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
         "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
         "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
         "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
         "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
         "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
@@ -57,13 +63,15 @@
       ],
       "routes": [
         "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-        "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+        "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
       ],
       "supplies": []
     }
   ],
   "limitations": [
-    "派生属性 paid_minor、total_amount_minor、expired_at、expired_at、expired_at、total_amount_minor、total_amount_minor、expired_at、expired_at、quoted_total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 paid_minor、paid_minor、total_amount_minor、expired_at、expired_at、expired_at、expired_at、expired_at、expired_at、total_amount_minor、total_amount_minor、expired_at、expired_at、quoted_total_minor、expired_at、quoted_total_minor、expired_at 需要服务端的规则运行时求值，本契约只声明其来源。"
   ],
   "links": [
     {

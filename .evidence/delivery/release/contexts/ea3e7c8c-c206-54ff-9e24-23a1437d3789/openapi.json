@@ -1,6 +1,55 @@
 {
   "components": {
-    "examples": {},
+    "examples": {
+      "route_read_proposal_quotation_order-from-quotation_quote_1": {
+        "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+        "summary": "order-from-quotation#quote",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/inquiries/{inquiryId}/quotation",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-07-04T11:00:00Z",
+          "id": "order-from-quotation-quote",
+          "quoted_total_minor": 15000,
+          "started_at": "2026-07-02T11:00:00Z",
+          "unit_price_minor": 1250
+        }
+      },
+      "route_read_rfp_inquiry_order-from-quotation_inquire_1": {
+        "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
+        "summary": "order-from-quotation#inquire",
+        "value": {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/inquiries/{inquiryId}",
+              "templated": true
+            }
+          },
+          "expired_at": "2026-07-05T09:00:00Z",
+          "id": "order-from-quotation-inquire",
+          "quantity": 12,
+          "sku": "cotton-01",
+          "started_at": "2026-07-02T09:00:00Z"
+        }
+      }
+    },
     "schemas": {
       "HALLink": {
         "additionalProperties": false,
@@ -102,7 +151,7 @@
       },
       "proposal_quotation": {
         "additionalProperties": false,
-        "description": "提交商品报价单，回应商品询价书",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -188,7 +237,7 @@
       },
       "rfp_inquiry": {
         "additionalProperties": false,
-        "description": "发起商品询价书，向对方征询方案",
+        "description": "读取资源详情",
         "examples": [
           {
             "_links": {
@@ -382,7 +431,133 @@
         ]
       }
     },
+    "/inquiries/{inquiryId}": {
+      "get": {
+        "operationId": "readRfpInquiry",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inquiryId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_rfp_inquiry_order-from-quotation_inquire_1": {
+                    "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
+                    "summary": "order-from-quotation#inquire",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:propose-quotation": {
+                          "href": "/inquiries/{inquiryId}/quotation",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/inquiries/{inquiryId}",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-07-05T09:00:00Z",
+                      "id": "order-from-quotation-inquire",
+                      "quantity": 12,
+                      "sku": "cotton-01",
+                      "started_at": "2026-07-02T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/rfp_inquiry"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      }
+    },
     "/inquiries/{inquiryId}/quotation": {
+      "get": {
+        "operationId": "readProposalQuotation",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "inquiryId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/hal+json": {
+                "examples": {
+                  "route_read_proposal_quotation_order-from-quotation_quote_1": {
+                    "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+                    "summary": "order-from-quotation#quote",
+                    "value": {
+                      "_links": {
+                        "curies": [
+                          {
+                            "href": "https://evidence.local/rels/{rel}",
+                            "name": "ev",
+                            "templated": true
+                          }
+                        ],
+                        "ev:sign-commodity-order": {
+                          "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
+                          "templated": true
+                        },
+                        "self": {
+                          "href": "/inquiries/{inquiryId}/quotation",
+                          "templated": true
+                        }
+                      },
+                      "expired_at": "2026-07-04T11:00:00Z",
+                      "id": "order-from-quotation-quote",
+                      "quoted_total_minor": 15000,
+                      "started_at": "2026-07-02T11:00:00Z",
+                      "unit_price_minor": 1250
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/proposal_quotation"
+                }
+              }
+            },
+            "description": "读取资源详情"
+          },
+          "404": {
+            "description": "资源不存在"
+          }
+        },
+        "summary": "读取资源详情",
+        "tags": [
+          "flow:queries"
+        ]
+      },
       "post": {
         "operationId": "proposeProposalQuotation",
         "parameters": [
@@ -558,6 +733,11 @@
       "description": "发起征询与提交方案。",
       "name": "flow:pre_contract",
       "x-displayName": "签约前征询与提案"
+    },
+    {
+      "description": "读取凭证与领域资源详情、集合及关联台账。",
+      "name": "flow:queries",
+      "x-displayName": "台账与详情查询"
     }
   ],
   "x-tagGroups": [
@@ -565,6 +745,12 @@
       "name": "正常业务流（Primary Flow）",
       "tags": [
         "flow:pre_contract"
+      ]
+    },
+    {
+      "name": "查询与台账（Queries）",
+      "tags": [
+        "flow:queries"
       ]
     }
   ]

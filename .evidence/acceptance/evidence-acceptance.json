@@ -432,7 +432,7 @@
                   }
                 }
               },
-              "description": "发起货款支付申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -654,7 +654,7 @@
                   }
                 }
               },
-              "description": "登记货款支付回执",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -878,7 +878,7 @@
                   }
                 }
               },
-              "description": "发起商品交付申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1099,7 +1099,7 @@
                   }
                 }
               },
-              "description": "登记商品交付回执",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1323,7 +1323,7 @@
                   }
                 }
               },
-              "description": "发起发票开具申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1551,7 +1551,7 @@
                   }
                 }
               },
-              "description": "登记发票开具确认",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -1798,7 +1798,7 @@
                   }
                 }
               },
-              "description": "发起商品询价书，向对方征询方案",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -2021,7 +2021,7 @@
                   }
                 }
               },
-              "description": "提交商品报价单，回应商品询价书",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -2550,7 +2550,7 @@
                   }
                 }
               },
-              "description": "发起货款支付申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -2772,7 +2772,7 @@
                   }
                 }
               },
-              "description": "登记货款支付回执",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -2996,7 +2996,7 @@
                   }
                 }
               },
-              "description": "发起商品交付申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -3217,7 +3217,7 @@
                   }
                 }
               },
-              "description": "登记商品交付回执",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -3441,7 +3441,7 @@
                   }
                 }
               },
-              "description": "发起发票开具申请，开启一个有截止时间的履约窗口",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
@@ -3669,7 +3669,7 @@
                   }
                 }
               },
-              "description": "登记发票开具确认",
+              "description": "读取资源详情",
               "examples": [
                 {
                   "_links": {
