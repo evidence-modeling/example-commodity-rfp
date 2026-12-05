@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 
@@ -176,8 +177,8 @@ export function createReferenceServer() {
   }
 
   function signOrder(res, body, clock, quotation) {
-    assertExactKeys(body, ['id', 'sku', 'quantity', 'unit_price_minor']);
-    const id = requireString(body.id);
+    assertExactKeys(body, ['sku', 'quantity', 'unit_price_minor']);
+    const id = `r${randomUUID()}`;
     const sku = requireString(body.sku);
     const quantity = requireInt(body.quantity, 1);
     const unitPriceMinor = requireInt(body.unit_price_minor, 0);
@@ -237,8 +238,8 @@ export function createReferenceServer() {
       throw new HttpError(409, 'CONFLICT', 'Request already exists');
     }
 
-    assertExactKeys(body, ['id']);
-    const id = requireString(body.id);
+    assertExactKeys(body, []);
+    const id = `r${randomUUID()}`;
     const selfHref = newResourcePath(`${segment}-requests`, id);
     const startedAt = clock;
     const expiredAt = addHours(startedAt, ttlHours);
@@ -291,10 +292,17 @@ export function createReferenceServer() {
 
     const clock = resolveClock(req);
     const body = await readJsonBody(req);
+    if (Object.hasOwn(body, 'id')) {
+      sendJson(res, 422, {
+        error: 'INVALID_INPUT',
+        code: 'input.forbiddenField',
+      });
+      return;
+    }
 
     if (pathname === '/inquiries') {
-      assertExactKeys(body, ['id', 'sku', 'quantity']);
-      const id = requireString(body.id);
+      assertExactKeys(body, ['sku', 'quantity']);
+      const id = `r${randomUUID()}`;
       const sku = requireString(body.sku);
       const quantity = requireInt(body.quantity, 1);
       if (ledger.inquiries.has(id)) {
@@ -330,8 +338,8 @@ export function createReferenceServer() {
       if (ledger.quotations.has(inquiryId)) {
         throw new HttpError(409, 'CONFLICT', 'Quotation already exists');
       }
-      assertExactKeys(body, ['id']);
-      const id = requireString(body.id);
+      assertExactKeys(body, []);
+      const id = `r${randomUUID()}`;
       const unitPriceMinor = priceList.get(inquiry.sku);
       if (unitPriceMinor === undefined) {
         sendJson(res, 409, {
@@ -412,8 +420,8 @@ export function createReferenceServer() {
       ) {
         throw new HttpError(409, 'CONFLICT', 'Payment window closed');
       }
-      assertExactKeys(body, ['id', 'payment_proof_id']);
-      const id = requireString(body.id);
+      assertExactKeys(body, ['payment_proof_id']);
+      const id = `r${randomUUID()}`;
       const paymentProofId = requireString(body.payment_proof_id);
       const confirmation = {
         id,
@@ -468,8 +476,8 @@ export function createReferenceServer() {
       ) {
         throw new HttpError(409, 'CONFLICT', 'Delivery window closed');
       }
-      assertExactKeys(body, ['id', 'delivered_quantity', 'dispatch_note_id']);
-      const id = requireString(body.id);
+      assertExactKeys(body, ['delivered_quantity', 'dispatch_note_id']);
+      const id = `r${randomUUID()}`;
       const deliveredQuantity = requireInt(body.delivered_quantity, 0);
       const dispatchNoteId = requireString(body.dispatch_note_id);
       const confirmation = {
@@ -528,8 +536,8 @@ export function createReferenceServer() {
       ) {
         throw new HttpError(409, 'CONFLICT', 'Invoice window closed');
       }
-      assertExactKeys(body, ['id']);
-      const id = requireString(body.id);
+      assertExactKeys(body, []);
+      const id = `r${randomUUID()}`;
       const invoiceNumber = invoiceReq.id;
       const confirmation = {
         id,

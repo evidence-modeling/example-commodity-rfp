@@ -186,17 +186,28 @@ try {
   const missingOrder = await fetch(`${url}/commodity-orders/nonexistent-id`);
   assert.equal(missingOrder.status, 404, 'Expected GET unknown order 404');
 
-  const inquiry = await fetch(`${url}/inquiries`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ id: 'unpriced', sku: 'unknown-sku', quantity: 1 }),
+  const openInquiry = (body) =>
+    fetch(`${url}/inquiries`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  const attemptedOverride = await openInquiry({
+    id: 'hack',
+    sku: 'unknown-sku',
+    quantity: 1,
   });
+  assert.equal(attemptedOverride.status, 422);
+  assert.equal((await attemptedOverride.json()).code, 'input.forbiddenField');
+  const inquiry = await openInquiry({ sku: 'unknown-sku', quantity: 1 });
   assert.equal(inquiry.status, 201);
-  const quotationUrl = `${url}/inquiries/unpriced/quotation`;
+  const opened = await inquiry.json();
+  assert.equal(inquiry.headers.get('location'), `/inquiries/${opened.id}`);
+  const quotationUrl = new URL(opened._links['ev:propose-quotation'].href, url);
   const noPrice = await fetch(quotationUrl, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ id: 'quote-unpriced' }),
+    body: JSON.stringify({}),
   });
   assert.equal(noPrice.status, 409);
   const rejection = await noPrice.json();
