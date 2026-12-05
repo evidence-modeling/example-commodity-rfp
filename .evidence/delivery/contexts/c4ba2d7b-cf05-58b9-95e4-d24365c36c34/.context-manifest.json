@@ -1,0 +1,10 @@
+{
+  "contextId": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "files": {
+    "README.md": "f91784b88acbc84e023c67e6d11ca434224396fe5f3f888106e35e688a888bc1",
+    "openapi.json": "6380b049642021044bb082490b20877d8d5438745b14b2759f2fc656e5da9008"
+  },
+  "mode": "draft",
+  "modelId": "commodity-rfp",
+  "releaseAuthorized": false
+}

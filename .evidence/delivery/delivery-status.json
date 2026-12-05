@@ -1,0 +1,26 @@
+{
+  "aggregateDigest": "0c018a2fbaa5ee7ff9d382cd490e495100a6b2ecf7b92c47233afa8347d5000d",
+  "contexts": [
+    {
+      "contextId": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
+      "issues": [],
+      "status": "empty"
+    },
+    {
+      "contextId": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "issues": [],
+      "status": "synced"
+    },
+    {
+      "contextId": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "issues": [],
+      "status": "synced"
+    }
+  ],
+  "mode": "draft",
+  "modelDigest": "sha256:d7040925fe7afa2b53be356138f05ca2891987adb539116f7e909afae3ac7ce4",
+  "modelId": "commodity-rfp",
+  "releaseAuthorized": false,
+  "schemaVersion": 1,
+  "sourceKey": "../model"
+}
