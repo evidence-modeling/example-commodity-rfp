@@ -24,7 +24,13 @@
       ],
       "routePrefixes": [
         "/commodity-orders",
-        "/inquiries"
+        "/delivery-confirmations",
+        "/delivery-requests",
+        "/inquiries",
+        "/invoice-confirmations",
+        "/invoice-requests",
+        "/payment-confirmations",
+        "/payment-requests"
       ],
       "routes": [
         "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
@@ -59,7 +65,8 @@
         "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
       ],
       "routePrefixes": [
-        "/inquiries"
+        "/inquiries",
+        "/quotations"
       ],
       "routes": [
         "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",

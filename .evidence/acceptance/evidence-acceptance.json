@@ -444,7 +444,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/payment",
+                      "href": "/payment-requests/{paymentRequestId}",
                       "templated": true
                     }
                   },
@@ -462,7 +462,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/payment",
+                      "href": "/payment-requests/{paymentRequestId}",
                       "templated": true
                     }
                   },
@@ -666,7 +666,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                      "href": "/payment-confirmations/{paymentConfirmationId}",
                       "templated": true
                     }
                   },
@@ -685,7 +685,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                      "href": "/payment-confirmations/{paymentConfirmationId}",
                       "templated": true
                     }
                   },
@@ -890,7 +890,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/delivery",
+                      "href": "/delivery-requests/{deliveryRequestId}",
                       "templated": true
                     }
                   },
@@ -908,7 +908,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/delivery",
+                      "href": "/delivery-requests/{deliveryRequestId}",
                       "templated": true
                     }
                   },
@@ -1111,7 +1111,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                      "href": "/delivery-confirmations/{deliveryConfirmationId}",
                       "templated": true
                     }
                   },
@@ -1130,7 +1130,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                      "href": "/delivery-confirmations/{deliveryConfirmationId}",
                       "templated": true
                     }
                   },
@@ -1335,7 +1335,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/invoice",
+                      "href": "/invoice-requests/{invoiceRequestId}",
                       "templated": true
                     }
                   },
@@ -1353,7 +1353,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/invoice",
+                      "href": "/invoice-requests/{invoiceRequestId}",
                       "templated": true
                     }
                   },
@@ -1563,7 +1563,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                      "href": "/invoice-confirmations/{invoiceConfirmationId}",
                       "templated": true
                     }
                   },
@@ -1582,7 +1582,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                      "href": "/invoice-confirmations/{invoiceConfirmationId}",
                       "templated": true
                     }
                   },
@@ -2033,7 +2033,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/inquiries/{inquiryId}/quotation",
+                      "href": "/quotations/{quotationId}",
                       "templated": true
                     }
                   },
@@ -2562,7 +2562,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/payment",
+                      "href": "/payment-requests/{paymentRequestId}",
                       "templated": true
                     }
                   },
@@ -2580,7 +2580,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/payment",
+                      "href": "/payment-requests/{paymentRequestId}",
                       "templated": true
                     }
                   },
@@ -2784,7 +2784,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                      "href": "/payment-confirmations/{paymentConfirmationId}",
                       "templated": true
                     }
                   },
@@ -2803,7 +2803,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/payments/{paymentId}",
+                      "href": "/payment-confirmations/{paymentConfirmationId}",
                       "templated": true
                     }
                   },
@@ -3008,7 +3008,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/delivery",
+                      "href": "/delivery-requests/{deliveryRequestId}",
                       "templated": true
                     }
                   },
@@ -3026,7 +3026,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/delivery",
+                      "href": "/delivery-requests/{deliveryRequestId}",
                       "templated": true
                     }
                   },
@@ -3229,7 +3229,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                      "href": "/delivery-confirmations/{deliveryConfirmationId}",
                       "templated": true
                     }
                   },
@@ -3248,7 +3248,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/deliveries/{deliveryId}",
+                      "href": "/delivery-confirmations/{deliveryConfirmationId}",
                       "templated": true
                     }
                   },
@@ -3453,7 +3453,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/invoice",
+                      "href": "/invoice-requests/{invoiceRequestId}",
                       "templated": true
                     }
                   },
@@ -3471,7 +3471,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/invoice",
+                      "href": "/invoice-requests/{invoiceRequestId}",
                       "templated": true
                     }
                   },
@@ -3681,7 +3681,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                      "href": "/invoice-confirmations/{invoiceConfirmationId}",
                       "templated": true
                     }
                   },
@@ -3700,7 +3700,7 @@
                       }
                     ],
                     "self": {
-                      "href": "/commodity-orders/{contractId}/confirmations/invoices/{invoiceId}",
+                      "href": "/invoice-confirmations/{invoiceConfirmationId}",
                       "templated": true
                     }
                   },
