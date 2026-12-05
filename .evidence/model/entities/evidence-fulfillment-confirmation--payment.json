@@ -26,8 +26,8 @@
     },
     {
       "name": "paid_minor",
-      "label": "应付货款",
-      "meaning": "应付货款，单位为人民币分",
+      "label": "已付货款",
+      "meaning": "已付货款，单位为人民币分",
       "valueType": "int",
       "required": true,
       "derivedByRuleRef": "rule.payment-total"

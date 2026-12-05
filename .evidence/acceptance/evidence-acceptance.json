@@ -722,7 +722,7 @@
                       "type": "string"
                     }
                   ],
-                  "description": "应付货款，单位为人民币分",
+                  "description": "已付货款，单位为人民币分",
                   "readOnly": true
                 },
                 "payment_proof_id": {
@@ -2843,7 +2843,7 @@
                       "type": "string"
                     }
                   ],
-                  "description": "应付货款，单位为人民币分",
+                  "description": "已付货款，单位为人民币分",
                   "readOnly": true
                 },
                 "payment_proof_id": {

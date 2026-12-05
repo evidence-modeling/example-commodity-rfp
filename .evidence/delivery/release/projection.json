@@ -384,7 +384,7 @@
   ],
   "diagnostics": [],
   "digests": {
-    "model": "sha256:23bafd2d9d0d0b280b4e06f45496216c1ce326d545a584a02d1b9697cfdbc09e"
+    "model": "sha256:d7040925fe7afa2b53be356138f05ca2891987adb539116f7e909afae3ac7ce4"
   },
   "hypermedia": [
     {
@@ -1584,7 +1584,7 @@
                   "type": "string"
                 }
               ],
-              "description": "应付货款，单位为人民币分",
+              "description": "已付货款，单位为人民币分",
               "readOnly": true
             },
             "payment_proof_id": {
@@ -5057,8 +5057,8 @@
       "contractRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "derived": [
         {
-          "label": "应付货款",
-          "meaning": "应付货款，单位为人民币分",
+          "label": "已付货款",
+          "meaning": "已付货款，单位为人民币分",
           "name": "paid_minor",
           "reason": "derived",
           "required": true,
@@ -5142,8 +5142,8 @@
           "valueType": "timestamp"
         },
         {
-          "label": "应付货款",
-          "meaning": "应付货款，单位为人民币分",
+          "label": "已付货款",
+          "meaning": "已付货款，单位为人民币分",
           "name": "paid_minor",
           "reason": "derived",
           "required": true,
@@ -5589,8 +5589,8 @@
       "contractRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "derived": [
         {
-          "label": "应付货款",
-          "meaning": "应付货款，单位为人民币分",
+          "label": "已付货款",
+          "meaning": "已付货款，单位为人民币分",
           "name": "paid_minor",
           "reason": "derived",
           "required": true,
@@ -5665,8 +5665,8 @@
           "valueType": "timestamp"
         },
         {
-          "label": "应付货款",
-          "meaning": "应付货款，单位为人民币分",
+          "label": "已付货款",
+          "meaning": "已付货款，单位为人民币分",
           "name": "paid_minor",
           "reason": "derived",
           "required": true,
