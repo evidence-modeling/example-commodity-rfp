@@ -161,6 +161,14 @@ export function createReferenceServer() {
   const ledger = createLedger();
   const priceList = new Map([['cotton-01', 1250]]);
 
+  function newResourcePath(collection, id) {
+    const href = `/${collection}/${encodeURIComponent(id)}`;
+    if (ledger.resourcesByPath.has(href)) {
+      throw new HttpError(409, 'CONFLICT', 'Resource ID already exists');
+    }
+    return href;
+  }
+
   function created(res, selfHref, fields, rels) {
     const body = halResource(selfHref, fields, rels);
     ledger.resourcesByPath.set(selfHref, body);
@@ -204,6 +212,9 @@ export function createReferenceServer() {
 
     const selfHref = `/commodity-orders/${encodeURIComponent(id)}`;
     created(res, selfHref, order, {
+      ...(quotation && {
+        'ev:proposal': `/quotations/${encodeURIComponent(quotation.id)}`,
+      }),
       'ev:request-payment': `${selfHref}/payment`,
       'ev:request-delivery': `${selfHref}/delivery`,
       'ev:request-invoice': `${selfHref}/invoice`,
@@ -228,14 +239,16 @@ export function createReferenceServer() {
 
     assertExactKeys(body, ['id']);
     const id = requireString(body.id);
+    const selfHref = newResourcePath(`${segment}-requests`, id);
     const startedAt = clock;
     const expiredAt = addHours(startedAt, ttlHours);
     const record = { id, started_at: startedAt, expired_at: expiredAt };
     store.set(contractId, record);
 
-    const selfHref = `/commodity-orders/${encodeURIComponent(contractId)}/${segment}`;
+    const owner = `/commodity-orders/${encodeURIComponent(contractId)}`;
     created(res, selfHref, record, {
-      [confirmRel]: `${selfHref}/confirmation`,
+      'ev:contract': owner,
+      [confirmRel]: `${owner}/${segment}/confirmation`,
     });
   }
 
@@ -343,10 +356,12 @@ export function createReferenceServer() {
         unit_price_minor: unitPriceMinor,
         quoted_total_minor: inquiry.quantity * unitPriceMinor,
       };
+      const selfHref = newResourcePath('quotations', id);
       ledger.quotations.set(inquiryId, quotation);
-      const selfHref = `/inquiries/${encodeURIComponent(inquiryId)}/quotation`;
+      const inquiryHref = `/inquiries/${encodeURIComponent(inquiryId)}`;
       created(res, selfHref, quotation, {
-        'ev:sign-commodity-order': `${selfHref}/commodity-orders`,
+        'ev:rfp': inquiryHref,
+        'ev:sign-commodity-order': `${inquiryHref}/quotation/commodity-orders`,
       });
       return;
     }
@@ -406,11 +421,11 @@ export function createReferenceServer() {
         paid_minor: order.total_amount_minor,
         payment_proof_id: paymentProofId,
       };
+      const selfHref = newResourcePath('payment-confirmations', id);
       ledger.paymentConfirmations.set(contractId, confirmation);
-
       const base = `/commodity-orders/${encodeURIComponent(contractId)}`;
-      const selfHref = `${base}/confirmations/payments/${encodeURIComponent(id)}`;
       created(res, selfHref, confirmation, {
+        'ev:contract': base,
         'ev:request-delivery': `${base}/delivery`,
         'ev:request-invoice': `${base}/invoice`,
       });
@@ -463,10 +478,11 @@ export function createReferenceServer() {
         delivered_quantity: deliveredQuantity,
         dispatch_note_id: dispatchNoteId,
       };
+      const selfHref = newResourcePath('delivery-confirmations', id);
       ledger.deliveryConfirmations.set(contractId, confirmation);
-
-      const selfHref = `/commodity-orders/${encodeURIComponent(contractId)}/confirmations/deliveries/${encodeURIComponent(id)}`;
-      created(res, selfHref, confirmation, {});
+      created(res, selfHref, confirmation, {
+        'ev:contract': `/commodity-orders/${encodeURIComponent(contractId)}`,
+      });
       return;
     }
 
@@ -521,10 +537,11 @@ export function createReferenceServer() {
         invoice_number: invoiceNumber,
         invoiced_minor: paymentConf.paid_minor,
       };
+      const selfHref = newResourcePath('invoice-confirmations', id);
       ledger.invoiceConfirmations.set(contractId, confirmation);
-
-      const selfHref = `/commodity-orders/${encodeURIComponent(contractId)}/confirmations/invoices/${encodeURIComponent(id)}`;
-      created(res, selfHref, confirmation, {});
+      created(res, selfHref, confirmation, {
+        'ev:contract': `/commodity-orders/${encodeURIComponent(contractId)}`,
+      });
       return;
     }
 
