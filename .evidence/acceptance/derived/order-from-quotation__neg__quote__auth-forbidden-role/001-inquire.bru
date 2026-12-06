@@ -1,0 +1,67 @@
+meta {
+  name: order-from-quotation#inquire
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/inquiries
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
+  x-evidence-asof: {{asOf_8}}
+}
+
+body:json {
+  {
+    "quantity": 12,
+    "sku": "cotton-01"
+  }
+}
+
+vars:post-response {
+  capture_7_1_1: res.body?.id
+  identity_7_1: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.expired_at: eq "2026-07-05T09:00:00Z"
+  res.body?.quantity: eq 12
+  res.body?.sku: eq "cotton-01"
+  res.body?.started_at: eq "2026-07-02T09:00:00Z"
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

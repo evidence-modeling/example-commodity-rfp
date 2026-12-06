@@ -4,6 +4,7 @@
       {
         "domainSeeds": [],
         "id": "direct-order",
+        "origin": "authored",
         "steps": [
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
@@ -1664,6 +1665,7 @@
       {
         "domainSeeds": [],
         "id": "order-from-quotation",
+        "origin": "authored",
         "steps": [
           {
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
@@ -3781,10 +3783,715 @@
             "status": 201
           }
         ]
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#inquire"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__inquire__auth-forbidden-role",
+        "origin": "derived",
+        "steps": [
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation__neg__inquire__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "path": "/inquiries"
+            },
+            "status": 403
+          }
+        ],
+        "tags": [
+          "negative:auth",
+          "origin:derived"
+        ]
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "id",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#inquire"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__inquire__input-forbidden-field-id",
+        "origin": "derived",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "inputs": {
+              "id": "forged-value",
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation__neg__inquire__input-forbidden-field-id#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "path": "/inquiries"
+            },
+            "status": 422
+          }
+        ],
+        "tags": [
+          "negative:input",
+          "origin:derived"
+        ]
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "quantity",
+          "rule": "input.missing_required",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#inquire"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__inquire__input-missing-required-quantity",
+        "origin": "derived",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$.code": "input.invalid"
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "inputs": {
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation__neg__inquire__input-missing-required-quantity#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "path": "/inquiries"
+            },
+            "status": 422
+          }
+        ],
+        "tags": [
+          "negative:input",
+          "origin:derived"
+        ]
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "sku",
+          "rule": "input.missing_required",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#inquire"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__inquire__input-missing-required-sku",
+        "origin": "derived",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$.code": "input.invalid"
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "inputs": {
+              "quantity": 12
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation__neg__inquire__input-missing-required-sku#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "path": "/inquiries"
+            },
+            "status": 422
+          }
+        ],
+        "tags": [
+          "negative:input",
+          "origin:derived"
+        ]
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#quote"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__quote__auth-forbidden-role",
+        "origin": "derived",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "generatedId": "order-from-quotation-inquire",
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/inquiries/{inquiryId}",
+                      "templated": true
+                    }
+                  },
+                  "expired_at": "2026-07-05T09:00:00Z",
+                  "id": "order-from-quotation-inquire",
+                  "quantity": 12,
+                  "sku": "cotton-01",
+                  "started_at": "2026-07-02T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "quantity": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "按件计量的订购数量"
+                },
+                "sku": {
+                  "description": "订购货号",
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "sku",
+                "quantity",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/inquiries"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "ok": true,
+                "outputs": {
+                  "unit_price_minor": 1250
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation__neg__quote__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "status": 403
+          }
+        ],
+        "tags": [
+          "negative:auth",
+          "origin:derived"
+        ]
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "id",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#quote"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__quote__input-forbidden-field-id",
+        "origin": "derived",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "generatedId": "order-from-quotation-inquire",
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchema": {
+              "additionalProperties": false,
+              "components": {
+                "schemas": {
+                  "HALLink": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href"
+                    ],
+                    "type": "object"
+                  },
+                  "HALLinks": {
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/HALLink"
+                        },
+                        {
+                          "items": {
+                            "$ref": "#/components/schemas/HALLink"
+                          },
+                          "type": "array"
+                        }
+                      ]
+                    },
+                    "properties": {
+                      "curies": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "deprecation": {
+                              "type": "string"
+                            },
+                            "href": {
+                              "type": "string"
+                            },
+                            "hreflang": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "profile": {
+                              "type": "string"
+                            },
+                            "templated": {
+                              "enum": [
+                                true
+                              ],
+                              "type": "boolean"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "type": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "href",
+                            "templated",
+                            "name"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      },
+                      "self": {
+                        "$ref": "#/components/schemas/HALLink"
+                      }
+                    },
+                    "required": [
+                      "self"
+                    ],
+                    "type": "object"
+                  }
+                }
+              },
+              "description": "读取资源详情",
+              "examples": [
+                {
+                  "_links": {
+                    "curies": [
+                      {
+                        "href": "https://evidence.local/rels/{rel}",
+                        "name": "ev",
+                        "templated": true
+                      }
+                    ],
+                    "self": {
+                      "href": "/inquiries/{inquiryId}",
+                      "templated": true
+                    }
+                  },
+                  "expired_at": "2026-07-05T09:00:00Z",
+                  "id": "order-from-quotation-inquire",
+                  "quantity": 12,
+                  "sku": "cotton-01",
+                  "started_at": "2026-07-02T09:00:00Z"
+                }
+              ],
+              "properties": {
+                "_links": {
+                  "$ref": "#/components/schemas/HALLinks"
+                },
+                "expired_at": {
+                  "description": "截止时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "id": {
+                  "description": "凭证编号",
+                  "readOnly": true,
+                  "type": "string"
+                },
+                "quantity": {
+                  "anyOf": [
+                    {
+                      "maximum": 9007199254740991,
+                      "minimum": -9007199254740991,
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                      "type": "string"
+                    }
+                  ],
+                  "description": "按件计量的订购数量"
+                },
+                "sku": {
+                  "description": "订购货号",
+                  "type": "string"
+                },
+                "started_at": {
+                  "description": "发起时间",
+                  "format": "date-time",
+                  "readOnly": true,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "started_at",
+                "expired_at",
+                "sku",
+                "quantity",
+                "_links"
+              ],
+              "type": "object"
+            },
+            "route": {
+              "method": "POST",
+              "path": "/inquiries"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "ok": true,
+                "outputs": {
+                  "unit_price_minor": 1250
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
+            "inputs": {
+              "id": "forged-value"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation__neg__quote__input-forbidden-field-id#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "status": 422
+          }
+        ],
+        "tags": [
+          "negative:input",
+          "origin:derived"
+        ]
       }
     ],
     "hypermediaFormat": "hal",
     "modelId": "commodity-rfp"
   },
-  "version": 12
+  "version": 13
 }
