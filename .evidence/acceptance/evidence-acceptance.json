@@ -4492,6 +4492,123 @@
     ],
     "hypermediaFormat": "hal",
     "modelId": "commodity-rfp",
+    "networkCoverage": {
+      "breach": {
+        "covered": 0,
+        "ratio": 1,
+        "total": 0,
+        "uncovered": []
+      },
+      "transition": {
+        "covered": 6,
+        "ratio": 0.2608695652173913,
+        "total": 23,
+        "uncovered": [
+          {
+            "id": "[\"route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46\",\"ev:propose-quotation\",\"route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d\"]",
+            "rel": "ev:propose-quotation",
+            "sourceId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+            "targetId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+          },
+          {
+            "id": "[\"route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d\",\"ev:sign-commodity-order\",\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+            "rel": "ev:sign-commodity-order",
+            "sourceId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+            "targetId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+          },
+          {
+            "id": "[\"route.read.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"ev:request-delivery\",\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+            "rel": "ev:request-delivery",
+            "sourceId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+            "targetId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+          },
+          {
+            "id": "[\"route.read.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"ev:request-invoice\",\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+            "rel": "ev:request-invoice",
+            "sourceId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+            "targetId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da"
+          },
+          {
+            "id": "[\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-delivery\",\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+            "rel": "ev:request-delivery",
+            "sourceId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+            "targetId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+          },
+          {
+            "id": "[\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-invoice\",\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+            "rel": "ev:request-invoice",
+            "sourceId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+            "targetId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da"
+          },
+          {
+            "id": "[\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-payment\",\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",
+            "rel": "ev:request-payment",
+            "sourceId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+            "targetId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+          },
+          {
+            "id": "[\"route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d\",\"ev:sign-commodity-order\",\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+            "rel": "ev:sign-commodity-order",
+            "sourceId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+            "targetId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+          },
+          {
+            "id": "[\"route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70\",\"ev:confirm-delivery\",\"route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e\"]",
+            "rel": "ev:confirm-delivery",
+            "sourceId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+            "targetId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e"
+          },
+          {
+            "id": "[\"route.read.7396b080-fd2e-5593-b77e-e6100c2181da\",\"ev:confirm-invoice\",\"route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\"]",
+            "rel": "ev:confirm-invoice",
+            "sourceId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+            "targetId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+          },
+          {
+            "id": "[\"route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\",\"ev:confirm-payment\",\"route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f\"]",
+            "rel": "ev:confirm-payment",
+            "sourceId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+            "targetId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f"
+          },
+          {
+            "id": "[\"route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46\",\"ev:propose-quotation\",\"route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d\"]",
+            "rel": "ev:propose-quotation",
+            "sourceId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+            "targetId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+          },
+          {
+            "id": "[\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\",\"ev:confirm-delivery\",\"route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e\"]",
+            "rel": "ev:confirm-delivery",
+            "sourceId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+            "targetId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e"
+          },
+          {
+            "id": "[\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\",\"ev:confirm-invoice\",\"route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\"]",
+            "rel": "ev:confirm-invoice",
+            "sourceId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+            "targetId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+          },
+          {
+            "id": "[\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\",\"ev:confirm-payment\",\"route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f\"]",
+            "rel": "ev:confirm-payment",
+            "sourceId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+            "targetId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f"
+          },
+          {
+            "id": "[\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-payment\",\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",
+            "rel": "ev:request-payment",
+            "sourceId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+            "targetId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+          },
+          {
+            "id": "[\"route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-payment\",\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",
+            "rel": "ev:request-payment",
+            "sourceId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+            "targetId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+          }
+        ]
+      }
+    },
     "stages": [
       {
         "bailOnFailure": true,

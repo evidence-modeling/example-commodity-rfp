@@ -382,7 +382,64 @@
       "supplies": []
     }
   ],
-  "diagnostics": [],
+  "diagnostics": [
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "message": "角色「供货方」虽有权执行 /commodity-orders/{contractId}/payment，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "message": "角色「供货方」虽有权执行 /inquiries/{inquiryId}/quotation/commodity-orders，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "message": "角色「采购方」虽有权执行 /inquiries/{inquiryId}/quotation/commodity-orders，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "message": "角色「采购方」虽有权执行 /commodity-orders/{contractId}/invoice，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "7396b080-fd2e-5593-b77e-e6100c2181da"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "message": "角色「报价方」虽有权执行 /inquiries/{inquiryId}/quotation，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "message": "角色「询价方」虽有权执行 /inquiries，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "message": "角色「采购方」虽有权执行 /commodity-orders/{contractId}/delivery，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "message": "角色「税务开票服务」虽有权执行 /commodity-orders/{contractId}/invoice/confirmation，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+    }
+  ],
   "digests": {
     "model": "sha256:a5630d59b884b6c5196504d8886415e5eb101e607f0aa86061ffe1871a6392d8"
   },
@@ -854,6 +911,1737 @@
   "modelId": "commodity-rfp",
   "modelName": "商品询价与订单签约",
   "modelVersion": "1.0.0",
+  "network": {
+    "breachDeclarations": [],
+    "clusters": [
+      {
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "nodeIds": [
+          "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+          "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+          "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "route.list.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "route.list.097a0739-31bf-554a-8d62-8b3013fdd667",
+          "route.list.571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+          "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+          "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+          "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "route.read.097a0739-31bf-554a-8d62-8b3013fdd667",
+          "route.read.571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+          "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+          "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+          "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+          "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+          "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "capability:942e3e12-91ff-5c99-8a5d-9e7ca9e33d77:issue_electronic_invoice",
+          "capability:942e3e12-91ff-5c99-8a5d-9e7ca9e33d77:confirmConfirmationInvoice"
+        ]
+      },
+      {
+        "contextRef": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
+        "nodeIds": [
+          "route.list.338acb15-acfe-5034-abe7-87c3693f26fc",
+          "route.read.338acb15-acfe-5034-abe7-87c3693f26fc"
+        ]
+      },
+      {
+        "contextRef": "06811b04-58eb-55a6-8774-206b64bca9e8",
+        "nodeIds": [
+          "route.list.7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+          "route.list.63a40e12-8562-5cb5-8213-8bd4befc8c78",
+          "route.read.7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+          "route.read.63a40e12-8562-5cb5-8213-8bd4befc8c78"
+        ]
+      },
+      {
+        "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+        "nodeIds": [
+          "route.list.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+          "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+          "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+          "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+          "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+          "capability:01627e19-0787-5fac-bfa8-13a251d8c045:calculate_quote_price"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e\",\"ev:request\",\"route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "sourceId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "targetEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      },
+      {
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e\",\"self\",\"route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "sourceId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "targetEntityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "targetId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e"
+      },
+      {
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\",\"ev:request\",\"route.read.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "sourceId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da"
+      },
+      {
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\",\"self\",\"route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "sourceId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"ev:request\",\"route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"self\",\"route.read.bbe6000e-09f7-5523-bd9c-5882059d572f\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f"
+      },
+      {
+        "allowedRoleRefs": [
+          "afcb98fa-15d1-5ab4-9b33-78b41085755d"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46\",\"self\",\"route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "sourceId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "targetEntityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "targetId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      },
+      {
+        "allowedRoleRefs": [
+          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d\",\"self\",\"route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "sourceId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "targetEntityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "targetId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e\",\"ev:contract\",\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "sourceId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e\",\"ev:request\",\"route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "sourceId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "targetEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\",\"ev:contract\",\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "sourceId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\",\"ev:request\",\"route.read.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "sourceId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"ev:contract\",\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"ev:request\",\"route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",
+        "layer": "navigation",
+        "rel": "ev:request",
+        "sourceEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:proposal\",\"route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d\"]",
+        "layer": "navigation",
+        "rel": "ev:proposal",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "targetId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+      },
+      {
+        "allowedRoleRefs": [
+          "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d\",\"ev:rfp\",\"route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46\"]",
+        "layer": "navigation",
+        "rel": "ev:rfp",
+        "sourceEntityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "sourceId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "targetEntityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "targetId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70\",\"ev:contract\",\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "sourceId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70\",\"ev:result\",\"route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "sourceId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetEntityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "targetId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.7396b080-fd2e-5593-b77e-e6100c2181da\",\"ev:contract\",\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "sourceId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.7396b080-fd2e-5593-b77e-e6100c2181da\",\"ev:result\",\"route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "sourceId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\",\"ev:contract\",\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "navigation",
+        "rel": "ev:contract",
+        "sourceEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "sourceId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\",\"ev:result\",\"route.read.bbe6000e-09f7-5523-bd9c-5882059d572f\"]",
+        "layer": "navigation",
+        "rel": "ev:result",
+        "sourceEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "sourceId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\",\"self\",\"route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "sourceId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\",\"self\",\"route.read.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "sourceId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da"
+      },
+      {
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\",\"self\",\"route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "sourceId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"self\",\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"self\",\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "navigation",
+        "rel": "self",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-delivery",
+          "sourceRouteId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "target": "/commodity-orders/{contractId}/delivery",
+          "targetRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "templateKey": "request-delivery",
+          "title": "发起商品交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"ev:request-delivery\",\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+        "layer": "transition",
+        "rel": "ev:request-delivery",
+        "sourceEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-invoice",
+          "sourceRouteId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "target": "/commodity-orders/{contractId}/invoice",
+          "targetRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+          "templateKey": "request-invoice",
+          "title": "发起发票开具申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"ev:request-invoice\",\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+        "layer": "transition",
+        "rel": "ev:request-invoice",
+        "sourceEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:propose-quotation",
+          "sourceRouteId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+          "target": "/inquiries/{inquiryId}/quotation",
+          "targetRouteId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+          "templateKey": "propose-quotation",
+          "title": "提交商品报价单，回应商品询价书"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46\",\"ev:propose-quotation\",\"route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d\"]",
+        "layer": "transition",
+        "rel": "ev:propose-quotation",
+        "sourceEntityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "sourceId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "targetEntityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "targetId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "sku",
+              "prompt": "订购货号",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "prompt": "订购数量",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "unit_price_minor",
+              "prompt": "每件单价",
+              "required": true,
+              "type": "number"
+            }
+          ],
+          "rel": "ev:sign-commodity-order",
+          "sourceRouteId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+          "target": "/inquiries/{inquiryId}/quotation/commodity-orders",
+          "targetRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "templateKey": "sign-commodity-order",
+          "title": "接受商品报价单并签署商品订单合同"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d\",\"ev:sign-commodity-order\",\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "transition",
+        "rel": "ev:sign-commodity-order",
+        "sourceEntityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "sourceId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-delivery",
+          "sourceRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "target": "/commodity-orders/{contractId}/delivery",
+          "targetRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "templateKey": "request-delivery",
+          "title": "发起商品交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"ev:request-delivery\",\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+        "layer": "transition",
+        "rel": "ev:request-delivery",
+        "sourceEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-invoice",
+          "sourceRouteId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "target": "/commodity-orders/{contractId}/invoice",
+          "targetRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+          "templateKey": "request-invoice",
+          "title": "发起发票开具申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.bbe6000e-09f7-5523-bd9c-5882059d572f\",\"ev:request-invoice\",\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+        "layer": "transition",
+        "rel": "ev:request-invoice",
+        "sourceEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-delivery",
+          "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "target": "/commodity-orders/{contractId}/delivery",
+          "targetRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "templateKey": "request-delivery",
+          "title": "发起商品交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-delivery\",\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+        "layer": "transition",
+        "rel": "ev:request-delivery",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-invoice",
+          "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "target": "/commodity-orders/{contractId}/invoice",
+          "targetRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+          "templateKey": "request-invoice",
+          "title": "发起发票开具申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-invoice\",\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+        "layer": "transition",
+        "rel": "ev:request-invoice",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-payment",
+          "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "target": "/commodity-orders/{contractId}/payment",
+          "targetRouteId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+          "templateKey": "request-payment",
+          "title": "发起货款支付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-payment\",\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",
+        "layer": "transition",
+        "rel": "ev:request-payment",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "sku",
+              "prompt": "订购货号",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "prompt": "订购数量",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "unit_price_minor",
+              "prompt": "每件单价",
+              "required": true,
+              "type": "number"
+            }
+          ],
+          "rel": "ev:sign-commodity-order",
+          "sourceRouteId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+          "target": "/inquiries/{inquiryId}/quotation/commodity-orders",
+          "targetRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "templateKey": "sign-commodity-order",
+          "title": "接受商品报价单并签署商品订单合同"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d\",\"ev:sign-commodity-order\",\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "transition",
+        "rel": "ev:sign-commodity-order",
+        "sourceEntityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "sourceId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "delivered_quantity",
+              "prompt": "实际交付件数",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "dispatch_note_id",
+              "prompt": "仓储发货单编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:confirm-delivery",
+          "sourceRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "target": "/commodity-orders/{contractId}/delivery/confirmation",
+          "targetRouteId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+          "templateKey": "confirm-delivery",
+          "title": "登记商品交付回执"
+        },
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70\",\"ev:confirm-delivery\",\"route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-delivery",
+        "sourceEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "sourceId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetEntityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "targetId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-invoice",
+          "sourceRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+          "target": "/commodity-orders/{contractId}/invoice/confirmation",
+          "targetRouteId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+          "templateKey": "confirm-invoice",
+          "title": "登记发票开具确认"
+        },
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.7396b080-fd2e-5593-b77e-e6100c2181da\",\"ev:confirm-invoice\",\"route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-invoice",
+        "sourceEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "sourceId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "payment_proof_id",
+              "prompt": "渠道支付凭证编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:confirm-payment",
+          "sourceRouteId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+          "target": "/commodity-orders/{contractId}/payment/confirmation",
+          "targetRouteId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "templateKey": "confirm-payment",
+          "title": "登记货款支付回执"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\",\"ev:confirm-payment\",\"route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-payment",
+        "sourceEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "sourceId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:propose-quotation",
+          "sourceRouteId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+          "target": "/inquiries/{inquiryId}/quotation",
+          "targetRouteId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+          "templateKey": "propose-quotation",
+          "title": "提交商品报价单，回应商品询价书"
+        },
+        "allowedRoleRefs": [
+          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46\",\"ev:propose-quotation\",\"route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d\"]",
+        "layer": "transition",
+        "rel": "ev:propose-quotation",
+        "sourceEntityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "sourceId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "targetEntityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "targetId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "delivered_quantity",
+              "prompt": "实际交付件数",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "dispatch_note_id",
+              "prompt": "仓储发货单编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:confirm-delivery",
+          "sourceRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "target": "/commodity-orders/{contractId}/delivery/confirmation",
+          "targetRouteId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+          "templateKey": "confirm-delivery",
+          "title": "登记商品交付回执"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\",\"ev:confirm-delivery\",\"route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-delivery",
+        "sourceEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "sourceId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetEntityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "targetId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:confirm-invoice",
+          "sourceRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+          "target": "/commodity-orders/{contractId}/invoice/confirmation",
+          "targetRouteId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+          "templateKey": "confirm-invoice",
+          "title": "登记发票开具确认"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\",\"ev:confirm-invoice\",\"route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-invoice",
+        "sourceEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "sourceId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [
+            {
+              "name": "payment_proof_id",
+              "prompt": "渠道支付凭证编号",
+              "required": true
+            }
+          ],
+          "rel": "ev:confirm-payment",
+          "sourceRouteId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+          "target": "/commodity-orders/{contractId}/payment/confirmation",
+          "targetRouteId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "templateKey": "confirm-payment",
+          "title": "登记货款支付回执"
+        },
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\",\"ev:confirm-payment\",\"route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f\"]",
+        "layer": "transition",
+        "rel": "ev:confirm-payment",
+        "sourceEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "sourceId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetEntityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "targetId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-delivery",
+          "sourceRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "target": "/commodity-orders/{contractId}/delivery",
+          "targetRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "templateKey": "request-delivery",
+          "title": "发起商品交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-delivery\",\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+        "layer": "transition",
+        "rel": "ev:request-delivery",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-invoice",
+          "sourceRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "target": "/commodity-orders/{contractId}/invoice",
+          "targetRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+          "templateKey": "request-invoice",
+          "title": "发起发票开具申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-invoice\",\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+        "layer": "transition",
+        "rel": "ev:request-invoice",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-payment",
+          "sourceRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "target": "/commodity-orders/{contractId}/payment",
+          "targetRouteId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+          "templateKey": "request-payment",
+          "title": "发起货款支付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-payment\",\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",
+        "layer": "transition",
+        "rel": "ev:request-payment",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-delivery",
+          "sourceRouteId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "target": "/commodity-orders/{contractId}/delivery",
+          "targetRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "templateKey": "request-delivery",
+          "title": "发起商品交付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-delivery\",\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+        "layer": "transition",
+        "rel": "ev:request-delivery",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "targetId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-invoice",
+          "sourceRouteId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "target": "/commodity-orders/{contractId}/invoice",
+          "targetRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+          "templateKey": "request-invoice",
+          "title": "发起发票开具申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-invoice\",\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+        "layer": "transition",
+        "rel": "ev:request-invoice",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "targetId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da"
+      },
+      {
+        "affordance": {
+          "contentType": "application/json",
+          "properties": [],
+          "rel": "ev:request-payment",
+          "sourceRouteId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+          "target": "/commodity-orders/{contractId}/payment",
+          "targetRouteId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+          "templateKey": "request-payment",
+          "title": "发起货款支付申请，开启一个有截止时间的履约窗口"
+        },
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-payment\",\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",
+        "layer": "transition",
+        "rel": "ev:request-payment",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "targetId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+      },
+      {
+        "allowedRoleRefs": [
+          "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\",\"ev:capability\",\"capability:942e3e12-91ff-5c99-8a5d-9e7ca9e33d77:issue_electronic_invoice\"]",
+        "layer": "capability",
+        "rel": "ev:capability",
+        "sourceEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "sourceId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetEntityRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+        "targetId": "capability:942e3e12-91ff-5c99-8a5d-9e7ca9e33d77:issue_electronic_invoice"
+      },
+      {
+        "allowedRoleRefs": [
+          "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31\",\"ev:callback\",\"capability:942e3e12-91ff-5c99-8a5d-9e7ca9e33d77:confirmConfirmationInvoice\"]",
+        "layer": "capability",
+        "rel": "ev:callback",
+        "sourceEntityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "sourceId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "targetEntityRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+        "targetId": "capability:942e3e12-91ff-5c99-8a5d-9e7ca9e33d77:confirmConfirmationInvoice"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d\",\"ev:capability\",\"capability:01627e19-0787-5fac-bfa8-13a251d8c045:calculate_quote_price\"]",
+        "layer": "capability",
+        "rel": "ev:capability",
+        "sourceEntityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "sourceId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "targetEntityRef": "01627e19-0787-5fac-bfa8-13a251d8c045",
+        "targetId": "capability:01627e19-0787-5fac-bfa8-13a251d8c045:calculate_quote_price"
+      }
+    ],
+    "entrypoints": [
+      "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+    ],
+    "nodes": [
+      {
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "exposure": "external",
+        "id": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品交付回执",
+        "method": "POST",
+        "path": "/commodity-orders/{contractId}/delivery/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+          "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "exposure": "external",
+        "id": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "发票开具确认",
+        "method": "POST",
+        "path": "/commodity-orders/{contractId}/invoice/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "exposure": "external",
+        "id": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "货款支付回执",
+        "method": "POST",
+        "path": "/commodity-orders/{contractId}/payment/confirmation",
+        "pruned": false,
+        "purpose": "confirm",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "exposure": "external",
+        "id": "route.list.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品订单合同",
+        "method": "GET",
+        "path": "/commodity-orders",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "097a0739-31bf-554a-8d62-8b3013fdd667",
+        "exposure": "external",
+        "id": "route.list.097a0739-31bf-554a-8d62-8b3013fdd667",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "发货单",
+        "method": "GET",
+        "path": "/dispatch-notes",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+        "exposure": "external",
+        "id": "route.list.571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "电子发票",
+        "method": "GET",
+        "path": "/electronic-invoices",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "exposure": "external",
+        "id": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品交付回执",
+        "method": "GET",
+        "path": "/delivery-confirmations/{deliveryConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "exposure": "external",
+        "id": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "发票开具确认",
+        "method": "GET",
+        "path": "/invoice-confirmations/{invoiceConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "exposure": "external",
+        "id": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "货款支付回执",
+        "method": "GET",
+        "path": "/payment-confirmations/{paymentConfirmationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "exposure": "external",
+        "id": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品订单合同",
+        "method": "GET",
+        "path": "/commodity-orders/{contractId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "097a0739-31bf-554a-8d62-8b3013fdd667",
+        "exposure": "external",
+        "id": "route.read.097a0739-31bf-554a-8d62-8b3013fdd667",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "发货单",
+        "method": "GET",
+        "path": "/dispatch-notes/{dispatchNoteId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+        "exposure": "external",
+        "id": "route.read.571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "电子发票",
+        "method": "GET",
+        "path": "/electronic-invoices/{electronicInvoiceId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "exposure": "external",
+        "id": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品交付申请",
+        "method": "GET",
+        "path": "/delivery-requests/{deliveryRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "exposure": "external",
+        "id": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "发票开具申请",
+        "method": "GET",
+        "path": "/invoice-requests/{invoiceRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "exposure": "external",
+        "id": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "货款支付申请",
+        "method": "GET",
+        "path": "/payment-requests/{paymentRequestId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "exposure": "external",
+        "id": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品交付申请",
+        "method": "POST",
+        "path": "/commodity-orders/{contractId}/delivery",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "exposure": "external",
+        "id": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "发票开具申请",
+        "method": "POST",
+        "path": "/commodity-orders/{contractId}/invoice",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "exposure": "external",
+        "id": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "货款支付申请",
+        "method": "POST",
+        "path": "/commodity-orders/{contractId}/payment",
+        "pruned": false,
+        "purpose": "request",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "exposure": "external",
+        "id": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品订单合同",
+        "method": "POST",
+        "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+        "pruned": false,
+        "purpose": "sign",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "exposure": "external",
+        "id": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "isEntrypoint": true,
+        "kind": "route",
+        "label": "商品订单合同",
+        "method": "POST",
+        "path": "/commodity-orders",
+        "pruned": false,
+        "purpose": "sign",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
+        "entityRef": "338acb15-acfe-5034-abe7-87c3693f26fc",
+        "exposure": "internal",
+        "id": "route.list.338acb15-acfe-5034-abe7-87c3693f26fc",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品规格",
+        "method": "GET",
+        "path": "/skus",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
+        "entityRef": "338acb15-acfe-5034-abe7-87c3693f26fc",
+        "exposure": "internal",
+        "id": "route.read.338acb15-acfe-5034-abe7-87c3693f26fc",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品规格",
+        "method": "GET",
+        "path": "/skus/{skuId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "06811b04-58eb-55a6-8774-206b64bca9e8",
+        "entityRef": "7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+        "exposure": "internal",
+        "id": "route.list.7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "采购企业",
+        "method": "GET",
+        "path": "/purchasers",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "06811b04-58eb-55a6-8774-206b64bca9e8",
+        "entityRef": "63a40e12-8562-5cb5-8213-8bd4befc8c78",
+        "exposure": "internal",
+        "id": "route.list.63a40e12-8562-5cb5-8213-8bd4befc8c78",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "供货企业",
+        "method": "GET",
+        "path": "/vendors",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "06811b04-58eb-55a6-8774-206b64bca9e8",
+        "entityRef": "7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+        "exposure": "internal",
+        "id": "route.read.7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "采购企业",
+        "method": "GET",
+        "path": "/purchasers/{purchaserId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [],
+        "contextRef": "06811b04-58eb-55a6-8774-206b64bca9e8",
+        "entityRef": "63a40e12-8562-5cb5-8213-8bd4befc8c78",
+        "exposure": "internal",
+        "id": "route.read.63a40e12-8562-5cb5-8213-8bd4befc8c78",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "供货企业",
+        "method": "GET",
+        "path": "/vendors/{vendorId}",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+        ],
+        "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+        "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "exposure": "external",
+        "id": "route.list.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品询价书",
+        "method": "GET",
+        "path": "/inquiries",
+        "pruned": true,
+        "purpose": "read",
+        "reachable": false
+      },
+      {
+        "allowedRoleRefs": [
+          "afcb98fa-15d1-5ab4-9b33-78b41085755d"
+        ],
+        "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+        "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "exposure": "external",
+        "id": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "isEntrypoint": true,
+        "kind": "route",
+        "label": "商品询价书",
+        "method": "POST",
+        "path": "/inquiries",
+        "pruned": false,
+        "purpose": "open",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+        ],
+        "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+        "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "exposure": "external",
+        "id": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品报价单",
+        "method": "POST",
+        "path": "/inquiries/{inquiryId}/quotation",
+        "pruned": false,
+        "purpose": "propose",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+        ],
+        "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+        "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "exposure": "external",
+        "id": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品报价单",
+        "method": "GET",
+        "path": "/quotations/{quotationId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+        ],
+        "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+        "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "exposure": "external",
+        "id": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "isEntrypoint": false,
+        "kind": "route",
+        "label": "商品询价书",
+        "method": "GET",
+        "path": "/inquiries/{inquiryId}",
+        "pruned": false,
+        "purpose": "read",
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+        "id": "capability:942e3e12-91ff-5c99-8a5d-9e7ca9e33d77:issue_electronic_invoice",
+        "isEntrypoint": false,
+        "kind": "capability",
+        "label": "开具电子发票",
+        "pruned": false,
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+        ],
+        "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+        "entityRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+        "id": "capability:942e3e12-91ff-5c99-8a5d-9e7ca9e33d77:confirmConfirmationInvoice",
+        "isEntrypoint": false,
+        "kind": "capability",
+        "label": "税务开票服务",
+        "pruned": false,
+        "reachable": true
+      },
+      {
+        "allowedRoleRefs": [
+          "01627e19-0787-5fac-bfa8-13a251d8c045"
+        ],
+        "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+        "entityRef": "01627e19-0787-5fac-bfa8-13a251d8c045",
+        "id": "capability:01627e19-0787-5fac-bfa8-13a251d8c045:calculate_quote_price",
+        "isEntrypoint": false,
+        "kind": "capability",
+        "label": "核定报价单价",
+        "pruned": false,
+        "reachable": true
+      }
+    ],
+    "prunedEdges": [
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:commodity-orders\",\"route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\"]",
+        "layer": "navigation",
+        "rel": "ev:commodity-orders",
+        "sourceEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceId": "route.list.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetEntityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "targetId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.097a0739-31bf-554a-8d62-8b3013fdd667\",\"ev:dispatch-notes\",\"route.read.097a0739-31bf-554a-8d62-8b3013fdd667\"]",
+        "layer": "navigation",
+        "rel": "ev:dispatch-notes",
+        "sourceEntityRef": "097a0739-31bf-554a-8d62-8b3013fdd667",
+        "sourceId": "route.list.097a0739-31bf-554a-8d62-8b3013fdd667",
+        "targetEntityRef": "097a0739-31bf-554a-8d62-8b3013fdd667",
+        "targetId": "route.read.097a0739-31bf-554a-8d62-8b3013fdd667"
+      },
+      {
+        "allowedRoleRefs": [
+          "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.571aa01c-46b4-5710-8171-3fc0b9dce2c3\",\"ev:electronic-invoices\",\"route.read.571aa01c-46b4-5710-8171-3fc0b9dce2c3\"]",
+        "layer": "navigation",
+        "rel": "ev:electronic-invoices",
+        "sourceEntityRef": "571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+        "sourceId": "route.list.571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+        "targetEntityRef": "571aa01c-46b4-5710-8171-3fc0b9dce2c3",
+        "targetId": "route.read.571aa01c-46b4-5710-8171-3fc0b9dce2c3"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.338acb15-acfe-5034-abe7-87c3693f26fc\",\"ev:skus\",\"route.read.338acb15-acfe-5034-abe7-87c3693f26fc\"]",
+        "layer": "navigation",
+        "rel": "ev:skus",
+        "sourceEntityRef": "338acb15-acfe-5034-abe7-87c3693f26fc",
+        "sourceId": "route.list.338acb15-acfe-5034-abe7-87c3693f26fc",
+        "targetEntityRef": "338acb15-acfe-5034-abe7-87c3693f26fc",
+        "targetId": "route.read.338acb15-acfe-5034-abe7-87c3693f26fc"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196\",\"ev:purchasers\",\"route.read.7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196\"]",
+        "layer": "navigation",
+        "rel": "ev:purchasers",
+        "sourceEntityRef": "7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+        "sourceId": "route.list.7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+        "targetEntityRef": "7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+        "targetId": "route.read.7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196"
+      },
+      {
+        "allowedRoleRefs": [],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.63a40e12-8562-5cb5-8213-8bd4befc8c78\",\"ev:vendors\",\"route.read.63a40e12-8562-5cb5-8213-8bd4befc8c78\"]",
+        "layer": "navigation",
+        "rel": "ev:vendors",
+        "sourceEntityRef": "63a40e12-8562-5cb5-8213-8bd4befc8c78",
+        "sourceId": "route.list.63a40e12-8562-5cb5-8213-8bd4befc8c78",
+        "targetEntityRef": "63a40e12-8562-5cb5-8213-8bd4befc8c78",
+        "targetId": "route.read.63a40e12-8562-5cb5-8213-8bd4befc8c78"
+      },
+      {
+        "allowedRoleRefs": [
+          "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+          "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+        ],
+        "brokenByOverlay": false,
+        "id": "[\"route.list.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46\",\"ev:inquiries\",\"route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46\"]",
+        "layer": "navigation",
+        "rel": "ev:inquiries",
+        "sourceEntityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "sourceId": "route.list.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "targetEntityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "targetId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      }
+    ],
+    "roleLabels": {
+      "01627e19-0787-5fac-bfa8-13a251d8c045": "价格计算器",
+      "156330a3-78e1-56eb-a7d0-f5a95e2247e2": "供货方",
+      "281dcc88-8da1-5e5d-a4e1-ab5145229dd1": "仓储履约服务",
+      "36e49d3e-6388-5e75-81b7-79a716a9d589": "快捷支付渠道",
+      "7e478f09-9208-5ddf-92c7-d48551a25827": "采购方",
+      "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77": "税务开票服务",
+      "a9bf96aa-e093-5739-9b85-a667a2946092": "支付凭证",
+      "afcb98fa-15d1-5ab4-9b33-78b41085755d": "询价方",
+      "bcf7ec24-960e-5c7d-b93e-c00e2744e37b": "报价方"
+    }
+  },
   "openapi": {
     "components": {
       "examples": {
@@ -9039,5 +10827,5 @@
       "summary": "读取资源详情"
     }
   ],
-  "schemaVersion": "12.0"
+  "schemaVersion": "13.0"
 }
