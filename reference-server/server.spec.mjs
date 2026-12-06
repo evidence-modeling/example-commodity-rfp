@@ -127,14 +127,15 @@ try {
 
   const [suite] = report.suites;
   assert.equal(suite.passed, true, 'Expected suite to pass');
-  assert.equal(suite.selectedFlowCount, 2, 'Expected both story flows to run');
+  assert.deepEqual(suite.origins, {
+    authored: { passed: 2, total: 2 },
+    derived: { passed: 6, total: 6 },
+  });
+  assert.equal(suite.selectedFlowCount, 8);
 
+  const authoredFlows = ['direct-order', 'order-from-quotation'];
   const flows = new Set(suite.steps.map((step) => step.flow));
-  assert.deepEqual(
-    [...flows].sort(),
-    ['direct-order', 'order-from-quotation'],
-    'Expected both direct-order and order-from-quotation flows',
-  );
+  for (const flow of authoredFlows) assert.ok(flows.has(flow));
 
   for (const step of suite.steps) {
     assert.equal(step.skipped, false, `Step ${step.name} was skipped`);
@@ -152,7 +153,7 @@ try {
   }
 
   const negativeSteps = suite.steps.filter(
-    (step) => step.expectedStatus === 422,
+    (step) => authoredFlows.includes(step.flow) && step.expectedStatus === 422,
   );
   assert.equal(
     negativeSteps.length,
@@ -199,6 +200,18 @@ try {
   });
   assert.equal(attemptedOverride.status, 422);
   assert.equal((await attemptedOverride.json()).code, 'input.forbiddenField');
+  for (const [type, body] of [
+    ['application/json', '{'],
+    ['text/plain', '{}'],
+  ]) {
+    const malformed = await fetch(`${url}/inquiries`, {
+      method: 'POST',
+      headers: { 'content-type': type },
+      body,
+    });
+    assert.equal(malformed.status, 400);
+    assert.equal((await malformed.json()).code, 'request.malformed');
+  }
   const inquiry = await openInquiry({ sku: 'unknown-sku', quantity: 1 });
   assert.equal(inquiry.status, 201);
   const opened = await inquiry.json();

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 
@@ -7,10 +8,23 @@ const JSON_MEDIA_TYPE = 'application/json';
 const MAX_BODY_BYTES = 1024 * 1024;
 const ERROR_CODES = {
   400: 'request.malformed',
+  403: 'role.forbidden',
   404: 'resource.missing',
   409: 'state.conflict',
   422: 'input.invalid',
 };
+const publishedRoutes = JSON.parse(
+  readFileSync(
+    new URL('../.evidence/delivery/release/projection.json', import.meta.url),
+    'utf8',
+  ),
+).routes.map(
+  ({ method, path, allowedPartyRoleRefs, allowedCallbackRoleRefs = [] }) => ({
+    method,
+    segments: path.split('/'),
+    roles: [...allowedPartyRoleRefs, ...allowedCallbackRoleRefs],
+  }),
+);
 const CURIES = [
   {
     name: 'ev',
@@ -26,6 +40,28 @@ class HttpError extends Error {
     this.error = error;
     this.code = code;
   }
+}
+
+function checkFixtureRole(req, method, pathname) {
+  const role = req.headers['x-evidence-role'];
+  if (role === undefined) return;
+  const segments = pathname.split('/');
+  const route = publishedRoutes.find(
+    (route) =>
+      route.method === method &&
+      route.segments.length === segments.length &&
+      route.segments.every(
+        (segment, index) =>
+          segment === segments[index] ||
+          (segment.startsWith('{') && segments[index]),
+      ),
+  );
+  if (route?.roles.length && !route.roles.includes(role))
+    throw new HttpError(
+      403,
+      'FORBIDDEN',
+      'Role is not allowed for this operation',
+    );
 }
 
 function formatUtcIso(ms) {
@@ -272,6 +308,7 @@ export function createReferenceServer() {
   async function handleRequest(req, res) {
     const method = req.method ?? 'GET';
     const { pathname } = new URL(req.url ?? '/', 'http://127.0.0.1');
+    checkFixtureRole(req, method, pathname);
 
     if (method === 'HEAD' && pathname === '/') {
       res.writeHead(204);
