@@ -1,0 +1,95 @@
+{
+  "id": "S07",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /commodity-orders/{contractId}/invoice/confirmation",
+  "dependsOn": [
+    "S06"
+  ],
+  "introducedIn": {
+    "flowId": "direct-order",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 8,
+    "stepRef": "direct-order#issued",
+    "bruFile": "00-smoke/flow-001/008-issued.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+    "method": "POST",
+    "path": "/commodity-orders/{contractId}/invoice/confirmation",
+    "itemPath": "/invoice-confirmations/{invoiceConfirmationId}",
+    "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+    "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+    "purpose": "confirm",
+    "shape": "singleton",
+    "summary": "登记发票开具确认",
+    "allowedRoles": [
+      "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+      "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "invoice_number",
+        "reason": "service-value"
+      },
+      {
+        "name": "invoiced_minor",
+        "reason": "service-value"
+      },
+      {
+        "name": "tax_minor",
+        "reason": "service-value"
+      },
+      {
+        "name": "confirmed_at",
+        "reason": "service-time"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+    "method": "GET",
+    "path": "/invoice-confirmations/{invoiceConfirmationId}",
+    "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+    "responseShape": "item",
+    "allowedRoles": [
+      "7e478f09-9208-5ddf-92c7-d48551a25827",
+      "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:request",
+    "ev:contract"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [],
+  "rules": [],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-reject-price-override.bru",
+      "00-smoke/flow-001/002-sign.bru",
+      "00-smoke/flow-001/003-bill.bru",
+      "00-smoke/flow-001/004-pay.bru",
+      "00-smoke/flow-001/005-ship.bru",
+      "00-smoke/flow-001/006-deliver.bru",
+      "00-smoke/flow-001/007-invoice.bru",
+      "00-smoke/flow-001/008-issued.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-reject-price-override.bru 00-smoke/flow-001/002-sign.bru 00-smoke/flow-001/003-bill.bru 00-smoke/flow-001/004-pay.bru 00-smoke/flow-001/005-ship.bru 00-smoke/flow-001/006-deliver.bru 00-smoke/flow-001/007-invoice.bru 00-smoke/flow-001/008-issued.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

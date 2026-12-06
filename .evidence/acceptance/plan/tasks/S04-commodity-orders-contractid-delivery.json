@@ -1,0 +1,139 @@
+{
+  "id": "S04",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /commodity-orders/{contractId}/delivery",
+  "dependsOn": [
+    "S03"
+  ],
+  "introducedIn": {
+    "flowId": "direct-order",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 5,
+    "stepRef": "direct-order#ship",
+    "bruFile": "00-smoke/flow-001/005-ship.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+    "method": "POST",
+    "path": "/commodity-orders/{contractId}/delivery",
+    "itemPath": "/delivery-requests/{deliveryRequestId}",
+    "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+    "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+    "purpose": "request",
+    "shape": "singleton",
+    "summary": "发起商品交付申请，开启一个有截止时间的履约窗口",
+    "allowedRoles": [
+      "7e478f09-9208-5ddf-92c7-d48551a25827"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+    "method": "GET",
+    "path": "/delivery-requests/{deliveryRequestId}",
+    "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+    "responseShape": "item",
+    "allowedRoles": [
+      "7e478f09-9208-5ddf-92c7-d48551a25827",
+      "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:contract",
+    "ev:result",
+    "ev:confirm-delivery"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "targetRouteId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "rel": "ev:confirm-delivery",
+      "templateKey": "confirm-delivery",
+      "title": "登记商品交付回执",
+      "target": "/commodity-orders/{contractId}/delivery/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "delivered_quantity",
+          "prompt": "实际交付件数",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "dispatch_note_id",
+          "prompt": "仓储发货单编号",
+          "required": true
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "targetRouteId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "rel": "ev:confirm-delivery",
+      "templateKey": "confirm-delivery",
+      "title": "登记商品交付回执",
+      "target": "/commodity-orders/{contractId}/delivery/confirmation",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "delivered_quantity",
+          "prompt": "实际交付件数",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "dispatch_note_id",
+          "prompt": "仓储发货单编号",
+          "required": true
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.request.delivery-deadline",
+      "kind": "derivation",
+      "label": "商品交付申请自发起起 72 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"72h\")"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-reject-price-override.bru",
+      "00-smoke/flow-001/002-sign.bru",
+      "00-smoke/flow-001/003-bill.bru",
+      "00-smoke/flow-001/004-pay.bru",
+      "00-smoke/flow-001/005-ship.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-reject-price-override.bru 00-smoke/flow-001/002-sign.bru 00-smoke/flow-001/003-bill.bru 00-smoke/flow-001/004-pay.bru 00-smoke/flow-001/005-ship.bru --env test --bail)",
+    "inPlaceDerived": [],
+    "otherDerived": []
+  }
+}

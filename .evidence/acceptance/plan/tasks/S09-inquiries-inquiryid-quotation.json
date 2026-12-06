@@ -1,0 +1,190 @@
+{
+  "id": "S09",
+  "kind": "slice",
+  "tier": "smoke",
+  "title": "Implement POST /inquiries/{inquiryId}/quotation",
+  "dependsOn": [
+    "S08"
+  ],
+  "introducedIn": {
+    "flowId": "order-from-quotation",
+    "flowFolder": "00-smoke/flow-002",
+    "stepSeq": 2,
+    "stepRef": "order-from-quotation#quote",
+    "bruFile": "00-smoke/flow-002/002-quote.bru",
+    "expectedStatus": 201,
+    "asyncPoll": null
+  },
+  "postRoute": {
+    "id": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+    "method": "POST",
+    "path": "/inquiries/{inquiryId}/quotation",
+    "itemPath": "/quotations/{quotationId}",
+    "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+    "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+    "purpose": "propose",
+    "shape": "singleton",
+    "summary": "提交商品报价单，回应商品询价书",
+    "allowedRoles": [
+      "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ],
+    "callerFields": [],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "unit_price_minor",
+        "reason": "service-value"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      },
+      {
+        "name": "quoted_total_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null
+  },
+  "getRoute": {
+    "id": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+    "method": "GET",
+    "path": "/quotations/{quotationId}",
+    "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+    "responseShape": "item",
+    "allowedRoles": [
+      "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+      "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ]
+  },
+  "outgoingLinks": [
+    "self",
+    "curies",
+    "ev:rfp",
+    "ev:sign-commodity-order"
+  ],
+  "outgoingTemplates": [],
+  "outgoingAffordances": [
+    {
+      "sourceRouteId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "targetRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "rel": "ev:sign-commodity-order",
+      "templateKey": "sign-commodity-order",
+      "title": "接受商品报价单并签署商品订单合同",
+      "target": "/inquiries/{inquiryId}/quotation/commodity-orders",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "sku",
+          "prompt": "订购货号",
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "prompt": "订购数量",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "unit_price_minor",
+          "prompt": "每件单价",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    },
+    {
+      "sourceRouteId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "targetRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "rel": "ev:sign-commodity-order",
+      "templateKey": "sign-commodity-order",
+      "title": "接受商品报价单并签署商品订单合同",
+      "target": "/inquiries/{inquiryId}/quotation/commodity-orders",
+      "contentType": "application/json",
+      "properties": [
+        {
+          "name": "sku",
+          "prompt": "订购货号",
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "prompt": "订购数量",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "name": "unit_price_minor",
+          "prompt": "每件单价",
+          "required": true,
+          "type": "number"
+        }
+      ],
+      "conditional": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.proposal.quotation-deadline",
+      "kind": "derivation",
+      "label": "商品报价单自发起起 48 小时有效",
+      "targetAttr": "expired_at",
+      "expression": "self.started_at + duration(\"48h\")"
+    },
+    {
+      "id": "rule.quotation-window",
+      "kind": "precondition",
+      "label": "供应方在询价有效期内报价",
+      "targetAttr": null,
+      "expression": "offer.started_at >= inquiry.started_at && offer.started_at <= inquiry.expired_at"
+    },
+    {
+      "id": "rule.quoted-total",
+      "kind": "derivation",
+      "label": "按询价数量和报价单价核算整单金额",
+      "targetAttr": "quoted_total_minor",
+      "expression": "inquiry.quantity * quote.unit_price_minor"
+    }
+  ],
+  "inlineNegativeSteps": [],
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-002",
+    "prefixFiles": [
+      "00-smoke/flow-002/001-inquire.bru",
+      "00-smoke/flow-002/002-quote.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-inquire.bru 00-smoke/flow-002/002-quote.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "order-from-quotation__neg__quote__auth-forbidden-role",
+        "folder": "30-derived-neg/order-from-quotation__neg__quote__auth-forbidden-role",
+        "rule": "auth.forbidden_role",
+        "key": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#quote",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__quote__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "order-from-quotation__neg__quote__input-forbidden-field-id",
+        "folder": "30-derived-neg/order-from-quotation__neg__quote__input-forbidden-field-id",
+        "rule": "input.forbidden_field",
+        "key": "id",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#quote",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__quote__input-forbidden-field-id --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}
