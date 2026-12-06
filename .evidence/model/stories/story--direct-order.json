@@ -61,9 +61,7 @@
       "workObjectRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
       "targetActorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "asOf": "2026-07-05T13:00:00Z",
-      "basedOn": [
-        "sign"
-      ],
+      "basedOn": ["sign"],
       "values": {
         "id": "direct-order-bill",
         "started_at": "2026-07-05T13:00:00Z",
@@ -79,9 +77,7 @@
       "workObjectRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
       "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-05T14:00:00Z",
-      "basedOn": [
-        "bill"
-      ],
+      "basedOn": ["bill"],
       "values": {
         "id": "direct-order-pay",
         "paid_minor": 4500,
@@ -98,9 +94,7 @@
       "workObjectRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
       "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-05T15:00:00Z",
-      "basedOn": [
-        "pay"
-      ],
+      "basedOn": ["pay"],
       "values": {
         "id": "direct-order-ship",
         "started_at": "2026-07-05T15:00:00Z",
@@ -116,9 +110,7 @@
       "workObjectRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
       "targetActorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "asOf": "2026-07-06T09:00:00Z",
-      "basedOn": [
-        "ship"
-      ],
+      "basedOn": ["ship"],
       "values": {
         "id": "direct-order-deliver",
         "delivered_quantity": 3,
@@ -135,10 +127,7 @@
       "workObjectRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
       "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-06T10:00:00Z",
-      "basedOn": [
-        "pay",
-        "deliver"
-      ],
+      "basedOn": ["pay", "deliver"],
       "values": {
         "id": "direct-order-invoice",
         "started_at": "2026-07-06T10:00:00Z",
@@ -154,9 +143,7 @@
       "workObjectRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
       "targetActorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "asOf": "2026-07-06T11:00:00Z",
-      "basedOn": [
-        "invoice"
-      ],
+      "basedOn": ["invoice"],
       "values": {
         "id": "direct-order-issued",
         "invoice_number": "direct-order-invoice",

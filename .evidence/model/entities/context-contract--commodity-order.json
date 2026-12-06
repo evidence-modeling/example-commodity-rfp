@@ -5,8 +5,6 @@
   "kind": "contract",
   "name": "Commodity Sale",
   "label": "商品销售订单",
-  "rootRefs": [
-    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
-  ],
+  "rootRefs": ["58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"],
   "key": "context.commodity-order"
 }

@@ -5,8 +5,6 @@
   "kind": "domain",
   "name": "Commodity Pricing",
   "label": "商品定价",
-  "rootRefs": [
-    "338acb15-acfe-5034-abe7-87c3693f26fc"
-  ],
+  "rootRefs": ["338acb15-acfe-5034-abe7-87c3693f26fc"],
   "key": "context.commodity-pricing"
 }

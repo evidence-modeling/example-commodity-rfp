@@ -7,9 +7,7 @@
   "label": "发票开具确认",
   "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
   "responsibleRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
-  "callbackRoleRefs": [
-    "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
-  ],
+  "callbackRoleRefs": ["942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"],
   "attributes": [
     {
       "name": "id",

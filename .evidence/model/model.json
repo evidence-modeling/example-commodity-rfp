@@ -6,7 +6,5 @@
   "description": "采购企业可按报价或直接签署订单，凭渠道流水核对付款、凭仓储发货单验收交付，再凭税务回执核对电子发票。",
   "version": "1.0.0",
   "ruleLanguage": "CEL",
-  "entryContextRefs": [
-    "c4ba2d7b-cf05-58b9-95e4-d24365c36c34"
-  ]
+  "entryContextRefs": ["c4ba2d7b-cf05-58b9-95e4-d24365c36c34"]
 }
