@@ -20,10 +20,11 @@ const CURIES = [
 ];
 
 class HttpError extends Error {
-  constructor(status, error, message = error) {
+  constructor(status, error, message = error, code = ERROR_CODES[status]) {
     super(message);
     this.status = status;
     this.error = error;
+    this.code = code;
   }
 }
 
@@ -64,12 +65,15 @@ function assertPlainObject(value) {
 function assertExactKeys(obj, expectedKeys) {
   assertPlainObject(obj);
   const actual = Object.keys(obj);
-  if (
-    actual.length !== expectedKeys.length ||
-    !expectedKeys.every((key) => Object.hasOwn(obj, key))
-  ) {
-    throw new HttpError(422, 'INVALID_INPUT', 'Unexpected or missing fields');
-  }
+  if (actual.some((key) => !expectedKeys.includes(key)))
+    throw new HttpError(
+      422,
+      'INVALID_INPUT',
+      'Unexpected field',
+      'input.forbiddenField',
+    );
+  if (expectedKeys.some((key) => !Object.hasOwn(obj, key)))
+    throw new HttpError(422, 'INVALID_INPUT', 'Missing required field');
 }
 
 function requireString(value) {
@@ -574,7 +578,7 @@ export function createReferenceServer() {
     } catch (error) {
       if (error instanceof HttpError) {
         sendJson(res, error.status, {
-          code: ERROR_CODES[error.status],
+          code: error.code,
           error: error.error,
           message: error.message,
         });
