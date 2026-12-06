@@ -5,6 +5,12 @@ import { pathToFileURL } from 'node:url';
 const HAL_MEDIA_TYPE = 'application/hal+json';
 const JSON_MEDIA_TYPE = 'application/json';
 const MAX_BODY_BYTES = 1024 * 1024;
+const ERROR_CODES = {
+  400: 'request.malformed',
+  404: 'resource.missing',
+  409: 'state.conflict',
+  422: 'input.invalid',
+};
 const CURIES = [
   {
     name: 'ev',
@@ -93,6 +99,14 @@ function decodeSegment(segment) {
 }
 
 async function readJsonBody(req) {
+  const mediaType = req.headers['content-type']
+    ?.split(';')[0]
+    ?.trim()
+    .toLowerCase();
+  if (mediaType !== JSON_MEDIA_TYPE) {
+    req.resume();
+    throw new HttpError(400, 'INVALID_REQUEST', 'Expected application/json');
+  }
   const chunks = [];
   let total = 0;
   for await (const chunk of req) {
@@ -102,15 +116,13 @@ async function readJsonBody(req) {
     }
     chunks.push(chunk);
   }
-  const raw = Buffer.concat(chunks).toString('utf8');
-  if (!raw.trim()) {
-    throw new HttpError(422, 'INVALID_INPUT', 'Request body is required');
-  }
   let parsed;
   try {
-    parsed = JSON.parse(raw);
+    parsed = JSON.parse(
+      new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)),
+    );
   } catch {
-    throw new HttpError(422, 'INVALID_INPUT', 'Invalid JSON');
+    throw new HttpError(400, 'INVALID_REQUEST', 'Invalid JSON');
   }
   assertPlainObject(parsed);
   return parsed;
@@ -561,10 +573,15 @@ export function createReferenceServer() {
       await handleRequest(req, res);
     } catch (error) {
       if (error instanceof HttpError) {
-        sendJson(res, error.status, { error: error.error });
+        sendJson(res, error.status, {
+          code: ERROR_CODES[error.status],
+          error: error.error,
+          message: error.message,
+        });
         return;
       }
       sendJson(res, 500, {
+        code: 'internal.error',
         error: 'INTERNAL_ERROR',
         message: error instanceof Error ? error.message : String(error),
       });
