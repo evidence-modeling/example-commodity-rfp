@@ -2,6 +2,11 @@
   "aggregateDigest": "8bfc065a79f00e06ff8d09f17ac7ef19f32fd8ee5ed0de9b73fa7915d9ea9646",
   "contexts": [
     {
+      "contextId": "06811b04-58eb-55a6-8774-206b64bca9e8",
+      "issues": [],
+      "status": "empty"
+    },
+    {
       "contextId": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
       "issues": [],
       "status": "empty"
@@ -18,7 +23,7 @@
     }
   ],
   "mode": "draft",
-  "modelDigest": "sha256:8a5e0c60b31bc509f1dfa9408273b48c1cd600e8127775a2e35cf9fafee670ff",
+  "modelDigest": "sha256:a5630d59b884b6c5196504d8886415e5eb101e607f0aa86061ffe1871a6392d8",
   "modelId": "commodity-rfp",
   "releaseAuthorized": false,
   "schemaVersion": 1,

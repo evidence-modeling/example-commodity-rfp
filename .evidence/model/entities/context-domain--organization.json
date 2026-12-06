@@ -1,0 +1,13 @@
+{
+  "type": "entity",
+  "id": "06811b04-58eb-55a6-8774-206b64bca9e8",
+  "category": "context",
+  "kind": "domain",
+  "name": "Trading Organizations",
+  "label": "采购与供应企业",
+  "rootRefs": [
+    "7d6f7f3f-07a2-5ae7-8784-3bd4a7de8196",
+    "63a40e12-8562-5cb5-8213-8bd4befc8c78"
+  ],
+  "key": "context.organization"
+}
