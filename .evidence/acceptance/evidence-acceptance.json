@@ -10,6 +10,7 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T12:00:00Z",
             "assertions": {
+              "$.code": "input.forbiddenField",
               "$.error": "INVALID_INPUT"
             },
             "captures": {},
@@ -2120,6 +2121,7 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
+              "$.code": "input.forbiddenField",
               "$.error": "INVALID_INPUT"
             },
             "captures": {},

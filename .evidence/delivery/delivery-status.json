@@ -1,5 +1,5 @@
 {
-  "aggregateDigest": "0c018a2fbaa5ee7ff9d382cd490e495100a6b2ecf7b92c47233afa8347d5000d",
+  "aggregateDigest": "8bfc065a79f00e06ff8d09f17ac7ef19f32fd8ee5ed0de9b73fa7915d9ea9646",
   "contexts": [
     {
       "contextId": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
@@ -18,7 +18,7 @@
     }
   ],
   "mode": "draft",
-  "modelDigest": "sha256:d7040925fe7afa2b53be356138f05ca2891987adb539116f7e909afae3ac7ce4",
+  "modelDigest": "sha256:8a5e0c60b31bc509f1dfa9408273b48c1cd600e8127775a2e35cf9fafee670ff",
   "modelId": "commodity-rfp",
   "releaseAuthorized": false,
   "schemaVersion": 1,
