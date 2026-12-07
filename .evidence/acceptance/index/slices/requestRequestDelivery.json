@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestDelivery",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,48 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
-    "method": "POST",
-    "path": "/commodity-orders/{contractId}/delivery",
-    "itemPath": "/delivery-requests/{deliveryRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "operation": ".evidence/delivery/release/paths/commodity-orders--contractId--delivery.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_delivery.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "operation": ".evidence/delivery/release/paths/delivery-requests--deliveryRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_delivery.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.delivery-deadline",
+        "file": ".evidence/model/rules/rule--request-delivery-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
     "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
     "purpose": "request",
-    "shape": "singleton",
-    "summary": "发起商品交付申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "7e478f09-9208-5ddf-92c7-d48551a25827"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -42,116 +71,45 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
-    "method": "GET",
-    "path": "/delivery-requests/{deliveryRequestId}",
-    "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
-    "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+        ],
+        "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "bbe6000e-09f7-5523-bd9c-5882059d572f"
+    ],
+    "causalPredecessors": [
+      "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "bbe6000e-09f7-5523-bd9c-5882059d572f"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "7e478f09-9208-5ddf-92c7-d48551a25827",
       "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-delivery"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationDelivery"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
-      ],
-      "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "bbe6000e-09f7-5523-bd9c-5882059d572f"
-  ],
-  "causalPredecessors": [
-    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "bbe6000e-09f7-5523-bd9c-5882059d572f"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-delivery"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
-      "targetRouteId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
-      "rel": "ev:confirm-delivery",
-      "templateKey": "confirm-delivery",
-      "title": "登记商品交付回执",
-      "target": "/commodity-orders/{contractId}/delivery/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "delivered_quantity",
-          "prompt": "实际交付件数",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "dispatch_note_id",
-          "prompt": "仓储发货单编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
-      "targetRouteId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
-      "rel": "ev:confirm-delivery",
-      "templateKey": "confirm-delivery",
-      "title": "登记商品交付回执",
-      "target": "/commodity-orders/{contractId}/delivery/confirmation",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "delivered_quantity",
-          "prompt": "实际交付件数",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "dispatch_note_id",
-          "prompt": "仓储发货单编号",
-          "required": true
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.request.delivery-deadline",
-      "kind": "derivation",
-      "label": "商品交付申请自发起起 72 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"72h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

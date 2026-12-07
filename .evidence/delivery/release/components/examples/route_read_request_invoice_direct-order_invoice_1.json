@@ -1,0 +1,22 @@
+{
+  "description": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的45元开票。申请有效至7月8日 10:00（UTC）。",
+  "summary": "direct-order#invoice",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/invoice-requests/{invoiceRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-07-08T10:00:00Z",
+    "id": "direct-order-invoice",
+    "started_at": "2026-07-06T10:00:00Z"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "description": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和150元票面金额。",
+  "summary": "order-from-quotation#issued",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/invoice-confirmations/{invoiceConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-03T11:00:00Z",
+    "id": "order-from-quotation-issued",
+    "invoice_number": "order-from-quotation-invoice",
+    "invoiced_minor": 15000
+  }
+}

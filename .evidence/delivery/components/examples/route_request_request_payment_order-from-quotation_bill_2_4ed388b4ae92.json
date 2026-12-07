@@ -1,0 +1,5 @@
+{
+  "description": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款150元。付款申请有效至7月3日 13:00（UTC）。",
+  "summary": "order-from-quotation#bill",
+  "value": {}
+}

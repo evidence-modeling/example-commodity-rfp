@@ -1,0 +1,9 @@
+{
+  "description": "采购方与供货方签署《商品订单合同》，直接订购3件货号为 cotton-01 的商品。合同单价为15元，合计45元。",
+  "summary": "direct-order#sign",
+  "value": {
+    "quantity": 3,
+    "sku": "cotton-01",
+    "unit_price_minor": 1500
+  }
+}

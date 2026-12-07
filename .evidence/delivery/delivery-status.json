@@ -1,31 +1,67 @@
 {
-  "aggregateDigest": "8bfc065a79f00e06ff8d09f17ac7ef19f32fd8ee5ed0de9b73fa7915d9ea9646",
-  "contexts": [
+  "issues": [
     {
-      "contextId": "06811b04-58eb-55a6-8774-206b64bca9e8",
-      "issues": [],
-      "status": "empty"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "message": "角色「供货方」虽有权执行 /commodity-orders/{contractId}/payment，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
     },
     {
-      "contextId": "4110b964-1c9d-5ec6-9cb0-8d42d4d13197",
-      "issues": [],
-      "status": "empty"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "message": "角色「供货方」虽有权执行 /inquiries/{inquiryId}/quotation/commodity-orders，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
     },
     {
-      "contextId": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "message": "角色「采购方」虽有权执行 /inquiries/{inquiryId}/quotation/commodity-orders，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
     },
     {
-      "contextId": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-      "issues": [],
-      "status": "synced"
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "message": "角色「采购方」虽有权执行 /commodity-orders/{contractId}/invoice，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "7396b080-fd2e-5593-b77e-e6100c2181da"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "message": "角色「报价方」虽有权执行 /inquiries/{inquiryId}/quotation，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "message": "角色「询价方」虽有权执行 /inquiries，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "message": "角色「采购方」虽有权执行 /commodity-orders/{contractId}/delivery，但无法从执行结果推进任何下游动作。",
+      "severity": "warning",
+      "targetRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70"
+    },
+    {
+      "code": "API_ROLE_ISOLATED_STEP",
+      "location": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "message": "角色「税务开票服务」虽有权执行 /commodity-orders/{contractId}/invoice/confirmation，但无法从其可见的上游资源获取到该动作入口。",
+      "severity": "warning",
+      "targetRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
     }
   ],
   "mode": "draft",
   "modelDigest": "sha256:a5630d59b884b6c5196504d8886415e5eb101e607f0aa86061ffe1871a6392d8",
   "modelId": "commodity-rfp",
   "releaseAuthorized": false,
-  "schemaVersion": 1,
-  "sourceKey": "../model"
+  "schemaVersion": 2,
+  "sourceKey": "../model",
+  "status": "synced"
 }

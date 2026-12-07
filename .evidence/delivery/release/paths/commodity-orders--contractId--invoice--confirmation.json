@@ -1,0 +1,139 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationInvoice",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_invoice_direct-order_issued_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_invoice_direct-order_issued_1_fb58c18364e6.json"
+            },
+            "route_confirm_confirmation_invoice_order-from-quotation_issued_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_invoice_order-from-quotation_issued_2_829f06ce0a50.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_invoice_direct-order_issued_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_invoice_direct-order_issued_1_f2d25cf91539.json"
+              },
+              "route_confirm_confirmation_invoice_order-from-quotation_issued_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_invoice_order-from-quotation_issued_2_497f4eb10e80.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_invoice.json"
+            }
+          }
+        },
+        "description": "登记发票开具确认",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      },
+      "502": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "能力提供方返回不符合契约的结果"
+      },
+      "503": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "能力服务暂时不可用"
+      }
+    },
+    "summary": "登记发票开具确认",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

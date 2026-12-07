@@ -1,0 +1,23 @@
+{
+  "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的3件商品和发货单号。",
+  "summary": "direct-order#deliver",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/delivery-confirmations/{deliveryConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-06T09:00:00Z",
+    "delivered_quantity": 3,
+    "dispatch_note_id": "direct-order-dispatch-note",
+    "id": "direct-order-deliver"
+  }
+}

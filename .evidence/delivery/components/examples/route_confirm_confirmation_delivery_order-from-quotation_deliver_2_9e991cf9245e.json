@@ -1,0 +1,8 @@
+{
+  "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的12件商品和发货单号。",
+  "summary": "order-from-quotation#deliver",
+  "value": {
+    "delivered_quantity": 12,
+    "dispatch_note_id": "order-from-quotation-dispatch-note"
+  }
+}

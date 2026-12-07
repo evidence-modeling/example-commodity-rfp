@@ -1,0 +1,7 @@
+{
+  "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付150元及对应的支付流水。",
+  "summary": "order-from-quotation#pay",
+  "value": {
+    "payment_proof_id": "order-from-quotation-payment-trace"
+  }
+}

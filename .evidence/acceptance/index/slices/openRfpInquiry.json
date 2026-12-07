@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "openRfpInquiry",
   "tier": "smoke",
   "dependsOn": [],
@@ -12,30 +13,49 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-    "method": "POST",
-    "path": "/inquiries",
-    "itemPath": "/inquiries/{inquiryId}",
+  "refs": {
+    "post": {
+      "routeId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "operation": ".evidence/delivery/release/paths/inquiries.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/rfp_inquiry.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "operation": ".evidence/delivery/release/paths/inquiries--inquiryId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/rfp_inquiry.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.rfp.inquiry-deadline",
+        "file": ".evidence/model/rules/rule--rfp-inquiry-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      ],
+      "variationPointIds": [
+        "vp.channel.ea3e7c8c-c206-54ff-9e24-23a1437d3789.c4ba2d7b-cf05-58b9-95e4-d24365c36c34"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
     "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
     "purpose": "open",
-    "shape": "collection",
-    "summary": "发起商品询价书，向对方征询方案",
     "allowedRoles": [
       "afcb98fa-15d1-5ab4-9b33-78b41085755d"
-    ],
-    "callerFields": [
-      {
-        "name": "sku",
-        "required": true,
-        "type": "id"
-      },
-      {
-        "name": "quantity",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -51,74 +71,29 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-    "method": "GET",
-    "path": "/inquiries/{inquiryId}",
-    "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-    "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
       "afcb98fa-15d1-5ab4-9b33-78b41085755d",
       "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:propose-quotation"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "proposeProposalQuotation"
+    ]
   },
-  "concurrency": {
-    "shape": "collection"
-  },
-  "lineageRefs": [],
-  "causalPredecessors": [],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:propose-quotation"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-      "targetRouteId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-      "rel": "ev:propose-quotation",
-      "templateKey": "propose-quotation",
-      "title": "提交商品报价单，回应商品询价书",
-      "target": "/inquiries/{inquiryId}/quotation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-      "targetRouteId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-      "rel": "ev:propose-quotation",
-      "templateKey": "propose-quotation",
-      "title": "提交商品报价单，回应商品询价书",
-      "target": "/inquiries/{inquiryId}/quotation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.rfp.inquiry-deadline",
-      "kind": "derivation",
-      "label": "商品询价书自发起起 72 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"72h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

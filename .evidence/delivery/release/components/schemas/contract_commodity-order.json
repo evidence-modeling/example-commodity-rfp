@@ -1,0 +1,121 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/commodity-orders/{contractId}",
+          "templated": true
+        }
+      },
+      "id": "direct-order-sign",
+      "quantity": 3,
+      "signed_at": "2026-07-05T12:00:00Z",
+      "sku": "cotton-01",
+      "total_amount_minor": 4500,
+      "unit_price_minor": 1500
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/commodity-orders/{contractId}",
+          "templated": true
+        }
+      },
+      "id": "order-from-quotation-sign",
+      "quantity": 12,
+      "signed_at": "2026-07-02T12:00:00Z",
+      "sku": "cotton-01",
+      "total_amount_minor": 15000,
+      "unit_price_minor": 1250
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    },
+    "quantity": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "按件计量的订购数量"
+    },
+    "signed_at": {
+      "description": "签订时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "sku": {
+      "description": "订购货号",
+      "type": "string"
+    },
+    "total_amount_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "订单总价，单位为人民币分",
+      "readOnly": true
+    },
+    "unit_price_minor": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "每件单价，单位为人民币分"
+    }
+  },
+  "required": [
+    "id",
+    "signed_at",
+    "sku",
+    "quantity",
+    "unit_price_minor",
+    "total_amount_minor",
+    "_links"
+  ],
+  "type": "object"
+}

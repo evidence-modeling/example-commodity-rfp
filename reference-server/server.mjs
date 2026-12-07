@@ -13,18 +13,38 @@ const ERROR_CODES = {
   409: 'state.conflict',
   422: 'input.invalid',
 };
-const publishedRoutes = JSON.parse(
-  readFileSync(
-    new URL('../.evidence/delivery/release/projection.json', import.meta.url),
-    'utf8',
-  ),
-).routes.map(
-  ({ method, path, allowedPartyRoleRefs, allowedCallbackRoleRefs = [] }) => ({
-    method,
-    segments: path.split('/'),
-    roles: [...allowedPartyRoleRefs, ...allowedCallbackRoleRefs],
-  }),
+const fromProject = (file) =>
+  JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
+const index = fromProject('.evidence/acceptance/index/manifest.json');
+const openapi = fromProject(index.paths.openapiEntryFile);
+const pathsByUnit = new Map(
+  Object.entries(openapi.paths).map(([path, { $ref }]) => [
+    index.paths.releaseDir + '/' + $ref.slice(2),
+    path,
+  ]),
 );
+function routeOf(operation, roles) {
+  const [unit, method] = operation.split('#/');
+  return {
+    method: method.toUpperCase(),
+    segments: pathsByUnit.get(unit).split('/'),
+    roles,
+  };
+}
+const publishedRoutes = [
+  ...index.slices.flatMap(({ file }) => {
+    const { refs, runtime } = fromProject(file);
+    return [
+      routeOf(refs.post.operation, runtime.allowedRoles),
+      ...(refs.get
+        ? [routeOf(refs.get.operation, runtime.readAllowedRoles)]
+        : []),
+    ];
+  }),
+  ...index.domainResources.routes.map(({ refs, allowedRoles }) =>
+    routeOf(refs.operation, allowedRoles),
+  ),
+];
 const CURIES = [
   {
     name: 'ev',

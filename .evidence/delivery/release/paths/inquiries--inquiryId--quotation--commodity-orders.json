@@ -1,0 +1,159 @@
+{
+  "post": {
+    "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "inquiryId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
+              "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_980d77b4c5e1.json"
+            },
+            "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2": {
+              "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_9e7602ba4246.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "quantity": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "按件计量的订购数量"
+              },
+              "sku": {
+                "description": "订购货号",
+                "type": "string"
+              },
+              "unit_price_minor": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "每件单价，单位为人民币分"
+              }
+            },
+            "required": [
+              "sku",
+              "quantity",
+              "unit_price_minor"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2": {
+                "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_1a5cd8a5e24d.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/contract_commodity-order.json"
+            }
+          }
+        },
+        "description": "接受商品报价单并签署商品订单合同",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "examples": {
+              "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
+                "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_212e0e353110.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "接受商品报价单并签署商品订单合同",
+    "tags": [
+      "flow:signing"
+    ]
+  }
+}

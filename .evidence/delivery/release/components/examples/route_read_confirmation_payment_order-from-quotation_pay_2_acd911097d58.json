@@ -1,0 +1,42 @@
+{
+  "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付150元及对应的支付流水。",
+  "summary": "order-from-quotation#pay",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/commodity-orders/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/payment-requests/{paymentRequestId}",
+          "name": "request.payment",
+          "templated": true
+        }
+      ],
+      "ev:request-delivery": {
+        "href": "/commodity-orders/{contractId}/delivery",
+        "templated": true
+      },
+      "ev:request-invoice": {
+        "href": "/commodity-orders/{contractId}/invoice",
+        "templated": true
+      },
+      "self": {
+        "href": "/payment-confirmations/{paymentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-02T14:00:00Z",
+    "id": "order-from-quotation-pay",
+    "paid_minor": 15000,
+    "payment_proof_id": "order-from-quotation-payment-trace"
+  }
+}

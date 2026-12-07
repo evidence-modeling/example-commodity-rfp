@@ -1,0 +1,28 @@
+{
+  "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+  "summary": "order-from-quotation#quote",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:sign-commodity-order": {
+        "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
+        "templated": true
+      },
+      "self": {
+        "href": "/quotations/{quotationId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-07-04T11:00:00Z",
+    "id": "order-from-quotation-quote",
+    "quoted_total_minor": 15000,
+    "started_at": "2026-07-02T11:00:00Z",
+    "unit_price_minor": 1250
+  }
+}

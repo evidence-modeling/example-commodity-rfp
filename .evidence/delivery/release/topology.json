@@ -1,4 +1,59 @@
 {
+  "asyncSeams": [
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f"
+      ],
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "requestRouteId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31"
+      ],
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+      "requestRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e"
+      ],
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "httpAsyncAcceptance": false,
+      "id": "seam.fulfillment.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "kind": "fulfillment",
+      "rationale": "履约主张与确认之间可独立持久化业务中间态；超时或失败由明确的违约分支处理。",
+      "requestEntityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "requestRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+    },
+    {
+      "breachRouteIds": [],
+      "confirmRouteIds": [
+        "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      ],
+      "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "httpAsyncAcceptance": false,
+      "id": "seam.pre_contract.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "kind": "pre_contract",
+      "rationale": "征询与提案独立演进；签约单向进入合同上下文，不要求回写渠道状态。",
+      "requestEntityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "requestRouteId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+    }
+  ],
   "contexts": [
     {
       "consumes": [
@@ -94,5 +149,20 @@
   "modelId": "commodity-rfp",
   "modelName": "商品询价与订单签约",
   "modelVersion": "1.0.0",
-  "schemaVersion": "14.0"
+  "schemaVersion": "14.0",
+  "variationPoints": [
+    {
+      "asyncSeamIds": [
+        "seam.pre_contract.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      ],
+      "consumerContextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "id": "vp.channel.ea3e7c8c-c206-54ff-9e24-23a1437d3789.c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "kind": "pre_contract_channel",
+      "providerContextRefs": [
+        "ea3e7c8c-c206-54ff-9e24-23a1437d3789"
+      ],
+      "rationale": "合同前渠道经签约单向接入履约，可独立扩容或替换。",
+      "socketRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789"
+    }
+  ]
 }

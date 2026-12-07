@@ -1,0 +1,117 @@
+{
+  "post": {
+    "operationId": "openRfpInquiry",
+    "parameters": [],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_open_rfp_inquiry_order-from-quotation_inquire_1": {
+              "$ref": "../components/examples/route_open_rfp_inquiry_order-from-quotation_inquire_1_32d0c9e72f37.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "quantity": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "按件计量的订购数量"
+              },
+              "sku": {
+                "description": "订购货号",
+                "type": "string"
+              }
+            },
+            "required": [
+              "sku",
+              "quantity"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_open_rfp_inquiry_order-from-quotation_inquire_1": {
+                "$ref": "../components/examples/route_open_rfp_inquiry_order-from-quotation_inquire_1_dca661844483.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/rfp_inquiry.json"
+            }
+          }
+        },
+        "description": "发起商品询价书，向对方征询方案",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起商品询价书，向对方征询方案",
+    "tags": [
+      "flow:pre_contract"
+    ]
+  }
+}

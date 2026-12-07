@@ -1,0 +1,86 @@
+{
+  "additionalProperties": false,
+  "description": "读取资源详情",
+  "examples": [
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/delivery-confirmations/{deliveryConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-07-06T09:00:00Z",
+      "delivered_quantity": 3,
+      "dispatch_note_id": "direct-order-dispatch-note",
+      "id": "direct-order-deliver"
+    },
+    {
+      "_links": {
+        "curies": [
+          {
+            "href": "https://evidence.local/rels/{rel}",
+            "name": "ev",
+            "templated": true
+          }
+        ],
+        "self": {
+          "href": "/delivery-confirmations/{deliveryConfirmationId}",
+          "templated": true
+        }
+      },
+      "confirmed_at": "2026-07-03T09:00:00Z",
+      "delivered_quantity": 12,
+      "dispatch_note_id": "order-from-quotation-dispatch-note",
+      "id": "order-from-quotation-deliver"
+    }
+  ],
+  "properties": {
+    "_links": {
+      "$ref": "./HALLinks.json"
+    },
+    "confirmed_at": {
+      "description": "确认时间",
+      "format": "date-time",
+      "readOnly": true,
+      "type": "string"
+    },
+    "delivered_quantity": {
+      "anyOf": [
+        {
+          "maximum": 9007199254740991,
+          "minimum": -9007199254740991,
+          "type": "integer"
+        },
+        {
+          "pattern": "^(?:0|-?[1-9][0-9]*)$",
+          "type": "string"
+        }
+      ],
+      "description": "实际交付件数"
+    },
+    "dispatch_note_id": {
+      "description": "仓储发货单编号",
+      "type": "string"
+    },
+    "id": {
+      "description": "凭证编号",
+      "readOnly": true,
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "confirmed_at",
+    "delivered_quantity",
+    "dispatch_note_id",
+    "_links"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,30 @@
+{
+  "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的12件商品和发货单号。",
+  "summary": "order-from-quotation#deliver",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:request": [
+        {
+          "href": "/delivery-requests/{deliveryRequestId}",
+          "name": "request.delivery",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/delivery-confirmations/{deliveryConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-03T09:00:00Z",
+    "delivered_quantity": 12,
+    "dispatch_note_id": "order-from-quotation-dispatch-note",
+    "id": "order-from-quotation-deliver"
+  }
+}

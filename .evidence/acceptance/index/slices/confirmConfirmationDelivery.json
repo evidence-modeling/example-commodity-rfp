@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "confirmConfirmationDelivery",
   "tier": "smoke",
   "dependsOn": [
@@ -14,30 +15,47 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
-    "method": "POST",
-    "path": "/commodity-orders/{contractId}/delivery/confirmation",
-    "itemPath": "/delivery-confirmations/{deliveryConfirmationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "operation": ".evidence/delivery/release/paths/commodity-orders--contractId--delivery--confirmation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_delivery.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "operation": ".evidence/delivery/release/paths/delivery-confirmations--deliveryConfirmationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/confirmation_delivery.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.delivery-completed",
+        "file": ".evidence/model/rules/rule--delivery-completed.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
     "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
     "purpose": "confirm",
-    "shape": "singleton",
-    "summary": "登记商品交付回执",
     "allowedRoles": [
       "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
-    ],
-    "callerFields": [
-      {
-        "name": "delivered_quantity",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "dispatch_note_id",
-        "required": true,
-        "type": "id"
-      }
     ],
     "forbiddenFields": [
       {
@@ -49,68 +67,42 @@
         "reason": "service-time"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
-    "method": "GET",
-    "path": "/delivery-confirmations/{deliveryConfirmationId}",
-    "entityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
-    "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+        ],
+        "entityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "ef856da5-0362-5997-ba39-b1a54a6fdb70"
+    ],
+    "causalPredecessors": [
+      "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "ef856da5-0362-5997-ba39-b1a54a6fdb70"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "7e478f09-9208-5ddf-92c7-d48551a25827",
       "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request",
+      "ev:contract"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": true
-    }
+    "outgoingTemplates": [],
+    "targetSlices": []
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
-      ],
-      "entityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "ef856da5-0362-5997-ba39-b1a54a6fdb70"
-  ],
-  "causalPredecessors": [
-    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "ef856da5-0362-5997-ba39-b1a54a6fdb70"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request",
-    "ev:contract"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [],
-  "rules": [
-    {
-      "id": "rule.delivery-completed",
-      "kind": "completion",
-      "label": "实交件数达到订购数量且在交付窗口内",
-      "targetAttr": null,
-      "expression": "result.delivered_quantity == order.quantity && result.confirmed_at >= req.started_at && result.confirmed_at <= req.expired_at"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

@@ -1,9 +1,13 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
     "releaseDir": ".evidence/delivery/release",
+    "openapiEntryFile": ".evidence/delivery/release/openapi.json",
+    "openapiPathsDir": ".evidence/delivery/release/paths",
+    "openapiSchemasDir": ".evidence/delivery/release/components/schemas",
+    "topologyFile": ".evidence/delivery/release/topology.json",
     "rulesDir": ".evidence/model/rules",
     "manifestFile": ".evidence/acceptance/index/manifest.json",
     "triageFile": ".evidence/acceptance/index/triage.json"
@@ -45,7 +49,6 @@
       ".evidence/"
     ],
     "avoidLoadingFullFiles": [
-      ".evidence/delivery/release/projection.json",
       ".evidence/acceptance/evidence-acceptance.json"
     ],
     "requestContextHeaders": {
@@ -134,8 +137,8 @@
       "exactArithmetic": "Use exact integer or decimal arithmetic for monetary and quantity derivations.",
       "monotonicClock": "Evaluate business windows and stamp facts in UTC using RequestContext.asOf. An occurrence cannot precede its causal predecessors.",
       "atomicity": "Commit evidence and the resulting parent requestState together, enforcing any singleton slot atomically. Failed checks and capability calls leave no partial writes.",
-      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. When deployed separately, follow deployment-topology.json without changing public addresses.",
-      "httpCaching": "Follow the GET cacheContract and OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
+      "contextBoundaries": "Treat domain contexts as read-only. Signing does not write back to the channel. Use topology.json to identify business seams without changing public addresses.",
+      "httpCaching": "Follow the GET operation’s OpenAPI headers. Never use public caching for role-scoped or state-dependent navigation; authorize before checking If-None-Match.",
       "flowIsolation": "Reset or isolate the test ledger before each independent flow (including retries and derived flows), reloading its domain fixtures. Preserve state within a flow."
     }
   },
@@ -156,7 +159,7 @@
         "requestRequestDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0234daa1d3305a39d5819a1d19d004c5998bc4ff3d86b6b172cc7a0f17a32607",
+      "digest": "sha256:08615b62fc89715288736e19f0a57c13f36fe0507e5c28c4467391d88abbeb1c",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDelivery.json"
     },
     {
@@ -170,7 +173,7 @@
         "requestRequestInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:292991b3879eafd5b0cec19be651cd9cac4b5e7f12acddc9e7af36e7a84139ac",
+      "digest": "sha256:eaf6c030c4c6ccb857d3e8973df6d5d0083fc7091398cc24a13a4b48a38e5f90",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationInvoice.json"
     },
     {
@@ -184,7 +187,7 @@
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fd59030d240d666bc980644fabccc093f3804d76dcee4c12078ae6b1857a93c0",
+      "digest": "sha256:50e91c7be1d37ae92b2c0811022e03ec9d602a7efe8c586d0a3b00134734ff37",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
@@ -196,7 +199,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a1fcc3af725cc2cbaee4f3f4337838b056d8789882d8b325c83b146f4b02bd90",
+      "digest": "sha256:58eeb1a372a676752f90906ea2e4548d6532bf51b21fed0fd5ea7c5b3dbf882b",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
@@ -210,7 +213,7 @@
         "openRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9665e145649aaf6b8bd276af4002a35506c5a205794224e7c732c9d7ef7cd82f",
+      "digest": "sha256:1f323278515f463a59aa1925acd52a2be057237c46aa44a916a27984f733f5d5",
       "file": ".evidence/acceptance/index/slices/proposeProposalQuotation.json"
     },
     {
@@ -224,7 +227,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d5b0b18c8d67b9fb7c9f28d93794857762fc196d8735f634a84c28e07784a89a",
+      "digest": "sha256:a61c6dc49cc46184e2c9bb1026363b3d635aad20ed4a1df364e348e2540aa227",
       "file": ".evidence/acceptance/index/slices/requestRequestDelivery.json"
     },
     {
@@ -239,7 +242,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:620c0623701265a264e9533f1a3282a1f881d0b0b65a33d91d857438364a8e2f",
+      "digest": "sha256:6d8a6046acf00e3b7993c0ba4a3dbc3ce9103f5027519a9f4e956fa586392031",
       "file": ".evidence/acceptance/index/slices/requestRequestInvoice.json"
     },
     {
@@ -253,7 +256,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e7869b8e4de12e9860d3f183239b507028dbc985ac585869e196b24550bdad97",
+      "digest": "sha256:5da19c556bef553878b4f55e435abe7bdb7307efd5eb5042bf5a54591831e63e",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
@@ -267,7 +270,7 @@
         "proposeProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e1501d6c1658796c17e2c59be9e847edaff9a1867f04cc96b3a81fe980648bcf",
+      "digest": "sha256:aaa37b0b2298783a4de845d5c851c0e21d18982552580c5cb79fbc6e33b9b92b",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.quotationContractCommodityOrder.json"
     },
     {
@@ -279,7 +282,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bb97ee9bbe50a1a62b223651e6a6ac514da2997cec8bbfe4ab47f7c97778682a",
+      "digest": "sha256:90c484d5b4d3b7761eda4cdc0df8af896419b93e08542abc027aa439d79505be",
       "file": ".evidence/acceptance/index/slices/signContractCommodityOrder.json"
     }
   ],

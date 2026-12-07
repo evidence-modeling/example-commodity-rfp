@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "requestRequestInvoice",
   "tier": "smoke",
   "dependsOn": [
@@ -15,20 +16,48 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
-    "method": "POST",
-    "path": "/commodity-orders/{contractId}/invoice",
-    "itemPath": "/invoice-requests/{invoiceRequestId}",
+  "refs": {
+    "post": {
+      "routeId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "operation": ".evidence/delivery/release/paths/commodity-orders--contractId--invoice.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_invoice.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "operation": ".evidence/delivery/release/paths/invoice-requests--invoiceRequestId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/request_invoice.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.request.invoice-deadline",
+        "file": ".evidence/model/rules/rule--request-invoice-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.fulfillment.7396b080-fd2e-5593-b77e-e6100c2181da"
+      ],
+      "variationPointIds": []
+    }
+  },
+  "runtime": {
     "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
     "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
     "purpose": "request",
-    "shape": "singleton",
-    "summary": "发起发票开具申请，开启一个有截止时间的履约窗口",
     "allowedRoles": [
       "7e478f09-9208-5ddf-92c7-d48551a25827"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -43,92 +72,45 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
-    "method": "GET",
-    "path": "/invoice-requests/{invoiceRequestId}",
-    "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
-    "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+        ],
+        "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "bbe6000e-09f7-5523-bd9c-5882059d572f"
+    ],
+    "causalPredecessors": [
+      "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "bbe6000e-09f7-5523-bd9c-5882059d572f"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "7e478f09-9208-5ddf-92c7-d48551a25827",
       "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:contract",
+      "ev:result",
+      "ev:confirm-invoice"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "confirmConfirmationInvoice"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
-      ],
-      "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "bbe6000e-09f7-5523-bd9c-5882059d572f"
-  ],
-  "causalPredecessors": [
-    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "bbe6000e-09f7-5523-bd9c-5882059d572f"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:contract",
-    "ev:result",
-    "ev:confirm-invoice"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
-      "targetRouteId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
-      "rel": "ev:confirm-invoice",
-      "templateKey": "confirm-invoice",
-      "title": "登记发票开具确认",
-      "target": "/commodity-orders/{contractId}/invoice/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
-      "targetRouteId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
-      "rel": "ev:confirm-invoice",
-      "templateKey": "confirm-invoice",
-      "title": "登记发票开具确认",
-      "target": "/commodity-orders/{contractId}/invoice/confirmation",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.request.invoice-deadline",
-      "kind": "derivation",
-      "label": "发票开具申请自发起起 48 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"48h\")"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",

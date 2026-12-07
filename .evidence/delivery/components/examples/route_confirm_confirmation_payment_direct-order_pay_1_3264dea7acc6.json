@@ -1,0 +1,38 @@
+{
+  "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付45元及对应的支付流水。",
+  "summary": "direct-order#pay",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:request": [
+        {
+          "href": "/payment-requests/{paymentRequestId}",
+          "name": "request.payment",
+          "templated": true
+        }
+      ],
+      "ev:request-delivery": {
+        "href": "/commodity-orders/{contractId}/delivery",
+        "templated": true
+      },
+      "ev:request-invoice": {
+        "href": "/commodity-orders/{contractId}/invoice",
+        "templated": true
+      },
+      "self": {
+        "href": "/payment-confirmations/{paymentConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-05T14:00:00Z",
+    "id": "direct-order-pay",
+    "paid_minor": 4500,
+    "payment_proof_id": "direct-order-payment-trace"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "post": {
+    "operationId": "confirmConfirmationDelivery",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_confirm_confirmation_delivery_direct-order_deliver_1": {
+              "$ref": "../components/examples/route_confirm_confirmation_delivery_direct-order_deliver_1_c28225b734af.json"
+            },
+            "route_confirm_confirmation_delivery_order-from-quotation_deliver_2": {
+              "$ref": "../components/examples/route_confirm_confirmation_delivery_order-from-quotation_deliver_2_9e991cf9245e.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {
+              "delivered_quantity": {
+                "anyOf": [
+                  {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                    "type": "string"
+                  }
+                ],
+                "description": "实际交付件数"
+              },
+              "dispatch_note_id": {
+                "description": "仓储发货单编号",
+                "type": "string"
+              }
+            },
+            "required": [
+              "delivered_quantity",
+              "dispatch_note_id"
+            ],
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_confirm_confirmation_delivery_direct-order_deliver_1": {
+                "$ref": "../components/examples/route_confirm_confirmation_delivery_direct-order_deliver_1_149f1f83dc31.json"
+              },
+              "route_confirm_confirmation_delivery_order-from-quotation_deliver_2": {
+                "$ref": "../components/examples/route_confirm_confirmation_delivery_order-from-quotation_deliver_2_b21ae6230c33.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/confirmation_delivery.json"
+            }
+          }
+        },
+        "description": "登记商品交付回执",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "登记商品交付回执",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

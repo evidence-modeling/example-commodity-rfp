@@ -1,0 +1,119 @@
+{
+  "post": {
+    "operationId": "requestRequestPayment",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_payment_direct-order_bill_1": {
+              "$ref": "../components/examples/route_request_request_payment_direct-order_bill_1_a986dec8a3f3.json"
+            },
+            "route_request_request_payment_order-from-quotation_bill_2": {
+              "$ref": "../components/examples/route_request_request_payment_order-from-quotation_bill_2_4ed388b4ae92.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_payment_direct-order_bill_1": {
+                "$ref": "../components/examples/route_request_request_payment_direct-order_bill_1_0d9c03db536c.json"
+              },
+              "route_request_request_payment_order-from-quotation_bill_2": {
+                "$ref": "../components/examples/route_request_request_payment_order-from-quotation_bill_2_1a14ce5d67e0.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_payment.json"
+            }
+          }
+        },
+        "description": "发起货款支付申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起货款支付申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

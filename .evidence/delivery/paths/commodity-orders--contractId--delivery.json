@@ -1,0 +1,119 @@
+{
+  "post": {
+    "operationId": "requestRequestDelivery",
+    "parameters": [
+      {
+        "in": "path",
+        "name": "contractId",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      }
+    ],
+    "requestBody": {
+      "content": {
+        "application/json": {
+          "examples": {
+            "route_request_request_delivery_direct-order_ship_1": {
+              "$ref": "../components/examples/route_request_request_delivery_direct-order_ship_1_a533650e14bf.json"
+            },
+            "route_request_request_delivery_order-from-quotation_ship_2": {
+              "$ref": "../components/examples/route_request_request_delivery_order-from-quotation_ship_2_fccc9d8dc526.json"
+            }
+          },
+          "schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          }
+        }
+      },
+      "required": true
+    },
+    "responses": {
+      "201": {
+        "content": {
+          "application/hal+json": {
+            "examples": {
+              "route_request_request_delivery_direct-order_ship_1": {
+                "$ref": "../components/examples/route_request_request_delivery_direct-order_ship_1_c4a449a4b3e1.json"
+              },
+              "route_request_request_delivery_order-from-quotation_ship_2": {
+                "$ref": "../components/examples/route_request_request_delivery_order-from-quotation_ship_2_7b3d6690590e.json"
+              }
+            },
+            "schema": {
+              "$ref": "../components/schemas/request_delivery.json"
+            }
+          }
+        },
+        "description": "发起商品交付申请，开启一个有截止时间的履约窗口",
+        "headers": {
+          "Location": {
+            "description": "新凭证地址",
+            "required": true,
+            "schema": {
+              "format": "uri-reference",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "400": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "请求语法或媒体类型无效"
+      },
+      "403": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "调用方业务角色无权执行此操作"
+      },
+      "404": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "资源不存在"
+      },
+      "409": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "业务窗口已关闭或资源状态冲突"
+      },
+      "422": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "输入内容或业务角色不成立"
+      }
+    },
+    "summary": "发起商品交付申请，开启一个有截止时间的履约窗口",
+    "tags": [
+      "flow:fulfillment"
+    ]
+  }
+}

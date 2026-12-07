@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "sign-from-proposal.quotationContractCommodityOrder",
   "tier": "smoke",
   "dependsOn": [
@@ -14,36 +15,54 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "method": "POST",
-    "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
-    "itemPath": "/commodity-orders/{contractId}",
+  "refs": {
+    "post": {
+      "routeId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "operation": ".evidence/delivery/release/paths/inquiries--inquiryId--quotation--commodity-orders.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_commodity-order.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "operation": ".evidence/delivery/release/paths/commodity-orders--contractId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/contract_commodity-order.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.order-total",
+        "file": ".evidence/model/rules/rule--order-total.json"
+      },
+      {
+        "id": "rule.quoted-price",
+        "file": ".evidence/model/rules/rule--quoted-price.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      ],
+      "variationPointIds": [
+        "vp.channel.ea3e7c8c-c206-54ff-9e24-23a1437d3789.c4ba2d7b-cf05-58b9-95e4-d24365c36c34"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
     "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
     "purpose": "sign",
-    "shape": "singleton",
-    "summary": "接受商品报价单并签署商品订单合同",
     "allowedRoles": [
       "7e478f09-9208-5ddf-92c7-d48551a25827",
       "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
-    ],
-    "callerFields": [
-      {
-        "name": "sku",
-        "required": true,
-        "type": "id"
-      },
-      {
-        "name": "quantity",
-        "required": true,
-        "type": "int"
-      },
-      {
-        "name": "unit_price_minor",
-        "required": true,
-        "type": "int"
-      }
     ],
     "forbiddenFields": [
       {
@@ -59,144 +78,48 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "method": "GET",
-    "path": "/commodity-orders/{contractId}",
-    "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+        ],
+        "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+    ],
+    "causalPredecessors": [
+      "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+    ],
+    "capabilities": [],
+    "readAllowedRoles": [
       "7e478f09-9208-5ddf-92c7-d48551a25827",
       "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:request-delivery",
+      "ev:request-invoice",
+      "ev:proposal",
+      "ev:request-payment"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "requestRequestDelivery",
+      "requestRequestInvoice",
+      "requestRequestPayment"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
-      ],
-      "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-    "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
-  ],
-  "causalPredecessors": [
-    "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-    "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
-  ],
-  "capabilities": [],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:request-delivery",
-    "ev:request-invoice",
-    "ev:proposal",
-    "ev:request-payment"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "targetRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
-      "rel": "ev:request-delivery",
-      "templateKey": "request-delivery",
-      "title": "发起商品交付申请，开启一个有截止时间的履约窗口",
-      "target": "/commodity-orders/{contractId}/delivery",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "targetRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
-      "rel": "ev:request-invoice",
-      "templateKey": "request-invoice",
-      "title": "发起发票开具申请，开启一个有截止时间的履约窗口",
-      "target": "/commodity-orders/{contractId}/invoice",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "targetRouteId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
-      "rel": "ev:request-payment",
-      "templateKey": "request-payment",
-      "title": "发起货款支付申请，开启一个有截止时间的履约窗口",
-      "target": "/commodity-orders/{contractId}/payment",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "targetRouteId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
-      "rel": "ev:request-delivery",
-      "templateKey": "request-delivery",
-      "title": "发起商品交付申请，开启一个有截止时间的履约窗口",
-      "target": "/commodity-orders/{contractId}/delivery",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "targetRouteId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
-      "rel": "ev:request-invoice",
-      "templateKey": "request-invoice",
-      "title": "发起发票开具申请，开启一个有截止时间的履约窗口",
-      "target": "/commodity-orders/{contractId}/invoice",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "targetRouteId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
-      "rel": "ev:request-payment",
-      "templateKey": "request-payment",
-      "title": "发起货款支付申请，开启一个有截止时间的履约窗口",
-      "target": "/commodity-orders/{contractId}/payment",
-      "contentType": "application/json",
-      "properties": [],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.order-total",
-      "kind": "derivation",
-      "label": "订单总价按合同数量乘每件单价计算",
-      "targetAttr": "total_amount_minor",
-      "expression": "order.quantity * order.unit_price_minor"
-    },
-    {
-      "id": "rule.quoted-price",
-      "kind": "precondition",
-      "label": "经报价签署的订单沿用有效报价的单价",
-      "targetAttr": null,
-      "expression": "quotes.all(q, order.signed_at >= q.started_at && order.signed_at <= q.expired_at && order.unit_price_minor == q.unit_price_minor)"
-    }
-  ],
   "inlineNegativeSteps": [
     {
       "seq": 3,

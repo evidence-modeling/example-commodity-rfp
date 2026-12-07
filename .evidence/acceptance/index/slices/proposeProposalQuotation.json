@@ -1,4 +1,5 @@
 {
+  "schemaVersion": "2.0",
   "sliceKey": "proposeProposalQuotation",
   "tier": "smoke",
   "dependsOn": [
@@ -14,20 +15,58 @@
     "expectedStatus": 201,
     "asyncPoll": null
   },
-  "postRoute": {
-    "id": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-    "method": "POST",
-    "path": "/inquiries/{inquiryId}/quotation",
-    "itemPath": "/quotations/{quotationId}",
+  "refs": {
+    "post": {
+      "routeId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "operation": ".evidence/delivery/release/paths/inquiries--inquiryId--quotation.json#/post",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_quotation.json"
+      ]
+    },
+    "get": {
+      "routeId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "operation": ".evidence/delivery/release/paths/quotations--quotationId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/proposal_quotation.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.proposal.quotation-deadline",
+        "file": ".evidence/model/rules/rule--proposal-quotation-deadline.json"
+      },
+      {
+        "id": "rule.quotation-window",
+        "file": ".evidence/model/rules/rule--quotation-window.json"
+      },
+      {
+        "id": "rule.quoted-total",
+        "file": ".evidence/model/rules/rule--quoted-total.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      ],
+      "variationPointIds": [
+        "vp.channel.ea3e7c8c-c206-54ff-9e24-23a1437d3789.c4ba2d7b-cf05-58b9-95e4-d24365c36c34"
+      ]
+    }
+  },
+  "runtime": {
     "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
     "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
     "purpose": "propose",
-    "shape": "singleton",
-    "summary": "提交商品报价单，回应商品询价书",
     "allowedRoles": [
       "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
     ],
-    "callerFields": [],
     "forbiddenFields": [
       {
         "name": "id",
@@ -50,196 +89,99 @@
         "reason": "derived"
       }
     ],
-    "breachBranch": null
-  },
-  "getRoute": {
-    "id": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-    "method": "GET",
-    "path": "/quotations/{quotationId}",
-    "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-    "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-    "responseShape": "item",
-    "allowedRoles": [
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton",
+      "uniquenessScope": {
+        "parentEntityRefs": [
+          "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+        ],
+        "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "conflictStatus": 409,
+        "conflictCode": "state.conflict"
+      }
+    },
+    "lineageRefs": [
+      "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+    ],
+    "causalPredecessors": [
+      "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+    ],
+    "capabilities": [
+      {
+        "label": "核定报价单价",
+        "description": "按商品、询价数量及报价时点适用的价目核定单价。",
+        "inputs": [
+          {
+            "name": "sku",
+            "label": "商品编码",
+            "valueType": "id",
+            "required": true,
+            "meaning": "商品编码"
+          },
+          {
+            "name": "quantity",
+            "label": "询价数量",
+            "valueType": "int",
+            "required": true,
+            "meaning": "询价数量"
+          },
+          {
+            "name": "as_of",
+            "label": "报价基准时点",
+            "valueType": "timestamp",
+            "required": true,
+            "meaning": "报价基准时点"
+          }
+        ],
+        "outputs": [
+          {
+            "name": "unit_price_minor",
+            "label": "核定单价（分）",
+            "valueType": "int",
+            "required": true,
+            "meaning": "核定单价（分）"
+          }
+        ],
+        "errors": [
+          {
+            "code": "QUOTE_EXPIRED",
+            "label": "报价基准已失效",
+            "httpStatus": 409,
+            "retryable": false
+          }
+        ],
+        "idempotency": "natural-key",
+        "operation": "calculate_quote_price",
+        "roleRef": "01627e19-0787-5fac-bfa8-13a251d8c045",
+        "roleKey": "role.price-calculator",
+        "roleKind": "domain",
+        "bindings": [
+          {
+            "attribute": "unit_price_minor",
+            "output": "unit_price_minor",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "readAllowedRoles": [
       "afcb98fa-15d1-5ab4-9b33-78b41085755d",
       "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "ev:rfp",
+      "ev:sign-commodity-order"
     ],
-    "cacheContract": {
-      "cacheControl": "private, no-cache",
-      "vary": [
-        "Accept",
-        "Authorization",
-        "x-evidence-role"
-      ],
-      "supportsEtag": false
-    }
+    "outgoingTemplates": [],
+    "targetSlices": [
+      "sign-from-proposal.quotationContractCommodityOrder"
+    ]
   },
-  "concurrency": {
-    "shape": "singleton",
-    "uniquenessScope": {
-      "parentEntityRefs": [
-        "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
-      ],
-      "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-      "conflictStatus": 409,
-      "conflictCode": "state.conflict"
-    },
-    "conflictStatus": 409,
-    "conflictCode": "state.conflict"
-  },
-  "lineageRefs": [
-    "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
-  ],
-  "causalPredecessors": [
-    "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
-  ],
-  "capabilities": [
-    {
-      "label": "核定报价单价",
-      "description": "按商品、询价数量及报价时点适用的价目核定单价。",
-      "inputs": [
-        {
-          "name": "sku",
-          "label": "商品编码",
-          "valueType": "id",
-          "required": true,
-          "meaning": "商品编码"
-        },
-        {
-          "name": "quantity",
-          "label": "询价数量",
-          "valueType": "int",
-          "required": true,
-          "meaning": "询价数量"
-        },
-        {
-          "name": "as_of",
-          "label": "报价基准时点",
-          "valueType": "timestamp",
-          "required": true,
-          "meaning": "报价基准时点"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "unit_price_minor",
-          "label": "核定单价（分）",
-          "valueType": "int",
-          "required": true,
-          "meaning": "核定单价（分）"
-        }
-      ],
-      "errors": [
-        {
-          "code": "QUOTE_EXPIRED",
-          "label": "报价基准已失效",
-          "httpStatus": 409,
-          "retryable": false
-        }
-      ],
-      "idempotency": "natural-key",
-      "operation": "calculate_quote_price",
-      "roleRef": "01627e19-0787-5fac-bfa8-13a251d8c045",
-      "roleKey": "role.price-calculator",
-      "roleKind": "domain",
-      "bindings": [
-        {
-          "attribute": "unit_price_minor",
-          "output": "unit_price_minor",
-          "required": true
-        }
-      ]
-    }
-  ],
-  "outgoingLinks": [
-    "self",
-    "curies",
-    "ev:rfp",
-    "ev:sign-commodity-order"
-  ],
-  "outgoingTemplates": [],
-  "outgoingAffordances": [
-    {
-      "sourceRouteId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-      "targetRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "rel": "ev:sign-commodity-order",
-      "templateKey": "sign-commodity-order",
-      "title": "接受商品报价单并签署商品订单合同",
-      "target": "/inquiries/{inquiryId}/quotation/commodity-orders",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "sku",
-          "prompt": "订购货号",
-          "required": true
-        },
-        {
-          "name": "quantity",
-          "prompt": "订购数量",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "unit_price_minor",
-          "prompt": "每件单价",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    },
-    {
-      "sourceRouteId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-      "targetRouteId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "rel": "ev:sign-commodity-order",
-      "templateKey": "sign-commodity-order",
-      "title": "接受商品报价单并签署商品订单合同",
-      "target": "/inquiries/{inquiryId}/quotation/commodity-orders",
-      "contentType": "application/json",
-      "properties": [
-        {
-          "name": "sku",
-          "prompt": "订购货号",
-          "required": true
-        },
-        {
-          "name": "quantity",
-          "prompt": "订购数量",
-          "required": true,
-          "type": "number"
-        },
-        {
-          "name": "unit_price_minor",
-          "prompt": "每件单价",
-          "required": true,
-          "type": "number"
-        }
-      ],
-      "conditional": false
-    }
-  ],
-  "rules": [
-    {
-      "id": "rule.proposal.quotation-deadline",
-      "kind": "derivation",
-      "label": "商品报价单自发起起 48 小时有效",
-      "targetAttr": "expired_at",
-      "expression": "self.started_at + duration(\"48h\")"
-    },
-    {
-      "id": "rule.quotation-window",
-      "kind": "precondition",
-      "label": "供应方在询价有效期内报价",
-      "targetAttr": null,
-      "expression": "offer.started_at >= inquiry.started_at && offer.started_at <= inquiry.expired_at"
-    },
-    {
-      "id": "rule.quoted-total",
-      "kind": "derivation",
-      "label": "按询价数量和报价单价核算整单金额",
-      "targetAttr": "quoted_total_minor",
-      "expression": "inquiry.quantity * quote.unit_price_minor"
-    }
-  ],
   "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
