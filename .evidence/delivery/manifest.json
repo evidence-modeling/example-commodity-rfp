@@ -242,35 +242,19 @@
       "bytes": 233,
       "sha256": "b22273a3cb63cf727751885f3e1858d035f4bae1b45c377f434772835257eaae"
     },
-    "components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_212e0e353110.json": {
-      "bytes": 387,
-      "sha256": "43a94f37a60c04556b47f47d4190f143aa73d4f8ba615eb147d719aab169f1e6"
-    },
-    "components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_980d77b4c5e1.json": {
-      "bytes": 424,
-      "sha256": "9cb002b67798c638b59f5ff4a49e60c532c6f17cdfc5d65f43dbd972943b0d7d"
-    },
-    "components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_1a5cd8a5e24d.json": {
-      "bytes": 1080,
-      "sha256": "5f21d41cfe0dd95f2832e2ebbdfe2dc40eaffb5a68754ad35a3f4d481c7f8eca"
-    },
-    "components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_9e7602ba4246.json": {
+    "components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_8b3f02a4fbb2.json": {
       "bytes": 319,
       "sha256": "1e20e711924d3a1dfa7ce9935a15f442e820bbdc4d886e4aaab5f1f65a49a32a"
     },
-    "components/examples/route_sign_contract_commodity-order_direct-order_reject-price-override_1_4c5450330753.json": {
-      "bytes": 374,
-      "sha256": "8d4603f3ee8852adb282b70f5efa1eac77ad3ba63da1c316188d42a8e269c258"
+    "components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_ecdc969eee20.json": {
+      "bytes": 1080,
+      "sha256": "5f21d41cfe0dd95f2832e2ebbdfe2dc40eaffb5a68754ad35a3f4d481c7f8eca"
     },
-    "components/examples/route_sign_contract_commodity-order_direct-order_reject-price-override_1_ca4a9dfc0c2b.json": {
-      "bytes": 410,
-      "sha256": "7866ae9958971a79479098444a1b6479d7d397a467798201d84e1f71976c7a88"
-    },
-    "components/examples/route_sign_contract_commodity-order_direct-order_sign_2_ad5b41c25be0.json": {
+    "components/examples/route_sign_contract_commodity-order_direct-order_sign_1_8aa051b87ba0.json": {
       "bytes": 287,
       "sha256": "db35629273ef41531837b07cd167c9600459186f0704a6914c44b1e7a7914309"
     },
-    "components/examples/route_sign_contract_commodity-order_direct-order_sign_2_f4a0c3639244.json": {
+    "components/examples/route_sign_contract_commodity-order_direct-order_sign_1_9601c614c873.json": {
       "bytes": 1039,
       "sha256": "8f5505c38b8a16a19e48dcecddc1a4265793b67f3647bb44aa18276aaab43884"
     },
@@ -323,8 +307,8 @@
       "sha256": "336f4a83b1af004d70b1b39ca3ec9542f0684ad7baef5572132f1a381f3f2d4a"
     },
     "openapi.json": {
-      "bytes": 18843,
-      "sha256": "d39c1b585551bb6ec80092368fd0dea9ee12499868768c10c48c0dc6f94d5ed2"
+      "bytes": 17767,
+      "sha256": "a60ea3649d51a0ef7622d9b29a86434859bd31390115160d98bbbad38da640aa"
     },
     "paths/commodity-orders--contractId--delivery--confirmation.json": {
       "bytes": 4156,
@@ -355,8 +339,8 @@
       "sha256": "dfe873730989e14e6c327497364ca837eb158ea3c22ac7bfd0d601f3c6a8887c"
     },
     "paths/commodity-orders.json": {
-      "bytes": 4572,
-      "sha256": "dc2a3173c51e68301ad902e2c2d37324f5956802caf4244004c1c2ff182582e5"
+      "bytes": 4040,
+      "sha256": "d25e3ea3942e66026b7728e17541a860712ceba2939e422f2004d0f22f03ac9b"
     },
     "paths/delivery-confirmations--deliveryConfirmationId.json": {
       "bytes": 3555,
@@ -367,8 +351,8 @@
       "sha256": "76857962692ab27c2f86e8985a1f318162ebbbffd59d779b6a958030472a840d"
     },
     "paths/inquiries--inquiryId--quotation--commodity-orders.json": {
-      "bytes": 5001,
-      "sha256": "9c9c35426ad75c7eba75a7721bbc93e748414140ad73ea3e38c51d3e2165534f"
+      "bytes": 4341,
+      "sha256": "fb72f28c9b782b35cf2147a068674d9e9d375cdd2aabcba9ec9ed9cbefffadce"
     },
     "paths/inquiries--inquiryId--quotation.json": {
       "bytes": 3538,
