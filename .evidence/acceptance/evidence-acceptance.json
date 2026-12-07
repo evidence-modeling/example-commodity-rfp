@@ -31,6 +31,7 @@
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
+              "operationId": "signContractCommodityOrder",
               "path": "/commodity-orders"
             },
             "status": 422
@@ -70,231 +71,10 @@
               "ev:request-invoice"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/commodity-orders/{contractId}",
-                      "templated": true
-                    }
-                  },
-                  "id": "direct-order-sign",
-                  "quantity": 3,
-                  "signed_at": "2026-07-05T12:00:00Z",
-                  "sku": "cotton-01",
-                  "total_amount_minor": 4500,
-                  "unit_price_minor": 1500
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/commodity-orders/{contractId}",
-                      "templated": true
-                    }
-                  },
-                  "id": "order-from-quotation-sign",
-                  "quantity": 12,
-                  "signed_at": "2026-07-02T12:00:00Z",
-                  "sku": "cotton-01",
-                  "total_amount_minor": 15000,
-                  "unit_price_minor": 1250
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "quantity": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "按件计量的订购数量"
-                },
-                "signed_at": {
-                  "description": "签订时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "sku": {
-                  "description": "订购货号",
-                  "type": "string"
-                },
-                "total_amount_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "订单总价，单位为人民币分",
-                  "readOnly": true
-                },
-                "unit_price_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "每件单价，单位为人民币分"
-                }
-              },
-              "required": [
-                "id",
-                "signed_at",
-                "sku",
-                "quantity",
-                "unit_price_minor",
-                "total_amount_minor",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "contract.commodity-order",
             "route": {
               "method": "POST",
+              "operationId": "signContractCommodityOrder",
               "path": "/commodity-orders"
             },
             "status": 201
@@ -329,190 +109,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/payment-requests/{paymentRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-06T13:00:00Z",
-                  "id": "direct-order-bill",
-                  "started_at": "2026-07-05T13:00:00Z"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/payment-requests/{paymentRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-03T13:00:00Z",
-                  "id": "order-from-quotation-bill",
-                  "started_at": "2026-07-02T13:00:00Z"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "requestState": {
-                  "enum": [
-                    "open",
-                    "completed",
-                    "breached"
-                  ],
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "request.payment",
             "route": {
               "method": "POST",
+              "operationId": "requestRequestPayment",
               "path": "/commodity-orders/{contractId}/payment"
             },
             "status": 201
@@ -552,197 +152,10 @@
               "ev:request-invoice"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/payment-confirmations/{paymentConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-05T14:00:00Z",
-                  "id": "direct-order-pay",
-                  "paid_minor": 4500,
-                  "payment_proof_id": "direct-order-payment-trace"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/payment-confirmations/{paymentConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-02T14:00:00Z",
-                  "id": "order-from-quotation-pay",
-                  "paid_minor": 15000,
-                  "payment_proof_id": "order-from-quotation-payment-trace"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "confirmed_at": {
-                  "description": "确认时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "paid_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "已付货款，单位为人民币分",
-                  "readOnly": true
-                },
-                "payment_proof_id": {
-                  "description": "渠道支付凭证编号",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "confirmed_at",
-                "paid_minor",
-                "payment_proof_id",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "confirmation.payment",
             "route": {
               "method": "POST",
+              "operationId": "confirmConfirmationPayment",
               "path": "/commodity-orders/{contractId}/payment/confirmation"
             },
             "status": 201
@@ -776,190 +189,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/delivery-requests/{deliveryRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-08T15:00:00Z",
-                  "id": "direct-order-ship",
-                  "started_at": "2026-07-05T15:00:00Z"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/delivery-requests/{deliveryRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-05T15:00:00Z",
-                  "id": "order-from-quotation-ship",
-                  "started_at": "2026-07-02T15:00:00Z"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "requestState": {
-                  "enum": [
-                    "open",
-                    "completed",
-                    "breached"
-                  ],
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "request.delivery",
             "route": {
               "method": "POST",
+              "operationId": "requestRequestDelivery",
               "path": "/commodity-orders/{contractId}/delivery"
             },
             "status": 201
@@ -998,196 +231,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/delivery-confirmations/{deliveryConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-06T09:00:00Z",
-                  "delivered_quantity": 3,
-                  "dispatch_note_id": "direct-order-dispatch-note",
-                  "id": "direct-order-deliver"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/delivery-confirmations/{deliveryConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-03T09:00:00Z",
-                  "delivered_quantity": 12,
-                  "dispatch_note_id": "order-from-quotation-dispatch-note",
-                  "id": "order-from-quotation-deliver"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "confirmed_at": {
-                  "description": "确认时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "delivered_quantity": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "实际交付件数"
-                },
-                "dispatch_note_id": {
-                  "description": "仓储发货单编号",
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "confirmed_at",
-                "delivered_quantity",
-                "dispatch_note_id",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "confirmation.delivery",
             "route": {
               "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
               "path": "/commodity-orders/{contractId}/delivery/confirmation"
             },
             "status": 201
@@ -1222,190 +269,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/invoice-requests/{invoiceRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-08T10:00:00Z",
-                  "id": "direct-order-invoice",
-                  "started_at": "2026-07-06T10:00:00Z"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/invoice-requests/{invoiceRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-05T10:00:00Z",
-                  "id": "order-from-quotation-invoice",
-                  "started_at": "2026-07-03T10:00:00Z"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "requestState": {
-                  "enum": [
-                    "open",
-                    "completed",
-                    "breached"
-                  ],
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "request.invoice",
             "route": {
               "method": "POST",
+              "operationId": "requestRequestInvoice",
               "path": "/commodity-orders/{contractId}/invoice"
             },
             "status": 201
@@ -1450,213 +317,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/invoice-confirmations/{invoiceConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-06T11:00:00Z",
-                  "id": "direct-order-issued",
-                  "invoice_number": "direct-order-invoice",
-                  "invoiced_minor": 4500
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/invoice-confirmations/{invoiceConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-03T11:00:00Z",
-                  "id": "order-from-quotation-issued",
-                  "invoice_number": "order-from-quotation-invoice",
-                  "invoiced_minor": 15000
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "confirmed_at": {
-                  "description": "确认时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "invoice_number": {
-                  "description": "电子发票号码",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "invoiced_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "票面金额（分）",
-                  "readOnly": true
-                },
-                "tax_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "税务通道提供的税额",
-                  "readOnly": true
-                }
-              },
-              "required": [
-                "id",
-                "confirmed_at",
-                "invoice_number",
-                "invoiced_minor",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "confirmation.invoice",
             "route": {
               "method": "POST",
+              "operationId": "confirmConfirmationInvoice",
               "path": "/commodity-orders/{contractId}/invoice/confirmation"
             },
             "status": 201
@@ -1701,185 +365,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/inquiries/{inquiryId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-05T09:00:00Z",
-                  "id": "order-from-quotation-inquire",
-                  "quantity": 12,
-                  "sku": "cotton-01",
-                  "started_at": "2026-07-02T09:00:00Z"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "quantity": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "按件计量的订购数量"
-                },
-                "sku": {
-                  "description": "订购货号",
-                  "type": "string"
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "sku",
-                "quantity",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "rfp.inquiry",
             "route": {
               "method": "POST",
+              "operationId": "openRfpInquiry",
               "path": "/inquiries"
             },
             "status": 201
@@ -1924,197 +413,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/quotations/{quotationId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-04T11:00:00Z",
-                  "id": "order-from-quotation-quote",
-                  "quoted_total_minor": 15000,
-                  "started_at": "2026-07-02T11:00:00Z",
-                  "unit_price_minor": 1250
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "quoted_total_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "整单报价金额（分）",
-                  "readOnly": true
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "unit_price_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "每件单价，单位为人民币分",
-                  "readOnly": true
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "unit_price_minor",
-                "quoted_total_minor",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "proposal.quotation",
             "route": {
               "method": "POST",
+              "operationId": "proposeProposalQuotation",
               "path": "/inquiries/{inquiryId}/quotation"
             },
             "status": 201
@@ -2150,6 +452,7 @@
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
+              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
               "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
             },
             "status": 422
@@ -2195,231 +498,10 @@
               "ev:request-invoice"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/commodity-orders/{contractId}",
-                      "templated": true
-                    }
-                  },
-                  "id": "direct-order-sign",
-                  "quantity": 3,
-                  "signed_at": "2026-07-05T12:00:00Z",
-                  "sku": "cotton-01",
-                  "total_amount_minor": 4500,
-                  "unit_price_minor": 1500
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/commodity-orders/{contractId}",
-                      "templated": true
-                    }
-                  },
-                  "id": "order-from-quotation-sign",
-                  "quantity": 12,
-                  "signed_at": "2026-07-02T12:00:00Z",
-                  "sku": "cotton-01",
-                  "total_amount_minor": 15000,
-                  "unit_price_minor": 1250
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "quantity": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "按件计量的订购数量"
-                },
-                "signed_at": {
-                  "description": "签订时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "sku": {
-                  "description": "订购货号",
-                  "type": "string"
-                },
-                "total_amount_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "订单总价，单位为人民币分",
-                  "readOnly": true
-                },
-                "unit_price_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "每件单价，单位为人民币分"
-                }
-              },
-              "required": [
-                "id",
-                "signed_at",
-                "sku",
-                "quantity",
-                "unit_price_minor",
-                "total_amount_minor",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "contract.commodity-order",
             "route": {
               "method": "POST",
+              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
               "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
             },
             "status": 201
@@ -2454,190 +536,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/payment-requests/{paymentRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-06T13:00:00Z",
-                  "id": "direct-order-bill",
-                  "started_at": "2026-07-05T13:00:00Z"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/payment-requests/{paymentRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-03T13:00:00Z",
-                  "id": "order-from-quotation-bill",
-                  "started_at": "2026-07-02T13:00:00Z"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "requestState": {
-                  "enum": [
-                    "open",
-                    "completed",
-                    "breached"
-                  ],
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "request.payment",
             "route": {
               "method": "POST",
+              "operationId": "requestRequestPayment",
               "path": "/commodity-orders/{contractId}/payment"
             },
             "status": 201
@@ -2677,197 +579,10 @@
               "ev:request-invoice"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/payment-confirmations/{paymentConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-05T14:00:00Z",
-                  "id": "direct-order-pay",
-                  "paid_minor": 4500,
-                  "payment_proof_id": "direct-order-payment-trace"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/payment-confirmations/{paymentConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-02T14:00:00Z",
-                  "id": "order-from-quotation-pay",
-                  "paid_minor": 15000,
-                  "payment_proof_id": "order-from-quotation-payment-trace"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "confirmed_at": {
-                  "description": "确认时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "paid_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "已付货款，单位为人民币分",
-                  "readOnly": true
-                },
-                "payment_proof_id": {
-                  "description": "渠道支付凭证编号",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "confirmed_at",
-                "paid_minor",
-                "payment_proof_id",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "confirmation.payment",
             "route": {
               "method": "POST",
+              "operationId": "confirmConfirmationPayment",
               "path": "/commodity-orders/{contractId}/payment/confirmation"
             },
             "status": 201
@@ -2901,190 +616,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/delivery-requests/{deliveryRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-08T15:00:00Z",
-                  "id": "direct-order-ship",
-                  "started_at": "2026-07-05T15:00:00Z"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/delivery-requests/{deliveryRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-05T15:00:00Z",
-                  "id": "order-from-quotation-ship",
-                  "started_at": "2026-07-02T15:00:00Z"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "requestState": {
-                  "enum": [
-                    "open",
-                    "completed",
-                    "breached"
-                  ],
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "request.delivery",
             "route": {
               "method": "POST",
+              "operationId": "requestRequestDelivery",
               "path": "/commodity-orders/{contractId}/delivery"
             },
             "status": 201
@@ -3123,196 +658,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/delivery-confirmations/{deliveryConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-06T09:00:00Z",
-                  "delivered_quantity": 3,
-                  "dispatch_note_id": "direct-order-dispatch-note",
-                  "id": "direct-order-deliver"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/delivery-confirmations/{deliveryConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-03T09:00:00Z",
-                  "delivered_quantity": 12,
-                  "dispatch_note_id": "order-from-quotation-dispatch-note",
-                  "id": "order-from-quotation-deliver"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "confirmed_at": {
-                  "description": "确认时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "delivered_quantity": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "实际交付件数"
-                },
-                "dispatch_note_id": {
-                  "description": "仓储发货单编号",
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "confirmed_at",
-                "delivered_quantity",
-                "dispatch_note_id",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "confirmation.delivery",
             "route": {
               "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
               "path": "/commodity-orders/{contractId}/delivery/confirmation"
             },
             "status": 201
@@ -3347,190 +696,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/invoice-requests/{invoiceRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-08T10:00:00Z",
-                  "id": "direct-order-invoice",
-                  "started_at": "2026-07-06T10:00:00Z"
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/invoice-requests/{invoiceRequestId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-05T10:00:00Z",
-                  "id": "order-from-quotation-invoice",
-                  "started_at": "2026-07-03T10:00:00Z"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "requestState": {
-                  "enum": [
-                    "open",
-                    "completed",
-                    "breached"
-                  ],
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "request.invoice",
             "route": {
               "method": "POST",
+              "operationId": "requestRequestInvoice",
               "path": "/commodity-orders/{contractId}/invoice"
             },
             "status": 201
@@ -3575,213 +744,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/invoice-confirmations/{invoiceConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-06T11:00:00Z",
-                  "id": "direct-order-issued",
-                  "invoice_number": "direct-order-invoice",
-                  "invoiced_minor": 4500
-                },
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/invoice-confirmations/{invoiceConfirmationId}",
-                      "templated": true
-                    }
-                  },
-                  "confirmed_at": "2026-07-03T11:00:00Z",
-                  "id": "order-from-quotation-issued",
-                  "invoice_number": "order-from-quotation-invoice",
-                  "invoiced_minor": 15000
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "confirmed_at": {
-                  "description": "确认时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "invoice_number": {
-                  "description": "电子发票号码",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "invoiced_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "票面金额（分）",
-                  "readOnly": true
-                },
-                "tax_minor": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "税务通道提供的税额",
-                  "readOnly": true
-                }
-              },
-              "required": [
-                "id",
-                "confirmed_at",
-                "invoice_number",
-                "invoiced_minor",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "confirmation.invoice",
             "route": {
               "method": "POST",
+              "operationId": "confirmConfirmationInvoice",
               "path": "/commodity-orders/{contractId}/invoice/confirmation"
             },
             "status": 201
@@ -3824,6 +790,7 @@
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
+              "operationId": "openRfpInquiry",
               "path": "/inquiries"
             },
             "status": 403
@@ -3865,6 +832,7 @@
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
+              "operationId": "openRfpInquiry",
               "path": "/inquiries"
             },
             "status": 422
@@ -3908,6 +876,7 @@
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
+              "operationId": "openRfpInquiry",
               "path": "/inquiries"
             },
             "status": 422
@@ -3959,185 +928,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/inquiries/{inquiryId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-05T09:00:00Z",
-                  "id": "order-from-quotation-inquire",
-                  "quantity": 12,
-                  "sku": "cotton-01",
-                  "started_at": "2026-07-02T09:00:00Z"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "quantity": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "按件计量的订购数量"
-                },
-                "sku": {
-                  "description": "订购货号",
-                  "type": "string"
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "sku",
-                "quantity",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "rfp.inquiry",
             "route": {
               "method": "POST",
+              "operationId": "openRfpInquiry",
               "path": "/inquiries"
             },
             "status": 201
@@ -4173,6 +967,7 @@
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
+              "operationId": "proposeProposalQuotation",
               "path": "/inquiries/{inquiryId}/quotation"
             },
             "status": 403
@@ -4224,185 +1019,10 @@
               "curies"
             ],
             "requiresLocation": true,
-            "responseSchema": {
-              "additionalProperties": false,
-              "components": {
-                "schemas": {
-                  "HALLink": {
-                    "additionalProperties": false,
-                    "properties": {
-                      "deprecation": {
-                        "type": "string"
-                      },
-                      "href": {
-                        "type": "string"
-                      },
-                      "hreflang": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
-                      "profile": {
-                        "type": "string"
-                      },
-                      "templated": {
-                        "type": "boolean"
-                      },
-                      "title": {
-                        "type": "string"
-                      },
-                      "type": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "href"
-                    ],
-                    "type": "object"
-                  },
-                  "HALLinks": {
-                    "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "$ref": "#/components/schemas/HALLink"
-                        },
-                        {
-                          "items": {
-                            "$ref": "#/components/schemas/HALLink"
-                          },
-                          "type": "array"
-                        }
-                      ]
-                    },
-                    "properties": {
-                      "curies": {
-                        "items": {
-                          "additionalProperties": false,
-                          "properties": {
-                            "deprecation": {
-                              "type": "string"
-                            },
-                            "href": {
-                              "type": "string"
-                            },
-                            "hreflang": {
-                              "type": "string"
-                            },
-                            "name": {
-                              "type": "string"
-                            },
-                            "profile": {
-                              "type": "string"
-                            },
-                            "templated": {
-                              "enum": [
-                                true
-                              ],
-                              "type": "boolean"
-                            },
-                            "title": {
-                              "type": "string"
-                            },
-                            "type": {
-                              "type": "string"
-                            }
-                          },
-                          "required": [
-                            "href",
-                            "templated",
-                            "name"
-                          ],
-                          "type": "object"
-                        },
-                        "type": "array"
-                      },
-                      "self": {
-                        "$ref": "#/components/schemas/HALLink"
-                      }
-                    },
-                    "required": [
-                      "self"
-                    ],
-                    "type": "object"
-                  }
-                }
-              },
-              "description": "读取资源详情",
-              "examples": [
-                {
-                  "_links": {
-                    "curies": [
-                      {
-                        "href": "https://evidence.local/rels/{rel}",
-                        "name": "ev",
-                        "templated": true
-                      }
-                    ],
-                    "self": {
-                      "href": "/inquiries/{inquiryId}",
-                      "templated": true
-                    }
-                  },
-                  "expired_at": "2026-07-05T09:00:00Z",
-                  "id": "order-from-quotation-inquire",
-                  "quantity": 12,
-                  "sku": "cotton-01",
-                  "started_at": "2026-07-02T09:00:00Z"
-                }
-              ],
-              "properties": {
-                "_links": {
-                  "$ref": "#/components/schemas/HALLinks"
-                },
-                "expired_at": {
-                  "description": "截止时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "id": {
-                  "description": "凭证编号",
-                  "readOnly": true,
-                  "type": "string"
-                },
-                "quantity": {
-                  "anyOf": [
-                    {
-                      "maximum": 9007199254740991,
-                      "minimum": -9007199254740991,
-                      "type": "integer"
-                    },
-                    {
-                      "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                      "type": "string"
-                    }
-                  ],
-                  "description": "按件计量的订购数量"
-                },
-                "sku": {
-                  "description": "订购货号",
-                  "type": "string"
-                },
-                "started_at": {
-                  "description": "发起时间",
-                  "format": "date-time",
-                  "readOnly": true,
-                  "type": "string"
-                }
-              },
-              "required": [
-                "id",
-                "started_at",
-                "expired_at",
-                "sku",
-                "quantity",
-                "_links"
-              ],
-              "type": "object"
-            },
+            "responseSchemaRef": "rfp.inquiry",
             "route": {
               "method": "POST",
+              "operationId": "openRfpInquiry",
               "path": "/inquiries"
             },
             "status": 201
@@ -4440,6 +1060,7 @@
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
+              "operationId": "proposeProposalQuotation",
               "path": "/inquiries/{inquiryId}/quotation"
             },
             "status": 422
@@ -4568,6 +1189,1725 @@
         ]
       }
     },
+    "responseSchemas": {
+      "confirmation.delivery": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/delivery-confirmations/{deliveryConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-06T09:00:00Z",
+            "delivered_quantity": 3,
+            "dispatch_note_id": "direct-order-dispatch-note",
+            "id": "direct-order-deliver"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/delivery-confirmations/{deliveryConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-03T09:00:00Z",
+            "delivered_quantity": 12,
+            "dispatch_note_id": "order-from-quotation-dispatch-note",
+            "id": "order-from-quotation-deliver"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "delivered_quantity": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "实际交付件数"
+          },
+          "dispatch_note_id": {
+            "description": "仓储发货单编号",
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "delivered_quantity",
+          "dispatch_note_id",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "confirmation.invoice": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/invoice-confirmations/{invoiceConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-06T11:00:00Z",
+            "id": "direct-order-issued",
+            "invoice_number": "direct-order-invoice",
+            "invoiced_minor": 4500
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/invoice-confirmations/{invoiceConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-03T11:00:00Z",
+            "id": "order-from-quotation-issued",
+            "invoice_number": "order-from-quotation-invoice",
+            "invoiced_minor": 15000
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoice_number": {
+            "description": "电子发票号码",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiced_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "票面金额（分）",
+            "readOnly": true
+          },
+          "tax_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "税务通道提供的税额",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "invoice_number",
+          "invoiced_minor",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "confirmation.payment": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/payment-confirmations/{paymentConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-05T14:00:00Z",
+            "id": "direct-order-pay",
+            "paid_minor": 4500,
+            "payment_proof_id": "direct-order-payment-trace"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/payment-confirmations/{paymentConfirmationId}",
+                "templated": true
+              }
+            },
+            "confirmed_at": "2026-07-02T14:00:00Z",
+            "id": "order-from-quotation-pay",
+            "paid_minor": 15000,
+            "payment_proof_id": "order-from-quotation-payment-trace"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "confirmed_at": {
+            "description": "确认时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "paid_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "已付货款，单位为人民币分",
+            "readOnly": true
+          },
+          "payment_proof_id": {
+            "description": "渠道支付凭证编号",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "confirmed_at",
+          "paid_minor",
+          "payment_proof_id",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "contract.commodity-order": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}",
+                "templated": true
+              }
+            },
+            "id": "direct-order-sign",
+            "quantity": 3,
+            "signed_at": "2026-07-05T12:00:00Z",
+            "sku": "cotton-01",
+            "total_amount_minor": 4500,
+            "unit_price_minor": 1500
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/commodity-orders/{contractId}",
+                "templated": true
+              }
+            },
+            "id": "order-from-quotation-sign",
+            "quantity": 12,
+            "signed_at": "2026-07-02T12:00:00Z",
+            "sku": "cotton-01",
+            "total_amount_minor": 15000,
+            "unit_price_minor": 1250
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "按件计量的订购数量"
+          },
+          "signed_at": {
+            "description": "签订时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sku": {
+            "description": "订购货号",
+            "type": "string"
+          },
+          "total_amount_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "订单总价，单位为人民币分",
+            "readOnly": true
+          },
+          "unit_price_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "每件单价，单位为人民币分"
+          }
+        },
+        "required": [
+          "id",
+          "signed_at",
+          "sku",
+          "quantity",
+          "unit_price_minor",
+          "total_amount_minor",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "proposal.quotation": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/quotations/{quotationId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-04T11:00:00Z",
+            "id": "order-from-quotation-quote",
+            "quoted_total_minor": 15000,
+            "started_at": "2026-07-02T11:00:00Z",
+            "unit_price_minor": 1250
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quoted_total_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "整单报价金额（分）",
+            "readOnly": true
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "unit_price_minor": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "每件单价，单位为人民币分",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "unit_price_minor",
+          "quoted_total_minor",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "request.delivery": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/delivery-requests/{deliveryRequestId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-08T15:00:00Z",
+            "id": "direct-order-ship",
+            "started_at": "2026-07-05T15:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/delivery-requests/{deliveryRequestId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-05T15:00:00Z",
+            "id": "order-from-quotation-ship",
+            "started_at": "2026-07-02T15:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "requestState": {
+            "enum": [
+              "open",
+              "completed",
+              "breached"
+            ],
+            "readOnly": true,
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "request.invoice": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/invoice-requests/{invoiceRequestId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-08T10:00:00Z",
+            "id": "direct-order-invoice",
+            "started_at": "2026-07-06T10:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/invoice-requests/{invoiceRequestId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-05T10:00:00Z",
+            "id": "order-from-quotation-invoice",
+            "started_at": "2026-07-03T10:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "requestState": {
+            "enum": [
+              "open",
+              "completed",
+              "breached"
+            ],
+            "readOnly": true,
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "request.payment": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/payment-requests/{paymentRequestId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-06T13:00:00Z",
+            "id": "direct-order-bill",
+            "started_at": "2026-07-05T13:00:00Z"
+          },
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/payment-requests/{paymentRequestId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-03T13:00:00Z",
+            "id": "order-from-quotation-bill",
+            "started_at": "2026-07-02T13:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "requestState": {
+            "enum": [
+              "open",
+              "completed",
+              "breached"
+            ],
+            "readOnly": true,
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "_links"
+        ],
+        "type": "object"
+      },
+      "rfp.inquiry": {
+        "additionalProperties": false,
+        "components": {
+          "schemas": {
+            "HALLink": {
+              "additionalProperties": false,
+              "properties": {
+                "deprecation": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "hreflang": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "profile": {
+                  "type": "string"
+                },
+                "templated": {
+                  "type": "boolean"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "href"
+              ],
+              "type": "object"
+            },
+            "HALLinks": {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/HALLink"
+                  },
+                  {
+                    "items": {
+                      "$ref": "#/components/schemas/HALLink"
+                    },
+                    "type": "array"
+                  }
+                ]
+              },
+              "properties": {
+                "curies": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "deprecation": {
+                        "type": "string"
+                      },
+                      "href": {
+                        "type": "string"
+                      },
+                      "hreflang": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "profile": {
+                        "type": "string"
+                      },
+                      "templated": {
+                        "enum": [
+                          true
+                        ],
+                        "type": "boolean"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "href",
+                      "templated",
+                      "name"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                }
+              },
+              "required": [
+                "self"
+              ],
+              "type": "object"
+            }
+          }
+        },
+        "description": "读取资源详情",
+        "examples": [
+          {
+            "_links": {
+              "curies": [
+                {
+                  "href": "https://evidence.local/rels/{rel}",
+                  "name": "ev",
+                  "templated": true
+                }
+              ],
+              "self": {
+                "href": "/inquiries/{inquiryId}",
+                "templated": true
+              }
+            },
+            "expired_at": "2026-07-05T09:00:00Z",
+            "id": "order-from-quotation-inquire",
+            "quantity": 12,
+            "sku": "cotton-01",
+            "started_at": "2026-07-02T09:00:00Z"
+          }
+        ],
+        "properties": {
+          "_links": {
+            "$ref": "#/components/schemas/HALLinks"
+          },
+          "expired_at": {
+            "description": "截止时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "凭证编号",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              },
+              {
+                "pattern": "^(?:0|-?[1-9][0-9]*)$",
+                "type": "string"
+              }
+            ],
+            "description": "按件计量的订购数量"
+          },
+          "sku": {
+            "description": "订购货号",
+            "type": "string"
+          },
+          "started_at": {
+            "description": "发起时间",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "started_at",
+          "expired_at",
+          "sku",
+          "quantity",
+          "_links"
+        ],
+        "type": "object"
+      }
+    },
     "stages": [
       {
         "bailOnFailure": true,
@@ -4587,5 +2927,5 @@
       }
     ]
   },
-  "version": 14
+  "version": 15
 }
