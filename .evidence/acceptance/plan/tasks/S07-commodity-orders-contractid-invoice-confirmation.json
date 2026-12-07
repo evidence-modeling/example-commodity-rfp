@@ -59,12 +59,117 @@
     "method": "GET",
     "path": "/invoice-confirmations/{invoiceConfirmationId}",
     "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+    "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
     "responseShape": "item",
     "allowedRoles": [
       "7e478f09-9208-5ddf-92c7-d48551a25827",
       "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
-    ]
+    ],
+    "cacheContract": {
+      "cacheControl": "private, no-cache",
+      "vary": [
+        "Accept",
+        "Authorization",
+        "x-evidence-role"
+      ],
+      "supportsEtag": true
+    }
   },
+  "concurrency": {
+    "shape": "singleton",
+    "uniquenessScope": {
+      "parentEntityRefs": [
+        "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
+      ],
+      "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "conflictStatus": 409,
+      "conflictCode": "state.conflict"
+    },
+    "conflictStatus": 409,
+    "conflictCode": "state.conflict"
+  },
+  "lineageRefs": [
+    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+    "7396b080-fd2e-5593-b77e-e6100c2181da"
+  ],
+  "causalPredecessors": [
+    "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+    "7396b080-fd2e-5593-b77e-e6100c2181da"
+  ],
+  "capabilities": [
+    {
+      "label": "开具电子发票",
+      "description": "按实际收款金额开票并返回税务通道记录的发票信息。",
+      "inputs": [
+        {
+          "name": "paid_minor",
+          "label": "实付金额（分）",
+          "valueType": "int",
+          "required": true,
+          "meaning": "实付金额（分）"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "invoice_number",
+          "label": "电子发票号码",
+          "valueType": "id",
+          "required": true,
+          "meaning": "电子发票号码"
+        },
+        {
+          "name": "invoiced_minor",
+          "label": "票面金额（分）",
+          "valueType": "int",
+          "required": true,
+          "meaning": "票面金额（分）"
+        },
+        {
+          "name": "tax_minor",
+          "label": "税额（分）",
+          "valueType": "int",
+          "required": false,
+          "meaning": "税务通道提供的税额"
+        }
+      ],
+      "errors": [
+        {
+          "code": "ISSUANCE_REJECTED",
+          "label": "开票请求被拒绝",
+          "httpStatus": 422,
+          "retryable": false
+        },
+        {
+          "code": "TAX_SERVICE_UNAVAILABLE",
+          "label": "税务通道暂不可用",
+          "httpStatus": 503,
+          "retryable": true
+        }
+      ],
+      "idempotency": "idempotency-key",
+      "operation": "issue_electronic_invoice",
+      "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+      "roleKey": "role.tax-invoicing",
+      "roleKind": "third_party",
+      "bindings": [
+        {
+          "attribute": "invoice_number",
+          "output": "invoice_number",
+          "required": true
+        },
+        {
+          "attribute": "invoiced_minor",
+          "output": "invoiced_minor",
+          "required": true
+        },
+        {
+          "attribute": "tax_minor",
+          "output": "tax_minor",
+          "required": false
+        }
+      ]
+    }
+  ],
   "outgoingLinks": [
     "self",
     "curies",
