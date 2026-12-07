@@ -1,0 +1,34 @@
+meta {
+  name: direct-order__neg__pay__auth-forbidden-role#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_14_1_1}}/payment/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 156330a3-78e1-56eb-a7d0-f5a95e2247e2
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "payment_proof_id": "direct-order-payment-trace"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

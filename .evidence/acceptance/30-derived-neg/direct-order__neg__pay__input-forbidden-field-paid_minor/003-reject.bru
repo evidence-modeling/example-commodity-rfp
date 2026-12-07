@@ -1,0 +1,35 @@
+meta {
+  name: direct-order__neg__pay__input-forbidden-field-paid_minor#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_18_1_1}}/payment/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "paid_minor": "forged-value",
+    "payment_proof_id": "direct-order-payment-trace"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

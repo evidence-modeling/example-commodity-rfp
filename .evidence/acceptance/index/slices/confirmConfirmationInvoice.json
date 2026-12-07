@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationInvoice",
   "tier": "smoke",
   "dependsOn": [
@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "direct-order",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 8,
+    "stepSeq": 7,
     "stepRef": "direct-order#issued",
-    "bruFile": "00-smoke/flow-001/008-issued.bru",
+    "bruFile": "00-smoke/flow-001/007-issued.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -184,22 +184,76 @@
     "outgoingTemplates": [],
     "targetSlices": []
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-001/001-reject-price-override.bru",
-      "00-smoke/flow-001/002-sign.bru",
-      "00-smoke/flow-001/003-bill.bru",
-      "00-smoke/flow-001/004-pay.bru",
-      "00-smoke/flow-001/005-ship.bru",
-      "00-smoke/flow-001/006-deliver.bru",
-      "00-smoke/flow-001/007-invoice.bru",
-      "00-smoke/flow-001/008-issued.bru"
+      "00-smoke/flow-001/001-sign.bru",
+      "00-smoke/flow-001/002-bill.bru",
+      "00-smoke/flow-001/003-pay.bru",
+      "00-smoke/flow-001/004-ship.bru",
+      "00-smoke/flow-001/005-deliver.bru",
+      "00-smoke/flow-001/006-invoice.bru",
+      "00-smoke/flow-001/007-issued.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-reject-price-override.bru 00-smoke/flow-001/002-sign.bru 00-smoke/flow-001/003-bill.bru 00-smoke/flow-001/004-pay.bru 00-smoke/flow-001/005-ship.bru 00-smoke/flow-001/006-deliver.bru 00-smoke/flow-001/007-invoice.bru 00-smoke/flow-001/008-issued.bru --env test --bail)",
-    "inPlaceDerived": [],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-bill.bru 00-smoke/flow-001/003-pay.bru 00-smoke/flow-001/004-ship.bru 00-smoke/flow-001/005-deliver.bru 00-smoke/flow-001/006-invoice.bru 00-smoke/flow-001/007-issued.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "direct-order__neg__issued__auth-forbidden-role",
+        "folder": "30-derived-neg/direct-order__neg__issued__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "7e478f09-9208-5ddf-92c7-d48551a25827",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#issued",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__issued__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__issued__input-forbidden-field-confirmed_at",
+        "folder": "30-derived-neg/direct-order__neg__issued__input-forbidden-field-confirmed_at",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "confirmed_at",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#issued",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__issued__input-forbidden-field-confirmed_at --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.ISSUANCE_REJECTED",
+        "folder": "30-derived-neg/direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.ISSUANCE_REJECTED",
+        "origin": "derived",
+        "rule": "capability.error",
+        "key": "role.tax-invoicing.issue_electronic_invoice.ISSUANCE_REJECTED",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#issued",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.ISSUANCE_REJECTED --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.TAX_SERVICE_UNAVAILABLE",
+        "folder": "30-derived-neg/direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.TAX_SERVICE_UNAVAILABLE",
+        "origin": "derived",
+        "rule": "capability.error",
+        "key": "role.tax-invoicing.issue_electronic_invoice.TAX_SERVICE_UNAVAILABLE",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#issued",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.TAX_SERVICE_UNAVAILABLE --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__issued__state-duplicate-singleton",
+        "folder": "30-derived-neg/direct-order__neg__issued__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#issued",
+        "stepCount": 8,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__issued__state-duplicate-singleton --env test --bail)"
+      }
+    ],
     "otherDerived": []
   }
 }

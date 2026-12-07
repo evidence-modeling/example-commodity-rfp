@@ -1,0 +1,32 @@
+meta {
+  name: direct-order__neg__ship__state-duplicate-singleton#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_27_1_1}}/delivery
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-asof: {{asOf_4}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

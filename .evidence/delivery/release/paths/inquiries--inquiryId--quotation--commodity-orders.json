@@ -15,11 +15,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
-              "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_980d77b4c5e1.json"
-            },
-            "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2": {
-              "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_9e7602ba4246.json"
+            "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1": {
+              "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_8b3f02a4fbb2.json"
             }
           },
           "schema": {
@@ -74,8 +71,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2": {
-                "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_1a5cd8a5e24d.json"
+              "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1": {
+                "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_ecdc969eee20.json"
               }
             },
             "schema": {
@@ -138,11 +135,6 @@
       "422": {
         "content": {
           "application/json": {
-            "examples": {
-              "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1": {
-                "$ref": "../components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_212e0e353110.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/ErrorResponse.json"
             }

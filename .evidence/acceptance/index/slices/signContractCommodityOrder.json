@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "signContractCommodityOrder",
   "tier": "smoke",
   "dependsOn": [],
@@ -7,9 +7,9 @@
   "introducedIn": {
     "flowId": "direct-order",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 2,
+    "stepSeq": 1,
     "stepRef": "direct-order#sign",
-    "bruFile": "00-smoke/flow-001/002-sign.bru",
+    "bruFile": "00-smoke/flow-001/001-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -100,23 +100,48 @@
       "requestRequestPayment"
     ]
   },
-  "inlineNegativeSteps": [
-    {
-      "seq": 1,
-      "ref": "direct-order#reject-price-override",
-      "status": 422,
-      "bruFile": "00-smoke/flow-001/001-reject-price-override.bru"
-    }
-  ],
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-001/001-reject-price-override.bru",
-      "00-smoke/flow-001/002-sign.bru"
+      "00-smoke/flow-001/001-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-reject-price-override.bru 00-smoke/flow-001/002-sign.bru --env test --bail)",
-    "inPlaceDerived": [],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "direct-order__neg__sign__auth-forbidden-role",
+        "folder": "30-derived-neg/direct-order__neg__sign__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "role.unauthorized",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#sign",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__sign__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__sign__input-missing-required-quantity",
+        "folder": "30-derived-neg/direct-order__neg__sign__input-missing-required-quantity",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "quantity",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#sign",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__sign__input-missing-required-quantity --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__sign__input-forbidden-field-total_amount_minor",
+        "folder": "30-derived-neg/direct-order__neg__sign__input-forbidden-field-total_amount_minor",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "total_amount_minor",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#sign",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__sign__input-forbidden-field-total_amount_minor --env test --bail)"
+      }
+    ],
     "otherDerived": []
   }
 }

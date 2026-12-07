@@ -181,29 +181,17 @@
       "route_request_request_payment_order-from-quotation_bill_2_4ed388b4ae92": {
         "$ref": "./components/examples/route_request_request_payment_order-from-quotation_bill_2_4ed388b4ae92.json"
       },
-      "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_212e0e353110": {
-        "$ref": "./components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_212e0e353110.json"
+      "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_8b3f02a4fbb2": {
+        "$ref": "./components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_8b3f02a4fbb2.json"
       },
-      "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_980d77b4c5e1": {
-        "$ref": "./components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_reject-price-override_1_980d77b4c5e1.json"
+      "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_ecdc969eee20": {
+        "$ref": "./components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_ecdc969eee20.json"
       },
-      "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_1a5cd8a5e24d": {
-        "$ref": "./components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_1a5cd8a5e24d.json"
+      "route_sign_contract_commodity-order_direct-order_sign_1_8aa051b87ba0": {
+        "$ref": "./components/examples/route_sign_contract_commodity-order_direct-order_sign_1_8aa051b87ba0.json"
       },
-      "route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_9e7602ba4246": {
-        "$ref": "./components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_9e7602ba4246.json"
-      },
-      "route_sign_contract_commodity-order_direct-order_reject-price-override_1_4c5450330753": {
-        "$ref": "./components/examples/route_sign_contract_commodity-order_direct-order_reject-price-override_1_4c5450330753.json"
-      },
-      "route_sign_contract_commodity-order_direct-order_reject-price-override_1_ca4a9dfc0c2b": {
-        "$ref": "./components/examples/route_sign_contract_commodity-order_direct-order_reject-price-override_1_ca4a9dfc0c2b.json"
-      },
-      "route_sign_contract_commodity-order_direct-order_sign_2_ad5b41c25be0": {
-        "$ref": "./components/examples/route_sign_contract_commodity-order_direct-order_sign_2_ad5b41c25be0.json"
-      },
-      "route_sign_contract_commodity-order_direct-order_sign_2_f4a0c3639244": {
-        "$ref": "./components/examples/route_sign_contract_commodity-order_direct-order_sign_2_f4a0c3639244.json"
+      "route_sign_contract_commodity-order_direct-order_sign_1_9601c614c873": {
+        "$ref": "./components/examples/route_sign_contract_commodity-order_direct-order_sign_1_9601c614c873.json"
       }
     },
     "schemas": {

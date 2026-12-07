@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "confirmConfirmationPayment",
   "tier": "smoke",
   "dependsOn": [
@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "direct-order",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 4,
+    "stepSeq": 3,
     "stepRef": "direct-order#pay",
-    "bruFile": "00-smoke/flow-001/004-pay.bru",
+    "bruFile": "00-smoke/flow-001/003-pay.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -112,18 +112,61 @@
       "requestRequestInvoice"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
     "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-001/001-reject-price-override.bru",
-      "00-smoke/flow-001/002-sign.bru",
-      "00-smoke/flow-001/003-bill.bru",
-      "00-smoke/flow-001/004-pay.bru"
+      "00-smoke/flow-001/001-sign.bru",
+      "00-smoke/flow-001/002-bill.bru",
+      "00-smoke/flow-001/003-pay.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-reject-price-override.bru 00-smoke/flow-001/002-sign.bru 00-smoke/flow-001/003-bill.bru 00-smoke/flow-001/004-pay.bru --env test --bail)",
-    "inPlaceDerived": [],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-bill.bru 00-smoke/flow-001/003-pay.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "direct-order__neg__pay__auth-forbidden-role",
+        "folder": "30-derived-neg/direct-order__neg__pay__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#pay",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__pay__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__pay__input-missing-required-payment_proof_id",
+        "folder": "30-derived-neg/direct-order__neg__pay__input-missing-required-payment_proof_id",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "payment_proof_id",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#pay",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__pay__input-missing-required-payment_proof_id --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__pay__input-forbidden-field-paid_minor",
+        "folder": "30-derived-neg/direct-order__neg__pay__input-forbidden-field-paid_minor",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "paid_minor",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#pay",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__pay__input-forbidden-field-paid_minor --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__pay__state-duplicate-singleton",
+        "folder": "30-derived-neg/direct-order__neg__pay__state-duplicate-singleton",
+        "origin": "derived",
+        "rule": "state.duplicate_singleton",
+        "key": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#pay",
+        "stepCount": 4,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__pay__state-duplicate-singleton --env test --bail)"
+      }
+    ],
     "otherDerived": []
   }
 }

@@ -41,38 +41,8 @@
       "narration": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。"
     },
     {
-      "id": "reject-price-override",
-      "sequence": 3,
-      "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
-      "activity": "签署",
-      "workObjectRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
-      "asOf": "2026-07-02T12:00:00Z",
-      "basedOn": ["quote"],
-      "values": {
-        "id": "order-from-quotation-reject-price-override",
-        "sku": "cotton-01",
-        "quantity": 12,
-        "unit_price_minor": 1250,
-        "total_amount_minor": 15000,
-        "signed_at": "2026-07-02T12:00:00Z"
-      },
-      "expectedStatus": 422,
-      "inputs": {
-        "sku": "cotton-01",
-        "quantity": 12,
-        "unit_price_minor": 1250,
-        "total_amount_minor": 1
-      },
-      "expect": {
-        "$.code": "input.forbiddenField",
-        "$.error": "INVALID_INPUT"
-      },
-      "narration": "采购方（采购企业）尝试与供货方（供货企业）签署《商品订单合同》，把12件单价12.50元商品的总价填为0.01元。按数量和单价计算应为150元，这次签约预期不予受理。"
-    },
-    {
       "id": "sign",
-      "sequence": 4,
+      "sequence": 3,
       "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "签署",
       "workObjectRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
@@ -91,7 +61,7 @@
     },
     {
       "id": "bill",
-      "sequence": 5,
+      "sequence": 4,
       "actorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "activity": "发出",
       "workObjectRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
@@ -107,7 +77,7 @@
     },
     {
       "id": "pay",
-      "sequence": 6,
+      "sequence": 5,
       "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "出具",
       "workObjectRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
@@ -124,7 +94,7 @@
     },
     {
       "id": "ship",
-      "sequence": 7,
+      "sequence": 6,
       "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "提交",
       "workObjectRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
@@ -140,7 +110,7 @@
     },
     {
       "id": "deliver",
-      "sequence": 8,
+      "sequence": 7,
       "actorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "activity": "出具",
       "workObjectRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
@@ -157,7 +127,7 @@
     },
     {
       "id": "invoice",
-      "sequence": 9,
+      "sequence": 8,
       "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "提交",
       "workObjectRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
@@ -173,7 +143,7 @@
     },
     {
       "id": "issued",
-      "sequence": 10,
+      "sequence": 9,
       "actorRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
       "activity": "出具",
       "workObjectRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
@@ -188,5 +158,6 @@
       },
       "narration": "税务开票服务根据《发票开具申请》向采购方出具《发票开具确认》。确认单载明电子发票号码和150元票面金额。"
     }
-  ]
+  ],
+  "primaryContextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34"
 }

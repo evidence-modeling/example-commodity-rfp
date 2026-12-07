@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "paths": {
     "workspaceIndexFile": ".evidence/INDEX.md",
     "acceptanceDir": ".evidence/acceptance",
@@ -16,7 +16,7 @@
     "id": "commodity-rfp",
     "name": "商品询价与订单签约",
     "version": "1.0.0",
-    "digest": "sha256:a5630d59b884b6c5196504d8886415e5eb101e607f0aa86061ffe1871a6392d8",
+    "digest": "sha256:baef694bda7ef8bd94b4b17a6d693e3e5e12ac102a39975016dfe69caa7ce760",
     "hypermediaFormat": "hal",
     "mediaType": "application/hal+json"
   },
@@ -39,10 +39,10 @@
     }
   ],
   "tierCounts": {
-    "smoke": 2,
-    "happy": 0,
-    "authored_negative": 0,
-    "derived_negative": 5
+    "smoke": 1,
+    "happy": 1,
+    "rule_counterexample": 0,
+    "derived_negative": 34
   },
   "contract": {
     "readOnlyPaths": [
@@ -159,7 +159,7 @@
         "requestRequestDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:08615b62fc89715288736e19f0a57c13f36fe0507e5c28c4467391d88abbeb1c",
+      "digest": "sha256:1bc07e8bc5db5e8e209213b4fc2b1d9ee602e22f21ab2a05ddc2fc10b6fa3f87",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDelivery.json"
     },
     {
@@ -173,7 +173,7 @@
         "requestRequestInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:eaf6c030c4c6ccb857d3e8973df6d5d0083fc7091398cc24a13a4b48a38e5f90",
+      "digest": "sha256:4f26dba7ad9a65f9260b82d5d25e892e191a765cc54fbca77225bcbc1b12b43f",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationInvoice.json"
     },
     {
@@ -187,7 +187,7 @@
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:50e91c7be1d37ae92b2c0811022e03ec9d602a7efe8c586d0a3b00134734ff37",
+      "digest": "sha256:93733113adbd1f45b4bec1b2929dd1d82b3823998711031b7088268526d81254",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
@@ -196,10 +196,10 @@
       "method": "POST",
       "path": "/inquiries",
       "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:58eeb1a372a676752f90906ea2e4548d6532bf51b21fed0fd5ea7c5b3dbf882b",
+      "digest": "sha256:86eb4e3fdaa1982722fb4df5e84a66a2d371a227cd7f5e26f1c29c97780aaa2f",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
@@ -208,12 +208,12 @@
       "method": "POST",
       "path": "/inquiries/{inquiryId}/quotation",
       "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "openRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1f323278515f463a59aa1925acd52a2be057237c46aa44a916a27984f733f5d5",
+      "digest": "sha256:4938fd43d171040ae2deb9bf726f5428c9e368c5d5eda396f65e1c2afae51e10",
       "file": ".evidence/acceptance/index/slices/proposeProposalQuotation.json"
     },
     {
@@ -227,7 +227,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a61c6dc49cc46184e2c9bb1026363b3d635aad20ed4a1df364e348e2540aa227",
+      "digest": "sha256:a6491fc7af78605ff19bec69d26d79ba47d979c5cb6d05a0aad9d5421bbf0fcb",
       "file": ".evidence/acceptance/index/slices/requestRequestDelivery.json"
     },
     {
@@ -242,7 +242,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6d8a6046acf00e3b7993c0ba4a3dbc3ce9103f5027519a9f4e956fa586392031",
+      "digest": "sha256:67c9cb7404cb0eba41e1092c3a0fc52d29399ece7fa1cd016a5e77779eeffa30",
       "file": ".evidence/acceptance/index/slices/requestRequestInvoice.json"
     },
     {
@@ -256,7 +256,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5da19c556bef553878b4f55e435abe7bdb7307efd5eb5042bf5a54591831e63e",
+      "digest": "sha256:90ac58b0ad5114e6ab2d128841627525ec99df2874fa8aca512e4c65993f5604",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
@@ -265,12 +265,12 @@
       "method": "POST",
       "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
       "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-      "tier": "smoke",
+      "tier": "happy",
       "dependsOn": [
         "proposeProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:aaa37b0b2298783a4de845d5c851c0e21d18982552580c5cb79fbc6e33b9b92b",
+      "digest": "sha256:1b07f95234e341daa701b579acced14346f8a10092fd8be2e2f80b0d5bdc5a1b",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.quotationContractCommodityOrder.json"
     },
     {
@@ -282,15 +282,15 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:90c484d5b4d3b7761eda4cdc0df8af896419b93e08542abc027aa439d79505be",
+      "digest": "sha256:d1d07267697d73cd42428b59a2a5e57a7f124272e840dd6e73ccf0e123099060",
       "file": ".evidence/acceptance/index/slices/signContractCommodityOrder.json"
     }
   ],
   "gates": {
     "smoke": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke -r --env test --bail)",
-    "happy": null,
-    "authoredNegative": null,
-    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 30-derived-neg -r --env test)"
+    "happy": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path -r --env test)",
+    "ruleCounterexamples": null,
+    "full": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke 10-happy-path 30-derived-neg -r --env test)"
   },
   "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
   "unexercisedPostRoutes": [],

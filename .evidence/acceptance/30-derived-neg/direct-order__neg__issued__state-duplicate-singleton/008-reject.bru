@@ -1,0 +1,32 @@
+meta {
+  name: direct-order__neg__issued__state-duplicate-singleton#reject
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_36_1_1}}/invoice/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 942e3e12-91ff-5c99-8a5d-9e7ca9e33d77
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

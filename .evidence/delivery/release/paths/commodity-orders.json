@@ -6,11 +6,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
-              "$ref": "../components/examples/route_sign_contract_commodity-order_direct-order_reject-price-override_1_ca4a9dfc0c2b.json"
-            },
-            "route_sign_contract_commodity-order_direct-order_sign_2": {
-              "$ref": "../components/examples/route_sign_contract_commodity-order_direct-order_sign_2_ad5b41c25be0.json"
+            "route_sign_contract_commodity-order_direct-order_sign_1": {
+              "$ref": "../components/examples/route_sign_contract_commodity-order_direct-order_sign_1_8aa051b87ba0.json"
             }
           },
           "schema": {
@@ -65,8 +62,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_sign_contract_commodity-order_direct-order_sign_2": {
-                "$ref": "../components/examples/route_sign_contract_commodity-order_direct-order_sign_2_f4a0c3639244.json"
+              "route_sign_contract_commodity-order_direct-order_sign_1": {
+                "$ref": "../components/examples/route_sign_contract_commodity-order_direct-order_sign_1_9601c614c873.json"
               }
             },
             "schema": {
@@ -129,11 +126,6 @@
       "422": {
         "content": {
           "application/json": {
-            "examples": {
-              "route_sign_contract_commodity-order_direct-order_reject-price-override_1": {
-                "$ref": "../components/examples/route_sign_contract_commodity-order_direct-order_reject-price-override_1_4c5450330753.json"
-              }
-            },
             "schema": {
               "$ref": "../components/schemas/ErrorResponse.json"
             }

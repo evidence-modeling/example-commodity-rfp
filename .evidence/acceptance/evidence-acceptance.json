@@ -5,37 +5,8 @@
         "domainSeeds": [],
         "id": "direct-order",
         "origin": "authored",
+        "primaryContextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
         "steps": [
-          {
-            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
-            "asOf": "2026-07-05T12:00:00Z",
-            "assertions": {
-              "$.code": "input.forbiddenField",
-              "$.error": "INVALID_INPUT"
-            },
-            "captures": {},
-            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-            "dependencies": [],
-            "inputs": {
-              "quantity": 3,
-              "sku": "cotton-01",
-              "total_amount_minor": 1,
-              "unit_price_minor": 1500
-            },
-            "navigation": {
-              "kind": "entry",
-              "path": "/commodity-orders"
-            },
-            "parameters": {},
-            "ref": "direct-order#reject-price-override",
-            "requiredLinkRels": [],
-            "route": {
-              "method": "POST",
-              "operationId": "signContractCommodityOrder",
-              "path": "/commodity-orders"
-            },
-            "status": 422
-          },
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T12:00:00Z",
@@ -48,7 +19,7 @@
               "$[\"unit_price_minor\"]": 1500
             },
             "captures": {
-              "capture_2_0": "$.id"
+              "capture_1_0": "$.id"
             },
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [],
@@ -101,7 +72,7 @@
               "rel": "ev:request-payment"
             },
             "parameters": {
-              "contractId": "capture_2_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-order#bill",
             "requiredLinkRels": [
@@ -142,7 +113,7 @@
               "rel": "ev:confirm-payment"
             },
             "parameters": {
-              "contractId": "capture_2_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-order#pay",
             "requiredLinkRels": [
@@ -181,7 +152,7 @@
               "rel": "ev:request-delivery"
             },
             "parameters": {
-              "contractId": "capture_2_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-order#ship",
             "requiredLinkRels": [
@@ -223,7 +194,7 @@
               "rel": "ev:confirm-delivery"
             },
             "parameters": {
-              "contractId": "capture_2_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-order#deliver",
             "requiredLinkRels": [
@@ -261,7 +232,7 @@
               "rel": "ev:request-invoice"
             },
             "parameters": {
-              "contractId": "capture_2_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-order#invoice",
             "requiredLinkRels": [
@@ -309,7 +280,7 @@
               "rel": "ev:confirm-invoice"
             },
             "parameters": {
-              "contractId": "capture_2_0"
+              "contractId": "capture_1_0"
             },
             "ref": "direct-order#issued",
             "requiredLinkRels": [
@@ -333,6 +304,7 @@
         "domainSeeds": [],
         "id": "order-from-quotation",
         "origin": "authored",
+        "primaryContextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
         "steps": [
           {
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
@@ -425,42 +397,6 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField",
-              "$.error": "INVALID_INPUT"
-            },
-            "captures": {},
-            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
-            "dependencies": [
-              "order-from-quotation#quote"
-            ],
-            "inputs": {
-              "quantity": 12,
-              "sku": "cotton-01",
-              "total_amount_minor": 1,
-              "unit_price_minor": 1250
-            },
-            "navigation": {
-              "fromStepRef": "order-from-quotation#quote",
-              "kind": "follow-hal",
-              "optional": true,
-              "rel": "ev:sign-commodity-order"
-            },
-            "parameters": {
-              "inquiryId": "capture_1_0"
-            },
-            "ref": "order-from-quotation#reject-price-override",
-            "requiredLinkRels": [],
-            "route": {
-              "method": "POST",
-              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
-              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
-            },
-            "status": 422
-          },
-          {
-            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
-            "asOf": "2026-07-02T12:00:00Z",
-            "assertions": {
               "$[\"id\"]": "order-from-quotation-sign",
               "$[\"quantity\"]": 12,
               "$[\"signed_at\"]": "2026-07-02T12:00:00Z",
@@ -469,7 +405,7 @@
               "$[\"unit_price_minor\"]": 1250
             },
             "captures": {
-              "capture_4_0": "$.id"
+              "capture_3_0": "$.id"
             },
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -528,7 +464,7 @@
               "rel": "ev:request-payment"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_3_0"
             },
             "ref": "order-from-quotation#bill",
             "requiredLinkRels": [
@@ -569,7 +505,7 @@
               "rel": "ev:confirm-payment"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_3_0"
             },
             "ref": "order-from-quotation#pay",
             "requiredLinkRels": [
@@ -608,7 +544,7 @@
               "rel": "ev:request-delivery"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_3_0"
             },
             "ref": "order-from-quotation#ship",
             "requiredLinkRels": [
@@ -650,7 +586,7 @@
               "rel": "ev:confirm-delivery"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_3_0"
             },
             "ref": "order-from-quotation#deliver",
             "requiredLinkRels": [
@@ -688,7 +624,7 @@
               "rel": "ev:request-invoice"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_3_0"
             },
             "ref": "order-from-quotation#invoice",
             "requiredLinkRels": [
@@ -736,7 +672,7 @@
               "rel": "ev:confirm-invoice"
             },
             "parameters": {
-              "contractId": "capture_4_0"
+              "contractId": "capture_3_0"
             },
             "ref": "order-from-quotation#issued",
             "requiredLinkRels": [
@@ -754,7 +690,51 @@
           }
         ],
         "storyKind": "primary",
-        "tier": "smoke"
+        "tier": "happy"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "role.unauthorized",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#sign"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__sign__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "role.unauthorized",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order__neg__sign__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
       },
       {
         "derivation": {
@@ -794,6 +774,49 @@
               "path": "/inquiries"
             },
             "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "quantity",
+          "rule": "input.missing_required",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#sign"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__sign__input-missing-required-quantity",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$.code": "input.invalid"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "inputs": {
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order__neg__sign__input-missing-required-quantity#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 422
           }
         ],
         "storyKind": "primary",
@@ -843,6 +866,51 @@
       },
       {
         "derivation": {
+          "distinguishingKey": "total_amount_minor",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#sign"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__sign__input-forbidden-field-total_amount_minor",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "total_amount_minor": "forged-value",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order__neg__sign__input-forbidden-field-total_amount_minor#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
           "distinguishingKey": "expired_at",
           "rule": "input.forbidden_field",
           "sourceFlowId": "order-from-quotation",
@@ -880,6 +948,93 @@
               "path": "/inquiries"
             },
             "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#bill"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__bill__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__bill__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 403
           }
         ],
         "storyKind": "primary",
@@ -980,6 +1135,95 @@
         "derivation": {
           "distinguishingKey": "expired_at",
           "rule": "input.forbidden_field",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#bill"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__bill__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "inputs": {
+              "expired_at": "forged-value"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__bill__input-forbidden-field-expired_at#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "expired_at",
+          "rule": "input.forbidden_field",
           "sourceFlowId": "order-from-quotation",
           "sourceStepRef": "order-from-quotation#quote"
         },
@@ -1064,6 +1308,4902 @@
               "path": "/inquiries/{inquiryId}/quotation"
             },
             "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "role.price-calculator.calculate_quote_price.QUOTE_EXPIRED",
+          "rule": "capability.error",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#quote"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__quote__capability-error-role.price-calculator.calculate_quote_price.QUOTE_EXPIRED",
+        "origin": "derived",
+        "parentFlowId": "order-from-quotation",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "generatedId": "order-from-quotation-inquire",
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "method": "POST",
+              "operationId": "openRfpInquiry",
+              "path": "/inquiries"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$.capabilityRef.errorCode": "QUOTE_EXPIRED",
+              "$.capabilityRef.operation": "calculate_quote_price",
+              "$.capabilityRef.retryable": false,
+              "$.capabilityRef.roleRef": "01627e19-0787-5fac-bfa8-13a251d8c045",
+              "$.code": "capability.rejected"
+            },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "errorCode": "QUOTE_EXPIRED",
+                "ok": false
+              }
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation__neg__quote__capability-error-role.price-calculator.calculate_quote_price.QUOTE_EXPIRED#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalQuotation",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "status": 409
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#pay"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__pay__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__pay__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "role.unauthorized",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#sign"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__sign__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "order-from-quotation",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "generatedId": "order-from-quotation-inquire",
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "method": "POST",
+              "operationId": "openRfpInquiry",
+              "path": "/inquiries"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
+              "$[\"id\"]": "order-from-quotation-quote",
+              "$[\"quoted_total_minor\"]": 15000,
+              "$[\"started_at\"]": "2026-07-02T11:00:00Z",
+              "$[\"unit_price_minor\"]": 1250
+            },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "ok": true,
+                "outputs": {
+                  "unit_price_minor": 1250
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
+            "generatedId": "order-from-quotation-quote",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#inquire",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:propose-quotation"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.quotation",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalQuotation",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "role.unauthorized",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "order-from-quotation#quote"
+            ],
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01",
+              "unit_price_minor": 1250
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation__neg__sign__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "payment_proof_id",
+          "rule": "input.missing_required",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#pay"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__pay__input-missing-required-payment_proof_id",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$.code": "input.invalid"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__pay__input-missing-required-payment_proof_id#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "quantity",
+          "rule": "input.missing_required",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#sign"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__sign__input-missing-required-quantity",
+        "origin": "derived",
+        "parentFlowId": "order-from-quotation",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "generatedId": "order-from-quotation-inquire",
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "method": "POST",
+              "operationId": "openRfpInquiry",
+              "path": "/inquiries"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
+              "$[\"id\"]": "order-from-quotation-quote",
+              "$[\"quoted_total_minor\"]": 15000,
+              "$[\"started_at\"]": "2026-07-02T11:00:00Z",
+              "$[\"unit_price_minor\"]": 1250
+            },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "ok": true,
+                "outputs": {
+                  "unit_price_minor": 1250
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
+            "generatedId": "order-from-quotation-quote",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#inquire",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:propose-quotation"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.quotation",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalQuotation",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {
+              "$.code": "input.invalid"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "order-from-quotation#quote"
+            ],
+            "inputs": {
+              "sku": "cotton-01",
+              "unit_price_minor": 1250
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation__neg__sign__input-missing-required-quantity#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "paid_minor",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#pay"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__pay__input-forbidden-field-paid_minor",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "inputs": {
+              "paid_minor": "forged-value",
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__pay__input-forbidden-field-paid_minor#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "total_amount_minor",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#sign"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor",
+        "origin": "derived",
+        "parentFlowId": "order-from-quotation",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "generatedId": "order-from-quotation-inquire",
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "method": "POST",
+              "operationId": "openRfpInquiry",
+              "path": "/inquiries"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
+              "$[\"id\"]": "order-from-quotation-quote",
+              "$[\"quoted_total_minor\"]": 15000,
+              "$[\"started_at\"]": "2026-07-02T11:00:00Z",
+              "$[\"unit_price_minor\"]": 1250
+            },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "ok": true,
+                "outputs": {
+                  "unit_price_minor": 1250
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
+            "generatedId": "order-from-quotation-quote",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#inquire",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:propose-quotation"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.quotation",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalQuotation",
+              "path": "/inquiries/{inquiryId}/quotation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "order-from-quotation#quote"
+            ],
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01",
+              "total_amount_minor": "forged-value",
+              "unit_price_minor": 1250
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+          "rule": "state.duplicate_singleton",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#bill"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__bill__state-duplicate-singleton",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__bill__state-duplicate-singleton#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 409
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#ship"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__ship__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__ship__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "expired_at",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#ship"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__ship__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "inputs": {
+              "expired_at": "forged-value"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__ship__input-forbidden-field-expired_at#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+          "rule": "state.duplicate_singleton",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#pay"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__pay__state-duplicate-singleton",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__pay__state-duplicate-singleton#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 409
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#deliver"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__deliver__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__deliver__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "delivered_quantity",
+          "rule": "input.missing_required",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#deliver"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__deliver__input-missing-required-delivered_quantity",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$.code": "input.invalid"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "inputs": {
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__deliver__input-missing-required-delivered_quantity#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "confirmed_at",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#deliver"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__deliver__input-forbidden-field-confirmed_at",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "inputs": {
+              "confirmed_at": "forged-value",
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__deliver__input-forbidden-field-confirmed_at#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "rule": "state.duplicate_singleton",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#ship"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__ship__state-duplicate-singleton",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__ship__state-duplicate-singleton#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 409
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#invoice"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__invoice__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "generatedId": "direct-order-deliver",
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__invoice__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "expired_at",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#invoice"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__invoice__input-forbidden-field-expired_at",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "generatedId": "direct-order-deliver",
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
+            "inputs": {
+              "expired_at": "forged-value"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__invoice__input-forbidden-field-expired_at#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+          "rule": "state.duplicate_singleton",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#deliver"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__deliver__state-duplicate-singleton",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "generatedId": "direct-order-deliver",
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__deliver__state-duplicate-singleton#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 409
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "7e478f09-9208-5ddf-92c7-d48551a25827",
+          "rule": "auth.forbidden_role",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#issued"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__issued__auth-forbidden-role",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "generatedId": "direct-order-deliver",
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T10:00:00Z",
+              "$[\"id\"]": "direct-order-invoice",
+              "$[\"started_at\"]": "2026-07-06T10:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
+            "generatedId": "direct-order-invoice",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#invoice",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.invoice",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T11:00:00Z",
+            "assertions": {
+              "$.code": "role.forbidden"
+            },
+            "capabilityResults": {
+              "role.tax-invoicing.issue_electronic_invoice": {
+                "ok": true,
+                "outputs": {
+                  "invoice_number": "direct-order-invoice",
+                  "invoiced_minor": 4500
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#invoice"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__issued__auth-forbidden-role#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "status": 403
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "confirmed_at",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#issued"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__issued__input-forbidden-field-confirmed_at",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "generatedId": "direct-order-deliver",
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T10:00:00Z",
+              "$[\"id\"]": "direct-order-invoice",
+              "$[\"started_at\"]": "2026-07-06T10:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
+            "generatedId": "direct-order-invoice",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#invoice",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.invoice",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+            "asOf": "2026-07-06T11:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "capabilityResults": {
+              "role.tax-invoicing.issue_electronic_invoice": {
+                "ok": true,
+                "outputs": {
+                  "invoice_number": "direct-order-invoice",
+                  "invoiced_minor": 4500
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#invoice"
+            ],
+            "inputs": {
+              "confirmed_at": "forged-value"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__issued__input-forbidden-field-confirmed_at#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "7396b080-fd2e-5593-b77e-e6100c2181da",
+          "rule": "state.duplicate_singleton",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#invoice"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__invoice__state-duplicate-singleton",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "generatedId": "direct-order-deliver",
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T10:00:00Z",
+              "$[\"id\"]": "direct-order-invoice",
+              "$[\"started_at\"]": "2026-07-06T10:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
+            "generatedId": "direct-order-invoice",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#invoice",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.invoice",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__invoice__state-duplicate-singleton#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 409
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "role.tax-invoicing.issue_electronic_invoice.ISSUANCE_REJECTED",
+          "rule": "capability.error",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#issued"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.ISSUANCE_REJECTED",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "generatedId": "direct-order-deliver",
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T10:00:00Z",
+              "$[\"id\"]": "direct-order-invoice",
+              "$[\"started_at\"]": "2026-07-06T10:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
+            "generatedId": "direct-order-invoice",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#invoice",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.invoice",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+            "asOf": "2026-07-06T11:00:00Z",
+            "assertions": {
+              "$.capabilityRef.errorCode": "ISSUANCE_REJECTED",
+              "$.capabilityRef.operation": "issue_electronic_invoice",
+              "$.capabilityRef.retryable": false,
+              "$.capabilityRef.roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+              "$.code": "capability.rejected"
+            },
+            "capabilityResults": {
+              "role.tax-invoicing.issue_electronic_invoice": {
+                "errorCode": "ISSUANCE_REJECTED",
+                "ok": false
+              }
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#invoice"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.ISSUANCE_REJECTED#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "role.tax-invoicing.issue_electronic_invoice.TAX_SERVICE_UNAVAILABLE",
+          "rule": "capability.error",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#issued"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.TAX_SERVICE_UNAVAILABLE",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "generatedId": "direct-order-deliver",
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T10:00:00Z",
+              "$[\"id\"]": "direct-order-invoice",
+              "$[\"started_at\"]": "2026-07-06T10:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
+            "generatedId": "direct-order-invoice",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#invoice",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.invoice",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+            "asOf": "2026-07-06T11:00:00Z",
+            "assertions": {
+              "$.capabilityRef.errorCode": "TAX_SERVICE_UNAVAILABLE",
+              "$.capabilityRef.operation": "issue_electronic_invoice",
+              "$.capabilityRef.retryable": true,
+              "$.capabilityRef.roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+              "$.code": "capability.rejected"
+            },
+            "capabilityResults": {
+              "role.tax-invoicing.issue_electronic_invoice": {
+                "errorCode": "TAX_SERVICE_UNAVAILABLE",
+                "ok": false
+              }
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#invoice"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.TAX_SERVICE_UNAVAILABLE#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "status": 503
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+          "rule": "state.duplicate_singleton",
+          "sourceFlowId": "direct-order",
+          "sourceStepRef": "direct-order#issued"
+        },
+        "domainSeeds": [],
+        "id": "direct-order__neg__issued__state-duplicate-singleton",
+        "origin": "derived",
+        "parentFlowId": "direct-order",
+        "steps": [
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T12:00:00Z",
+            "assertions": {
+              "$[\"id\"]": "direct-order-sign",
+              "$[\"quantity\"]": 3,
+              "$[\"signed_at\"]": "2026-07-05T12:00:00Z",
+              "$[\"sku\"]": "cotton-01",
+              "$[\"total_amount_minor\"]": 4500,
+              "$[\"unit_price_minor\"]": 1500
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [],
+            "generatedId": "direct-order-sign",
+            "inputs": {
+              "quantity": 3,
+              "sku": "cotton-01",
+              "unit_price_minor": 1500
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders"
+            },
+            "parameters": {},
+            "ref": "direct-order#sign",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "contract.commodity-order",
+            "route": {
+              "method": "POST",
+              "operationId": "signContractCommodityOrder",
+              "path": "/commodity-orders"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-05T13:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-06T13:00:00Z",
+              "$[\"id\"]": "direct-order-bill",
+              "$[\"started_at\"]": "2026-07-05T13:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#sign"
+            ],
+            "generatedId": "direct-order-bill",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#sign",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:request-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#bill",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T14:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-05T14:00:00Z",
+              "$[\"id\"]": "direct-order-pay",
+              "$[\"paid_minor\"]": 4500,
+              "$[\"payment_proof_id\"]": "direct-order-payment-trace"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#bill"
+            ],
+            "generatedId": "direct-order-pay",
+            "inputs": {
+              "payment_proof_id": "direct-order-payment-trace"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#bill",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-payment"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#pay",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:request-delivery",
+              "ev:request-invoice"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.payment",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-05T15:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T15:00:00Z",
+              "$[\"id\"]": "direct-order-ship",
+              "$[\"started_at\"]": "2026-07-05T15:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay"
+            ],
+            "generatedId": "direct-order-ship",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#ship",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+            "asOf": "2026-07-06T09:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T09:00:00Z",
+              "$[\"delivered_quantity\"]": 3,
+              "$[\"dispatch_note_id\"]": "direct-order-dispatch-note",
+              "$[\"id\"]": "direct-order-deliver"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#ship"
+            ],
+            "generatedId": "direct-order-deliver",
+            "inputs": {
+              "delivered_quantity": 3,
+              "dispatch_note_id": "direct-order-dispatch-note"
+            },
+            "navigation": {
+              "fromStepRef": "direct-order#ship",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-delivery"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#deliver",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.delivery",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "asOf": "2026-07-06T10:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-08T10:00:00Z",
+              "$[\"id\"]": "direct-order-invoice",
+              "$[\"started_at\"]": "2026-07-06T10:00:00Z"
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#pay",
+              "direct-order#deliver"
+            ],
+            "generatedId": "direct-order-invoice",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#pay",
+              "kind": "follow-hal",
+              "rel": "ev:request-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#invoice",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "request.invoice",
+            "route": {
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+            "asOf": "2026-07-06T11:00:00Z",
+            "assertions": {
+              "$[\"confirmed_at\"]": "2026-07-06T11:00:00Z",
+              "$[\"id\"]": "direct-order-issued",
+              "$[\"invoice_number\"]": "direct-order-invoice",
+              "$[\"invoiced_minor\"]": 4500
+            },
+            "capabilityResults": {
+              "role.tax-invoicing.issue_electronic_invoice": {
+                "ok": true,
+                "outputs": {
+                  "invoice_number": "direct-order-invoice",
+                  "invoiced_minor": 4500
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#invoice"
+            ],
+            "generatedId": "direct-order-issued",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "direct-order#invoice",
+              "kind": "follow-hal",
+              "optional": true,
+              "rel": "ev:confirm-invoice"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order#issued",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "confirmation.invoice",
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
+            "asOf": "2026-07-06T11:00:00Z",
+            "assertions": {
+              "$.code": "state.conflict"
+            },
+            "capabilityResults": {
+              "role.tax-invoicing.issue_electronic_invoice": {
+                "ok": true,
+                "outputs": {
+                  "invoice_number": "direct-order-invoice",
+                  "invoiced_minor": 4500
+                }
+              }
+            },
+            "captures": {},
+            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "dependencies": [
+              "direct-order#invoice"
+            ],
+            "inputs": {},
+            "navigation": {
+              "kind": "entry",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "parameters": {
+              "contractId": "capture_1_0"
+            },
+            "ref": "direct-order__neg__issued__state-duplicate-singleton#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "confirmConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation"
+            },
+            "status": 409
           }
         ],
         "storyKind": "primary",
@@ -2919,7 +8059,7 @@
       },
       {
         "bailOnFailure": false,
-        "tier": "authored_negative"
+        "tier": "rule_counterexample"
       },
       {
         "bailOnFailure": false,
@@ -2927,5 +8067,5 @@
       }
     ]
   },
-  "version": 15
+  "version": 16
 }

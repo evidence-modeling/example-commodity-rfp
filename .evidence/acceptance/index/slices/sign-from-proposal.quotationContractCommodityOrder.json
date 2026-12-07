@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "sign-from-proposal.quotationContractCommodityOrder",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "proposeProposalQuotation"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "order-from-quotation",
-    "flowFolder": "00-smoke/flow-002",
-    "stepSeq": 4,
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 3,
     "stepRef": "order-from-quotation#sign",
-    "bruFile": "00-smoke/flow-002/004-sign.bru",
+    "bruFile": "10-happy-path/flow-001/003-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -120,25 +120,50 @@
       "requestRequestPayment"
     ]
   },
-  "inlineNegativeSteps": [
-    {
-      "seq": 3,
-      "ref": "order-from-quotation#reject-price-override",
-      "status": 422,
-      "bruFile": "00-smoke/flow-002/003-reject-price-override.bru"
-    }
-  ],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-002/001-inquire.bru",
-      "00-smoke/flow-002/002-quote.bru",
-      "00-smoke/flow-002/003-reject-price-override.bru",
-      "00-smoke/flow-002/004-sign.bru"
+      "10-happy-path/flow-001/001-inquire.bru",
+      "10-happy-path/flow-001/002-quote.bru",
+      "10-happy-path/flow-001/003-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-inquire.bru 00-smoke/flow-002/002-quote.bru 00-smoke/flow-002/003-reject-price-override.bru 00-smoke/flow-002/004-sign.bru --env test --bail)",
-    "inPlaceDerived": [],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-quote.bru 10-happy-path/flow-001/003-sign.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "order-from-quotation__neg__sign__auth-forbidden-role",
+        "folder": "30-derived-neg/order-from-quotation__neg__sign__auth-forbidden-role",
+        "origin": "derived",
+        "rule": "auth.forbidden_role",
+        "key": "role.unauthorized",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__auth-forbidden-role --env test --bail)"
+      },
+      {
+        "id": "order-from-quotation__neg__sign__input-missing-required-quantity",
+        "folder": "30-derived-neg/order-from-quotation__neg__sign__input-missing-required-quantity",
+        "origin": "derived",
+        "rule": "input.missing_required",
+        "key": "quantity",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__input-missing-required-quantity --env test --bail)"
+      },
+      {
+        "id": "order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor",
+        "folder": "30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "total_amount_minor",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor --env test --bail)"
+      }
+    ],
     "otherDerived": []
   }
 }

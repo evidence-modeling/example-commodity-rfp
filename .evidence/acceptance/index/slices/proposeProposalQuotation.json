@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "sliceKey": "proposeProposalQuotation",
-  "tier": "smoke",
+  "tier": "happy",
   "dependsOn": [
     "openRfpInquiry"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "order-from-quotation",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "stepSeq": 2,
     "stepRef": "order-from-quotation#quote",
-    "bruFile": "00-smoke/flow-002/002-quote.bru",
+    "bruFile": "10-happy-path/flow-001/002-quote.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -182,19 +182,19 @@
       "sign-from-proposal.quotationContractCommodityOrder"
     ]
   },
-  "inlineNegativeSteps": [],
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-002",
+    "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
-      "00-smoke/flow-002/001-inquire.bru",
-      "00-smoke/flow-002/002-quote.bru"
+      "10-happy-path/flow-001/001-inquire.bru",
+      "10-happy-path/flow-001/002-quote.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-inquire.bru 00-smoke/flow-002/002-quote.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-quote.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "order-from-quotation__neg__quote__auth-forbidden-role",
         "folder": "30-derived-neg/order-from-quotation__neg__quote__auth-forbidden-role",
+        "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
         "sourceFlowId": "order-from-quotation",
@@ -205,12 +205,24 @@
       {
         "id": "order-from-quotation__neg__quote__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/order-from-quotation__neg__quote__input-forbidden-field-expired_at",
+        "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
         "sourceFlowId": "order-from-quotation",
         "sourceStepRef": "order-from-quotation#quote",
         "stepCount": 2,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__quote__input-forbidden-field-expired_at --env test --bail)"
+      },
+      {
+        "id": "order-from-quotation__neg__quote__capability-error-role.price-calculator.calculate_quote_price.QUOTE_EXPIRED",
+        "folder": "30-derived-neg/order-from-quotation__neg__quote__capability-error-role.price-calculator.calculate_quote_price.QUOTE_EXPIRED",
+        "origin": "derived",
+        "rule": "capability.error",
+        "key": "role.price-calculator.calculate_quote_price.QUOTE_EXPIRED",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#quote",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__quote__capability-error-role.price-calculator.calculate_quote_price.QUOTE_EXPIRED --env test --bail)"
       }
     ],
     "otherDerived": []

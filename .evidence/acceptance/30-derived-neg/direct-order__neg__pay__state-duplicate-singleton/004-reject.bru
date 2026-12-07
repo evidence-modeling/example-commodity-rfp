@@ -1,0 +1,34 @@
+meta {
+  name: direct-order__neg__pay__state-duplicate-singleton#reject
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_23_1_1}}/payment/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-asof: {{asOf_3}}
+}
+
+body:json {
+  {
+    "payment_proof_id": "direct-order-payment-trace"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
