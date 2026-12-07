@@ -1,11 +1,10 @@
 {
-  "id": "S02",
-  "kind": "slice",
+  "sliceKey": "requestRequestPayment",
   "tier": "smoke",
-  "title": "Implement POST /commodity-orders/{contractId}/payment",
   "dependsOn": [
-    "S01"
+    "signContractCommodityOrder"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "direct-order",
     "flowFolder": "00-smoke/flow-001",

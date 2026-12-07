@@ -1,11 +1,10 @@
 {
-  "id": "S07",
-  "kind": "slice",
+  "sliceKey": "confirmConfirmationInvoice",
   "tier": "smoke",
-  "title": "Implement POST /commodity-orders/{contractId}/invoice/confirmation",
   "dependsOn": [
-    "S06"
+    "requestRequestInvoice"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "direct-order",
     "flowFolder": "00-smoke/flow-001",

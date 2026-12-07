@@ -1,11 +1,10 @@
 {
-  "id": "S09",
-  "kind": "slice",
+  "sliceKey": "proposeProposalQuotation",
   "tier": "smoke",
-  "title": "Implement POST /inquiries/{inquiryId}/quotation",
   "dependsOn": [
-    "S08"
+    "openRfpInquiry"
   ],
+  "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "order-from-quotation",
     "flowFolder": "00-smoke/flow-002",
