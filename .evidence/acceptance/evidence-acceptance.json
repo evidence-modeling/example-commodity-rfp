@@ -3875,54 +3875,13 @@
       },
       {
         "derivation": {
-          "distinguishingKey": "sku",
-          "rule": "input.missing_required",
-          "sourceFlowId": "order-from-quotation",
-          "sourceStepRef": "order-from-quotation#inquire"
-        },
-        "domainSeeds": [],
-        "id": "order-from-quotation__neg__inquire__input-missing-required-sku",
-        "origin": "derived",
-        "parentFlowId": "order-from-quotation",
-        "steps": [
-          {
-            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
-            "asOf": "2026-07-02T09:00:00Z",
-            "assertions": {
-              "$.code": "input.invalid"
-            },
-            "captures": {},
-            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-            "dependencies": [],
-            "inputs": {
-              "quantity": 12
-            },
-            "navigation": {
-              "kind": "entry",
-              "path": "/inquiries"
-            },
-            "parameters": {},
-            "ref": "order-from-quotation__neg__inquire__input-missing-required-sku#reject",
-            "requiredLinkRels": [],
-            "route": {
-              "method": "POST",
-              "path": "/inquiries"
-            },
-            "status": 422
-          }
-        ],
-        "storyKind": "primary",
-        "tier": "derived_negative"
-      },
-      {
-        "derivation": {
-          "distinguishingKey": "id",
+          "distinguishingKey": "expired_at",
           "rule": "input.forbidden_field",
           "sourceFlowId": "order-from-quotation",
           "sourceStepRef": "order-from-quotation#inquire"
         },
         "domainSeeds": [],
-        "id": "order-from-quotation__neg__inquire__input-forbidden-field-id",
+        "id": "order-from-quotation__neg__inquire__input-forbidden-field-expired_at",
         "origin": "derived",
         "parentFlowId": "order-from-quotation",
         "steps": [
@@ -3936,7 +3895,7 @@
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [],
             "inputs": {
-              "id": "forged-value",
+              "expired_at": "forged-value",
               "quantity": 12,
               "sku": "cotton-01"
             },
@@ -3945,7 +3904,7 @@
               "path": "/inquiries"
             },
             "parameters": {},
-            "ref": "order-from-quotation__neg__inquire__input-forbidden-field-id#reject",
+            "ref": "order-from-quotation__neg__inquire__input-forbidden-field-expired_at#reject",
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
@@ -4224,13 +4183,13 @@
       },
       {
         "derivation": {
-          "distinguishingKey": "id",
+          "distinguishingKey": "expired_at",
           "rule": "input.forbidden_field",
           "sourceFlowId": "order-from-quotation",
           "sourceStepRef": "order-from-quotation#quote"
         },
         "domainSeeds": [],
-        "id": "order-from-quotation__neg__quote__input-forbidden-field-id",
+        "id": "order-from-quotation__neg__quote__input-forbidden-field-expired_at",
         "origin": "derived",
         "parentFlowId": "order-from-quotation",
         "steps": [
@@ -4468,7 +4427,7 @@
               "order-from-quotation#inquire"
             ],
             "inputs": {
-              "id": "forged-value"
+              "expired_at": "forged-value"
             },
             "navigation": {
               "kind": "entry",
@@ -4477,7 +4436,7 @@
             "parameters": {
               "inquiryId": "capture_1_0"
             },
-            "ref": "order-from-quotation__neg__quote__input-forbidden-field-id#reject",
+            "ref": "order-from-quotation__neg__quote__input-forbidden-field-expired_at#reject",
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
