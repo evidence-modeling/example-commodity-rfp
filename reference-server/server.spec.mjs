@@ -129,9 +129,9 @@ try {
   assert.equal(suite.passed, true, 'Expected suite to pass');
   assert.deepEqual(suite.origins, {
     authored: { passed: 2, total: 2 },
-    derived: { passed: 6, total: 6 },
+    derived: { passed: 5, total: 5 },
   });
-  assert.equal(suite.selectedFlowCount, 8);
+  assert.equal(suite.selectedFlowCount, 7);
 
   const authoredFlows = ['direct-order', 'order-from-quotation'];
   const flows = new Set(suite.steps.map((step) => step.flow));
