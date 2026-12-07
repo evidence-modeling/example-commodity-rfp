@@ -230,7 +230,22 @@ function createLedger() {
   return { ...state, reset };
 }
 
-export function createReferenceServer() {
+export function createReferenceServer({
+  capabilityFailure = () => undefined,
+} = {}) {
+  // Inject dependency failures out of band in tests, never from an HTTP header.
+  const rejectCapability = (res, operation, roleRef, fallback) => {
+    const failure = capabilityFailure(operation) ?? fallback;
+    if (!failure) return false;
+    const { status, errorCode, retryable, message } = failure;
+    sendJson(res, status, {
+      code: 'capability.rejected',
+      error: 'capability.rejected',
+      message,
+      capabilityRef: { roleRef, operation, errorCode, retryable },
+    });
+    return true;
+  };
   const ledger = createLedger();
   const priceList = new Map([['cotton-01', 1250]]);
 
@@ -414,20 +429,22 @@ export function createReferenceServer() {
       assertExactKeys(body, []);
       const id = `r${randomUUID()}`;
       const unitPriceMinor = priceList.get(inquiry.sku);
-      if (unitPriceMinor === undefined) {
-        sendJson(res, 409, {
-          code: 'capability.rejected',
-          error: 'capability.rejected',
-          message: 'No current price for this SKU',
-          capabilityRef: {
-            roleRef: '01627e19-0787-5fac-bfa8-13a251d8c045',
-            operation: 'calculate_quote_price',
-            errorCode: 'QUOTE_EXPIRED',
-            retryable: false,
-          },
-        });
+      if (
+        rejectCapability(
+          res,
+          'calculate_quote_price',
+          '01627e19-0787-5fac-bfa8-13a251d8c045',
+          unitPriceMinor === undefined
+            ? {
+                status: 409,
+                errorCode: 'QUOTE_EXPIRED',
+                retryable: false,
+                message: 'No current price for this SKU',
+              }
+            : undefined,
+        )
+      )
         return;
-      }
       const startedAt = clock;
       const expiredAt = addHours(startedAt, 48);
       const quotation = {
@@ -610,6 +627,14 @@ export function createReferenceServer() {
         throw new HttpError(409, 'CONFLICT', 'Invoice window closed');
       }
       assertExactKeys(body, []);
+      if (
+        rejectCapability(
+          res,
+          'issue_electronic_invoice',
+          '942e3e12-91ff-5c99-8a5d-9e7ca9e33d77',
+        )
+      )
+        return;
       const id = `r${randomUUID()}`;
       const invoiceNumber = invoiceReq.id;
       const confirmation = {

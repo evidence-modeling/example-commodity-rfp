@@ -1,14 +1,19 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { once } from 'node:events';
+import { createReferenceServer } from './server.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 const cliPath = path.join(root, 'apps/cli/dist/cli.js');
-const serverPath = path.join(
-  root,
-  'examples/commodity-rfp/reference-server/server.mjs',
+const workspace = 'examples/commodity-rfp';
+const { projection } = JSON.parse(
+  readFileSync(
+    path.join(root, workspace, '.evidence/acceptance/evidence-acceptance.json'),
+    'utf8',
+  ),
 );
 
 if (!existsSync(cliPath)) {
@@ -17,72 +22,7 @@ if (!existsSync(cliPath)) {
   );
 }
 
-function startReferenceServer() {
-  return new Promise((resolve, reject) => {
-    const child = spawn(process.execPath, [serverPath], {
-      cwd: root,
-      env: { ...process.env, PORT: '0', HOST: '127.0.0.1' },
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
-    let stdout = '';
-    let stderr = '';
-    let settled = false;
-
-    const timer = setTimeout(() => {
-      if (settled) return;
-      settled = true;
-      child.kill('SIGKILL');
-      reject(
-        new Error(
-          `Timed out waiting for reference server.\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-        ),
-      );
-    }, 10_000);
-
-    child.stdout.on('data', (chunk) => {
-      stdout += chunk.toString('utf8');
-      const match = stdout.match(/listening on (http:\/\/127\.0\.0\.1:\d+)/);
-      if (match && !settled) {
-        settled = true;
-        clearTimeout(timer);
-        resolve({ child, url: match[1] });
-      }
-    });
-
-    child.stderr.on('data', (chunk) => {
-      stderr += chunk.toString('utf8');
-    });
-
-    child.once('exit', (code, signal) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      reject(
-        new Error(
-          `Reference server exited early (code=${code}, signal=${signal}).\nstdout:\n${stdout}\nstderr:\n${stderr}`,
-        ),
-      );
-    });
-  });
-}
-
-function stopChild(child) {
-  if (child.exitCode !== null || child.signalCode !== null) {
-    return Promise.resolve();
-  }
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => {
-      child.kill('SIGKILL');
-    }, 3_000);
-    child.once('exit', () => {
-      clearTimeout(timer);
-      resolve();
-    });
-    child.kill('SIGTERM');
-  });
-}
-
-function runAcceptance(targetUrl) {
+function runAcceptance(targetUrl, options) {
   return new Promise((resolve, reject) => {
     const child = spawn(
       process.execPath,
@@ -90,10 +30,11 @@ function runAcceptance(targetUrl) {
         cliPath,
         'test',
         '--workspace',
-        'examples/commodity-rfp',
+        workspace,
         '--target',
         targetUrl,
         '--json',
+        ...options,
       ],
       { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] },
     );
@@ -112,9 +53,25 @@ function runAcceptance(targetUrl) {
   });
 }
 
-const { child, url } = await startReferenceServer();
-try {
-  const result = await runAcceptance(url);
+let capabilityFixture;
+const server = createReferenceServer({
+  capabilityFailure: (operation) =>
+    capabilityFixture?.operation === operation ? capabilityFixture : undefined,
+});
+server.listen(0, '127.0.0.1');
+await once(server, 'listening');
+const url = 'http://127.0.0.1:' + server.address().port;
+const protocolRules = [
+  ...new Set(
+    projection.flows.flatMap(({ derivation }) =>
+      derivation && derivation.rule !== 'capability.error'
+        ? [derivation.rule]
+        : [],
+    ),
+  ),
+];
+const run = async (options) => {
+  const result = await runAcceptance(url, options);
   assert.equal(
     result.code,
     0,
@@ -127,16 +84,6 @@ try {
 
   const [suite] = report.suites;
   assert.equal(suite.passed, true, 'Expected suite to pass');
-  assert.deepEqual(suite.origins, {
-    authored: { passed: 2, total: 2 },
-    derived: { passed: 5, total: 5 },
-  });
-  assert.equal(suite.selectedFlowCount, 7);
-
-  const authoredFlows = ['direct-order', 'order-from-quotation'];
-  const flows = new Set(suite.steps.map((step) => step.flow));
-  for (const flow of authoredFlows) assert.ok(flows.has(flow));
-
   for (const step of suite.steps) {
     assert.equal(step.skipped, false, `Step ${step.name} was skipped`);
     assert.notEqual(
@@ -152,8 +99,45 @@ try {
     );
   }
 
-  const negativeSteps = suite.steps.filter(
-    (step) => authoredFlows.includes(step.flow) && step.expectedStatus === 422,
+  return suite;
+};
+try {
+  const authored = await run(['--tier', 'smoke', '--tier', 'happy']);
+  const protocol = await run(protocolRules.flatMap((rule) => ['--rule', rule]));
+  const capabilitySuites = [];
+  for (const [operation, errorCode, status, retryable] of [
+    ['calculate_quote_price', 'QUOTE_EXPIRED', 409, false],
+    ['issue_electronic_invoice', 'ISSUANCE_REJECTED', 422, false],
+    ['issue_electronic_invoice', 'TAX_SERVICE_UNAVAILABLE', 503, true],
+  ]) {
+    capabilityFixture = {
+      operation,
+      errorCode,
+      status,
+      retryable,
+      message: 'Dependency rejected the command',
+    };
+    capabilitySuites.push(
+      await run([
+        '--rule',
+        'capability.error',
+        '--filter',
+        '*capability-error*' + errorCode,
+      ]),
+    );
+  }
+  capabilityFixture = undefined;
+  const steps = [authored, protocol, ...capabilitySuites].flatMap(
+    ({ steps }) => steps,
+  );
+  assert.deepEqual(
+    new Set(steps.map(({ flow }) => flow)),
+    new Set(projection.flows.map(({ id }) => id)),
+  );
+  const negativeSteps = protocol.steps.filter(
+    (step) =>
+      step.flow.endsWith('__input-forbidden-field-total_amount_minor') &&
+      step.expectedStatus === 422,
   );
   assert.equal(
     negativeSteps.length,
@@ -164,7 +148,7 @@ try {
     assert.equal(step.status, 422, `Expected 422 for ${step.name}`);
   }
 
-  const quotedSignStep = suite.steps.find(
+  const quotedSignStep = authored.steps.find(
     (step) => step.name === 'order-from-quotation#sign',
   );
   assert.ok(quotedSignStep, 'Expected order-from-quotation#sign step');
@@ -240,8 +224,10 @@ try {
   assert.equal(afterReset.status, 404, 'Expected 404 after /__reset');
 
   console.log(
-    `PASS: commodity-rfp reference server verified (${suite.selectedFlowCount} flows, ${suite.steps.length} steps, 0 drift issues)`,
+    `PASS: commodity-rfp reference server verified (${projection.flows.length} flows, ${steps.length} steps, 0 drift issues)`,
   );
 } finally {
-  await stopChild(child);
+  const closed = once(server, 'close');
+  server.close();
+  await closed;
 }

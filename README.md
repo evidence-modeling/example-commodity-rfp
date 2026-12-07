@@ -36,17 +36,18 @@ pnpm evidence export --workspace examples/commodity-rfp --verify
 
 ### 运行 HTTP 黑盒验收
 
-案例自带零依赖参考后端（[reference-server/server.mjs](reference-server/server.mjs)），实现全部 11 条 OpenAPI 路由与服务端派生校验，无需外部依赖即可在本地跑通 `evidence test`：
+案例自带零依赖参考后端（[reference-server/server.mjs](reference-server/server.mjs)）。可直接运行主流程，或用 `--rule` 核对特定的技术拒收：
 
 ```sh
 # 终端 1：启动零依赖参考后端（默认端口 8080）
 pnpm example:commodity-rfp:server
 
-# 终端 2：运行黑盒 HTTP 验收（含 422 拒收与 15,000 分总价断言）
-pnpm evidence test --workspace examples/commodity-rfp --target http://127.0.0.1:8080 --verbose
+# 终端 2：核对主流程的 15,000 分总价，并验证不可提交服务端字段
+pnpm evidence test --workspace examples/commodity-rfp --target http://127.0.0.1:8080 --tier smoke --tier happy
+pnpm evidence test --workspace examples/commodity-rfp --target http://127.0.0.1:8080 --rule input.forbidden_field
 ```
 
-也可以运行一条自动化冒烟命令，在临时端口拉起参考后端并验证两条故事全绿：
+完整黑盒回归用以下命令。它在临时端口运行全部验收流，并从服务端测试夹具注入报价过期和开票能力错误；普通手动启动不会注入这些错误：
 
 ```sh
 pnpm example:commodity-rfp:accept
