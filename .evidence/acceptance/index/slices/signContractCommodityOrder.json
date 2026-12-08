@@ -120,6 +120,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__sign__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "direct-order__http__sign__route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated",
+        "folder": "30-derived-neg/direct-order__http__sign__route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#sign",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__http__sign__route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "direct-order__neg__sign__input-missing-required-quantity",
         "folder": "30-derived-neg/direct-order__neg__sign__input-missing-required-quantity",
         "origin": "derived",

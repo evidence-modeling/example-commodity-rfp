@@ -134,6 +134,28 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__pay__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-unauthenticated",
+        "folder": "30-derived-neg/direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#pay",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-foreign-instance",
+        "folder": "30-derived-neg/direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-foreign-instance",
+        "origin": "derived",
+        "rule": "auth.foreign_instance",
+        "key": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#pay",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-foreign-instance --env test --bail)"
+      },
+      {
         "id": "direct-order__neg__pay__input-missing-required-payment_proof_id",
         "folder": "30-derived-neg/direct-order__neg__pay__input-missing-required-payment_proof_id",
         "origin": "derived",

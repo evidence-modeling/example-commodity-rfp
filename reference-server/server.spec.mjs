@@ -2,7 +2,12 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { once } from 'node:events';
-import { createReferenceServer } from './server.mjs';
+import {
+  createReferenceServer,
+  fixtureActor,
+  fixtureProfiles,
+} from './server.mjs';
+import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +27,19 @@ if (!existsSync(cliPath)) {
   );
 }
 
+const { auth } = projection.execution;
+const profiles = fixtureProfiles();
+const authFor = (path) => {
+  const role = projection.flows
+    .flatMap(({ steps }) => steps)
+    .find(
+      ({ route, actorSlot, omitAuth }) =>
+        route.path === path && !actorSlot && !omitAuth,
+    )?.actingRoleRef;
+  assert.ok(role, `No fixture role for ${path}`);
+  return { [auth.roleHeader]: role, [auth.actorHeader]: fixtureActor(role) };
+};
+
 function runAcceptance(targetUrl, options) {
   return new Promise((resolve, reject) => {
     const child = spawn(
@@ -36,7 +54,14 @@ function runAcceptance(targetUrl, options) {
         '--json',
         ...options,
       ],
-      { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] },
+      {
+        cwd: root,
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: {
+          ...process.env,
+          EVIDENCE_ACCEPTANCE_AUTH_PROFILES: JSON.stringify(profiles),
+        },
+      },
     );
     let stdout = '';
     let stderr = '';
@@ -84,6 +109,11 @@ const run = async (options) => {
 
   const [suite] = report.suites;
   assert.equal(suite.passed, true, 'Expected suite to pass');
+  assert.equal(
+    suite.skippedDerivations?.length ?? 0,
+    0,
+    'Expected no skipped derivations',
+  );
   for (const step of suite.steps) {
     assert.equal(step.skipped, false, `Step ${step.name} was skipped`);
     assert.notEqual(
@@ -162,19 +192,29 @@ try {
   const orderUrl = `${url}/commodity-orders/${encodeURIComponent(signedId)}`;
 
   const getOrder = await fetch(orderUrl, {
-    headers: { accept: 'application/hal+json' },
+    headers: {
+      accept: 'application/hal+json',
+      ...authFor('/commodity-orders/{contractId}'),
+    },
   });
   assert.equal(getOrder.status, 200, 'Expected GET /commodity-orders/{id} 200');
   const orderBody = await getOrder.json();
   assert.equal(orderBody.total_amount_minor, 15000);
 
-  const missingOrder = await fetch(`${url}/commodity-orders/nonexistent-id`);
+  const orderHeaders = authFor('/commodity-orders/{contractId}');
+  const missingOrder = await fetch(`${url}/commodity-orders/nonexistent-id`, {
+    headers: orderHeaders,
+  });
   assert.equal(missingOrder.status, 404, 'Expected GET unknown order 404');
 
   const openInquiry = (body) =>
     fetch(`${url}/inquiries`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: {
+        'content-type': 'application/json',
+        'Idempotency-Key': randomUUID(),
+        ...authFor('/inquiries'),
+      },
       body: JSON.stringify(body),
     });
   const attemptedOverride = await openInquiry({
@@ -190,7 +230,7 @@ try {
   ]) {
     const malformed = await fetch(`${url}/inquiries`, {
       method: 'POST',
-      headers: { 'content-type': type },
+      headers: { 'content-type': type, ...authFor('/inquiries') },
       body,
     });
     assert.equal(malformed.status, 400);
@@ -203,7 +243,10 @@ try {
   const quotationUrl = new URL(opened._links['ev:propose-quotation'].href, url);
   const noPrice = await fetch(quotationUrl, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: {
+      'content-type': 'application/json',
+      ...authFor('/inquiries/{inquiryId}/quotation'),
+    },
     body: JSON.stringify({}),
   });
   assert.equal(noPrice.status, 409);
@@ -220,7 +263,7 @@ try {
   const resetRes = await fetch(`${url}/__reset`, { method: 'POST' });
   assert.equal(resetRes.status, 200, 'Expected POST /__reset 200');
 
-  const afterReset = await fetch(orderUrl);
+  const afterReset = await fetch(orderUrl, { headers: orderHeaders });
   assert.equal(afterReset.status, 404, 'Expected 404 after /__reset');
 
   console.log(

@@ -114,6 +114,17 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__inquire__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "order-from-quotation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated",
+        "folder": "30-derived-neg/order-from-quotation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#inquire",
+        "stepCount": 1,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated --env test --bail)"
+      },
+      {
         "id": "order-from-quotation__neg__inquire__input-missing-required-quantity",
         "folder": "30-derived-neg/order-from-quotation__neg__inquire__input-missing-required-quantity",
         "origin": "derived",

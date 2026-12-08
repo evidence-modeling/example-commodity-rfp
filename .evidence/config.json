@@ -1,1 +1,18 @@
-{ "version": 2 }
+{
+  "version": 2,
+  "delivery": {
+    "auth": { "scheme": "header" },
+    "idempotency": {
+      "collectionWriteMode": "required",
+      "headerName": "Idempotency-Key",
+      "payloadMismatchStatus": 422
+    },
+    "cache": { "etag": "all-get" },
+    "pagination": { "style": "cursor" }
+  },
+  "acceptance": {
+    "ownership": { "mode": "strict", "rejectionStatus": 404 },
+    "verifyConditionalGet": true,
+    "singletonRaceConcurrency": 4
+  }
+}

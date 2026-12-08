@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/inquiries/{{capture_10_1_1}}/quotation
+  url: {{host}}/inquiries/{{capture_12_1_1}}/quotation
   body: json
   auth: none
 }
@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
+  x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
   x-evidence-asof: {{asOf_9}}
 }
 

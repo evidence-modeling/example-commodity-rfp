@@ -142,6 +142,28 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated",
+        "folder": "30-derived-neg/order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-foreign-instance",
+        "folder": "30-derived-neg/order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-foreign-instance",
+        "origin": "derived",
+        "rule": "auth.foreign_instance",
+        "key": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#sign",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-foreign-instance --env test --bail)"
+      },
+      {
         "id": "order-from-quotation__neg__sign__input-missing-required-quantity",
         "folder": "30-derived-neg/order-from-quotation__neg__sign__input-missing-required-quantity",
         "origin": "derived",

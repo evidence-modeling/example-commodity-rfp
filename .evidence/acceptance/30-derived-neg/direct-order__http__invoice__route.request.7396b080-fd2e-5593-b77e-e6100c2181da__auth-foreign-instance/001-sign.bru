@@ -1,0 +1,84 @@
+meta {
+  name: direct-order#sign
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/commodity-orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "quantity": 3,
+    "sku": "cotton-01",
+    "unit_price_minor": 1500
+  }
+}
+
+vars:post-response {
+  capture_58_1_1: res.body?.id
+  address_58_1: req.getUrl()
+  address_58_1_1: res.body?._links?.["ev:request-payment"]
+  identity_58_1: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.quantity: eq 3
+  res.body?.signed_at: eq "2026-07-05T12:00:00Z"
+  res.body?.sku: eq "cotton-01"
+  res.body?.total_amount_minor: eq 4500
+  res.body?.unit_price_minor: eq 1500
+}
+
+script:pre-request {
+  req.setHeader("Idempotency-Key", require("crypto").randomUUID());
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
+  });
+  test("201 requires a non-empty Location header", function () {
+    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
+  });
+  test("Generated ID matches Location and self", function () {
+    const id = res.body?.id;
+    expect(id).to.be.a("string").and.not.empty;
+    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
+    expect(resourceId(res.getHeader("location"))).to.equal(id);
+    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  });
+  test("HAL link self", function () {
+    const value = res.body?._links?.["self"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link curies", function () {
+    const value = res.body?._links?.["curies"];
+    expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link ev:request-delivery", function () {
+    const value = res.body?._links?.["ev:request-delivery"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+  test("HAL link ev:request-invoice", function () {
+    const value = res.body?._links?.["ev:request-invoice"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

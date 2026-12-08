@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: bcf7ec24-960e-5c7d-b93e-c00e2744e37b
+  x-evidence-actor: {{auth_primary_bb4401b9d5731fdb}}
   x-evidence-asof: {{asOf_8}}
 }
 
@@ -27,6 +28,10 @@ body:json {
 assert {
   res.status: eq 403
   res.body?.code: eq "role.forbidden"
+}
+
+script:pre-request {
+  req.setHeader("Idempotency-Key", require("crypto").randomUUID());
 }
 
 settings {

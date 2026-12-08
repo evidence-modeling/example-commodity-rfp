@@ -1,0 +1,38 @@
+meta {
+  name: direct-order__http__sign__route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/commodity-orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "quantity": 3,
+    "sku": "cotton-01",
+    "unit_price_minor": 1500
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+script:pre-request {
+  req.setHeader("Idempotency-Key", require("crypto").randomUUID());
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -64,6 +64,16 @@
         },
         "description": "请求语法或媒体类型无效"
       },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
+      },
       "403": {
         "content": {
           "application/json": {
@@ -125,6 +135,12 @@
         "description": "能力服务暂时不可用"
       }
     },
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
     "summary": "提交商品报价单，回应商品询价书",
     "tags": [
       "flow:pre_contract"

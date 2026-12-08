@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
@@ -8,6 +8,7 @@ const JSON_MEDIA_TYPE = 'application/json';
 const MAX_BODY_BYTES = 1024 * 1024;
 const ERROR_CODES = {
   400: 'request.malformed',
+  401: 'auth.unauthenticated',
   403: 'role.forbidden',
   404: 'resource.missing',
   409: 'state.conflict',
@@ -15,7 +16,13 @@ const ERROR_CODES = {
 };
 const fromProject = (file) =>
   JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
+const config = fromProject('.evidence/config.json');
 const index = fromProject('.evidence/acceptance/index/manifest.json');
+const { idempotency } = config.delivery;
+const { projection } = fromProject(
+  '.evidence/acceptance/evidence-acceptance.json',
+);
+const { auth, acceptance } = projection.execution;
 const openapi = fromProject(index.paths.openapiEntryFile);
 const pathsByUnit = new Map(
   Object.entries(openapi.paths).map(([path, { $ref }]) => [
@@ -29,6 +36,7 @@ function routeOf(operation, roles) {
     method: method.toUpperCase(),
     segments: pathsByUnit.get(unit).split('/'),
     roles,
+    contract: fromProject(unit)[method],
   };
 }
 const publishedRoutes = [
@@ -62,11 +70,30 @@ class HttpError extends Error {
   }
 }
 
-function checkFixtureRole(req, method, pathname) {
-  const role = req.headers['x-evidence-role'];
-  if (role === undefined) return;
+export const fixtureActor = (role, tenant = 'a') => `fixture-${tenant}:${role}`;
+
+export function fixtureProfiles() {
+  const roles = new Set(
+    projection.flows.flatMap(({ steps }) =>
+      steps.map(({ actingRoleRef }) => actingRoleRef),
+    ),
+  );
+  return Object.fromEntries(
+    [
+      ['primary', 'a'],
+      ['foreign', 'b'],
+    ].map(([slot, tenant]) => [
+      slot,
+      Object.fromEntries(
+        [...roles].map((role) => [role, { actor: fixtureActor(role, tenant) }]),
+      ),
+    ]),
+  );
+}
+
+function findRoute(method, pathname) {
   const segments = pathname.split('/');
-  const route = publishedRoutes.find(
+  return publishedRoutes.find(
     (route) =>
       route.method === method &&
       route.segments.length === segments.length &&
@@ -76,12 +103,48 @@ function checkFixtureRole(req, method, pathname) {
           (segment.startsWith('{') && segments[index]),
       ),
   );
-  if (route?.roles.length && !route.roles.includes(role))
-    throw new HttpError(
-      403,
-      'FORBIDDEN',
-      'Role is not allowed for this operation',
-    );
+}
+
+// Headers in this loopback fixture stand in for an identity from a trusted gateway.
+// A real deployment must not accept caller-asserted role or subject headers.
+function authenticate(req, route) {
+  const role = req.headers[auth.roleHeader.toLowerCase()];
+  const actor = req.headers[auth.actorHeader.toLowerCase()];
+  if (typeof role !== 'string' || typeof actor !== 'string')
+    throw new HttpError(401, 'UNAUTHENTICATED');
+  const tenant = ['a', 'b'].find(
+    (tenant) => actor === fixtureActor(role, tenant),
+  );
+  if (!tenant) throw new HttpError(401, 'UNAUTHENTICATED');
+  if (route.roles.length && !route.roles.includes(role))
+    throw new HttpError(403, 'FORBIDDEN');
+  return { role, actor, tenant };
+}
+
+function fingerprint(body) {
+  return JSON.stringify(
+    Object.entries(body).sort(([a], [b]) => a.localeCompare(b)),
+  );
+}
+
+function sendRepresentation(req, res, body, contract) {
+  const cacheControl =
+    contract.responses['200'].headers['Cache-Control'].schema.const;
+  const vary = contract.responses['200'].headers.Vary?.schema.example;
+  const etag =
+    contract.responses['304'] &&
+    '"' + createHash('sha256').update(JSON.stringify(body)).digest('hex') + '"';
+  const headers = {
+    'Cache-Control': cacheControl,
+    ...(vary && { Vary: vary }),
+    ...(etag && { ETag: etag }),
+  };
+  const validators = req.headers['if-none-match']
+    ?.split(',')
+    .map((value) => value.trim().replace(/^W\//, ''));
+  if (etag && validators?.some((value) => value === '*' || value === etag)) {
+    res.writeHead(304, headers).end();
+  } else sendJson(res, 200, body, HAL_MEDIA_TYPE, headers);
 }
 
 function formatUtcIso(ms) {
@@ -100,8 +163,9 @@ function withinWindow(clockIso, startedAtIso, expiredAtIso) {
 }
 
 function resolveClock(req) {
-  const header = req.headers['x-evidence-asof'];
-  if (header === undefined) return formatUtcIso(Date.now());
+  const name = acceptance.clockHeader;
+  const header = name && req.headers[name.toLowerCase()];
+  if (header == null) return formatUtcIso(Date.now());
   if (typeof header !== 'string' || !header.trim()) {
     throw new HttpError(422, 'INVALID_INPUT', 'Invalid x-evidence-asof header');
   }
@@ -212,6 +276,7 @@ function createLedger() {
     inquiries: new Map(),
     quotations: new Map(),
     orders: new Map(),
+    orderByInquiry: new Map(),
     payments: new Map(),
     paymentConfirmations: new Map(),
     deliveries: new Map(),
@@ -219,6 +284,8 @@ function createLedger() {
     invoices: new Map(),
     invoiceConfirmations: new Map(),
     resourcesByPath: new Map(),
+    owners: new Map(),
+    idempotency: new Map(),
   };
 
   function reset() {
@@ -257,13 +324,7 @@ export function createReferenceServer({
     return href;
   }
 
-  function created(res, selfHref, fields, rels) {
-    const body = halResource(selfHref, fields, rels);
-    ledger.resourcesByPath.set(selfHref, body);
-    sendJson(res, 201, body, HAL_MEDIA_TYPE, { Location: selfHref });
-  }
-
-  function signOrder(res, body, clock, quotation) {
+  function signOrder(created, body, clock, quotation) {
     assertExactKeys(body, ['sku', 'quantity', 'unit_price_minor']);
     const id = `r${randomUUID()}`;
     const sku = requireString(body.sku);
@@ -299,7 +360,7 @@ export function createReferenceServer({
     ledger.orders.set(id, order);
 
     const selfHref = `/commodity-orders/${encodeURIComponent(id)}`;
-    created(res, selfHref, order, {
+    created(selfHref, order, {
       ...(quotation && {
         'ev:proposal': `/quotations/${encodeURIComponent(quotation.id)}`,
       }),
@@ -310,7 +371,7 @@ export function createReferenceServer({
   }
 
   function createFulfillmentRequest(
-    res,
+    created,
     contractId,
     body,
     clock,
@@ -334,7 +395,7 @@ export function createReferenceServer({
     store.set(contractId, record);
 
     const owner = `/commodity-orders/${encodeURIComponent(contractId)}`;
-    created(res, selfHref, record, {
+    created(selfHref, record, {
       'ev:contract': owner,
       [confirmRel]: `${owner}/${segment}/confirmation`,
     });
@@ -343,7 +404,6 @@ export function createReferenceServer({
   async function handleRequest(req, res) {
     const method = req.method ?? 'GET';
     const { pathname } = new URL(req.url ?? '/', 'http://127.0.0.1');
-    checkFixtureRole(req, method, pathname);
 
     if (method === 'HEAD' && pathname === '/') {
       res.writeHead(204);
@@ -359,22 +419,28 @@ export function createReferenceServer({
       return;
     }
 
-    if (method === 'GET') {
-      const resource = ledger.resourcesByPath.get(pathname);
-      if (!resource) {
-        throw new HttpError(404, 'NOT_FOUND', 'Resource not found');
-      }
-      sendJson(res, 200, resource, HAL_MEDIA_TYPE);
+    if (method === 'POST' && pathname === '/__reset') {
+      ledger.reset();
+      sendJson(res, 200, { ok: true });
       return;
     }
 
-    if (method !== 'POST') {
-      throw new HttpError(404, 'NOT_FOUND', 'Route not found');
-    }
-
-    if (pathname === '/__reset') {
-      ledger.reset();
-      sendJson(res, 200, { ok: true });
+    const route = findRoute(method, pathname);
+    if (!route) throw new HttpError(404, 'NOT_FOUND', 'Route not found');
+    const { tenant, actor } = authenticate(req, route);
+    const parts = pathname.split('/');
+    // A descendant command is authorized against its actual addressed parent.
+    const parentPath = '/' + parts.slice(1, 3).join('/');
+    if (parts.length > 2 && ledger.owners.get(parentPath) !== tenant)
+      throw new HttpError(
+        acceptance.ownership.rejectionStatus,
+        'NOT_FOUND',
+        'Resource not found',
+      );
+    if (method === 'GET') {
+      const resource = ledger.resourcesByPath.get(pathname);
+      if (resource) sendRepresentation(req, res, resource, route.contract);
+      else throw new HttpError(404, 'NOT_FOUND', 'Resource not found');
       return;
     }
 
@@ -387,6 +453,40 @@ export function createReferenceServer({
       });
       return;
     }
+
+    const idempotencyParameter = route.contract.parameters?.find(
+      (parameter) =>
+        parameter.in === 'header' && parameter.name === idempotency.headerName,
+    );
+    const key =
+      idempotencyParameter && req.headers[idempotency.headerName.toLowerCase()];
+    if (idempotencyParameter?.required && !key)
+      throw new HttpError(400, 'INVALID_REQUEST', 'Idempotency key required');
+    const slot = key && JSON.stringify([actor, pathname, key]);
+    const payload = slot && fingerprint(body);
+    const prior = slot && ledger.idempotency.get(slot);
+    if (prior) {
+      if (prior.payload !== payload)
+        throw new HttpError(
+          idempotency.payloadMismatchStatus,
+          'IDEMPOTENCY_CONFLICT',
+          'Idempotency key already used with a different payload',
+          'idempotency.conflict',
+        );
+      sendJson(res, 201, prior.body, HAL_MEDIA_TYPE, {
+        Location: prior.selfHref,
+      });
+      return;
+    }
+    // All ledger mutations after body parsing are synchronous; concurrent requests
+    // cannot interleave the check for a singleton or idempotency slot and its write.
+    const created = (selfHref, fields, rels) => {
+      const body = halResource(selfHref, fields, rels);
+      ledger.resourcesByPath.set(selfHref, body);
+      ledger.owners.set(selfHref, tenant);
+      if (slot) ledger.idempotency.set(slot, { payload, selfHref, body });
+      sendJson(res, 201, body, HAL_MEDIA_TYPE, { Location: selfHref });
+    };
 
     if (pathname === '/inquiries') {
       assertExactKeys(body, ['sku', 'quantity']);
@@ -407,7 +507,7 @@ export function createReferenceServer({
       };
       ledger.inquiries.set(id, inquiry);
       const selfHref = `/inquiries/${encodeURIComponent(id)}`;
-      created(res, selfHref, inquiry, {
+      created(selfHref, inquiry, {
         'ev:propose-quotation': `${selfHref}/quotation`,
       });
       return;
@@ -457,7 +557,7 @@ export function createReferenceServer({
       const selfHref = newResourcePath('quotations', id);
       ledger.quotations.set(inquiryId, quotation);
       const inquiryHref = `/inquiries/${encodeURIComponent(inquiryId)}`;
-      created(res, selfHref, quotation, {
+      created(selfHref, quotation, {
         'ev:rfp': inquiryHref,
         'ev:sign-commodity-order': `${inquiryHref}/quotation/commodity-orders`,
       });
@@ -474,18 +574,25 @@ export function createReferenceServer({
       if (!inquiry || !quotation) {
         throw new HttpError(404, 'NOT_FOUND', 'Quotation not found');
       }
-      signOrder(res, body, clock, quotation);
+      if (ledger.orderByInquiry.has(inquiryId))
+        throw new HttpError(
+          409,
+          'CONFLICT',
+          'An order already exists for this quotation',
+        );
+      signOrder(created, body, clock, quotation);
+      ledger.orderByInquiry.set(inquiryId, true);
       return;
     }
 
     if (pathname === '/commodity-orders') {
-      signOrder(res, body, clock);
+      signOrder(created, body, clock);
       return;
     }
 
     match = pathname.match(/^\/commodity-orders\/([^/]+)\/payment$/);
     if (match) {
-      createFulfillmentRequest(res, decodeSegment(match[1]), body, clock, {
+      createFulfillmentRequest(created, decodeSegment(match[1]), body, clock, {
         segment: 'payment',
         ttlHours: 24,
         confirmRel: 'ev:confirm-payment',
@@ -522,7 +629,7 @@ export function createReferenceServer({
       const selfHref = newResourcePath('payment-confirmations', id);
       ledger.paymentConfirmations.set(contractId, confirmation);
       const base = `/commodity-orders/${encodeURIComponent(contractId)}`;
-      created(res, selfHref, confirmation, {
+      created(selfHref, confirmation, {
         'ev:contract': base,
         'ev:request-delivery': `${base}/delivery`,
         'ev:request-invoice': `${base}/invoice`,
@@ -532,7 +639,7 @@ export function createReferenceServer({
 
     match = pathname.match(/^\/commodity-orders\/([^/]+)\/delivery$/);
     if (match) {
-      createFulfillmentRequest(res, decodeSegment(match[1]), body, clock, {
+      createFulfillmentRequest(created, decodeSegment(match[1]), body, clock, {
         segment: 'delivery',
         ttlHours: 72,
         confirmRel: 'ev:confirm-delivery',
@@ -578,7 +685,7 @@ export function createReferenceServer({
       };
       const selfHref = newResourcePath('delivery-confirmations', id);
       ledger.deliveryConfirmations.set(contractId, confirmation);
-      created(res, selfHref, confirmation, {
+      created(selfHref, confirmation, {
         'ev:contract': `/commodity-orders/${encodeURIComponent(contractId)}`,
       });
       return;
@@ -586,7 +693,7 @@ export function createReferenceServer({
 
     match = pathname.match(/^\/commodity-orders\/([^/]+)\/invoice$/);
     if (match) {
-      createFulfillmentRequest(res, decodeSegment(match[1]), body, clock, {
+      createFulfillmentRequest(created, decodeSegment(match[1]), body, clock, {
         segment: 'invoice',
         ttlHours: 48,
         confirmRel: 'ev:confirm-invoice',
@@ -645,7 +752,7 @@ export function createReferenceServer({
       };
       const selfHref = newResourcePath('invoice-confirmations', id);
       ledger.invoiceConfirmations.set(contractId, confirmation);
-      created(res, selfHref, confirmation, {
+      created(selfHref, confirmation, {
         'ev:contract': `/commodity-orders/${encodeURIComponent(contractId)}`,
       });
       return;
@@ -688,6 +795,8 @@ if (isMainModule()) {
     throw new Error(`Invalid PORT: ${process.env.PORT}`);
   }
   const host = process.env.HOST || '127.0.0.1';
+  if (!['127.0.0.1', 'localhost'].includes(host))
+    throw new Error('The reference server allows loopback hosts only.');
   const server = createReferenceServer();
 
   const shutdown = () => {
@@ -703,9 +812,8 @@ if (isMainModule()) {
       typeof address === 'object' && address ? address.port : port;
     const baseUrl = `http://${host}:${boundPort}`;
     console.log(`commodity-rfp reference server listening on ${baseUrl}`);
-    console.log('Run black-box HTTP acceptance:');
     console.log(
-      `  pnpm evidence test --workspace examples/commodity-rfp --target ${baseUrl} --verbose`,
+      'For manual acceptance, load the local auth profiles as shown in examples/commodity-rfp/README.md.',
     );
   });
 }

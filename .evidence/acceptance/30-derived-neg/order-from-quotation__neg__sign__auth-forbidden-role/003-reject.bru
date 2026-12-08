@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/inquiries/{{capture_15_1_1}}/quotation/commodity-orders
+  url: {{host}}/inquiries/{{capture_25_1_1}}/quotation/commodity-orders
   body: json
   auth: none
 }
@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: role.unauthorized
+  x-evidence-actor: {{auth_primary_8dd9c062e25c9e39}}
   x-evidence-asof: {{asOf_10}}
 }
 

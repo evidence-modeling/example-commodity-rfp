@@ -42,12 +42,15 @@ pnpm evidence export --workspace examples/commodity-rfp --verify
 # 终端 1：启动零依赖参考后端（默认端口 8080）
 pnpm example:commodity-rfp:server
 
-# 终端 2：核对主流程的 15,000 分总价，并验证不可提交服务端字段
+# 终端 2：加载只供本地使用的两个测试主体
+export EVIDENCE_ACCEPTANCE_AUTH_PROFILES="$(node --input-type=module -e 'import { fixtureProfiles } from "./examples/commodity-rfp/reference-server/server.mjs"; console.log(JSON.stringify(fixtureProfiles()))')"
+
+# 核对主流程的 15,000 分总价，并验证不可提交服务端字段
 pnpm evidence test --workspace examples/commodity-rfp --target http://127.0.0.1:8080 --tier smoke --tier happy
 pnpm evidence test --workspace examples/commodity-rfp --target http://127.0.0.1:8080 --rule input.forbidden_field
 ```
 
-完整黑盒回归用以下命令。它在临时端口运行全部验收流，并从服务端测试夹具注入报价过期和开票能力错误；普通手动启动不会注入这些错误：
+完整黑盒回归用以下命令。它在临时端口运行全部验收流，包括 401、跨主体拒绝、条件 GET、幂等重放及单例竞争。报价过期和开票能力错误由测试夹具注入；普通启动不会注入这些错误。示例主体只用于本机，不是生产认证凭据：
 
 ```sh
 pnpm example:commodity-rfp:accept

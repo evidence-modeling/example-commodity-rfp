@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
   x-evidence-asof: {{asOf}}
 }
 
@@ -26,8 +27,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_11_1_1: res.body?.id
-  identity_11_1: res.body?.id
+  capture_21_1_1: res.body?.id
+  identity_21_1: res.body?.id
 }
 
 assert {
@@ -37,6 +38,10 @@ assert {
   res.body?.sku: eq "cotton-01"
   res.body?.total_amount_minor: eq 4500
   res.body?.unit_price_minor: eq 1500
+}
+
+script:pre-request {
+  req.setHeader("Idempotency-Key", require("crypto").randomUUID());
 }
 
 tests {

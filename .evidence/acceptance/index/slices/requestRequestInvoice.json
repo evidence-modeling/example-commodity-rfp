@@ -136,6 +136,28 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__invoice__auth-forbidden-role --env test --bail)"
       },
       {
+        "id": "direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__auth-unauthenticated",
+        "folder": "30-derived-neg/direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#invoice",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__auth-foreign-instance",
+        "folder": "30-derived-neg/direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__auth-foreign-instance",
+        "origin": "derived",
+        "rule": "auth.foreign_instance",
+        "key": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#invoice",
+        "stepCount": 6,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__auth-foreign-instance --env test --bail)"
+      },
+      {
         "id": "direct-order__neg__invoice__input-forbidden-field-expired_at",
         "folder": "30-derived-neg/direct-order__neg__invoice__input-forbidden-field-expired_at",
         "origin": "derived",

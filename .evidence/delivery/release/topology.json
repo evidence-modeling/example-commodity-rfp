@@ -149,7 +149,7 @@
   "modelId": "commodity-rfp",
   "modelName": "商品询价与订单签约",
   "modelVersion": "1.0.0",
-  "schemaVersion": "14.0",
+  "schemaVersion": "15.0",
   "variationPoints": [
     {
       "asyncSeamIds": [

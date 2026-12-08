@@ -14,6 +14,7 @@ headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
   x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
+  x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
   x-evidence-asof: {{asOf_8}}
 }
 
@@ -25,10 +26,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_15_1_1: res.body?.id
-  address_15_1: req.getUrl()
-  address_15_1_1: res.body?._links?.["ev:propose-quotation"]
-  identity_15_1: res.body?.id
+  capture_25_1_1: res.body?.id
+  address_25_1: req.getUrl()
+  address_25_1_1: res.body?._links?.["ev:propose-quotation"]
+  identity_25_1: res.body?.id
 }
 
 assert {
@@ -37,6 +38,10 @@ assert {
   res.body?.quantity: eq 12
   res.body?.sku: eq "cotton-01"
   res.body?.started_at: eq "2026-07-02T09:00:00Z"
+}
+
+script:pre-request {
+  req.setHeader("Idempotency-Key", require("crypto").randomUUID());
 }
 
 tests {
