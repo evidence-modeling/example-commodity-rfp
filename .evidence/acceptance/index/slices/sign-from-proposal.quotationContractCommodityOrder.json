@@ -113,7 +113,6 @@
       "ev:proposal",
       "ev:request-payment"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "requestRequestDelivery",
       "requestRequestInvoice",

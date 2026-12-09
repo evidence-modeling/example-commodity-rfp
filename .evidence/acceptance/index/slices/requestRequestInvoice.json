@@ -106,7 +106,6 @@
       "ev:result",
       "ev:confirm-invoice"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "confirmConfirmationInvoice"
     ]

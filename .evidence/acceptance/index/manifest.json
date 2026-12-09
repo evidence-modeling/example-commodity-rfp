@@ -17,7 +17,6 @@
     "name": "商品询价与订单签约",
     "version": "1.0.0",
     "digest": "sha256:3bbb07df863d79973876959f03d93914c3cda9b4ed599c2d2451d6693ed98b7d",
-    "hypermediaFormat": "hal",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -129,7 +128,6 @@
       }
     ],
     "hypermedia": {
-      "format": "hal",
       "mediaType": "application/hal+json",
       "actionContainer": "_links",
       "curie": {
@@ -173,7 +171,7 @@
         "requestRequestDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:af745c161c779cab6c76b64c4763b0031e3c0a16ba4ce10b62d192684e567a55",
+      "digest": "sha256:03643ce1951b0399c85d57c5d6684a45385d5ea5993a7ae68c14594bf0f7d030",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDelivery.json"
     },
     {
@@ -187,7 +185,7 @@
         "requestRequestInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:52ffb4af5f39d8ce42da60d893fffef63bfc4baf08399b9b716e98eba274fc55",
+      "digest": "sha256:5b572c2ae9b8e68b7c7d8c230e3e82a3e5535f4f6f319587d71731049ef9fa10",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationInvoice.json"
     },
     {
@@ -201,7 +199,7 @@
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d619ff0d73f7e8a509e6d8bd48cf2abe0319d599da359750bc08cffc6dd454f8",
+      "digest": "sha256:a2beb9423291390a26d0ea9b85a5bf8707137bca03f8c95d232d02a7dad7068f",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
@@ -213,7 +211,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2e13118a24c95f5408caab1b007288057f7c66abf81773c8a496c8d8fe3fac62",
+      "digest": "sha256:3b69af3afa76e45e2c04c921544bb9ca07f3bafb2083bbe80fffd448253c5d96",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
@@ -227,7 +225,7 @@
         "openRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ecd5a7f897a7b746d134189ab5bb1377a4e19f0659cd71b7984b9e5fa88a2a04",
+      "digest": "sha256:549dea7bfb2eef6882472a0f6e86be21c3c6e02d6ee3234b3fd9f5a539a6e725",
       "file": ".evidence/acceptance/index/slices/proposeProposalQuotation.json"
     },
     {
@@ -241,7 +239,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6358de38ea933b80488677f83bb3885d18756f5143de40f5ab2edef071cfa95b",
+      "digest": "sha256:6dd454a0594f8b535103b40ccaac291fc1c2fc2c8a976778daccd3042e6bb61d",
       "file": ".evidence/acceptance/index/slices/requestRequestDelivery.json"
     },
     {
@@ -256,7 +254,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bbe16f243818057cf98d1b7536bc88d6b605574717beacd989bda7f8cb32243e",
+      "digest": "sha256:7c44c44633f57c80b45c11b315238914328a717661c6871d5358257f1783c12b",
       "file": ".evidence/acceptance/index/slices/requestRequestInvoice.json"
     },
     {
@@ -270,7 +268,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:bf4e0d3aadefa8109d4133662a4fbe18cfc1679f56152e208aa14cebeb736d52",
+      "digest": "sha256:e9a0966b9235a689f64ed981537cb348cae151e95cb76855eb5b11198236ed37",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
@@ -284,7 +282,7 @@
         "proposeProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:839782a8e6b38ff2be9a96571f3e3ab2c7c0695bcb331c92aecbc99a0a4ed110",
+      "digest": "sha256:b691bf571c6ee58d79e49dafcc3c5629a69a86807a25c1dbf4a25a07f4f4f375",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.quotationContractCommodityOrder.json"
     },
     {
@@ -296,7 +294,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cc07b74f0db74951718d828123ae652538aefb8e77a2f60a1cf532e641c58b95",
+      "digest": "sha256:f512ae4a8fcc419540c7ce6db82e49395f559c618c4d1d0228bbf173b45a448e",
       "file": ".evidence/acceptance/index/slices/signContractCommodityOrder.json"
     }
   ],

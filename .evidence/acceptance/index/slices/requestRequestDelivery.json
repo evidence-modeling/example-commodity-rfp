@@ -105,7 +105,6 @@
       "ev:result",
       "ev:confirm-delivery"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "confirmConfirmationDelivery"
     ]

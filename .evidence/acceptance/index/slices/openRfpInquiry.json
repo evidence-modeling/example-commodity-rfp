@@ -89,7 +89,6 @@
       "curies",
       "ev:propose-quotation"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "proposeProposalQuotation"
     ]

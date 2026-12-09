@@ -177,7 +177,6 @@
       "ev:rfp",
       "ev:sign-commodity-order"
     ],
-    "outgoingTemplates": [],
     "targetSlices": [
       "sign-from-proposal.quotationContractCommodityOrder"
     ]
