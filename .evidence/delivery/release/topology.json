@@ -81,7 +81,6 @@
         "/commodity-orders",
         "/delivery-confirmations",
         "/delivery-requests",
-        "/inquiries",
         "/invoice-confirmations",
         "/invoice-requests",
         "/payment-confirmations",
@@ -101,7 +100,6 @@
         "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
         "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
         "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
-        "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
         "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
       ],
       "supplies": []
@@ -127,7 +125,8 @@
         "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
         "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
         "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-        "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+        "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
       ],
       "supplies": []
     }

@@ -440,7 +440,7 @@
             "status": 201
           },
           {
-            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
               "$[\"id\"]": "order-from-quotation-sign",
@@ -453,7 +453,7 @@
             "captures": {
               "capture_3_0": "$.id"
             },
-            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
               "order-from-quotation#quote"
             ],
@@ -475,9 +475,7 @@
             "ref": "order-from-quotation#sign",
             "requiredLinkRels": [
               "self",
-              "curies",
-              "ev:request-delivery",
-              "ev:request-invoice"
+              "curies"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "contract.commodity-order",
@@ -3127,7 +3125,7 @@
       },
       {
         "derivation": {
-          "distinguishingKey": "role.unauthorized",
+          "distinguishingKey": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
           "rule": "auth.forbidden_role",
           "sourceFlowId": "order-from-quotation",
           "sourceStepRef": "order-from-quotation#sign"
@@ -3232,13 +3230,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "role.unauthorized",
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
               "$.code": "role.forbidden"
             },
             "captures": {},
-            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
               "order-from-quotation#quote"
             ],
@@ -3799,11 +3797,11 @@
             "status": 201
           },
           {
-            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {},
             "captures": {},
-            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
               "order-from-quotation#quote"
             ],
@@ -4367,12 +4365,12 @@
             "status": 201
           },
           {
-            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "actorSlot": "foreign",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {},
             "captures": {},
-            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
               "order-from-quotation#quote"
             ],
@@ -4935,11 +4933,11 @@
             "status": 201
           },
           {
-            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {},
             "captures": {},
-            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
               "order-from-quotation#quote"
             ],
@@ -5212,13 +5210,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
               "$.code": "input.invalid"
             },
             "captures": {},
-            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
               "order-from-quotation#quote"
             ],
@@ -5490,13 +5488,13 @@
             "status": 201
           },
           {
-            "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
               "$.code": "input.forbiddenField"
             },
             "captures": {},
-            "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
               "order-from-quotation#quote"
             ],
@@ -16588,8 +16586,8 @@
         "uncovered": []
       },
       "transition": {
-        "covered": 6,
-        "ratio": 0.2608695652173913,
+        "covered": 4,
+        "ratio": 0.17391304347826086,
         "total": 23,
         "uncovered": [
           {
@@ -16681,6 +16679,18 @@
             "rel": "ev:confirm-payment",
             "sourceId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
             "targetId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f"
+          },
+          {
+            "id": "[\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-delivery\",\"route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70\"]",
+            "rel": "ev:request-delivery",
+            "sourceId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+            "targetId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70"
+          },
+          {
+            "id": "[\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-invoice\",\"route.request.7396b080-fd2e-5593-b77e-e6100c2181da\"]",
+            "rel": "ev:request-invoice",
+            "sourceId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+            "targetId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da"
           },
           {
             "id": "[\"route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5\",\"ev:request-payment\",\"route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84\"]",

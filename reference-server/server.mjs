@@ -105,6 +105,17 @@ function findRoute(method, pathname) {
   );
 }
 
+// Signing and the resulting fulfillment commands belong to different role sets.
+function representationForRole(resource, role) {
+  const _links = Object.fromEntries(
+    Object.entries(resource._links).filter(([rel, link]) => {
+      if (!/^ev:(?:sign|request)-/.test(rel)) return true;
+      return findRoute('POST', link.href)?.roles.includes(role) ?? false;
+    }),
+  );
+  return { ...resource, _links };
+}
+
 // Headers in this loopback fixture stand in for an identity from a trusted gateway.
 // A real deployment must not accept caller-asserted role or subject headers.
 function authenticate(req, route) {
@@ -324,46 +335,32 @@ export function createReferenceServer({
     return href;
   }
 
-  function signOrder(created, body, clock, quotation) {
+  function orderTerms(body) {
     assertExactKeys(body, ['sku', 'quantity', 'unit_price_minor']);
+    return {
+      sku: requireString(body.sku),
+      quantity: requireInt(body.quantity, 1),
+      unit_price_minor: requireInt(body.unit_price_minor, 0),
+    };
+  }
+
+  function signOrder(created, terms, clock, auditLinks = {}) {
     const id = `r${randomUUID()}`;
-    const sku = requireString(body.sku);
-    const quantity = requireInt(body.quantity, 1);
-    const unitPriceMinor = requireInt(body.unit_price_minor, 0);
-
-    if (quotation) {
-      if (!withinWindow(clock, quotation.started_at, quotation.expired_at)) {
-        throw new HttpError(409, 'CONFLICT', 'Quotation window closed');
-      }
-      if (unitPriceMinor !== quotation.unit_price_minor) {
-        throw new HttpError(
-          422,
-          'INVALID_INPUT',
-          'Order unit price must match quotation',
-        );
-      }
-    }
-
     if (ledger.orders.has(id)) {
       throw new HttpError(409, 'CONFLICT', 'Order already exists');
     }
 
-    const totalAmountMinor = quantity * unitPriceMinor;
     const order = {
       id,
       signed_at: clock,
-      sku,
-      quantity,
-      unit_price_minor: unitPriceMinor,
-      total_amount_minor: totalAmountMinor,
+      ...terms,
+      total_amount_minor: terms.quantity * terms.unit_price_minor,
     };
     ledger.orders.set(id, order);
 
     const selfHref = `/commodity-orders/${encodeURIComponent(id)}`;
     created(selfHref, order, {
-      ...(quotation && {
-        'ev:proposal': `/quotations/${encodeURIComponent(quotation.id)}`,
-      }),
+      ...auditLinks,
       'ev:request-payment': `${selfHref}/payment`,
       'ev:request-delivery': `${selfHref}/delivery`,
       'ev:request-invoice': `${selfHref}/invoice`,
@@ -427,7 +424,7 @@ export function createReferenceServer({
 
     const route = findRoute(method, pathname);
     if (!route) throw new HttpError(404, 'NOT_FOUND', 'Route not found');
-    const { tenant, actor } = authenticate(req, route);
+    const { tenant, actor, role } = authenticate(req, route);
     const parts = pathname.split('/');
     // A descendant command is authorized against its actual addressed parent.
     const parentPath = '/' + parts.slice(1, 3).join('/');
@@ -439,7 +436,13 @@ export function createReferenceServer({
       );
     if (method === 'GET') {
       const resource = ledger.resourcesByPath.get(pathname);
-      if (resource) sendRepresentation(req, res, resource, route.contract);
+      if (resource)
+        sendRepresentation(
+          req,
+          res,
+          representationForRole(resource, role),
+          route.contract,
+        );
       else throw new HttpError(404, 'NOT_FOUND', 'Resource not found');
       return;
     }
@@ -481,9 +484,10 @@ export function createReferenceServer({
     // All ledger mutations after body parsing are synchronous; concurrent requests
     // cannot interleave the check for a singleton or idempotency slot and its write.
     const created = (selfHref, fields, rels) => {
-      const body = halResource(selfHref, fields, rels);
-      ledger.resourcesByPath.set(selfHref, body);
+      const resource = halResource(selfHref, fields, rels);
+      ledger.resourcesByPath.set(selfHref, resource);
       ledger.owners.set(selfHref, tenant);
+      const body = representationForRole(resource, role);
       if (slot) ledger.idempotency.set(slot, { payload, selfHref, body });
       sendJson(res, 201, body, HAL_MEDIA_TYPE, { Location: selfHref });
     };
@@ -580,13 +584,26 @@ export function createReferenceServer({
           'CONFLICT',
           'An order already exists for this quotation',
         );
-      signOrder(created, body, clock, quotation);
+      const terms = orderTerms(body);
+      if (!withinWindow(clock, quotation.started_at, quotation.expired_at)) {
+        throw new HttpError(409, 'CONFLICT', 'Quotation window closed');
+      }
+      if (terms.unit_price_minor !== quotation.unit_price_minor) {
+        throw new HttpError(
+          422,
+          'INVALID_INPUT',
+          'Order unit price must match quotation',
+        );
+      }
+      signOrder(created, terms, clock, {
+        'ev:proposal': `/quotations/${encodeURIComponent(quotation.id)}`,
+      });
       ledger.orderByInquiry.set(inquiryId, true);
       return;
     }
 
     if (pathname === '/commodity-orders') {
-      signOrder(created, body, clock);
+      signOrder(created, orderTerms(body), clock);
       return;
     }
 

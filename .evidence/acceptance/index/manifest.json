@@ -16,7 +16,7 @@
     "id": "commodity-rfp",
     "name": "商品询价与订单签约",
     "version": "1.0.0",
-    "digest": "sha256:3bbb07df863d79973876959f03d93914c3cda9b4ed599c2d2451d6693ed98b7d",
+    "digest": "sha256:971c895bba988808c31241930a632dfa60267c1be0bdc9a2de9091230070cf5c",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -28,13 +28,13 @@
       "id": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
       "kind": "fulfillment",
       "name": "商品销售订单",
-      "routeCount": 15
+      "routeCount": 14
     },
     {
       "id": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
       "kind": "channel",
       "name": "商品询价磋商",
-      "routeCount": 4
+      "routeCount": 5
     }
   ],
   "tierCounts": {
@@ -276,13 +276,13 @@
       "routeId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "method": "POST",
       "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
-      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
       "tier": "happy",
       "dependsOn": [
         "proposeProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b691bf571c6ee58d79e49dafcc3c5629a69a86807a25c1dbf4a25a07f4f4f375",
+      "digest": "sha256:262a330cbf822c5552da1b7e3d5fcd8b80d590d26a9a37d1b7c5b5d96a234c14",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.quotationContractCommodityOrder.json"
     },
     {
@@ -294,7 +294,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f512ae4a8fcc419540c7ce6db82e49395f559c618c4d1d0228bbf173b45a448e",
+      "digest": "sha256:56d54e49e0126e0a80bab264c04204b1283175475721fadc0ecd4606d7224930",
       "file": ".evidence/acceptance/index/slices/signContractCommodityOrder.json"
     }
   ],

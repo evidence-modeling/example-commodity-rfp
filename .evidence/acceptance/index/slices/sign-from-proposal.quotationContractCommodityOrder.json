@@ -58,11 +58,10 @@
   },
   "runtime": {
     "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-    "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+    "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
     "purpose": "sign",
     "allowedRoles": [
-      "7e478f09-9208-5ddf-92c7-d48551a25827",
-      "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+      "afcb98fa-15d1-5ab4-9b33-78b41085755d"
     ],
     "forbiddenFields": [
       {
@@ -108,9 +107,9 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "ev:proposal",
       "ev:request-delivery",
       "ev:request-invoice",
-      "ev:proposal",
       "ev:request-payment"
     ],
     "targetSlices": [
@@ -134,7 +133,7 @@
         "folder": "30-derived-neg/order-from-quotation__neg__sign__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
-        "key": "role.unauthorized",
+        "key": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
         "sourceFlowId": "order-from-quotation",
         "sourceStepRef": "order-from-quotation#sign",
         "stepCount": 3,

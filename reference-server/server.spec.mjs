@@ -201,6 +201,34 @@ try {
   const orderBody = await getOrder.json();
   assert.equal(orderBody.total_amount_minor, 15000);
 
+  const proposalHref = orderBody._links['ev:proposal']?.href;
+  assert.match(proposalHref, /^\/quotations\/[^/]+$/);
+  const signer = authFor('/inquiries/{inquiryId}/quotation/commodity-orders');
+  const quoter = authFor('/inquiries/{inquiryId}/quotation');
+  const buyer = authFor('/commodity-orders');
+  const readProposal = (headers) => fetch(url + proposalHref, { headers });
+  const asSigner = await readProposal(signer);
+  assert.equal(asSigner.status, 200);
+  assert.equal(
+    new URL((await asSigner.json())._links['ev:sign-commodity-order'].href, url)
+      .href,
+    quotedSignStep.url,
+  );
+  const asQuoter = await readProposal(quoter);
+  assert.equal(asQuoter.status, 200);
+  assert.equal(
+    (await asQuoter.json())._links['ev:sign-commodity-order'],
+    undefined,
+  );
+  assert.equal((await readProposal(buyer)).status, 403);
+  const signAsBuyer = await fetch(quotedSignStep.url, {
+    method: 'POST',
+    headers: buyer,
+  });
+  assert.equal(signAsBuyer.status, 403);
+  assert.equal((await signAsBuyer.json()).code, 'role.forbidden');
+  assert.equal((await fetch(orderUrl, { headers: signer })).status, 403);
+
   const orderHeaders = authFor('/commodity-orders/{contractId}');
   const missingOrder = await fetch(`${url}/commodity-orders/nonexistent-id`, {
     headers: orderHeaders,
