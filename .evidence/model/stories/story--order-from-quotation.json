@@ -43,10 +43,10 @@
     {
       "id": "sign",
       "sequence": 3,
-      "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
+      "actorRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
       "activity": "签署",
       "workObjectRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+      "targetActorRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
       "asOf": "2026-07-02T12:00:00Z",
       "basedOn": ["quote"],
       "values": {
@@ -57,7 +57,7 @@
         "total_amount_minor": 15000,
         "signed_at": "2026-07-02T12:00:00Z"
       },
-      "narration": "采购方与供货方签署《商品订单合同》，按《商品报价单》订购12件货号为 cotton-01 的商品。合同单价为12.50元，合计150元。"
+      "narration": "询价方在采购磋商渠道接受报价方的《商品报价单》，签署《商品订单合同》，订购12件货号为 cotton-01 的商品。合同单价为12.50元，合计150元。"
     },
     {
       "id": "bill",
