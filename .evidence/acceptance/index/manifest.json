@@ -16,7 +16,7 @@
     "id": "commodity-rfp",
     "name": "商品询价与订单签约",
     "version": "1.0.0",
-    "digest": "sha256:a75516ebbac3067691fe0cf68ed553cdbb250246159877ce2a82d2c14086b695",
+    "digest": "sha256:3bbb07df863d79973876959f03d93914c3cda9b4ed599c2d2451d6693ed98b7d",
     "hypermediaFormat": "hal",
     "mediaType": "application/hal+json"
   },
@@ -173,7 +173,7 @@
         "requestRequestDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:54ebe2518d9deaca914c99a0a3a6e0d28a43b85caa40423b8791ea5532a0f235",
+      "digest": "sha256:af745c161c779cab6c76b64c4763b0031e3c0a16ba4ce10b62d192684e567a55",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDelivery.json"
     },
     {
@@ -187,7 +187,7 @@
         "requestRequestInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d680e07bf0e7b66819c32cb5306d2b5041129e4290fbecf0fa3771715818823a",
+      "digest": "sha256:52ffb4af5f39d8ce42da60d893fffef63bfc4baf08399b9b716e98eba274fc55",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationInvoice.json"
     },
     {
@@ -201,7 +201,7 @@
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d3336df0b6b9a9f1e416afa9eff179c600e52d79afe332fa075f405796e4d5c9",
+      "digest": "sha256:d619ff0d73f7e8a509e6d8bd48cf2abe0319d599da359750bc08cffc6dd454f8",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
