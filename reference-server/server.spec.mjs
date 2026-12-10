@@ -1,7 +1,15 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { once } from 'node:events';
+import { tmpdir } from 'node:os';
+import { createInterface } from 'node:readline';
 import {
   createReferenceServer,
   fixtureActor,
@@ -79,13 +87,73 @@ function runAcceptance(targetUrl, options) {
 }
 
 let capabilityFixture;
-const server = createReferenceServer({
-  capabilityFailure: (operation) =>
-    capabilityFixture?.operation === operation ? capabilityFixture : undefined,
-});
-server.listen(0, '127.0.0.1');
-await once(server, 'listening');
-const url = 'http://127.0.0.1:' + server.address().port;
+async function startTarget() {
+  if (!process.argv.includes('--python')) {
+    const server = createReferenceServer({
+      capabilityFailure: (operation) =>
+        capabilityFixture?.operation === operation
+          ? capabilityFixture
+          : undefined,
+    });
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    return {
+      url: 'http://127.0.0.1:' + server.address().port,
+      setFailure: (failure) => {
+        capabilityFixture = failure;
+      },
+      async close() {
+        const closed = once(server, 'close');
+        server.close();
+        await closed;
+      },
+    };
+  }
+  const directory = mkdtempSync(path.join(tmpdir(), 'commodity-rfp-python-'));
+  const file = path.join(directory, 'failure.json');
+  const setFailure = (failure) =>
+    writeFileSync(file, JSON.stringify(failure ?? null));
+  setFailure();
+  const child = spawn(
+    process.env.PYTHON ?? 'python3',
+    ['examples/commodity-rfp/reference-server-py/server.py'],
+    {
+      cwd: root,
+      env: { ...process.env, PORT: '0', CAPABILITY_FIXTURE_FILE: file },
+      stdio: ['ignore', 'pipe', 'inherit'],
+    },
+  );
+  const closed = new Promise((done) => child.once('close', done));
+  const close = async () => {
+    child.kill();
+    await closed;
+    rmSync(directory, { recursive: true, force: true });
+  };
+  const lines = createInterface({ input: child.stdout });
+  try {
+    const url = await new Promise((resolve, reject) => {
+      const timer = setTimeout(
+        () => reject(new Error('Python reference server did not start')),
+        5000,
+      );
+      lines.once('line', resolve);
+      child.once('error', reject);
+      closed.then(() =>
+        reject(new Error('Python reference server exited before binding')),
+      );
+      lines.once('close', () => clearTimeout(timer));
+    });
+    assert.match(url, /^http:\/\/127\.0\.0\.1:\d+$/);
+    return { url, close, setFailure };
+  } catch (error) {
+    await close();
+    throw error;
+  } finally {
+    lines.close();
+  }
+}
+const target = await startTarget();
+const { url } = target;
 const protocolRules = [
   ...new Set(
     projection.flows.flatMap(({ derivation }) =>
@@ -140,13 +208,13 @@ try {
     ['issue_electronic_invoice', 'ISSUANCE_REJECTED', 422, false],
     ['issue_electronic_invoice', 'TAX_SERVICE_UNAVAILABLE', 503, true],
   ]) {
-    capabilityFixture = {
+    target.setFailure({
       operation,
       errorCode,
       status,
       retryable,
       message: 'Dependency rejected the command',
-    };
+    });
     capabilitySuites.push(
       await run([
         '--rule',
@@ -156,7 +224,7 @@ try {
       ]),
     );
   }
-  capabilityFixture = undefined;
+  target.setFailure();
   const steps = [authored, protocol, ...capabilitySuites].flatMap(
     ({ steps }) => steps,
   );
@@ -327,7 +395,5 @@ try {
     `PASS: commodity-rfp reference server verified (${projection.flows.length} flows, ${steps.length} steps, 0 drift issues)`,
   );
 } finally {
-  const closed = once(server, 'close');
-  server.close();
-  await closed;
+  await target.close();
 }

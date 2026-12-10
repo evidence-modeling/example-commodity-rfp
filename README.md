@@ -56,6 +56,16 @@ pnpm evidence test --workspace examples/commodity-rfp --target http://127.0.0.1:
 pnpm example:commodity-rfp:accept
 ```
 
+### 用同一套验收切换到 Python
+
+[Python 标准库参考后端](reference-server-py/server.py) 与 Node 版共用原有 OpenAPI 和验收流，独立实现计价、订单状态和拒收逻辑。安装 Python 3.9+ 后从仓库根目录运行：
+
+```sh
+pnpm example:commodity-rfp:accept-python
+```
+
+它复用 Node 版的黑盒回归脚本和认证样例，验证所有验收流（含注入的报价、开票拒绝），不要求安装 Python 包。若只想启动服务，将原命令换成 `python3 examples/commodity-rfp/reference-server-py/server.py`，再用同一条 `evidence test --target` 命令访问本机端口。普通 Node 构建与验收不依赖 Python。
+
 ## 在桌面端体验
 
 打开 `examples/commodity-rfp`，按 `Cmd/Ctrl+3` 进入业务流。分别播放 `order-from-quotation` 和 `direct-order`，比较两次签约的依据。选中交货申请，推演数量不足时哪张回执无法形成。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
