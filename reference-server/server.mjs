@@ -39,7 +39,7 @@ function routeOf(operation, roles) {
     contract: fromProject(unit)[method],
   };
 }
-const publishedRoutes = [
+const indexedRoutes = [
   ...index.slices.flatMap(({ file }) => {
     const { refs, runtime } = fromProject(file);
     return [
@@ -52,6 +52,24 @@ const publishedRoutes = [
   ...index.domainResources.routes.map(({ refs, allowedRoles }) =>
     routeOf(refs.operation, allowedRoles),
   ),
+];
+const publishedRoutes = [
+  ...indexedRoutes,
+  ...Object.entries(openapi.paths).flatMap(([path, { $ref }]) => {
+    const unit = index.paths.releaseDir + '/' + $ref.slice(2);
+    if (
+      !fromProject(unit).get ||
+      indexedRoutes.some(
+        (route) => route.method === 'GET' && route.segments.join('/') === path,
+      )
+    )
+      return [];
+    const owner = indexedRoutes.find(
+      (route) =>
+        route.method === 'GET' && route.segments[1] === path.split('/')[1],
+    );
+    return [routeOf(`${unit}#/get`, owner?.roles ?? [])];
+  }),
 ];
 const CURIES = [
   {
@@ -103,17 +121,6 @@ function findRoute(method, pathname) {
           (segment.startsWith('{') && segments[index]),
       ),
   );
-}
-
-// Signing and the resulting fulfillment commands belong to different role sets.
-function representationForRole(resource, role) {
-  const _links = Object.fromEntries(
-    Object.entries(resource._links).filter(([rel, link]) => {
-      if (!/^ev:(?:sign|request)-/.test(rel)) return true;
-      return findRoute('POST', link.href)?.roles.includes(role) ?? false;
-    }),
-  );
-  return { ...resource, _links };
 }
 
 // Headers in this loopback fixture stand in for an identity from a trusted gateway.
@@ -276,7 +283,10 @@ function halResource(selfHref, fields, rels = {}) {
     curies: CURIES,
     self: { href: selfHref },
     ...Object.fromEntries(
-      Object.entries(rels).map(([rel, href]) => [rel, { href }]),
+      Object.entries(rels).map(([rel, value]) => [
+        rel,
+        typeof value === 'string' ? { href: value } : value,
+      ]),
     ),
   };
   return { _links, ...fields };
@@ -295,6 +305,7 @@ function createLedger() {
     invoices: new Map(),
     invoiceConfirmations: new Map(),
     resourcesByPath: new Map(),
+    contextualItems: new Map(),
     owners: new Map(),
     idempotency: new Map(),
   };
@@ -342,6 +353,78 @@ export function createReferenceServer({
       quantity: requireInt(body.quantity, 1),
       unit_price_minor: requireInt(body.unit_price_minor, 0),
     };
+  }
+
+  const fulfillment = {
+    payment: {
+      requests: ledger.payments,
+      confirmations: ledger.paymentConfirmations,
+    },
+    delivery: {
+      requests: ledger.deliveries,
+      confirmations: ledger.deliveryConfirmations,
+    },
+    invoice: {
+      requests: ledger.invoices,
+      confirmations: ledger.invoiceConfirmations,
+    },
+  };
+  const hrefOf = (type, record) => `/${type}/${encodeURIComponent(record.id)}`;
+  function representationForRole(resource, role, clock) {
+    const self = resource._links.self.href;
+    const _links = { ...resource._links };
+    const contract = self.startsWith('/commodity-orders/');
+    const inquiry = self.startsWith('/inquiries/');
+    const quote = self.startsWith('/quotations/');
+    let requestState;
+    if (contract) {
+      for (const segment of Object.keys(fulfillment)) {
+        const path = `${self}/${segment}`;
+        if (ledger.contextualItems.has(path))
+          _links[`ev:child-${segment}`] = { href: path };
+      }
+    } else if (inquiry) {
+      const path = `${self}/quotation`;
+      if (ledger.contextualItems.has(path))
+        _links['ev:proposals'] = { href: path, name: 'proposal.quotation' };
+    } else if (quote) {
+      const path = `${_links['ev:rfp'].href}/quotation/commodity-orders`;
+      if (ledger.contextualItems.has(path))
+        _links['ev:contracts'] = [
+          { href: path, name: 'contract.commodity-order' },
+        ];
+    }
+    const request = self.match(/^\/([^/]+)-requests\//)?.[1];
+    if (request) {
+      const path = `${_links['ev:contract'].href}/${request}/confirmation`;
+      const result = ledger.contextualItems.get(path);
+      requestState =
+        request === 'delivery' &&
+        result &&
+        ledger.resourcesByPath.get(result).delivered_quantity ===
+          ledger.orders.get(
+            decodeSegment(_links['ev:contract'].href.split('/').at(-1)),
+          ).quantity
+          ? 'completed'
+          : 'open';
+      if (result) {
+        _links['ev:result'] = { href: result, name: `confirmation.${request}` };
+        _links['ev:confirmations'] = [
+          { href: path, name: `confirmation.${request}` },
+        ];
+      }
+    }
+    for (const [rel, link] of Object.entries(_links)) {
+      if (!/^ev:(?:open|propose|sign|request|confirm)-/.test(rel)) continue;
+      if (
+        !findRoute('POST', link.href)?.roles.includes(role) ||
+        ledger.contextualItems.has(link.href) ||
+        (resource.expired_at &&
+          !withinWindow(clock, resource.started_at, resource.expired_at))
+      )
+        delete _links[rel];
+    }
+    return { ...resource, ...(requestState && { requestState }), _links };
   }
 
   function signOrder(created, terms, clock, auditLinks = {}) {
@@ -435,12 +518,15 @@ export function createReferenceServer({
         'Resource not found',
       );
     if (method === 'GET') {
-      const resource = ledger.resourcesByPath.get(pathname);
+      const canonical = ledger.contextualItems.get(pathname) ?? pathname;
+      const resource = ledger.resourcesByPath.get(canonical);
       if (resource)
         sendRepresentation(
           req,
           res,
-          representationForRole(resource, role),
+          pathname.endsWith('/quotation/commodity-orders')
+            ? halResource(canonical, { id: resource.id })
+            : representationForRole(resource, role, resolveClock(req)),
           route.contract,
         );
       else throw new HttpError(404, 'NOT_FOUND', 'Resource not found');
@@ -487,7 +573,8 @@ export function createReferenceServer({
       const resource = halResource(selfHref, fields, rels);
       ledger.resourcesByPath.set(selfHref, resource);
       ledger.owners.set(selfHref, tenant);
-      const body = representationForRole(resource, role);
+      if (parts.length > 2) ledger.contextualItems.set(pathname, selfHref);
+      const body = representationForRole(resource, role, clock);
       if (slot) ledger.idempotency.set(slot, { payload, selfHref, body });
       sendJson(res, 201, body, HAL_MEDIA_TYPE, { Location: selfHref });
     };
@@ -648,6 +735,12 @@ export function createReferenceServer({
       const base = `/commodity-orders/${encodeURIComponent(contractId)}`;
       created(selfHref, confirmation, {
         'ev:contract': base,
+        'ev:request': [
+          {
+            href: hrefOf('payment-requests', paymentReq),
+            name: 'request.payment',
+          },
+        ],
         'ev:request-delivery': `${base}/delivery`,
         'ev:request-invoice': `${base}/invoice`,
       });
@@ -704,6 +797,12 @@ export function createReferenceServer({
       ledger.deliveryConfirmations.set(contractId, confirmation);
       created(selfHref, confirmation, {
         'ev:contract': `/commodity-orders/${encodeURIComponent(contractId)}`,
+        'ev:request': [
+          {
+            href: hrefOf('delivery-requests', deliveryReq),
+            name: 'request.delivery',
+          },
+        ],
       });
       return;
     }
@@ -771,6 +870,12 @@ export function createReferenceServer({
       ledger.invoiceConfirmations.set(contractId, confirmation);
       created(selfHref, confirmation, {
         'ev:contract': `/commodity-orders/${encodeURIComponent(contractId)}`,
+        'ev:request': [
+          {
+            href: hrefOf('invoice-requests', invoiceReq),
+            name: 'request.invoice',
+          },
+        ],
       });
       return;
     }

@@ -1,0 +1,33 @@
+meta {
+  name: order-from-quotation__neg__quote__auth-forbidden-role#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/inquiries/{{capture_16_1_1}}/quotation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
+  x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

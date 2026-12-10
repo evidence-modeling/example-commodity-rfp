@@ -1,0 +1,37 @@
+meta {
+  name: order-from-quotation__neg__sign__auth-forbidden-role#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/inquiries/{{capture_30_1_1}}/quotation/commodity-orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: bcf7ec24-960e-5c7d-b93e-c00e2744e37b
+  x-evidence-actor: {{auth_primary_bb4401b9d5731fdb}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "quantity": 12,
+    "sku": "cotton-01",
+    "unit_price_minor": 1250
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

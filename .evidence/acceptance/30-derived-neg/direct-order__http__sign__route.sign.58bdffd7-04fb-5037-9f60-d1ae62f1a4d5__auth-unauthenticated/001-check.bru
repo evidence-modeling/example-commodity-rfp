@@ -32,6 +32,12 @@ script:pre-request {
   req.setHeader("Idempotency-Key", require("crypto").randomUUID());
 }
 
+tests {
+  test("HAL link ev:request-payment is absent", function () {
+    expect(res.body?._links?.["ev:request-payment"]).to.equal(undefined);
+  });
+}
+
 settings {
   followRedirects: false
   timeout: 5000

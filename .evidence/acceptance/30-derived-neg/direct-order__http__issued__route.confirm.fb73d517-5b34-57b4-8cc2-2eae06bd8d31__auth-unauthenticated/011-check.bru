@@ -1,0 +1,30 @@
+meta {
+  name: direct-order__http__issued__route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__auth-unauthenticated#check
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_63_1_1}}/invoice/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 401
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

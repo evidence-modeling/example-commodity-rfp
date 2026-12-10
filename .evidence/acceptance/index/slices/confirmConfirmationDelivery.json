@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "direct-order",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 5,
+    "stepSeq": 8,
     "stepRef": "direct-order#deliver",
-    "bruFile": "00-smoke/flow-001/005-deliver.bru",
+    "bruFile": "00-smoke/flow-001/008-deliver.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -97,8 +97,8 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:request",
-      "ev:contract"
+      "ev:contract",
+      "ev:request"
     ],
     "targetSlices": []
   },
@@ -107,12 +107,15 @@
     "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
       "00-smoke/flow-001/001-sign.bru",
-      "00-smoke/flow-001/002-bill.bru",
-      "00-smoke/flow-001/003-pay.bru",
-      "00-smoke/flow-001/004-ship.bru",
-      "00-smoke/flow-001/005-deliver.bru"
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-bill.bru",
+      "00-smoke/flow-001/004-discover.bru",
+      "00-smoke/flow-001/005-pay.bru",
+      "00-smoke/flow-001/006-ship.bru",
+      "00-smoke/flow-001/007-discover.bru",
+      "00-smoke/flow-001/008-deliver.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-bill.bru 00-smoke/flow-001/003-pay.bru 00-smoke/flow-001/004-ship.bru 00-smoke/flow-001/005-deliver.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-bill.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-pay.bru 00-smoke/flow-001/006-ship.bru 00-smoke/flow-001/007-discover.bru 00-smoke/flow-001/008-deliver.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "direct-order__neg__deliver__auth-forbidden-role",
@@ -122,7 +125,7 @@
         "key": "7e478f09-9208-5ddf-92c7-d48551a25827",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#deliver",
-        "stepCount": 5,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__deliver__auth-forbidden-role --env test --bail)"
       },
       {
@@ -133,7 +136,7 @@
         "key": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#deliver",
-        "stepCount": 5,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__http__deliver__route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e__auth-unauthenticated --env test --bail)"
       },
       {
@@ -144,7 +147,7 @@
         "key": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#deliver",
-        "stepCount": 5,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__http__deliver__route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e__auth-foreign-instance --env test --bail)"
       },
       {
@@ -155,7 +158,7 @@
         "key": "delivered_quantity",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#deliver",
-        "stepCount": 5,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__deliver__input-missing-required-delivered_quantity --env test --bail)"
       },
       {
@@ -166,7 +169,7 @@
         "key": "confirmed_at",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#deliver",
-        "stepCount": 5,
+        "stepCount": 8,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__deliver__input-forbidden-field-confirmed_at --env test --bail)"
       },
       {
@@ -177,7 +180,7 @@
         "key": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#deliver",
-        "stepCount": 6,
+        "stepCount": 9,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__deliver__state-duplicate-singleton --env test --bail)"
       }
     ],

@@ -1,0 +1,33 @@
+meta {
+  name: direct-order__neg__invoice__auth-forbidden-role#reject
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_57_1_1}}/invoice
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 156330a3-78e1-56eb-a7d0-f5a95e2247e2
+  x-evidence-actor: {{auth_primary_73aa6426f4d8b7d6}}
+  x-evidence-asof: {{asOf_6}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

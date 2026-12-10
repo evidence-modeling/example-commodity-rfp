@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "direct-order",
     "flowFolder": "00-smoke/flow-001",
-    "stepSeq": 2,
+    "stepSeq": 3,
     "stepRef": "direct-order#bill",
-    "bruFile": "00-smoke/flow-001/002-bill.bru",
+    "bruFile": "00-smoke/flow-001/003-bill.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -100,8 +100,9 @@
       "self",
       "curies",
       "ev:contract",
-      "ev:result",
-      "ev:confirm-payment"
+      "ev:confirm-payment",
+      "ev:confirmations",
+      "ev:result"
     ],
     "targetSlices": [
       "confirmConfirmationPayment"
@@ -112,9 +113,10 @@
     "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
       "00-smoke/flow-001/001-sign.bru",
-      "00-smoke/flow-001/002-bill.bru"
+      "00-smoke/flow-001/002-discover.bru",
+      "00-smoke/flow-001/003-bill.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-bill.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-bill.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "direct-order__neg__bill__auth-forbidden-role",
@@ -124,7 +126,7 @@
         "key": "7e478f09-9208-5ddf-92c7-d48551a25827",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#bill",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__bill__auth-forbidden-role --env test --bail)"
       },
       {
@@ -135,7 +137,7 @@
         "key": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#bill",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__http__bill__route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__auth-unauthenticated --env test --bail)"
       },
       {
@@ -146,7 +148,7 @@
         "key": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#bill",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__http__bill__route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__auth-foreign-instance --env test --bail)"
       },
       {
@@ -157,7 +159,7 @@
         "key": "expired_at",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#bill",
-        "stepCount": 2,
+        "stepCount": 3,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__bill__input-forbidden-field-expired_at --env test --bail)"
       },
       {
@@ -168,7 +170,7 @@
         "key": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
         "sourceFlowId": "direct-order",
         "sourceStepRef": "direct-order#bill",
-        "stepCount": 3,
+        "stepCount": 4,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__bill__state-duplicate-singleton --env test --bail)"
       }
     ],

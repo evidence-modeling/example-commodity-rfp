@@ -1,0 +1,36 @@
+meta {
+  name: direct-order__neg__deliver__state-duplicate-singleton#reject
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_56_1_1}}/delivery/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 156330a3-78e1-56eb-a7d0-f5a95e2247e2
+  x-evidence-actor: {{auth_primary_73aa6426f4d8b7d6}}
+  x-evidence-asof: {{asOf_5}}
+}
+
+body:json {
+  {
+    "delivered_quantity": 3,
+    "dispatch_note_id": "direct-order-dispatch-note"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body?.code: eq "state.conflict"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

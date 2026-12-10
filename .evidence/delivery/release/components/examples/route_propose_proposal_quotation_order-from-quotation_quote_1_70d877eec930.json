@@ -10,6 +10,17 @@
           "templated": true
         }
       ],
+      "ev:contracts": [
+        {
+          "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
+          "name": "contract.commodity-order",
+          "templated": true
+        }
+      ],
+      "ev:rfp": {
+        "href": "/inquiries/{inquiryId}",
+        "templated": true
+      },
       "ev:sign-commodity-order": {
         "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
         "templated": true

@@ -209,11 +209,18 @@ try {
   const readProposal = (headers) => fetch(url + proposalHref, { headers });
   const asSigner = await readProposal(signer);
   assert.equal(asSigner.status, 200);
-  assert.equal(
-    new URL((await asSigner.json())._links['ev:sign-commodity-order'].href, url)
-      .href,
-    quotedSignStep.url,
-  );
+  const signedProposal = await asSigner.json();
+  assert.equal(signedProposal._links['ev:sign-commodity-order'], undefined);
+  const [contractLink] = signedProposal._links['ev:contracts'];
+  assert.equal(new URL(contractLink.href, url).href, quotedSignStep.url);
+  const contractIndex = await fetch(new URL(contractLink.href, url), {
+    headers: signer,
+  });
+  assert.equal(contractIndex.status, 200);
+  const entry = await contractIndex.json();
+  assert.deepEqual(Object.keys(entry).sort(), ['_links', 'id']);
+  assert.equal(entry.id, signedId);
+  assert.equal(new URL(entry._links.self.href, url).href, orderUrl);
   const asQuoter = await readProposal(quoter);
   assert.equal(asQuoter.status, 200);
   assert.equal(
@@ -268,7 +275,18 @@ try {
   assert.equal(inquiry.status, 201);
   const opened = await inquiry.json();
   assert.equal(inquiry.headers.get('location'), `/inquiries/${opened.id}`);
-  const quotationUrl = new URL(opened._links['ev:propose-quotation'].href, url);
+  assert.equal(opened._links['ev:propose-quotation'], undefined);
+  const discovered = await fetch(new URL(opened._links.self.href, url), {
+    headers: quoter,
+  });
+  assert.equal(discovered.status, 200);
+  const quotationUrl = new URL(
+    (await discovered.json())._links['ev:propose-quotation'].href,
+    url,
+  );
+  const uncreated = await fetch(quotationUrl, { headers: quoter });
+  assert.equal(uncreated.status, 404);
+  assert.equal((await uncreated.json()).code, 'resource.missing');
   const noPrice = await fetch(quotationUrl, {
     method: 'POST',
     headers: {
@@ -286,7 +304,7 @@ try {
     errorCode: 'QUOTE_EXPIRED',
     retryable: false,
   });
-  assert.equal((await fetch(quotationUrl)).status, 404);
+  assert.equal((await fetch(quotationUrl, { headers: quoter })).status, 404);
 
   const resetRes = await fetch(`${url}/__reset`, { method: 'POST' });
   assert.equal(resetRes.status, 200, 'Expected POST /__reset 200');

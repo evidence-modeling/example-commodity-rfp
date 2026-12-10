@@ -31,6 +31,12 @@ script:pre-request {
   req.setHeader("Idempotency-Key", require("crypto").randomUUID());
 }
 
+tests {
+  test("HAL link ev:propose-quotation is absent", function () {
+    expect(res.body?._links?.["ev:propose-quotation"]).to.equal(undefined);
+  });
+}
+
 settings {
   followRedirects: false
   timeout: 5000

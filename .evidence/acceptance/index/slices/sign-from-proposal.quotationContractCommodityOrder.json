@@ -9,9 +9,9 @@
   "introducedIn": {
     "flowId": "order-from-quotation",
     "flowFolder": "10-happy-path/flow-001",
-    "stepSeq": 3,
+    "stepSeq": 5,
     "stepRef": "order-from-quotation#sign",
-    "bruFile": "10-happy-path/flow-001/003-sign.bru",
+    "bruFile": "10-happy-path/flow-001/005-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -107,10 +107,13 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "ev:request-payment",
       "ev:proposal",
+      "ev:child-delivery",
+      "ev:child-invoice",
+      "ev:child-payment",
       "ev:request-delivery",
-      "ev:request-invoice",
-      "ev:request-payment"
+      "ev:request-invoice"
     ],
     "targetSlices": [
       "requestRequestDelivery",
@@ -123,10 +126,12 @@
     "flowFolder": "10-happy-path/flow-001",
     "prefixFiles": [
       "10-happy-path/flow-001/001-inquire.bru",
-      "10-happy-path/flow-001/002-quote.bru",
-      "10-happy-path/flow-001/003-sign.bru"
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-quote.bru",
+      "10-happy-path/flow-001/004-discover.bru",
+      "10-happy-path/flow-001/005-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-quote.bru 10-happy-path/flow-001/003-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-quote.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "order-from-quotation__neg__sign__auth-forbidden-role",
@@ -136,7 +141,7 @@
         "key": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
         "sourceFlowId": "order-from-quotation",
         "sourceStepRef": "order-from-quotation#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__auth-forbidden-role --env test --bail)"
       },
       {
@@ -147,7 +152,7 @@
         "key": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
         "sourceFlowId": "order-from-quotation",
         "sourceStepRef": "order-from-quotation#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated --env test --bail)"
       },
       {
@@ -158,7 +163,7 @@
         "key": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
         "sourceFlowId": "order-from-quotation",
         "sourceStepRef": "order-from-quotation#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-foreign-instance --env test --bail)"
       },
       {
@@ -169,7 +174,7 @@
         "key": "quantity",
         "sourceFlowId": "order-from-quotation",
         "sourceStepRef": "order-from-quotation#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__input-missing-required-quantity --env test --bail)"
       },
       {
@@ -180,7 +185,7 @@
         "key": "total_amount_minor",
         "sourceFlowId": "order-from-quotation",
         "sourceStepRef": "order-from-quotation#sign",
-        "stepCount": 3,
+        "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor --env test --bail)"
       }
     ],

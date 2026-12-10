@@ -1,0 +1,34 @@
+{
+  "description": "供货方根据《商品交付申请》，凭仓储履约服务出具的《发货单》完成12件商品交付，并向采购方出具《商品交付回执》。回执记载实际交付件数和发货单号。",
+  "summary": "order-from-quotation#deliver",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/commodity-orders/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/delivery-requests/{deliveryRequestId}",
+          "name": "request.delivery",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/delivery-confirmations/{deliveryConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-03T09:00:00Z",
+    "delivered_quantity": 12,
+    "dispatch_note_id": "order-from-quotation-dispatch-note",
+    "id": "order-from-quotation-deliver"
+  }
+}

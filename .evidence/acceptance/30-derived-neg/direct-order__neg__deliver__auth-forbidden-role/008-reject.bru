@@ -1,0 +1,36 @@
+meta {
+  name: direct-order__neg__deliver__auth-forbidden-role#reject
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_49_1_1}}/delivery/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
+  x-evidence-asof: {{asOf_5}}
+}
+
+body:json {
+  {
+    "delivered_quantity": 3,
+    "dispatch_note_id": "direct-order-dispatch-note"
+  }
+}
+
+assert {
+  res.status: eq 403
+  res.body?.code: eq "role.forbidden"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

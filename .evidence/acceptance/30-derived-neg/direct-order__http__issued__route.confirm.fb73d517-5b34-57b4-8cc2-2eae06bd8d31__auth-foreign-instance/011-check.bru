@@ -1,0 +1,32 @@
+meta {
+  name: direct-order__http__issued__route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__auth-foreign-instance#check
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_65_1_1}}/invoice/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 942e3e12-91ff-5c99-8a5d-9e7ca9e33d77
+  x-evidence-actor: {{auth_foreign_bf5523b88b05d9d2}}
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 404
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

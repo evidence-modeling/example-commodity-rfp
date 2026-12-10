@@ -10,6 +10,11 @@
           "templated": true
         }
       ],
+      "ev:proposals": {
+        "href": "/inquiries/{inquiryId}/quotation",
+        "name": "proposal.quotation",
+        "templated": true
+      },
       "ev:propose-quotation": {
         "href": "/inquiries/{inquiryId}/quotation",
         "templated": true

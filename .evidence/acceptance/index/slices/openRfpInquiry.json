@@ -87,7 +87,8 @@
     "outgoingLinks": [
       "self",
       "curies",
-      "ev:propose-quotation"
+      "ev:propose-quotation",
+      "ev:proposals"
     ],
     "targetSlices": [
       "proposeProposalQuotation"

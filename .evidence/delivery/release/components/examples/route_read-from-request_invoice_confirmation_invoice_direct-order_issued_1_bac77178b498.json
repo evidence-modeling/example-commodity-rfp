@@ -1,0 +1,34 @@
+{
+  "description": "税务开票服务响应《发票开具申请》，开具《电子发票》，并将《发票开具确认》回传给采购方。确认单载明电子发票号码和45元票面金额。",
+  "summary": "direct-order#issued",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/commodity-orders/{contractId}",
+        "templated": true
+      },
+      "ev:request": [
+        {
+          "href": "/invoice-requests/{invoiceRequestId}",
+          "name": "request.invoice",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/invoice-confirmations/{invoiceConfirmationId}",
+        "templated": true
+      }
+    },
+    "confirmed_at": "2026-07-06T11:00:00Z",
+    "id": "direct-order-issued",
+    "invoice_number": "direct-order-invoice",
+    "invoiced_minor": 4500
+  }
+}

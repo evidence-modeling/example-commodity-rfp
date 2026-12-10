@@ -28,13 +28,13 @@
       "id": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
       "kind": "fulfillment",
       "name": "商品销售订单",
-      "routeCount": 14
+      "routeCount": 20
     },
     {
       "id": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
       "kind": "channel",
       "name": "商品询价磋商",
-      "routeCount": 5
+      "routeCount": 7
     }
   ],
   "tierCounts": {
@@ -171,7 +171,7 @@
         "requestRequestDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:03643ce1951b0399c85d57c5d6684a45385d5ea5993a7ae68c14594bf0f7d030",
+      "digest": "sha256:14a3fa5e7f394c298a8901eb8a659e32d813d413854312261377f4a0e2c27138",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDelivery.json"
     },
     {
@@ -185,7 +185,7 @@
         "requestRequestInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5b572c2ae9b8e68b7c7d8c230e3e82a3e5535f4f6f319587d71731049ef9fa10",
+      "digest": "sha256:f4e38485c7e7aa02026a4aae0c6ef9e68118b840014fc00c5def28b830ed4594",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationInvoice.json"
     },
     {
@@ -199,7 +199,7 @@
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:a2beb9423291390a26d0ea9b85a5bf8707137bca03f8c95d232d02a7dad7068f",
+      "digest": "sha256:52eaeb82cd0a98694ff39187297a294f4a51490671d841222a379d73110fa3e5",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
@@ -211,7 +211,7 @@
       "tier": "happy",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:3b69af3afa76e45e2c04c921544bb9ca07f3bafb2083bbe80fffd448253c5d96",
+      "digest": "sha256:a87b0ed207bb5b9c04baf061c8f4a2473c7dd86b0cfaaa2c4b0eba15bde9286e",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
@@ -225,7 +225,7 @@
         "openRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:549dea7bfb2eef6882472a0f6e86be21c3c6e02d6ee3234b3fd9f5a539a6e725",
+      "digest": "sha256:c371258617639917f334d603f77b5a1ad08fdc7aa18f263352e9f14ffcf988ef",
       "file": ".evidence/acceptance/index/slices/proposeProposalQuotation.json"
     },
     {
@@ -239,7 +239,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6dd454a0594f8b535103b40ccaac291fc1c2fc2c8a976778daccd3042e6bb61d",
+      "digest": "sha256:ae8798be08dc28b29c1406d772669e808178e5554a2701866f71928514c90a44",
       "file": ".evidence/acceptance/index/slices/requestRequestDelivery.json"
     },
     {
@@ -254,7 +254,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7c44c44633f57c80b45c11b315238914328a717661c6871d5358257f1783c12b",
+      "digest": "sha256:8aaf1a71993aa2c6d47d7b2fb4f43e6658a92aaa5debe6df4db1a87132084f56",
       "file": ".evidence/acceptance/index/slices/requestRequestInvoice.json"
     },
     {
@@ -268,7 +268,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e9a0966b9235a689f64ed981537cb348cae151e95cb76855eb5b11198236ed37",
+      "digest": "sha256:2afcd1175eb593090b65bcfc4771d6a1e682be954a5e3af29b74d88a24800800",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
@@ -282,7 +282,7 @@
         "proposeProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:262a330cbf822c5552da1b7e3d5fcd8b80d590d26a9a37d1b7c5b5d96a234c14",
+      "digest": "sha256:a366375f444870f4535949eb8502d465cc907e0c00395253d8b936d26bad4e16",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.quotationContractCommodityOrder.json"
     },
     {
@@ -294,7 +294,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:56d54e49e0126e0a80bab264c04204b1283175475721fadc0ecd4606d7224930",
+      "digest": "sha256:04074f57bd2b9a5f26cf2d0a3e6c645463db303f8a45ef38a8a29d30f946eac3",
       "file": ".evidence/acceptance/index/slices/signContractCommodityOrder.json"
     }
   ],
@@ -307,6 +307,6 @@
   "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
   "unexercisedPostRoutes": [],
   "limitations": [
-    "派生属性 confirmation.payment.paid_minor、contract.commodity-order.total_amount_minor、request.delivery.expired_at、request.invoice.expired_at、request.payment.expired_at、rfp.inquiry.expired_at、proposal.quotation.expired_at、proposal.quotation.quoted_total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.payment.paid_minor、request.delivery.expired_at、request.invoice.expired_at、request.payment.expired_at、contract.commodity-order.total_amount_minor、rfp.inquiry.expired_at、proposal.quotation.expired_at、proposal.quotation.quoted_total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
   ]
 }

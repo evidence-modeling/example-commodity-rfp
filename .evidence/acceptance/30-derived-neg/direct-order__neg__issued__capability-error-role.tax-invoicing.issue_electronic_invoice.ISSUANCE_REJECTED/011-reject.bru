@@ -1,0 +1,37 @@
+meta {
+  name: direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.ISSUANCE_REJECTED#reject
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_68_1_1}}/invoice/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: 942e3e12-91ff-5c99-8a5d-9e7ca9e33d77
+  x-evidence-actor: {{auth_primary_bf5523b88b05d9d2}}
+  x-evidence-asof: {{asOf_7}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 422
+  res.body?.capabilityRef?.errorCode: eq "ISSUANCE_REJECTED"
+  res.body?.capabilityRef?.operation: eq "issue_electronic_invoice"
+  res.body?.capabilityRef?.retryable: eq false
+  res.body?.capabilityRef?.roleRef: eq "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+  res.body?.code: eq "capability.rejected"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}
