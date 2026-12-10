@@ -1,0 +1,35 @@
+meta {
+  name: order-from-quotation__neg__sign__input-forbidden-field-quantity#reject
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/inquiries/{{capture_37_1_1}}/quotation/commodity-orders
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
+  x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "quantity": 1
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body?.code: eq "input.forbiddenField"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

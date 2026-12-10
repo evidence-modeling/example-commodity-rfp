@@ -1,5 +1,5 @@
 {
-  "description": "采购方收到《货款支付申请》，向供货方出具《货款支付回执》。回执记载实付45元及对应的支付流水。",
+  "description": "采购方按《货款支付申请》通过快捷支付渠道付款，取得《支付凭证》后向供货方出具《货款支付回执》。回执记载实付45元及对应的支付流水。",
   "summary": "direct-order#pay",
   "value": {
     "_links": {
@@ -10,6 +10,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/commodity-orders/{contractId}",
+        "templated": true
+      },
       "ev:request": [
         {
           "href": "/payment-requests/{paymentRequestId}",

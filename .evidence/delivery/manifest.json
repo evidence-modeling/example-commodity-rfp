@@ -3,208 +3,268 @@
   "modelId": "commodity-rfp",
   "outputs": {
     "components/examples/route_confirm_confirmation_delivery_direct-order_deliver_1_149f1f83dc31.json": {
-      "bytes": 871,
-      "sha256": "9169563554d041e6e1a1f9f7feb64cfb52c7fbd255ba3e92ccba22324e3b7c62"
+      "bytes": 1027,
+      "sha256": "ef64e2b1331aca1486feb681f83369d642f9879b5543a3de1bbd4ea489b49883"
     },
     "components/examples/route_confirm_confirmation_delivery_direct-order_deliver_1_c28225b734af.json": {
-      "bytes": 321,
-      "sha256": "8355adb3f1de48f859a867e1ebf4dc50dafad20374ed02a5129747621e9ac592"
+      "bytes": 369,
+      "sha256": "be96bdeeae20e45a004db2d5839b21079a0e3e4c61f31269c70471b0b6dc4d23"
     },
     "components/examples/route_confirm_confirmation_delivery_order-from-quotation_deliver_2_9e991cf9245e.json": {
-      "bytes": 339,
-      "sha256": "9468d61e41f5232c1b41a4bb5745feb69b11c7853cdbee8bcba08df15c63392c"
+      "bytes": 387,
+      "sha256": "a3aea18cc562dc4809b51657f4ad4d9f4bf56b1ffc53e30bf0abbcd7fb625cdc"
     },
     "components/examples/route_confirm_confirmation_delivery_order-from-quotation_deliver_2_b21ae6230c33.json": {
-      "bytes": 897,
-      "sha256": "9212fb1ba5638a0b574f18a1d52cfac842e1047564eaad9dfebc61bdc08b6bdf"
+      "bytes": 1053,
+      "sha256": "bb387aef5655980622a4b1d6fbc6e7441bb5606a103aa015bab7d44469ae6197"
     },
     "components/examples/route_confirm_confirmation_invoice_direct-order_issued_1_f2d25cf91539.json": {
-      "bytes": 844,
-      "sha256": "4f3747aa5eafdd0e89b0c93732935912b18333f7ec4122e71d2c985ce38574d4"
+      "bytes": 988,
+      "sha256": "c0404284fc7fceceb4c104d949c56e531ddec07a37276db7ab4746a1a9441c45"
     },
     "components/examples/route_confirm_confirmation_invoice_direct-order_issued_1_fb58c18364e6.json": {
-      "bytes": 224,
-      "sha256": "84a651d08d0a317b9e5875ff39656c19370eca8076baa5293d6425b7fa926a59"
+      "bytes": 260,
+      "sha256": "ec9c8727fb34fd8ee1b61c1fc29f88f08b0afd0feed400d74423a245c1633aab"
     },
     "components/examples/route_confirm_confirmation_invoice_order-from-quotation_issued_2_497f4eb10e80.json": {
-      "bytes": 870,
-      "sha256": "d83bc5c2319f884afd2b7315e4cc93c639b87f4da02b3d5d00f16761c1bdd47a"
+      "bytes": 1014,
+      "sha256": "8f3296c8d978febe3900713efd08fcd4ccecb80897dea675f53c769525eb5a35"
     },
     "components/examples/route_confirm_confirmation_invoice_order-from-quotation_issued_2_829f06ce0a50.json": {
-      "bytes": 233,
-      "sha256": "7a544725a94d1161a4a810029a5411dd0a51fac8a5be1b2f1200d9a2dac101cb"
+      "bytes": 269,
+      "sha256": "90fd7a756c25430f8dab3921bf88c48410a51565cf44b67a178cf5d7ede016ff"
     },
     "components/examples/route_confirm_confirmation_payment_direct-order_pay_1_3264dea7acc6.json": {
-      "bytes": 1078,
-      "sha256": "bbf3da7f50bbc2d081b5836a2b8e6260695c6c61357ef1ae9616f883e1c77887"
+      "bytes": 1240,
+      "sha256": "55dd8428c343327d655f8de69b51663fb190545197813c5074b6850fb9279ec6"
     },
     "components/examples/route_confirm_confirmation_payment_direct-order_pay_1_ac702ba4ecbc.json": {
-      "bytes": 265,
-      "sha256": "6f6ebe6085ddea0c1538b35f9c51a799282dd9dd30bc910499997a2400a48aa7"
+      "bytes": 319,
+      "sha256": "590b7f2071fc2658cda19277eee82c9d86b582e830a1e616d26cb39baf2a5ae2"
     },
     "components/examples/route_confirm_confirmation_payment_order-from-quotation_pay_2_78af0066aadc.json": {
-      "bytes": 282,
-      "sha256": "addac2e57400458360c9c197744a58a1a129c5146463e534a1e2f13c333e809b"
+      "bytes": 336,
+      "sha256": "e26774599b18641296f37ea82b4850da4128e4126faa275be7f316ae83d28561"
     },
     "components/examples/route_confirm_confirmation_payment_order-from-quotation_pay_2_dbc8d1dd7703.json": {
-      "bytes": 1104,
-      "sha256": "3bd0c77e32405ae1c4f0d9bb8a2c1b3e7048c0e0b6c0160fda2e1b9557bbcfcf"
+      "bytes": 1266,
+      "sha256": "984fc32815997fe70d34b06db8cd020d3c80ac995e4615f5cb4bb4fa3dce57e7"
     },
     "components/examples/route_open_rfp_inquiry_order-from-quotation_inquire_1_32d0c9e72f37.json": {
       "bytes": 316,
       "sha256": "7e4f66f27a3bc286a89575b415670852fbc7df113252b9d86d39f632eb93a051"
     },
     "components/examples/route_open_rfp_inquiry_order-from-quotation_inquire_1_dca661844483.json": {
-      "bytes": 830,
-      "sha256": "d6d3e80f91e8dd5579757d8db6cc0a8db518a00e54daca5a853badfd2a28151a"
+      "bytes": 979,
+      "sha256": "5bc7100a1b9fb3d5fa4a38dfa0f268e15574f5b00897b3cf10c334f8b2dbdbd2"
     },
     "components/examples/route_propose_proposal_quotation_order-from-quotation_quote_1_70d877eec930.json": {
-      "bytes": 832,
-      "sha256": "e2674ceaf18f3dd18883abc7785a38bccedcd0c3468b323ae78fd98d5a559e85"
+      "bytes": 1125,
+      "sha256": "4b93f2ac3013249935a228a4f2371f5e5b5f94f43b8fb16eb1c121bd3d3ceeab"
     },
     "components/examples/route_propose_proposal_quotation_order-from-quotation_quote_1_f76ddd2ca3c0.json": {
       "bytes": 232,
       "sha256": "93ed99999caacbb1934a1b4fb5c60fe946173b334b293fc79789c39e5886cddf"
     },
+    "components/examples/route_read-from-contract_commodity-order_request_delivery_direct-order_ship_1_2fd6752e9696.json": {
+      "bytes": 1249,
+      "sha256": "c545f532c62986bf3391886b783a53b7551c97edae61a57df718e974799c53b9"
+    },
+    "components/examples/route_read-from-contract_commodity-order_request_delivery_order-from-quotation_ship_2_e96d31133f6b.json": {
+      "bytes": 1265,
+      "sha256": "22d219e5cee903e989e9a86b4cada0777e1f4153e77c0bcc861fb6d5939ed2c5"
+    },
+    "components/examples/route_read-from-contract_commodity-order_request_invoice_direct-order_invoice_1_8855665b1536.json": {
+      "bytes": 1266,
+      "sha256": "2ee72e1bb9c5ba5a221394b549c05d3c99264ad8e95b160988513faf073aaa78"
+    },
+    "components/examples/route_read-from-contract_commodity-order_request_invoice_order-from-quotation_invoice_2_76f9eb8ae172.json": {
+      "bytes": 1283,
+      "sha256": "ec4606e5bbda1c5241f6854c81ea28f2f578a30005ff3cd61d7ed1a47a6e45cd"
+    },
+    "components/examples/route_read-from-contract_commodity-order_request_payment_direct-order_bill_1_ebfe99d50807.json": {
+      "bytes": 1230,
+      "sha256": "99072a24c6bf5134f4571f6e9c4abdc4778668113505f4dc89e00c2a62797e02"
+    },
+    "components/examples/route_read-from-contract_commodity-order_request_payment_order-from-quotation_bill_2_8571bc6f6efe.json": {
+      "bytes": 1247,
+      "sha256": "37766d6d1ceaa4ef911651802ca33a2926deb6374f137e26e55fa58f5e22f7fc"
+    },
+    "components/examples/route_read-from-proposal_quotation_contract_commodity-order_direct-order_sign_1_869ced3a0988.json": {
+      "bytes": 893,
+      "sha256": "46a058a1d8031d26c783a1a6b8657f181c1d7f6e92d7492fc2ce699f0c2cafc0"
+    },
+    "components/examples/route_read-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_f90dace1a6ca.json": {
+      "bytes": 959,
+      "sha256": "854746f30e7740cb901c61234ce03ce1e53eab757ef86e84bcf0eb1ef77bc998"
+    },
+    "components/examples/route_read-from-request_delivery_confirmation_delivery_direct-order_deliver_1_f12e28c70c49.json": {
+      "bytes": 1027,
+      "sha256": "ef64e2b1331aca1486feb681f83369d642f9879b5543a3de1bbd4ea489b49883"
+    },
+    "components/examples/route_read-from-request_delivery_confirmation_delivery_order-from-quotation_deliver_2_2092a02da006.json": {
+      "bytes": 1053,
+      "sha256": "bb387aef5655980622a4b1d6fbc6e7441bb5606a103aa015bab7d44469ae6197"
+    },
+    "components/examples/route_read-from-request_invoice_confirmation_invoice_direct-order_issued_1_bac77178b498.json": {
+      "bytes": 988,
+      "sha256": "c0404284fc7fceceb4c104d949c56e531ddec07a37276db7ab4746a1a9441c45"
+    },
+    "components/examples/route_read-from-request_invoice_confirmation_invoice_order-from-quotation_issued_2_df5fcd701a27.json": {
+      "bytes": 1014,
+      "sha256": "8f3296c8d978febe3900713efd08fcd4ccecb80897dea675f53c769525eb5a35"
+    },
+    "components/examples/route_read-from-request_payment_confirmation_payment_direct-order_pay_1_16f9ba98b609.json": {
+      "bytes": 1240,
+      "sha256": "55dd8428c343327d655f8de69b51663fb190545197813c5074b6850fb9279ec6"
+    },
+    "components/examples/route_read-from-request_payment_confirmation_payment_order-from-quotation_pay_2_6a8f9665c0e7.json": {
+      "bytes": 1266,
+      "sha256": "984fc32815997fe70d34b06db8cd020d3c80ac995e4615f5cb4bb4fa3dce57e7"
+    },
+    "components/examples/route_read-from-rfp_inquiry_proposal_quotation_order-from-quotation_quote_1_e2a7322ffa69.json": {
+      "bytes": 1125,
+      "sha256": "4b93f2ac3013249935a228a4f2371f5e5b5f94f43b8fb16eb1c121bd3d3ceeab"
+    },
     "components/examples/route_read_confirmation_delivery_direct-order_deliver_1.json": {
-      "bytes": 694,
-      "sha256": "f97c680c00b7d974bcb4dec3a0cac7c47fc41a1e7763fc121c30dbf6efd21f14"
+      "bytes": 742,
+      "sha256": "eaa46e3638cb105111db0d4fa8c5813d73e60417fa89e3dccd4059a84ead34ea"
     },
     "components/examples/route_read_confirmation_delivery_direct-order_deliver_1_20a97dd05010.json": {
-      "bytes": 979,
-      "sha256": "758def21f4457127732c69aa346cb63daa5962cc2597d6d6e72125bb90fc0ef4"
+      "bytes": 1027,
+      "sha256": "ef64e2b1331aca1486feb681f83369d642f9879b5543a3de1bbd4ea489b49883"
     },
     "components/examples/route_read_confirmation_delivery_order-from-quotation_deliver_2.json": {
-      "bytes": 720,
-      "sha256": "2d0ea8179cffa71cd1c5ca93499aee6bc045e4df66375915d9f2bf49d473b60c"
+      "bytes": 768,
+      "sha256": "8276d1593cc03e54b45e2748e5a4afad974d76e76ed5552f5de09fa7c7741988"
     },
     "components/examples/route_read_confirmation_delivery_order-from-quotation_deliver_2_7ca6607853bf.json": {
-      "bytes": 1005,
-      "sha256": "aa965aacb2e51ed4572ce31f2948e78015ea51d6727274b0d37fb3c60cd3331b"
+      "bytes": 1053,
+      "sha256": "bb387aef5655980622a4b1d6fbc6e7441bb5606a103aa015bab7d44469ae6197"
     },
     "components/examples/route_read_confirmation_invoice_direct-order_issued_1.json": {
-      "bytes": 670,
-      "sha256": "b633030348c01dd5ea04d5d7c16c113284ed2fdb659517e6a403de2fce21a9fd"
+      "bytes": 706,
+      "sha256": "06d44bcc4bc4a83ede83e89bbccc01d63de21edcc08f96967d4672e68377f161"
     },
     "components/examples/route_read_confirmation_invoice_direct-order_issued_1_96b0f9b0c037.json": {
-      "bytes": 952,
-      "sha256": "c7d0e557e6a6d0dda5952fa6f6c33bec761e79d3830de66abb3e896e1a29c0f9"
+      "bytes": 988,
+      "sha256": "c0404284fc7fceceb4c104d949c56e531ddec07a37276db7ab4746a1a9441c45"
     },
     "components/examples/route_read_confirmation_invoice_order-from-quotation_issued_2.json": {
-      "bytes": 696,
-      "sha256": "d44dee5c1ef5d354ca78d3fe0b4469780b41b94d3aa4d692717d5189804403bc"
+      "bytes": 732,
+      "sha256": "5ce9e7a6aebf8baca60a0e9c494b844217912535eb92d81a74c4e0c797b24d8e"
     },
     "components/examples/route_read_confirmation_invoice_order-from-quotation_issued_2_0855c85cdf48.json": {
-      "bytes": 978,
-      "sha256": "96e0dc75d6c4fff59d205311a41fc58975f4e57c6d8581bab95176955791fb8b"
+      "bytes": 1014,
+      "sha256": "8f3296c8d978febe3900713efd08fcd4ccecb80897dea675f53c769525eb5a35"
     },
     "components/examples/route_read_confirmation_payment_direct-order_pay_1.json": {
-      "bytes": 656,
-      "sha256": "c5d24bc2906230324738678594014a6f59d255dcbf26a11d106b40b5af7c49ca"
+      "bytes": 710,
+      "sha256": "310c03ea332ffca4c57ecaf4fc5dc9f6c690bb3221a1c1bed81b6b4dbfa26e40"
     },
     "components/examples/route_read_confirmation_payment_direct-order_pay_1_fa244f23becd.json": {
-      "bytes": 1186,
-      "sha256": "682c324fb16411c7af56e1dc14cccc5d96bf5e38d9611f3683140e893853832a"
+      "bytes": 1240,
+      "sha256": "55dd8428c343327d655f8de69b51663fb190545197813c5074b6850fb9279ec6"
     },
     "components/examples/route_read_confirmation_payment_order-from-quotation_pay_2.json": {
-      "bytes": 682,
-      "sha256": "ac595d65bdaa3b096b12caaa2ce0c78a0fbd5b81362772e4700c09367a4903b1"
+      "bytes": 736,
+      "sha256": "86f9ff448fe2e6bffb15e3094ba788c196e4ae17f4e7df37e124e0e76fe29a86"
     },
     "components/examples/route_read_confirmation_payment_order-from-quotation_pay_2_acd911097d58.json": {
-      "bytes": 1212,
-      "sha256": "d88e2689e4bf05f35cef84275c44719464c99067b69f86a0094e72aa16452fa4"
+      "bytes": 1266,
+      "sha256": "984fc32815997fe70d34b06db8cd020d3c80ac995e4615f5cb4bb4fa3dce57e7"
     },
     "components/examples/route_read_contract_commodity-order_direct-order_sign_1.json": {
       "bytes": 668,
       "sha256": "312beed6c7cf50ac6f9f039f481aab7eccf7f6b480577cc6aa11c78d02e16a82"
     },
     "components/examples/route_read_contract_commodity-order_direct-order_sign_1_263c5b5858be.json": {
-      "bytes": 1142,
-      "sha256": "4263aac63ebacec191bdaf5e3e3efa440891d51011126f296a589496fc59ec51"
+      "bytes": 1507,
+      "sha256": "3494f4cc907c8d3aac33a4c95c6edde238c9bebe95fae618faa7de45ccd9e37f"
     },
     "components/examples/route_read_contract_commodity-order_order-from-quotation_sign_2.json": {
-      "bytes": 709,
-      "sha256": "8e45c53c185eda1dffe695ce20619d9a6bd773c1c79197b3381a87a5d53842cd"
+      "bytes": 736,
+      "sha256": "599a64229f42c0f487e7021de0679130d5cddb69bbb919e01e50004c4e6d8144"
     },
     "components/examples/route_read_contract_commodity-order_order-from-quotation_sign_2_70b1f0c02bbf.json": {
-      "bytes": 1183,
-      "sha256": "f1260b53750456b40bf079a25fe9b58d7bc6a314252485c4fa3c4bd4b5085c31"
+      "bytes": 1575,
+      "sha256": "2b0d4b9158002458ed935f9dbd049e95e7797283865ea5b22d6647434ce84d03"
     },
     "components/examples/route_read_proposal_quotation_order-from-quotation_quote_1.json": {
       "bytes": 693,
       "sha256": "a3ae6bf9bb3f85ae79d8894c101db0b11e50133ba5ecc97c11b6a63061814703"
     },
     "components/examples/route_read_proposal_quotation_order-from-quotation_quote_1_6fa4143a8676.json": {
-      "bytes": 927,
-      "sha256": "ec9d91f9092eaf898db5a47dcfbf7aabb11549e9dda8f5a023e3c60ec377a4fb"
+      "bytes": 1125,
+      "sha256": "4b93f2ac3013249935a228a4f2371f5e5b5f94f43b8fb16eb1c121bd3d3ceeab"
     },
     "components/examples/route_read_request_delivery_direct-order_ship_1.json": {
       "bytes": 636,
       "sha256": "bcfd360f303902eafd1371eae4ee4998117659c0f791752ba245c8dd941efc9c"
     },
     "components/examples/route_read_request_delivery_direct-order_ship_1_6f823d04ccf4.json": {
-      "bytes": 1047,
-      "sha256": "aa31f7c0e9842b8048c92e1265173232c4010ff62ab9f7f324537d7f8198de17"
+      "bytes": 1249,
+      "sha256": "c545f532c62986bf3391886b783a53b7551c97edae61a57df718e974799c53b9"
     },
     "components/examples/route_read_request_delivery_order-from-quotation_ship_2.json": {
       "bytes": 652,
       "sha256": "48a27199d976678c5ec05117fe182d710d457c1740b7e94112a5d49b2b6c2580"
     },
     "components/examples/route_read_request_delivery_order-from-quotation_ship_2_879bc8903669.json": {
-      "bytes": 1063,
-      "sha256": "d0c73a3b586b2e21f20d133b11362f49cd9307e9180f9a2eeb8fab0d3f8e52c3"
+      "bytes": 1265,
+      "sha256": "22d219e5cee903e989e9a86b4cada0777e1f4153e77c0bcc861fb6d5939ed2c5"
     },
     "components/examples/route_read_request_invoice_direct-order_invoice_1.json": {
       "bytes": 660,
       "sha256": "1b51bf54a52329f37a7fecdea4f4fe76d3e6d917a36458bff8838388424627b0"
     },
     "components/examples/route_read_request_invoice_direct-order_invoice_1_65e7a72f41aa.json": {
-      "bytes": 1066,
-      "sha256": "adb6557b49ef0e38e2120508cd5c26c725df087f0381e2091f7e1288e466d566"
+      "bytes": 1266,
+      "sha256": "2ee72e1bb9c5ba5a221394b549c05d3c99264ad8e95b160988513faf073aaa78"
     },
     "components/examples/route_read_request_invoice_order-from-quotation_invoice_2.json": {
       "bytes": 677,
       "sha256": "3add794b497232688e39c3504c82688ec98f3bac7d278eefca28784b30662a39"
     },
     "components/examples/route_read_request_invoice_order-from-quotation_invoice_2_9cc74c16de59.json": {
-      "bytes": 1083,
-      "sha256": "b15e359a644bd9c325f59bb60478929ad82809306dedf2e72053fc14551f5e84"
+      "bytes": 1283,
+      "sha256": "ec4606e5bbda1c5241f6854c81ea28f2f578a30005ff3cd61d7ed1a47a6e45cd"
     },
     "components/examples/route_read_request_payment_direct-order_bill_1.json": {
       "bytes": 624,
       "sha256": "00f40f535163c80768ed16bdd719369f64aae2a6a3999223a83be7e70d86abc6"
     },
     "components/examples/route_read_request_payment_direct-order_bill_1_d60e7bc24fe0.json": {
-      "bytes": 1030,
-      "sha256": "9ee37ea891515b80d0319199311ff9fd37ede1705061ee4e2bb77927fb1a3ed7"
+      "bytes": 1230,
+      "sha256": "99072a24c6bf5134f4571f6e9c4abdc4778668113505f4dc89e00c2a62797e02"
     },
     "components/examples/route_read_request_payment_order-from-quotation_bill_2.json": {
       "bytes": 641,
       "sha256": "574b0fd5242c129551e6692ef624e3b0bcd34ce4474e93c6baa125a3913ba09c"
     },
     "components/examples/route_read_request_payment_order-from-quotation_bill_2_9f91b275a714.json": {
-      "bytes": 1047,
-      "sha256": "2cdbcd6ae524c3d1241e965f4dd077a00439f1f7972dae2cbf31c14f06271001"
+      "bytes": 1247,
+      "sha256": "37766d6d1ceaa4ef911651802ca33a2926deb6374f137e26e55fa58f5e22f7fc"
     },
     "components/examples/route_read_rfp_inquiry_order-from-quotation_inquire_1.json": {
       "bytes": 711,
       "sha256": "294eb0322a11eb78305ccde5f45b5b93518c262bc8b4ed8608424ff10a0fc646"
     },
     "components/examples/route_read_rfp_inquiry_order-from-quotation_inquire_1_4b100319a532.json": {
-      "bytes": 830,
-      "sha256": "d6d3e80f91e8dd5579757d8db6cc0a8db518a00e54daca5a853badfd2a28151a"
+      "bytes": 979,
+      "sha256": "5bc7100a1b9fb3d5fa4a38dfa0f268e15574f5b00897b3cf10c334f8b2dbdbd2"
     },
     "components/examples/route_request_request_delivery_direct-order_ship_1_a533650e14bf.json": {
       "bytes": 234,
       "sha256": "709a0dfca17075eeefee16ecd8bb66011d1dff54eb04ceaa683d500da0012733"
     },
     "components/examples/route_request_request_delivery_direct-order_ship_1_c4a449a4b3e1.json": {
-      "bytes": 774,
-      "sha256": "32f440b8b97654b94c547187765443dddfe740d6e918384f723662f3b1a45a95"
+      "bytes": 1249,
+      "sha256": "c545f532c62986bf3391886b783a53b7551c97edae61a57df718e974799c53b9"
     },
     "components/examples/route_request_request_delivery_order-from-quotation_ship_2_7b3d6690590e.json": {
-      "bytes": 790,
-      "sha256": "c22833823df7f1dd0416d569245e37a407ba68b00fbfdcb4d53a842fd11266b8"
+      "bytes": 1265,
+      "sha256": "22d219e5cee903e989e9a86b4cada0777e1f4153e77c0bcc861fb6d5939ed2c5"
     },
     "components/examples/route_request_request_delivery_order-from-quotation_ship_2_fccc9d8dc526.json": {
       "bytes": 242,
@@ -215,48 +275,48 @@
       "sha256": "c6f3b410c49996107a957f07b5f4c794f96aa49748e74f4704c00af869e1b7f2"
     },
     "components/examples/route_request_request_invoice_direct-order_invoice_1_ab552b0fd0bc.json": {
-      "bytes": 796,
-      "sha256": "dac73c52873913ec4534a963804296a0007069d61982ba4dcb627777404378e8"
+      "bytes": 1266,
+      "sha256": "2ee72e1bb9c5ba5a221394b549c05d3c99264ad8e95b160988513faf073aaa78"
     },
     "components/examples/route_request_request_invoice_order-from-quotation_invoice_2_366bcb119e9a.json": {
       "bytes": 266,
       "sha256": "3f1f261ff38c48ab9bf008cd9561f81893f09a0ecb34f923fc643f1bf70a6920"
     },
     "components/examples/route_request_request_invoice_order-from-quotation_invoice_2_b276d578ef07.json": {
-      "bytes": 813,
-      "sha256": "def240dda27e13afc793280614eaffb45a7af115c0b9bdf0173d3ba5fd23a2b3"
+      "bytes": 1283,
+      "sha256": "ec4606e5bbda1c5241f6854c81ea28f2f578a30005ff3cd61d7ed1a47a6e45cd"
     },
     "components/examples/route_request_request_payment_direct-order_bill_1_0d9c03db536c.json": {
-      "bytes": 760,
-      "sha256": "db254dc6c8455c4d0ab04c1b86c7f037878ff709d4cf2f4921a29228275a774b"
+      "bytes": 1230,
+      "sha256": "99072a24c6bf5134f4571f6e9c4abdc4778668113505f4dc89e00c2a62797e02"
     },
     "components/examples/route_request_request_payment_direct-order_bill_1_a986dec8a3f3.json": {
       "bytes": 224,
       "sha256": "553909247ca343c94b5c9996c4a2e2acae73de2d45e84f29e0e2b944f9b92446"
     },
     "components/examples/route_request_request_payment_order-from-quotation_bill_2_1a14ce5d67e0.json": {
-      "bytes": 777,
-      "sha256": "9c351303badeb10764a52734f81098261ef4d6c9e3f1c59a0827fbf42f4fbd2a"
+      "bytes": 1247,
+      "sha256": "37766d6d1ceaa4ef911651802ca33a2926deb6374f137e26e55fa58f5e22f7fc"
     },
     "components/examples/route_request_request_payment_order-from-quotation_bill_2_4ed388b4ae92.json": {
       "bytes": 233,
       "sha256": "b22273a3cb63cf727751885f3e1858d035f4bae1b45c377f434772835257eaae"
     },
     "components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_8b3f02a4fbb2.json": {
-      "bytes": 319,
-      "sha256": "1e20e711924d3a1dfa7ce9935a15f442e820bbdc4d886e4aaab5f1f65a49a32a"
+      "bytes": 270,
+      "sha256": "20f485c4e832f1ea01a9525210e6e8bb952f451ffcd0f1a57f2c7337428a99db"
     },
     "components/examples/route_sign-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_1_ecdc969eee20.json": {
-      "bytes": 1080,
-      "sha256": "5f21d41cfe0dd95f2832e2ebbdfe2dc40eaffb5a68754ad35a3f4d481c7f8eca"
+      "bytes": 1575,
+      "sha256": "2b0d4b9158002458ed935f9dbd049e95e7797283865ea5b22d6647434ce84d03"
     },
     "components/examples/route_sign_contract_commodity-order_direct-order_sign_1_8aa051b87ba0.json": {
       "bytes": 287,
       "sha256": "db35629273ef41531837b07cd167c9600459186f0704a6914c44b1e7a7914309"
     },
     "components/examples/route_sign_contract_commodity-order_direct-order_sign_1_9601c614c873.json": {
-      "bytes": 1039,
-      "sha256": "8f5505c38b8a16a19e48dcecddc1a4265793b67f3647bb44aa18276aaab43884"
+      "bytes": 1507,
+      "sha256": "3494f4cc907c8d3aac33a4c95c6edde238c9bebe95fae618faa7de45ccd9e37f"
     },
     "components/schemas/ErrorResponse.json": {
       "bytes": 719,
@@ -303,88 +363,88 @@
       "sha256": "9e456d6ae358215433d2561b5374b12a887bbc0116068093f986928d1323ae57"
     },
     "components/schemas/rfp_inquiry.json": {
-      "bytes": 1572,
-      "sha256": "336f4a83b1af004d70b1b39ca3ec9542f0684ad7baef5572132f1a381f3f2d4a"
+      "bytes": 1667,
+      "sha256": "cce7dc0296560db65f7cbab74caaf8d6795738fec2bb6c5106c08c5572ad29bf"
     },
     "openapi.json": {
-      "bytes": 17767,
-      "sha256": "a60ea3649d51a0ef7622d9b29a86434859bd31390115160d98bbbad38da640aa"
+      "bytes": 21978,
+      "sha256": "b7da99ab1a129574a3927286b6c970b851352ef8de8fedcf4c13c243b20d3a1d"
     },
     "paths/commodity-orders--contractId--delivery--confirmation.json": {
-      "bytes": 4156,
-      "sha256": "26eef58dd8d31a691fff967d4f879d60e3aa614c4c312122296d6d02ca50c913"
+      "bytes": 8386,
+      "sha256": "53e3707cc2355533d69fdede70d234a237acc882481ff7599ef5c20e375dd049"
     },
     "paths/commodity-orders--contractId--delivery.json": {
-      "bytes": 3444,
-      "sha256": "2c1d835fcdbad0fdf62ba64f65cbeef43a88d5ec11082fc3aa6041d2c71f7583"
+      "bytes": 7672,
+      "sha256": "9a715798e2d22cf3768d956a013ae6483f53b221e83c523ddbee85ece0c629b5"
     },
     "paths/commodity-orders--contractId--invoice--confirmation.json": {
-      "bytes": 3940,
-      "sha256": "b3b41b7dc4e64a4c0052f3419d173aae2769679b08010bb68d50383245984c07"
+      "bytes": 8155,
+      "sha256": "b4380044dabff473afe4a4839ef756141de2a6d99dbda42e54063e8271a7fe70"
     },
     "paths/commodity-orders--contractId--invoice.json": {
-      "bytes": 3458,
-      "sha256": "3e700e06039f94b1845a55ea3874e695ae4919ecd21c3ce8efa435964cc402cb"
+      "bytes": 7692,
+      "sha256": "8311424b94772565d7a05b2d05b10478dbbe32471d297f86f1d7661b31d4f96a"
     },
     "paths/commodity-orders--contractId--payment--confirmation.json": {
-      "bytes": 3617,
-      "sha256": "b7db36289d5b9f7b28031be6fbaae2e20bb9b9af0a75fdebcb4de4e427c842e3"
+      "bytes": 7820,
+      "sha256": "7a30cca0c03b81dccab40561d72104a6eb1d2e12711876061ac3e5e5e45f20fb"
     },
     "paths/commodity-orders--contractId--payment.json": {
-      "bytes": 3434,
-      "sha256": "07718ff22493d6f2e72f6c4755e4e1f661a0f455a2d48f316955a366c62f441f"
+      "bytes": 7656,
+      "sha256": "d3ba39f57bfd08badd0720bf7a22a20654c720cebf6d8712267b1a30a64cfaa4"
     },
     "paths/commodity-orders--contractId.json": {
-      "bytes": 2218,
-      "sha256": "dfe873730989e14e6c327497364ca837eb158ea3c22ac7bfd0d601f3c6a8887c"
+      "bytes": 3779,
+      "sha256": "246a1ddb9e40100c1848f76404832c6f0805158852092b05b0135f04e0a12861"
     },
     "paths/commodity-orders.json": {
-      "bytes": 4040,
-      "sha256": "d25e3ea3942e66026b7728e17541a860712ceba2939e422f2004d0f22f03ac9b"
+      "bytes": 4626,
+      "sha256": "01f8d325f1c8ea82fe4e5906764e48c1feead2231c5c450c15b34d23c1daf612"
     },
     "paths/delivery-confirmations--deliveryConfirmationId.json": {
-      "bytes": 3555,
-      "sha256": "5f3ff62bc8901368e8a61119723726b50b8fb2711ff9295424d8654452efb1a1"
+      "bytes": 3786,
+      "sha256": "bc70f53649fb413c36445d99f873b4fc3aae8901f0fb7ad075687b76f493c617"
     },
     "paths/delivery-requests--deliveryRequestId.json": {
-      "bytes": 2178,
-      "sha256": "76857962692ab27c2f86e8985a1f318162ebbbffd59d779b6a958030472a840d"
+      "bytes": 3739,
+      "sha256": "dcbb5d0fff9fc3160b182b347a38e83fef68a6064def0de0b44fb2e380d24a86"
     },
     "paths/inquiries--inquiryId--quotation--commodity-orders.json": {
-      "bytes": 4341,
-      "sha256": "fb72f28c9b782b35cf2147a068674d9e9d375cdd2aabcba9ec9ed9cbefffadce"
+      "bytes": 7716,
+      "sha256": "2dd7b24e292a5d29281e96cc0d9f2ff18d6b8b6b386a7c5675c8da2ab40f8eee"
     },
     "paths/inquiries--inquiryId--quotation.json": {
-      "bytes": 3538,
-      "sha256": "ee7cc9c78b2be5c2346d3f7297eea0ca1cddabef606753781978c91119da013e"
+      "bytes": 7477,
+      "sha256": "d4263e5af204f7562ed5c8c26c5350a2bda9378e981aa2c4eff01e4a2e50e5d9"
     },
     "paths/inquiries--inquiryId.json": {
-      "bytes": 1957,
-      "sha256": "14747a66258969eaa395453da02f21b33cda0e58539fe2f4985d4d11cada1323"
+      "bytes": 3518,
+      "sha256": "5bc7e6c4a066ff8ca087fe09c1f150c95a555c9d6902f6e8734bf73ad7f89e5d"
     },
     "paths/inquiries.json": {
-      "bytes": 3215,
-      "sha256": "367a8ec6b8db66d3e0136fc59dc16df2e3c41ffd5141334dd0e7d69669014253"
+      "bytes": 3888,
+      "sha256": "b270d165823a1deb3975a283b11eab684d03241149ce023121cf59e156a50bec"
     },
     "paths/invoice-confirmations--invoiceConfirmationId.json": {
-      "bytes": 3544,
-      "sha256": "37459cb007a749c8c57beff891f4e0f114c24ddd2726883903e7972ebafd4b89"
+      "bytes": 3775,
+      "sha256": "5a7160436dd23e98da420cb2e9e4b39e4e9ff7202c7f0ee70652af184704dff3"
     },
     "paths/invoice-requests--invoiceRequestId.json": {
-      "bytes": 2183,
-      "sha256": "cbb5f4aa75a1b4d11a9a8d588768633c7ee5949889982b7a09816672e62aa536"
+      "bytes": 3744,
+      "sha256": "45cda3db623638da22c26cbd45608b42ad7de6f7dbae87bdbdd3231b7dfdce8b"
     },
     "paths/payment-confirmations--paymentConfirmationId.json": {
-      "bytes": 3532,
-      "sha256": "86f6e02ab13da0b43580c0f029904e95bc52fe7f87d22677f5f6f38ba4a0320a"
+      "bytes": 3763,
+      "sha256": "5986eaa5973b6987c6ec695543f1ed68e536036eadc1a6d7aa3f570a7ad2468d"
     },
     "paths/payment-requests--paymentRequestId.json": {
-      "bytes": 2171,
-      "sha256": "598a33a8710e22807cbe8a0bc5ed5fe4468dcc22abc6caee3996ec4920986e9d"
+      "bytes": 3732,
+      "sha256": "2e9b9ba38161f1e05c9f3a973a7719ca85601b9f23562d1840ca32aa9f81491b"
     },
     "paths/quotations--quotationId.json": {
-      "bytes": 1983,
-      "sha256": "6aed24d9e564632eadbf546f5024ab2ae4446b70335070ca84ce114590a4abad"
+      "bytes": 3544,
+      "sha256": "04ca7dc97c6c772c699644c2988925606afebeb242e3b7588eed88a6d6506ddd"
     }
   }
 }

@@ -168,45 +168,7 @@
           },
           "schema": {
             "additionalProperties": false,
-            "properties": {
-              "quantity": {
-                "anyOf": [
-                  {
-                    "maximum": 9007199254740991,
-                    "minimum": -9007199254740991,
-                    "type": "integer"
-                  },
-                  {
-                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                    "type": "string"
-                  }
-                ],
-                "description": "按件计量的订购数量"
-              },
-              "sku": {
-                "description": "订购货号",
-                "type": "string"
-              },
-              "unit_price_minor": {
-                "anyOf": [
-                  {
-                    "maximum": 9007199254740991,
-                    "minimum": -9007199254740991,
-                    "type": "integer"
-                  },
-                  {
-                    "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                    "type": "string"
-                  }
-                ],
-                "description": "每件单价，单位为人民币分"
-              }
-            },
-            "required": [
-              "sku",
-              "quantity",
-              "unit_price_minor"
-            ],
+            "properties": {},
             "type": "object"
           }
         }

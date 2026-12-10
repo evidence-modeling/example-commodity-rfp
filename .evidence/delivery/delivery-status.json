@@ -10,14 +10,7 @@
     {
       "code": "API_ROLE_ISOLATED_STEP",
       "location": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "message": "角色「供货方」虽有权执行 /inquiries/{inquiryId}/quotation/commodity-orders，但无法从其可见的上游资源获取到该动作入口。",
-      "severity": "warning",
-      "targetRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
-    },
-    {
-      "code": "API_ROLE_ISOLATED_STEP",
-      "location": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
-      "message": "角色「采购方」虽有权执行 /inquiries/{inquiryId}/quotation/commodity-orders，但无法从其可见的上游资源获取到该动作入口。",
+      "message": "角色「询价方」虽有权执行 /inquiries/{inquiryId}/quotation/commodity-orders，但无法从执行结果推进任何下游动作。",
       "severity": "warning",
       "targetRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5"
     },
@@ -58,7 +51,7 @@
     }
   ],
   "mode": "draft",
-  "modelDigest": "sha256:baef694bda7ef8bd94b4b17a6d693e3e5e12ac102a39975016dfe69caa7ce760",
+  "modelDigest": "sha256:9a27e6bf8cd2872a6afe94f6b5feeb009400ce89cebe8f38226a152dfbd2ba81",
   "modelId": "commodity-rfp",
   "releaseAuthorized": false,
   "schemaVersion": 2,

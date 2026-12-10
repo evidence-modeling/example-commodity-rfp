@@ -1,7 +1,17 @@
 {
   "post": {
     "operationId": "openRfpInquiry",
-    "parameters": [],
+    "parameters": [
+      {
+        "in": "header",
+        "name": "Idempotency-Key",
+        "required": true,
+        "schema": {
+          "minLength": 1,
+          "type": "string"
+        }
+      }
+    ],
     "requestBody": {
       "content": {
         "application/json": {
@@ -30,6 +40,10 @@
               "sku": {
                 "description": "订购货号",
                 "type": "string"
+              },
+              "sku_id": {
+                "description": "商品规格的实例 ID",
+                "type": "string"
               }
             },
             "required": [
@@ -56,7 +70,7 @@
             }
           }
         },
-        "description": "发起商品询价书，向对方征询方案",
+        "description": "发起商品询价书",
         "headers": {
           "Location": {
             "description": "新凭证地址",
@@ -77,6 +91,16 @@
           }
         },
         "description": "请求语法或媒体类型无效"
+      },
+      "401": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "../components/schemas/ErrorResponse.json"
+            }
+          }
+        },
+        "description": "缺少有效的认证凭据"
       },
       "403": {
         "content": {
@@ -106,10 +130,16 @@
             }
           }
         },
-        "description": "输入内容或业务角色不成立"
+        "description": "输入内容或业务角色不成立；同一幂等键不能用于不同的请求体"
       }
     },
-    "summary": "发起商品询价书，向对方征询方案",
+    "security": [
+      {
+        "ActorHeader": [],
+        "RoleHeader": []
+      }
+    ],
+    "summary": "发起商品询价书",
     "tags": [
       "flow:pre_contract"
     ]

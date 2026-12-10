@@ -14,6 +14,13 @@
         "href": "/commodity-orders/{contractId}/invoice/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/commodity-orders/{contractId}/invoice/confirmation",
+          "name": "confirmation.invoice",
+          "templated": true
+        }
+      ],
       "ev:contract": {
         "href": "/commodity-orders/{contractId}",
         "templated": true

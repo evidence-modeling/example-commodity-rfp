@@ -56,6 +56,10 @@
       "description": "订购货号",
       "type": "string"
     },
+    "sku_id": {
+      "description": "商品规格的实例 ID",
+      "type": "string"
+    },
     "started_at": {
       "description": "发起时间",
       "format": "date-time",

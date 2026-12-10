@@ -1,5 +1,5 @@
 {
-  "description": "采购方与供货方签署《商品订单合同》，按《商品报价单》订购12件货号为 cotton-01 的商品。合同单价为12.50元，合计150元。",
+  "description": "询价方在采购磋商渠道接受报价方的《商品报价单》，签署《商品订单合同》，订购12件货号为 cotton-01 的商品。合同单价为12.50元，合计150元。",
   "summary": "order-from-quotation#sign",
   "value": {
     "_links": {
@@ -10,6 +10,18 @@
           "templated": true
         }
       ],
+      "ev:child-delivery": {
+        "href": "/commodity-orders/{contractId}/delivery",
+        "templated": true
+      },
+      "ev:child-invoice": {
+        "href": "/commodity-orders/{contractId}/invoice",
+        "templated": true
+      },
+      "ev:child-payment": {
+        "href": "/commodity-orders/{contractId}/payment",
+        "templated": true
+      },
       "ev:proposal": {
         "href": "/quotations/{quotationId}",
         "templated": true

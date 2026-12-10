@@ -49,6 +49,51 @@
       "route_propose_proposal_quotation_order-from-quotation_quote_1_f76ddd2ca3c0": {
         "$ref": "./components/examples/route_propose_proposal_quotation_order-from-quotation_quote_1_f76ddd2ca3c0.json"
       },
+      "route_read-from-contract_commodity-order_request_delivery_direct-order_ship_1_2fd6752e9696": {
+        "$ref": "./components/examples/route_read-from-contract_commodity-order_request_delivery_direct-order_ship_1_2fd6752e9696.json"
+      },
+      "route_read-from-contract_commodity-order_request_delivery_order-from-quotation_ship_2_e96d31133f6b": {
+        "$ref": "./components/examples/route_read-from-contract_commodity-order_request_delivery_order-from-quotation_ship_2_e96d31133f6b.json"
+      },
+      "route_read-from-contract_commodity-order_request_invoice_direct-order_invoice_1_8855665b1536": {
+        "$ref": "./components/examples/route_read-from-contract_commodity-order_request_invoice_direct-order_invoice_1_8855665b1536.json"
+      },
+      "route_read-from-contract_commodity-order_request_invoice_order-from-quotation_invoice_2_76f9eb8ae172": {
+        "$ref": "./components/examples/route_read-from-contract_commodity-order_request_invoice_order-from-quotation_invoice_2_76f9eb8ae172.json"
+      },
+      "route_read-from-contract_commodity-order_request_payment_direct-order_bill_1_ebfe99d50807": {
+        "$ref": "./components/examples/route_read-from-contract_commodity-order_request_payment_direct-order_bill_1_ebfe99d50807.json"
+      },
+      "route_read-from-contract_commodity-order_request_payment_order-from-quotation_bill_2_8571bc6f6efe": {
+        "$ref": "./components/examples/route_read-from-contract_commodity-order_request_payment_order-from-quotation_bill_2_8571bc6f6efe.json"
+      },
+      "route_read-from-proposal_quotation_contract_commodity-order_direct-order_sign_1_869ced3a0988": {
+        "$ref": "./components/examples/route_read-from-proposal_quotation_contract_commodity-order_direct-order_sign_1_869ced3a0988.json"
+      },
+      "route_read-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_f90dace1a6ca": {
+        "$ref": "./components/examples/route_read-from-proposal_quotation_contract_commodity-order_order-from-quotation_sign_2_f90dace1a6ca.json"
+      },
+      "route_read-from-request_delivery_confirmation_delivery_direct-order_deliver_1_f12e28c70c49": {
+        "$ref": "./components/examples/route_read-from-request_delivery_confirmation_delivery_direct-order_deliver_1_f12e28c70c49.json"
+      },
+      "route_read-from-request_delivery_confirmation_delivery_order-from-quotation_deliver_2_2092a02da006": {
+        "$ref": "./components/examples/route_read-from-request_delivery_confirmation_delivery_order-from-quotation_deliver_2_2092a02da006.json"
+      },
+      "route_read-from-request_invoice_confirmation_invoice_direct-order_issued_1_bac77178b498": {
+        "$ref": "./components/examples/route_read-from-request_invoice_confirmation_invoice_direct-order_issued_1_bac77178b498.json"
+      },
+      "route_read-from-request_invoice_confirmation_invoice_order-from-quotation_issued_2_df5fcd701a27": {
+        "$ref": "./components/examples/route_read-from-request_invoice_confirmation_invoice_order-from-quotation_issued_2_df5fcd701a27.json"
+      },
+      "route_read-from-request_payment_confirmation_payment_direct-order_pay_1_16f9ba98b609": {
+        "$ref": "./components/examples/route_read-from-request_payment_confirmation_payment_direct-order_pay_1_16f9ba98b609.json"
+      },
+      "route_read-from-request_payment_confirmation_payment_order-from-quotation_pay_2_6a8f9665c0e7": {
+        "$ref": "./components/examples/route_read-from-request_payment_confirmation_payment_order-from-quotation_pay_2_6a8f9665c0e7.json"
+      },
+      "route_read-from-rfp_inquiry_proposal_quotation_order-from-quotation_quote_1_e2a7322ffa69": {
+        "$ref": "./components/examples/route_read-from-rfp_inquiry_proposal_quotation_order-from-quotation_quote_1_e2a7322ffa69.json"
+      },
       "route_read_confirmation_delivery_direct-order_deliver_1": {
         "$ref": "./components/examples/route_read_confirmation_delivery_direct-order_deliver_1.json"
       },
@@ -230,6 +275,20 @@
       },
       "rfp_inquiry": {
         "$ref": "./components/schemas/rfp_inquiry.json"
+      }
+    },
+    "securitySchemes": {
+      "ActorHeader": {
+        "description": "Subject asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-actor",
+        "type": "apiKey"
+      },
+      "RoleHeader": {
+        "description": "Role asserted by a trusted gateway or test fixture.",
+        "in": "header",
+        "name": "x-evidence-role",
+        "type": "apiKey"
       }
     }
   },

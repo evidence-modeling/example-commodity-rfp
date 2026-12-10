@@ -14,6 +14,22 @@
         "href": "/commodity-orders/{contractId}/delivery/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/commodity-orders/{contractId}/delivery/confirmation",
+          "name": "confirmation.delivery",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/commodity-orders/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/delivery-confirmations/{deliveryConfirmationId}",
+        "name": "confirmation.delivery",
+        "templated": true
+      },
       "self": {
         "href": "/delivery-requests/{deliveryRequestId}",
         "templated": true

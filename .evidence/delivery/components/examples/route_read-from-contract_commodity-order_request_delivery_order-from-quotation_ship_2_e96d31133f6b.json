@@ -1,0 +1,42 @@
+{
+  "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
+  "summary": "order-from-quotation#ship",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "ev:confirm-delivery": {
+        "href": "/commodity-orders/{contractId}/delivery/confirmation",
+        "templated": true
+      },
+      "ev:confirmations": [
+        {
+          "href": "/commodity-orders/{contractId}/delivery/confirmation",
+          "name": "confirmation.delivery",
+          "templated": true
+        }
+      ],
+      "ev:contract": {
+        "href": "/commodity-orders/{contractId}",
+        "templated": true
+      },
+      "ev:result": {
+        "href": "/delivery-confirmations/{deliveryConfirmationId}",
+        "name": "confirmation.delivery",
+        "templated": true
+      },
+      "self": {
+        "href": "/delivery-requests/{deliveryRequestId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-07-05T15:00:00Z",
+    "id": "order-from-quotation-ship",
+    "started_at": "2026-07-02T15:00:00Z"
+  }
+}

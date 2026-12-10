@@ -69,6 +69,18 @@
         "reason": "service-id"
       },
       {
+        "name": "sku",
+        "reason": "service-value"
+      },
+      {
+        "name": "quantity",
+        "reason": "service-value"
+      },
+      {
+        "name": "unit_price_minor",
+        "reason": "service-value"
+      },
+      {
         "name": "signed_at",
         "reason": "service-time"
       },
@@ -90,6 +102,7 @@
       }
     },
     "lineageRefs": [
+      "338acb15-acfe-5034-abe7-87c3693f26fc",
       "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
       "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
     ],
@@ -98,6 +111,24 @@
       "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
     ],
     "capabilities": [],
+    "channelBasisRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+    "inheritedFields": [
+      {
+        "name": "sku",
+        "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "attribute": "sku"
+      },
+      {
+        "name": "quantity",
+        "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "attribute": "quantity"
+      },
+      {
+        "name": "unit_price_minor",
+        "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "attribute": "unit_price_minor"
+      }
+    ],
     "readAllowedRoles": [
       "7e478f09-9208-5ddf-92c7-d48551a25827",
       "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
@@ -167,15 +198,26 @@
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-foreign-instance --env test --bail)"
       },
       {
-        "id": "order-from-quotation__neg__sign__input-missing-required-quantity",
-        "folder": "30-derived-neg/order-from-quotation__neg__sign__input-missing-required-quantity",
+        "id": "order-from-quotation__neg__sign__input-forbidden-field-quantity",
+        "folder": "30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-quantity",
         "origin": "derived",
-        "rule": "input.missing_required",
+        "rule": "input.forbidden_field",
         "key": "quantity",
         "sourceFlowId": "order-from-quotation",
         "sourceStepRef": "order-from-quotation#sign",
         "stepCount": 5,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__input-missing-required-quantity --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-quantity --env test --bail)"
+      },
+      {
+        "id": "order-from-quotation__neg__sign__input-forbidden-field-sku",
+        "folder": "30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-sku",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "sku",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#sign",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-sku --env test --bail)"
       },
       {
         "id": "order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor",
@@ -187,6 +229,17 @@
         "sourceStepRef": "order-from-quotation#sign",
         "stepCount": 5,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor --env test --bail)"
+      },
+      {
+        "id": "order-from-quotation__neg__sign__input-forbidden-field-unit_price_minor",
+        "folder": "30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-unit_price_minor",
+        "origin": "derived",
+        "rule": "input.forbidden_field",
+        "key": "unit_price_minor",
+        "sourceFlowId": "order-from-quotation",
+        "sourceStepRef": "order-from-quotation#sign",
+        "stepCount": 5,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__sign__input-forbidden-field-unit_price_minor --env test --bail)"
       }
     ],
     "otherDerived": []

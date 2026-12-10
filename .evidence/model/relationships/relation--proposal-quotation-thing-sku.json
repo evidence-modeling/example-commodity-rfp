@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.proposal-quotation-thing-sku",
+  "kind": "references",
+  "sourceRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+  "targetRef": "338acb15-acfe-5034-abe7-87c3693f26fc",
+  "label": "关联商品规格"
+}

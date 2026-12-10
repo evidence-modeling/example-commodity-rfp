@@ -749,11 +749,7 @@
               "ev:request-payment"
             ],
             "generatedId": "order-from-quotation-sign",
-            "inputs": {
-              "quantity": 12,
-              "sku": "cotton-01",
-              "unit_price_minor": 1250
-            },
+            "inputs": {},
             "navigation": {
               "fromStepRef": "order-from-quotation#sign#discover",
               "kind": "follow-hal",
@@ -5837,11 +5833,7 @@
               "order-from-quotation#quote",
               "order-from-quotation#sign#discover"
             ],
-            "inputs": {
-              "quantity": 12,
-              "sku": "cotton-01",
-              "unit_price_minor": 1250
-            },
+            "inputs": {},
             "navigation": {
               "kind": "entry",
               "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
@@ -6302,11 +6294,7 @@
               "ev:request-invoice",
               "ev:request-payment"
             ],
-            "inputs": {
-              "quantity": 12,
-              "sku": "cotton-01",
-              "unit_price_minor": 1250
-            },
+            "inputs": {},
             "navigation": {
               "fromStepRef": "order-from-quotation#sign#discover",
               "kind": "follow-hal",
@@ -6770,11 +6758,7 @@
               "ev:request-invoice",
               "ev:request-payment"
             ],
-            "inputs": {
-              "quantity": 12,
-              "sku": "cotton-01",
-              "unit_price_minor": 1250
-            },
+            "inputs": {},
             "navigation": {
               "fromStepRef": "order-from-quotation#sign#discover",
               "kind": "follow-hal",
@@ -7236,11 +7220,7 @@
               "ev:request-invoice",
               "ev:request-payment"
             ],
-            "inputs": {
-              "quantity": 12,
-              "sku": "cotton-01",
-              "unit_price_minor": 1250
-            },
+            "inputs": {},
             "navigation": {
               "fromStepRef": "order-from-quotation#sign#discover",
               "kind": "follow-hal",
@@ -7494,237 +7474,6 @@
       },
       {
         "derivation": {
-          "distinguishingKey": "quantity",
-          "rule": "input.missing_required",
-          "sourceFlowId": "order-from-quotation",
-          "sourceStepRef": "order-from-quotation#sign"
-        },
-        "domainSeeds": [],
-        "id": "order-from-quotation__neg__sign__input-missing-required-quantity",
-        "origin": "derived",
-        "parentFlowId": "order-from-quotation",
-        "steps": [
-          {
-            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
-            "asOf": "2026-07-02T09:00:00Z",
-            "assertions": {
-              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
-              "$[\"id\"]": "order-from-quotation-inquire",
-              "$[\"quantity\"]": 12,
-              "$[\"sku\"]": "cotton-01",
-              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
-            },
-            "captures": {
-              "capture_1_0": "$.id"
-            },
-            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-            "dependencies": [],
-            "forbiddenLinkRels": [
-              "ev:propose-quotation"
-            ],
-            "generatedId": "order-from-quotation-inquire",
-            "inputs": {
-              "quantity": 12,
-              "sku": "cotton-01"
-            },
-            "navigation": {
-              "kind": "entry",
-              "path": "/inquiries"
-            },
-            "parameters": {},
-            "ref": "order-from-quotation#inquire",
-            "requiredLinkRels": [
-              "self",
-              "curies"
-            ],
-            "requiresLocation": true,
-            "responseSchemaRef": "rfp.inquiry",
-            "route": {
-              "idempotencyHeader": {
-                "name": "Idempotency-Key",
-                "payloadMismatchStatus": 422,
-                "required": true
-              },
-              "method": "POST",
-              "operationId": "openRfpInquiry",
-              "path": "/inquiries",
-              "requiresAuth": true
-            },
-            "status": 201
-          },
-          {
-            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
-            "asOf": "2026-07-02T11:00:00Z",
-            "assertions": {},
-            "captures": {},
-            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-            "dependencies": [
-              "order-from-quotation#inquire"
-            ],
-            "inputs": {},
-            "navigation": {
-              "fromStepRef": "order-from-quotation#inquire",
-              "kind": "follow-location"
-            },
-            "parameters": {
-              "inquiryId": "capture_1_0"
-            },
-            "ref": "order-from-quotation#quote#discover",
-            "requiredLinkRels": [
-              "self",
-              "curies",
-              "ev:propose-quotation"
-            ],
-            "responseSchemaRef": "rfp.inquiry",
-            "route": {
-              "cacheContract": {
-                "cacheControl": "private, no-cache",
-                "supportsEtag": true,
-                "vary": [
-                  "Accept"
-                ]
-              },
-              "method": "GET",
-              "operationId": "readRfpInquiry",
-              "path": "/inquiries/{inquiryId}",
-              "requiresAuth": true
-            },
-            "status": 200
-          },
-          {
-            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
-            "asOf": "2026-07-02T11:00:00Z",
-            "assertions": {
-              "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
-              "$[\"id\"]": "order-from-quotation-quote",
-              "$[\"quoted_total_minor\"]": 15000,
-              "$[\"started_at\"]": "2026-07-02T11:00:00Z",
-              "$[\"unit_price_minor\"]": 1250
-            },
-            "capabilityResults": {
-              "role.price-calculator.calculate_quote_price": {
-                "ok": true,
-                "outputs": {
-                  "unit_price_minor": 1250
-                }
-              }
-            },
-            "captures": {
-              "capture_3_0": "$.id"
-            },
-            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-            "dependencies": [
-              "order-from-quotation#inquire",
-              "order-from-quotation#quote#discover"
-            ],
-            "forbiddenLinkRels": [
-              "ev:sign-commodity-order"
-            ],
-            "generatedId": "order-from-quotation-quote",
-            "inputs": {},
-            "navigation": {
-              "fromStepRef": "order-from-quotation#quote#discover",
-              "kind": "follow-hal",
-              "rel": "ev:propose-quotation"
-            },
-            "parameters": {
-              "inquiryId": "capture_1_0"
-            },
-            "ref": "order-from-quotation#quote",
-            "requiredLinkRels": [
-              "self",
-              "curies",
-              "ev:rfp"
-            ],
-            "requiresLocation": true,
-            "responseSchemaRef": "proposal.quotation",
-            "route": {
-              "method": "POST",
-              "operationId": "proposeProposalQuotation",
-              "path": "/inquiries/{inquiryId}/quotation",
-              "requiresAuth": true
-            },
-            "status": 201
-          },
-          {
-            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
-            "asOf": "2026-07-02T12:00:00Z",
-            "assertions": {},
-            "captures": {},
-            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-            "dependencies": [
-              "order-from-quotation#quote"
-            ],
-            "inputs": {},
-            "navigation": {
-              "fromStepRef": "order-from-quotation#quote",
-              "kind": "follow-location"
-            },
-            "parameters": {
-              "quotationId": "capture_3_0"
-            },
-            "ref": "order-from-quotation#sign#discover",
-            "requiredLinkRels": [
-              "self",
-              "curies",
-              "ev:rfp",
-              "ev:sign-commodity-order"
-            ],
-            "responseSchemaRef": "proposal.quotation",
-            "route": {
-              "cacheContract": {
-                "cacheControl": "private, no-cache",
-                "supportsEtag": true,
-                "vary": [
-                  "Accept"
-                ]
-              },
-              "method": "GET",
-              "operationId": "readProposalQuotation",
-              "path": "/quotations/{quotationId}",
-              "requiresAuth": true
-            },
-            "status": 200
-          },
-          {
-            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
-            "asOf": "2026-07-02T12:00:00Z",
-            "assertions": {
-              "$.code": "input.invalid"
-            },
-            "captures": {},
-            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
-            "dependencies": [
-              "order-from-quotation#quote",
-              "order-from-quotation#sign#discover"
-            ],
-            "inputs": {
-              "sku": "cotton-01",
-              "unit_price_minor": 1250
-            },
-            "navigation": {
-              "kind": "entry",
-              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
-            },
-            "parameters": {
-              "inquiryId": "capture_1_0"
-            },
-            "ref": "order-from-quotation__neg__sign__input-missing-required-quantity#reject",
-            "requiredLinkRels": [],
-            "route": {
-              "method": "POST",
-              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
-              "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
-              "requiresAuth": true
-            },
-            "status": 422
-          }
-        ],
-        "storyKind": "primary",
-        "tier": "derived_negative"
-      },
-      {
-        "derivation": {
           "distinguishingKey": "paid_minor",
           "rule": "input.forbidden_field",
           "sourceFlowId": "direct-order",
@@ -7956,6 +7705,466 @@
       },
       {
         "derivation": {
+          "distinguishingKey": "quantity",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#sign"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__sign__input-forbidden-field-quantity",
+        "origin": "derived",
+        "parentFlowId": "order-from-quotation",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "forbiddenLinkRels": [
+              "ev:propose-quotation"
+            ],
+            "generatedId": "order-from-quotation-inquire",
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "idempotencyHeader": {
+                "name": "Idempotency-Key",
+                "payloadMismatchStatus": 422,
+                "required": true
+              },
+              "method": "POST",
+              "operationId": "openRfpInquiry",
+              "path": "/inquiries",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#inquire",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:propose-quotation"
+            ],
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": true,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRfpInquiry",
+              "path": "/inquiries/{inquiryId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
+              "$[\"id\"]": "order-from-quotation-quote",
+              "$[\"quoted_total_minor\"]": 15000,
+              "$[\"started_at\"]": "2026-07-02T11:00:00Z",
+              "$[\"unit_price_minor\"]": 1250
+            },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "ok": true,
+                "outputs": {
+                  "unit_price_minor": 1250
+                }
+              }
+            },
+            "captures": {
+              "capture_3_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire",
+              "order-from-quotation#quote#discover"
+            ],
+            "forbiddenLinkRels": [
+              "ev:sign-commodity-order"
+            ],
+            "generatedId": "order-from-quotation-quote",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#quote#discover",
+              "kind": "follow-hal",
+              "rel": "ev:propose-quotation"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:rfp"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.quotation",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalQuotation",
+              "path": "/inquiries/{inquiryId}/quotation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#quote"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#quote",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "quotationId": "capture_3_0"
+            },
+            "ref": "order-from-quotation#sign#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:rfp",
+              "ev:sign-commodity-order"
+            ],
+            "responseSchemaRef": "proposal.quotation",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": true,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readProposalQuotation",
+              "path": "/quotations/{quotationId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#quote",
+              "order-from-quotation#sign#discover"
+            ],
+            "inputs": {
+              "quantity": 1
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation__neg__sign__input-forbidden-field-quantity#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+              "requiresAuth": true
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "sku",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#sign"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__sign__input-forbidden-field-sku",
+        "origin": "derived",
+        "parentFlowId": "order-from-quotation",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "forbiddenLinkRels": [
+              "ev:propose-quotation"
+            ],
+            "generatedId": "order-from-quotation-inquire",
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "idempotencyHeader": {
+                "name": "Idempotency-Key",
+                "payloadMismatchStatus": 422,
+                "required": true
+              },
+              "method": "POST",
+              "operationId": "openRfpInquiry",
+              "path": "/inquiries",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#inquire",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:propose-quotation"
+            ],
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": true,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRfpInquiry",
+              "path": "/inquiries/{inquiryId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
+              "$[\"id\"]": "order-from-quotation-quote",
+              "$[\"quoted_total_minor\"]": 15000,
+              "$[\"started_at\"]": "2026-07-02T11:00:00Z",
+              "$[\"unit_price_minor\"]": 1250
+            },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "ok": true,
+                "outputs": {
+                  "unit_price_minor": 1250
+                }
+              }
+            },
+            "captures": {
+              "capture_3_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire",
+              "order-from-quotation#quote#discover"
+            ],
+            "forbiddenLinkRels": [
+              "ev:sign-commodity-order"
+            ],
+            "generatedId": "order-from-quotation-quote",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#quote#discover",
+              "kind": "follow-hal",
+              "rel": "ev:propose-quotation"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:rfp"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.quotation",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalQuotation",
+              "path": "/inquiries/{inquiryId}/quotation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#quote"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#quote",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "quotationId": "capture_3_0"
+            },
+            "ref": "order-from-quotation#sign#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:rfp",
+              "ev:sign-commodity-order"
+            ],
+            "responseSchemaRef": "proposal.quotation",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": true,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readProposalQuotation",
+              "path": "/quotations/{quotationId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#quote",
+              "order-from-quotation#sign#discover"
+            ],
+            "inputs": {
+              "sku": "forged-value"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation__neg__sign__input-forbidden-field-sku#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+              "requiresAuth": true
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
           "distinguishingKey": "total_amount_minor",
           "rule": "input.forbidden_field",
           "sourceFlowId": "order-from-quotation",
@@ -8161,10 +8370,7 @@
               "order-from-quotation#sign#discover"
             ],
             "inputs": {
-              "quantity": 12,
-              "sku": "cotton-01",
-              "total_amount_minor": "forged-value",
-              "unit_price_minor": 1250
+              "total_amount_minor": "forged-value"
             },
             "navigation": {
               "kind": "entry",
@@ -8174,6 +8380,236 @@
               "inquiryId": "capture_1_0"
             },
             "ref": "order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor#reject",
+            "requiredLinkRels": [],
+            "route": {
+              "method": "POST",
+              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+              "requiresAuth": true
+            },
+            "status": 422
+          }
+        ],
+        "storyKind": "primary",
+        "tier": "derived_negative"
+      },
+      {
+        "derivation": {
+          "distinguishingKey": "unit_price_minor",
+          "rule": "input.forbidden_field",
+          "sourceFlowId": "order-from-quotation",
+          "sourceStepRef": "order-from-quotation#sign"
+        },
+        "domainSeeds": [],
+        "id": "order-from-quotation__neg__sign__input-forbidden-field-unit_price_minor",
+        "origin": "derived",
+        "parentFlowId": "order-from-quotation",
+        "steps": [
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T09:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-05T09:00:00Z",
+              "$[\"id\"]": "order-from-quotation-inquire",
+              "$[\"quantity\"]": 12,
+              "$[\"sku\"]": "cotton-01",
+              "$[\"started_at\"]": "2026-07-02T09:00:00Z"
+            },
+            "captures": {
+              "capture_1_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [],
+            "forbiddenLinkRels": [
+              "ev:propose-quotation"
+            ],
+            "generatedId": "order-from-quotation-inquire",
+            "inputs": {
+              "quantity": 12,
+              "sku": "cotton-01"
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries"
+            },
+            "parameters": {},
+            "ref": "order-from-quotation#inquire",
+            "requiredLinkRels": [
+              "self",
+              "curies"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "idempotencyHeader": {
+                "name": "Idempotency-Key",
+                "payloadMismatchStatus": 422,
+                "required": true
+              },
+              "method": "POST",
+              "operationId": "openRfpInquiry",
+              "path": "/inquiries",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#inquire",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:propose-quotation"
+            ],
+            "responseSchemaRef": "rfp.inquiry",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": true,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readRfpInquiry",
+              "path": "/inquiries/{inquiryId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
+            "asOf": "2026-07-02T11:00:00Z",
+            "assertions": {
+              "$[\"expired_at\"]": "2026-07-04T11:00:00Z",
+              "$[\"id\"]": "order-from-quotation-quote",
+              "$[\"quoted_total_minor\"]": 15000,
+              "$[\"started_at\"]": "2026-07-02T11:00:00Z",
+              "$[\"unit_price_minor\"]": 1250
+            },
+            "capabilityResults": {
+              "role.price-calculator.calculate_quote_price": {
+                "ok": true,
+                "outputs": {
+                  "unit_price_minor": 1250
+                }
+              }
+            },
+            "captures": {
+              "capture_3_0": "$.id"
+            },
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#inquire",
+              "order-from-quotation#quote#discover"
+            ],
+            "forbiddenLinkRels": [
+              "ev:sign-commodity-order"
+            ],
+            "generatedId": "order-from-quotation-quote",
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#quote#discover",
+              "kind": "follow-hal",
+              "rel": "ev:propose-quotation"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation#quote",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:rfp"
+            ],
+            "requiresLocation": true,
+            "responseSchemaRef": "proposal.quotation",
+            "route": {
+              "method": "POST",
+              "operationId": "proposeProposalQuotation",
+              "path": "/inquiries/{inquiryId}/quotation",
+              "requiresAuth": true
+            },
+            "status": 201
+          },
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {},
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#quote"
+            ],
+            "inputs": {},
+            "navigation": {
+              "fromStepRef": "order-from-quotation#quote",
+              "kind": "follow-location"
+            },
+            "parameters": {
+              "quotationId": "capture_3_0"
+            },
+            "ref": "order-from-quotation#sign#discover",
+            "requiredLinkRels": [
+              "self",
+              "curies",
+              "ev:rfp",
+              "ev:sign-commodity-order"
+            ],
+            "responseSchemaRef": "proposal.quotation",
+            "route": {
+              "cacheContract": {
+                "cacheControl": "private, no-cache",
+                "supportsEtag": true,
+                "vary": [
+                  "Accept"
+                ]
+              },
+              "method": "GET",
+              "operationId": "readProposalQuotation",
+              "path": "/quotations/{quotationId}",
+              "requiresAuth": true
+            },
+            "status": 200
+          },
+          {
+            "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+            "asOf": "2026-07-02T12:00:00Z",
+            "assertions": {
+              "$.code": "input.forbiddenField"
+            },
+            "captures": {},
+            "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+            "dependencies": [
+              "order-from-quotation#quote",
+              "order-from-quotation#sign#discover"
+            ],
+            "inputs": {
+              "unit_price_minor": 1
+            },
+            "navigation": {
+              "kind": "entry",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders"
+            },
+            "parameters": {
+              "inquiryId": "capture_1_0"
+            },
+            "ref": "order-from-quotation__neg__sign__input-forbidden-field-unit_price_minor#reject",
             "requiredLinkRels": [],
             "route": {
               "method": "POST",
@@ -27634,6 +28070,10 @@
           },
           "sku": {
             "description": "订购货号",
+            "type": "string"
+          },
+          "sku_id": {
+            "description": "商品规格的实例 ID",
             "type": "string"
           },
           "started_at": {

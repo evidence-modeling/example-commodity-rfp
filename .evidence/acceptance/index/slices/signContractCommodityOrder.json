@@ -76,7 +76,9 @@
     "concurrency": {
       "shape": "collection"
     },
-    "lineageRefs": [],
+    "lineageRefs": [
+      "338acb15-acfe-5034-abe7-87c3693f26fc"
+    ],
     "causalPredecessors": [],
     "capabilities": [],
     "readAllowedRoles": [

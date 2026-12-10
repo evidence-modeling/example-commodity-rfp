@@ -1,5 +1,5 @@
 {
-  "description": "供货方根据《商品交付申请》向采购方交货，并出具《商品交付回执》。回执登记了本次实际交付的3件商品和发货单号。",
+  "description": "供货方根据《商品交付申请》，凭仓储履约服务出具的《发货单》完成3件商品交付，并向采购方出具《商品交付回执》。回执记载实际交付件数和发货单号。",
   "summary": "direct-order#deliver",
   "value": {
     "_links": {
@@ -10,6 +10,10 @@
           "templated": true
         }
       ],
+      "ev:contract": {
+        "href": "/commodity-orders/{contractId}",
+        "templated": true
+      },
       "ev:request": [
         {
           "href": "/delivery-requests/{deliveryRequestId}",

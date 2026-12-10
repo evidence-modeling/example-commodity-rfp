@@ -40,6 +40,10 @@
               "sku": {
                 "description": "订购货号",
                 "type": "string"
+              },
+              "sku_id": {
+                "description": "商品规格的实例 ID",
+                "type": "string"
               }
             },
             "required": [
@@ -66,7 +70,7 @@
             }
           }
         },
-        "description": "发起商品询价书，向对方征询方案",
+        "description": "发起商品询价书",
         "headers": {
           "Location": {
             "description": "新凭证地址",
@@ -135,7 +139,7 @@
         "RoleHeader": []
       }
     ],
-    "summary": "发起商品询价书，向对方征询方案",
+    "summary": "发起商品询价书",
     "tags": [
       "flow:pre_contract"
     ]

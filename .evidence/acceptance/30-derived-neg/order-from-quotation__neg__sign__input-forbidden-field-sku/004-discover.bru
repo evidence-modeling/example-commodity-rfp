@@ -1,57 +1,41 @@
 meta {
-  name: order-from-quotation#quote
+  name: order-from-quotation#sign#discover
   type: http
-  seq: 3
+  seq: 4
 }
 
-post {
+get {
   url: {{host}}
-  body: json
+  body: none
   auth: none
 }
 
 headers {
   Accept: application/hal+json, application/json
   Content-Type: application/json
-  x-evidence-role: bcf7ec24-960e-5c7d-b93e-c00e2744e37b
-  x-evidence-actor: {{auth_primary_bb4401b9d5731fdb}}
-  x-evidence-asof: {{asOf_9}}
-}
-
-body:json {
-  {}
-}
-
-vars:post-response {
-  capture_36_3_1: res.body?.id
-  address_36_3: req.getUrl()
-  address_36_3_1: res.getHeader("location")
-  identity_36_3: res.body?.id
+  x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
+  x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
+  x-evidence-asof: {{asOf_10}}
 }
 
 assert {
-  res.status: eq 201
-  res.body?.expired_at: eq "2026-07-04T11:00:00Z"
-  res.body?.quoted_total_minor: eq 15000
-  res.body?.started_at: eq "2026-07-02T11:00:00Z"
-  res.body?.unit_price_minor: eq 1250
+  res.status: eq 200
 }
 
 script:pre-request {
-  const value = bru.getVar("address_36_2_1");
-  const link = (Array.isArray(value) ? value : [value]).find(entry => typeof entry?.href === "string");
-  const templated = link?.templated === true;
-  let href = link?.href;
-  if (typeof href !== "string" || !href) throw new Error("Missing ev:propose-quotation target");
+  const value = bru.getVar("address_38_3_1");
+  const templated = false;
+  let href = value;
+  if (typeof href !== "string" || !href) throw new Error("Missing Location target");
   if (templated) {
-    const parameters = {"inquiryId":"capture_36_1_1"};
+    const parameters = {"quotationId":"capture_38_3_1"};
     href = href.replace(/\{([^{}]+)\}/g, (_, name) => {
       const value = bru.getVar(Object.hasOwn(parameters, name) ? parameters[name] : name);
       if (value == null || value === "" || value === "." || value === "..") throw new Error(`Unbound URI variable ${name}`);
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_36_2");
+  const base = bru.getVar("address_38_3");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);
@@ -68,15 +52,12 @@ tests {
   test("Response media type", function () {
     expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/hal+json");
   });
-  test("201 requires a non-empty Location header", function () {
-    expect(res.getHeader("location")).to.be.a("string").and.match(/\S/);
-  });
-  test("Generated ID matches Location and self", function () {
-    const id = res.body?.id;
-    expect(id).to.be.a("string").and.not.empty;
-    const resourceId = href => decodeURIComponent(href.split(/[?#]/)[0].split("/").pop());
-    expect(resourceId(res.getHeader("location"))).to.equal(id);
-    expect(resourceId(res.body._links.self.href)).to.equal(id);
+  test("GET cache contract", function () {
+    const tokens = name => String(res.getHeader(name) ?? "").toLowerCase().split(",").map(value => value.trim());
+    const cacheControl = tokens("cache-control");
+    expect(cacheControl.filter(Boolean)).to.have.members(["private","no-cache"]);
+    expect(tokens("vary")).to.include.members(["accept"]);
+    expect(res.getHeader("etag")).to.be.a("string").and.match(/^(?:W\/)?"[^"\s]*"$/);
   });
   test("HAL link self", function () {
     const value = res.body?._links?.["self"];
@@ -90,8 +71,9 @@ tests {
     const value = res.body?._links?.["ev:rfp"];
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
-  test("HAL link ev:sign-commodity-order is absent", function () {
-    expect(res.body?._links?.["ev:sign-commodity-order"]).to.equal(undefined);
+  test("HAL link ev:sign-commodity-order", function () {
+    const value = res.body?._links?.["ev:sign-commodity-order"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
 }
 

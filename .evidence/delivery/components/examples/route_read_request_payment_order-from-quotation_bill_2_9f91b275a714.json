@@ -14,6 +14,13 @@
         "href": "/commodity-orders/{contractId}/payment/confirmation",
         "templated": true
       },
+      "ev:confirmations": [
+        {
+          "href": "/commodity-orders/{contractId}/payment/confirmation",
+          "name": "confirmation.payment",
+          "templated": true
+        }
+      ],
       "ev:contract": {
         "href": "/commodity-orders/{contractId}",
         "templated": true

@@ -102,6 +102,7 @@
       }
     },
     "lineageRefs": [
+      "338acb15-acfe-5034-abe7-87c3693f26fc",
       "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
     ],
     "causalPredecessors": [
@@ -165,6 +166,7 @@
         ]
       }
     ],
+    "channelBasisRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
     "readAllowedRoles": [
       "afcb98fa-15d1-5ab4-9b33-78b41085755d",
       "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"

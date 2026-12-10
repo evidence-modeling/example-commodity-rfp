@@ -1,11 +1,11 @@
 meta {
-  name: order-from-quotation__neg__sign__input-missing-required-quantity#reject
+  name: order-from-quotation__neg__sign__input-forbidden-field-unit_price_minor#reject
   type: http
   seq: 5
 }
 
 post {
-  url: {{host}}/inquiries/{{capture_36_1_1}}/quotation/commodity-orders
+  url: {{host}}/inquiries/{{capture_40_1_1}}/quotation/commodity-orders
   body: json
   auth: none
 }
@@ -20,14 +20,13 @@ headers {
 
 body:json {
   {
-    "sku": "cotton-01",
-    "unit_price_minor": 1250
+    "unit_price_minor": 1
   }
 }
 
 assert {
   res.status: eq 422
-  res.body?.code: eq "input.invalid"
+  res.body?.code: eq "input.forbiddenField"
 }
 
 settings {

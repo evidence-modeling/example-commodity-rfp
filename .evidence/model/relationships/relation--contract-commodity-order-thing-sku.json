@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.contract-commodity-order-thing-sku",
+  "kind": "references",
+  "sourceRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+  "targetRef": "338acb15-acfe-5034-abe7-87c3693f26fc",
+  "label": "关联商品规格"
+}

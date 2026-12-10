@@ -200,6 +200,17 @@ try {
   assert.equal(getOrder.status, 200, 'Expected GET /commodity-orders/{id} 200');
   const orderBody = await getOrder.json();
   assert.equal(orderBody.total_amount_minor, 15000);
+  assert.equal(orderBody.sku, 'cotton-01');
+  assert.equal(orderBody.quantity, 12);
+  assert.equal(orderBody.unit_price_minor, 1250);
+  assert.ok(
+    steps.some(
+      (step) =>
+        step.flow.endsWith('__input-forbidden-field-unit_price_minor') &&
+        step.status === 422,
+    ),
+    'quoted signing rejects a caller-supplied price',
+  );
 
   const proposalHref = orderBody._links['ev:proposal']?.href;
   assert.match(proposalHref, /^\/quotations\/[^/]+$/);

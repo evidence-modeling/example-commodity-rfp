@@ -1,0 +1,8 @@
+{
+  "type": "relationship",
+  "id": "relation.rfp-inquiry-thing-sku",
+  "kind": "references",
+  "sourceRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+  "targetRef": "338acb15-acfe-5034-abe7-87c3693f26fc",
+  "label": "关联商品规格"
+}
