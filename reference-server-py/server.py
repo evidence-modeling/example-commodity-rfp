@@ -4,8 +4,9 @@ import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Lock
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -104,16 +105,28 @@ def integer(value, minimum=0):
     return value
 
 
+class ReferenceServer(ThreadingHTTPServer):
+    request_queue_size = 128
+
+    def __init__(self, address):
+        super().__init__(address, Handler)
+        self.db = {name: {} for name in ('records', 'children', 'owners', 'idem')}
+        self.ledger_lock = Lock()
+
+
 class Handler(BaseHTTPRequestHandler):
-    # HTTPServer serializes ledger mutations, including idempotency replays.
     def do_HEAD(self):
         self.respond(204 if self.path == '/' else 404)
 
     def do_GET(self):
-        self.handle_command()
+        with self.server.ledger_lock:
+            self.handle_command()
 
     def do_POST(self):
-        self.handle_command()
+        # Keep singleton writes and idempotency replay atomic even when the
+        # runner opens several connections for a concurrency check.
+        with self.server.ledger_lock:
+            self.handle_command()
 
     def log_message(self, *_args):
         pass
@@ -340,8 +353,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    server = HTTPServer(('127.0.0.1', int(os.environ.get('PORT', '8080'))), Handler)
-    server.db = {name: {} for name in ('records', 'children', 'owners', 'idem')}
+    server = ReferenceServer(('127.0.0.1', int(os.environ.get('PORT', '8080'))))
     print(f'http://127.0.0.1:{server.server_port}', flush=True)
     try:
         server.serve_forever()
