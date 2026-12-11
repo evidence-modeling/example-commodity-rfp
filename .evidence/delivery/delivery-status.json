@@ -51,10 +51,9 @@
     }
   ],
   "mode": "draft",
-  "modelDigest": "sha256:9a27e6bf8cd2872a6afe94f6b5feeb009400ce89cebe8f38226a152dfbd2ba81",
+  "modelDigest": "sha256:b7a6701cec7c4a114eb134e6bbaf76dad74bdb044e17524512ed903087f289ee",
   "modelId": "commodity-rfp",
   "releaseAuthorized": false,
-  "schemaVersion": 2,
   "sourceKey": "../model",
   "status": "synced"
 }
