@@ -1,15 +1,15 @@
 {
   "schemaVersion": "3.0",
   "sliceKey": "openRfpInquiry",
-  "tier": "happy",
+  "tier": "smoke",
   "dependsOn": [],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
-    "flowId": "order-from-quotation",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowId": "order-from-quotation-procurement-negotiation",
+    "flowFolder": "00-smoke/flow-001",
     "stepSeq": 1,
-    "stepRef": "order-from-quotation#inquire",
-    "bruFile": "10-happy-path/flow-001/001-inquire.bru",
+    "stepRef": "order-from-quotation-procurement-negotiation#inquire",
+    "bruFile": "00-smoke/flow-001/001-inquire.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -108,55 +108,55 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "00-smoke/flow-001",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-inquire.bru"
+      "00-smoke/flow-001/001-inquire.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-inquire.bru --env test --bail)",
     "inPlaceDerived": [
       {
-        "id": "order-from-quotation__neg__inquire__auth-forbidden-role",
-        "folder": "30-derived-neg/order-from-quotation__neg__inquire__auth-forbidden-role",
+        "id": "order-from-quotation-procurement-negotiation__neg__inquire__auth-forbidden-role",
+        "folder": "30-derived-neg/order-from-quotation-procurement-negotiation__neg__inquire__auth-forbidden-role",
         "origin": "derived",
         "rule": "auth.forbidden_role",
         "key": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
-        "sourceFlowId": "order-from-quotation",
-        "sourceStepRef": "order-from-quotation#inquire",
+        "sourceFlowId": "order-from-quotation-procurement-negotiation",
+        "sourceStepRef": "order-from-quotation-procurement-negotiation#inquire",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__inquire__auth-forbidden-role --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation-procurement-negotiation__neg__inquire__auth-forbidden-role --env test --bail)"
       },
       {
-        "id": "order-from-quotation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated",
-        "folder": "30-derived-neg/order-from-quotation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated",
+        "id": "order-from-quotation-procurement-negotiation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated",
+        "folder": "30-derived-neg/order-from-quotation-procurement-negotiation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated",
         "origin": "derived",
         "rule": "auth.unauthenticated",
         "key": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-        "sourceFlowId": "order-from-quotation",
-        "sourceStepRef": "order-from-quotation#inquire",
+        "sourceFlowId": "order-from-quotation-procurement-negotiation",
+        "sourceStepRef": "order-from-quotation-procurement-negotiation#inquire",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation-procurement-negotiation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated --env test --bail)"
       },
       {
-        "id": "order-from-quotation__neg__inquire__input-missing-required-quantity",
-        "folder": "30-derived-neg/order-from-quotation__neg__inquire__input-missing-required-quantity",
+        "id": "order-from-quotation-procurement-negotiation__neg__inquire__input-missing-required-quantity",
+        "folder": "30-derived-neg/order-from-quotation-procurement-negotiation__neg__inquire__input-missing-required-quantity",
         "origin": "derived",
         "rule": "input.missing_required",
         "key": "quantity",
-        "sourceFlowId": "order-from-quotation",
-        "sourceStepRef": "order-from-quotation#inquire",
+        "sourceFlowId": "order-from-quotation-procurement-negotiation",
+        "sourceStepRef": "order-from-quotation-procurement-negotiation#inquire",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__inquire__input-missing-required-quantity --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation-procurement-negotiation__neg__inquire__input-missing-required-quantity --env test --bail)"
       },
       {
-        "id": "order-from-quotation__neg__inquire__input-forbidden-field-expired_at",
-        "folder": "30-derived-neg/order-from-quotation__neg__inquire__input-forbidden-field-expired_at",
+        "id": "order-from-quotation-procurement-negotiation__neg__inquire__input-forbidden-field-expired_at",
+        "folder": "30-derived-neg/order-from-quotation-procurement-negotiation__neg__inquire__input-forbidden-field-expired_at",
         "origin": "derived",
         "rule": "input.forbidden_field",
         "key": "expired_at",
-        "sourceFlowId": "order-from-quotation",
-        "sourceStepRef": "order-from-quotation#inquire",
+        "sourceFlowId": "order-from-quotation-procurement-negotiation",
+        "sourceStepRef": "order-from-quotation-procurement-negotiation#inquire",
         "stepCount": 1,
-        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation__neg__inquire__input-forbidden-field-expired_at --env test --bail)"
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation-procurement-negotiation__neg__inquire__input-forbidden-field-expired_at --env test --bail)"
       }
     ],
     "otherDerived": []

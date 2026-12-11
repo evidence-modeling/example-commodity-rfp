@@ -24,8 +24,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read-from-rfp_inquiry_proposal_quotation_order-from-quotation_quote_1": {
-                "$ref": "../components/examples/route_read-from-rfp_inquiry_proposal_quotation_order-from-quotation_quote_1_e2a7322ffa69.json"
+              "route_read-from-rfp_inquiry_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1": {
+                "$ref": "../components/examples/route_read-from-rfp_inquiry_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1_c4c97d51e5aa.json"
               }
             },
             "schema": {
@@ -146,8 +146,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_propose_proposal_quotation_order-from-quotation_quote_1": {
-              "$ref": "../components/examples/route_propose_proposal_quotation_order-from-quotation_quote_1_f76ddd2ca3c0.json"
+            "route_propose_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1": {
+              "$ref": "../components/examples/route_propose_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1_c059d05790d6.json"
             }
           },
           "schema": {
@@ -164,8 +164,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_propose_proposal_quotation_order-from-quotation_quote_1": {
-                "$ref": "../components/examples/route_propose_proposal_quotation_order-from-quotation_quote_1_70d877eec930.json"
+              "route_propose_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1": {
+                "$ref": "../components/examples/route_propose_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1_d39fa969a825.json"
               }
             },
             "schema": {

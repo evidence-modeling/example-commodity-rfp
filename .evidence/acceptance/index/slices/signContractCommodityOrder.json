@@ -6,10 +6,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "direct-order",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-002",
     "stepSeq": 1,
     "stepRef": "direct-order#sign",
-    "bruFile": "00-smoke/flow-001/001-sign.bru",
+    "bruFile": "00-smoke/flow-002/001-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -106,11 +106,11 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-sign.bru"
+      "00-smoke/flow-002/001-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "direct-order__neg__sign__auth-forbidden-role",

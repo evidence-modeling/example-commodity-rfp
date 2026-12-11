@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/commodity-orders/{{capture_73_1_1}}/invoice/confirmation
+  url: {{host}}/commodity-orders/{{capture_67_1_1}}/invoice/confirmation
   body: json
   auth: none
 }
@@ -15,7 +15,7 @@ headers {
   Content-Type: application/json
   x-evidence-role: 942e3e12-91ff-5c99-8a5d-9e7ca9e33d77
   x-evidence-actor: {{auth_primary_bf5523b88b05d9d2}}
-  x-evidence-asof: {{asOf_7}}
+  x-evidence-asof: {{asOf_9}}
 }
 
 body:json {
@@ -23,9 +23,9 @@ body:json {
 }
 
 vars:post-response {
-  address_73_11: req.getUrl()
-  address_73_11_1: res.getHeader("location")
-  identity_73_11: res.body?.id
+  address_67_11: req.getUrl()
+  address_67_11_1: res.getHeader("location")
+  identity_67_11: res.body?.id
 }
 
 assert {
@@ -65,7 +65,7 @@ tests {
     expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("$[\"invoice_number\"]", function () {
-    expect(res.body?.invoice_number).to.deep.equal(bru.getVar("identity_73_10"));
+    expect(res.body?.invoice_number).to.deep.equal(bru.getVar("identity_67_10"));
   });
 }
 

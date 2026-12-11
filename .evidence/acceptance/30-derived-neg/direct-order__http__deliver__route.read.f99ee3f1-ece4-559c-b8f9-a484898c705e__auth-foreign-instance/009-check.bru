@@ -15,7 +15,7 @@ headers {
   Content-Type: application/json
   x-evidence-role: 156330a3-78e1-56eb-a7d0-f5a95e2247e2
   x-evidence-actor: {{auth_foreign_73aa6426f4d8b7d6}}
-  x-evidence-asof: {{asOf_5}}
+  x-evidence-asof: {{asOf_7}}
 }
 
 assert {
@@ -23,7 +23,7 @@ assert {
 }
 
 script:pre-request {
-  const value = bru.getVar("address_57_8_1");
+  const value = bru.getVar("address_51_8_1");
   const templated = false;
   let href = value;
   if (typeof href !== "string" || !href) throw new Error("Missing Location target");
@@ -35,7 +35,7 @@ script:pre-request {
       return encodeURIComponent(value);
     });
   }
-  const base = bru.getVar("address_57_8");
+  const base = bru.getVar("address_51_8");
   const [, origin, basePath = "/"] = /^(https?:\/\/[^/\s?#]+)([^?#]*)/i.exec(base) ?? [];
   if (!origin) throw new Error("Missing upstream request URL");
   if (/^https?:\/\//i.test(href)) req.setUrl(href);

@@ -5,50 +5,16 @@
   "kind": "primary",
   "steps": [
     {
-      "id": "inquire",
-      "sequence": 1,
-      "actorRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
-      "activity": "发出",
-      "workObjectRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-      "targetActorRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
-      "asOf": "2026-07-02T09:00:00Z",
-      "basedOn": [],
-      "values": {
-        "id": "order-from-quotation-inquire",
-        "sku": "cotton-01",
-        "quantity": 12,
-        "started_at": "2026-07-02T09:00:00Z",
-        "expired_at": "2026-07-05T09:00:00Z"
-      },
-      "narration": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。"
-    },
-    {
-      "id": "quote",
-      "sequence": 2,
-      "actorRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
-      "activity": "提交",
-      "workObjectRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-      "targetActorRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
-      "asOf": "2026-07-02T11:00:00Z",
-      "basedOn": ["inquire"],
-      "values": {
-        "id": "order-from-quotation-quote",
-        "unit_price_minor": 1250,
-        "started_at": "2026-07-02T11:00:00Z",
-        "expired_at": "2026-07-04T11:00:00Z",
-        "quoted_total_minor": 15000
-      },
-      "narration": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。"
-    },
-    {
       "id": "sign",
-      "sequence": 3,
+      "sequence": 1,
       "actorRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
       "activity": "签署",
       "workObjectRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "targetActorRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
       "asOf": "2026-07-02T12:00:00Z",
-      "basedOn": ["quote"],
+      "basedOn": [
+        "order-from-quotation-procurement-negotiation#quote"
+      ],
       "values": {
         "id": "order-from-quotation-sign",
         "sku": "cotton-01",
@@ -61,13 +27,15 @@
     },
     {
       "id": "bill",
-      "sequence": 4,
+      "sequence": 2,
       "actorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "activity": "发出",
       "workObjectRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
       "targetActorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "asOf": "2026-07-02T13:00:00Z",
-      "basedOn": ["sign"],
+      "basedOn": [
+        "sign"
+      ],
       "values": {
         "id": "order-from-quotation-bill",
         "started_at": "2026-07-02T13:00:00Z",
@@ -77,13 +45,15 @@
     },
     {
       "id": "pay",
-      "sequence": 5,
+      "sequence": 3,
       "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "出具",
       "workObjectRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
       "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-02T14:00:00Z",
-      "basedOn": ["bill"],
+      "basedOn": [
+        "bill"
+      ],
       "values": {
         "id": "order-from-quotation-pay",
         "paid_minor": 15000,
@@ -94,13 +64,15 @@
     },
     {
       "id": "ship",
-      "sequence": 6,
+      "sequence": 4,
       "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "提交",
       "workObjectRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
       "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-02T15:00:00Z",
-      "basedOn": ["pay"],
+      "basedOn": [
+        "pay"
+      ],
       "values": {
         "id": "order-from-quotation-ship",
         "started_at": "2026-07-02T15:00:00Z",
@@ -110,13 +82,15 @@
     },
     {
       "id": "deliver",
-      "sequence": 7,
+      "sequence": 5,
       "actorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "activity": "出具",
       "workObjectRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
       "targetActorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "asOf": "2026-07-03T09:00:00Z",
-      "basedOn": ["ship"],
+      "basedOn": [
+        "ship"
+      ],
       "values": {
         "id": "order-from-quotation-deliver",
         "delivered_quantity": 12,
@@ -127,13 +101,16 @@
     },
     {
       "id": "invoice",
-      "sequence": 8,
+      "sequence": 6,
       "actorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "activity": "提交",
       "workObjectRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
       "targetActorRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
       "asOf": "2026-07-03T10:00:00Z",
-      "basedOn": ["pay", "deliver"],
+      "basedOn": [
+        "pay",
+        "deliver"
+      ],
       "values": {
         "id": "order-from-quotation-invoice",
         "started_at": "2026-07-03T10:00:00Z",
@@ -143,13 +120,15 @@
     },
     {
       "id": "issued",
-      "sequence": 9,
+      "sequence": 7,
       "actorRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
       "activity": "出具",
       "workObjectRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
       "targetActorRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
       "asOf": "2026-07-03T11:00:00Z",
-      "basedOn": ["invoice"],
+      "basedOn": [
+        "invoice"
+      ],
       "values": {
         "id": "order-from-quotation-issued",
         "invoice_number": "order-from-quotation-invoice",
@@ -159,5 +138,10 @@
       "narration": "税务开票服务响应《发票开具申请》，开具《电子发票》，并将《发票开具确认》回传给采购方。确认单载明电子发票号码和150元票面金额。"
     }
   ],
-  "primaryContextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34"
+  "primaryContextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+  "prerequisites": [
+    {
+      "storyId": "order-from-quotation-procurement-negotiation"
+    }
+  ]
 }

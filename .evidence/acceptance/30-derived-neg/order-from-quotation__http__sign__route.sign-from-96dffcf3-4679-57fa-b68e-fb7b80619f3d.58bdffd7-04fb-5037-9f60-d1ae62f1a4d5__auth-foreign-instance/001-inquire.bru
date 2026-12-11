@@ -1,5 +1,5 @@
 meta {
-  name: order-from-quotation#inquire
+  name: order-from-quotation-procurement-negotiation#inquire
   type: http
   seq: 1
 }
@@ -15,7 +15,7 @@ headers {
   Content-Type: application/json
   x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
   x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
-  x-evidence-asof: {{asOf_8}}
+  x-evidence-asof: {{asOf}}
 }
 
 body:json {
@@ -26,10 +26,10 @@ body:json {
 }
 
 vars:post-response {
-  capture_34_1_1: res.body?.id
-  address_34_1: req.getUrl()
-  address_34_1_1: res.getHeader("location")
-  identity_34_1: res.body?.id
+  capture_71_1_1: res.body?.id
+  address_71_1: req.getUrl()
+  address_71_1_1: res.getHeader("location")
+  identity_71_1: res.body?.id
 }
 
 assert {

@@ -1,0 +1,43 @@
+meta {
+  name: order-from-quotation-procurement-negotiation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated#check
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{host}}/inquiries
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-asof: {{asOf}}
+}
+
+body:json {
+  {
+    "quantity": 12,
+    "sku": "cotton-01"
+  }
+}
+
+assert {
+  res.status: eq 401
+}
+
+script:pre-request {
+  req.setHeader("Idempotency-Key", require("crypto").randomUUID());
+}
+
+tests {
+  test("HAL link ev:propose-quotation is absent", function () {
+    expect(res.body?._links?.["ev:propose-quotation"]).to.equal(undefined);
+  });
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

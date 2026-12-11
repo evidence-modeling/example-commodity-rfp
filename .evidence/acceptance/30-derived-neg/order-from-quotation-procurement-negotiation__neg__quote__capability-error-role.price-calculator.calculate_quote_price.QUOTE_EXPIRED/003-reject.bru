@@ -1,0 +1,37 @@
+meta {
+  name: order-from-quotation-procurement-negotiation__neg__quote__capability-error-role.price-calculator.calculate_quote_price.QUOTE_EXPIRED#reject
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{host}}/inquiries/{{capture_24_1_1}}/quotation
+  body: json
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json, application/json
+  Content-Type: application/json
+  x-evidence-role: bcf7ec24-960e-5c7d-b93e-c00e2744e37b
+  x-evidence-actor: {{auth_primary_bb4401b9d5731fdb}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 409
+  res.body?.capabilityRef?.errorCode: eq "QUOTE_EXPIRED"
+  res.body?.capabilityRef?.operation: eq "calculate_quote_price"
+  res.body?.capabilityRef?.retryable: eq false
+  res.body?.capabilityRef?.roleRef: eq "01627e19-0787-5fac-bfa8-13a251d8c045"
+  res.body?.code: eq "capability.rejected"
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

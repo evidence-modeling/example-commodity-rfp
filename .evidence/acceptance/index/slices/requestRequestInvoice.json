@@ -9,10 +9,10 @@
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "direct-order",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-002",
     "stepSeq": 10,
     "stepRef": "direct-order#invoice",
-    "bruFile": "00-smoke/flow-001/010-invoice.bru",
+    "bruFile": "00-smoke/flow-002/010-invoice.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -113,20 +113,20 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "00-smoke/flow-001",
+    "flowFolder": "00-smoke/flow-002",
     "prefixFiles": [
-      "00-smoke/flow-001/001-sign.bru",
-      "00-smoke/flow-001/002-discover.bru",
-      "00-smoke/flow-001/003-bill.bru",
-      "00-smoke/flow-001/004-discover.bru",
-      "00-smoke/flow-001/005-pay.bru",
-      "00-smoke/flow-001/006-ship.bru",
-      "00-smoke/flow-001/007-discover.bru",
-      "00-smoke/flow-001/008-deliver.bru",
-      "00-smoke/flow-001/009-ship.bru",
-      "00-smoke/flow-001/010-invoice.bru"
+      "00-smoke/flow-002/001-sign.bru",
+      "00-smoke/flow-002/002-discover.bru",
+      "00-smoke/flow-002/003-bill.bru",
+      "00-smoke/flow-002/004-discover.bru",
+      "00-smoke/flow-002/005-pay.bru",
+      "00-smoke/flow-002/006-ship.bru",
+      "00-smoke/flow-002/007-discover.bru",
+      "00-smoke/flow-002/008-deliver.bru",
+      "00-smoke/flow-002/009-ship.bru",
+      "00-smoke/flow-002/010-invoice.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-sign.bru 00-smoke/flow-001/002-discover.bru 00-smoke/flow-001/003-bill.bru 00-smoke/flow-001/004-discover.bru 00-smoke/flow-001/005-pay.bru 00-smoke/flow-001/006-ship.bru 00-smoke/flow-001/007-discover.bru 00-smoke/flow-001/008-deliver.bru 00-smoke/flow-001/009-ship.bru 00-smoke/flow-001/010-invoice.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-002/001-sign.bru 00-smoke/flow-002/002-discover.bru 00-smoke/flow-002/003-bill.bru 00-smoke/flow-002/004-discover.bru 00-smoke/flow-002/005-pay.bru 00-smoke/flow-002/006-ship.bru 00-smoke/flow-002/007-discover.bru 00-smoke/flow-002/008-deliver.bru 00-smoke/flow-002/009-ship.bru 00-smoke/flow-002/010-invoice.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "direct-order__neg__invoice__auth-forbidden-role",

@@ -24,8 +24,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_read_proposal_quotation_order-from-quotation_quote_1": {
-                "$ref": "../components/examples/route_read_proposal_quotation_order-from-quotation_quote_1_6fa4143a8676.json"
+              "route_read_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1": {
+                "$ref": "../components/examples/route_read_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1_9b3e03fd7302.json"
               }
             },
             "schema": {

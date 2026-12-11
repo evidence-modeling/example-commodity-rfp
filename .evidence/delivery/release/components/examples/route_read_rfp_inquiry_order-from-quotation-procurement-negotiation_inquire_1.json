@@ -1,0 +1,24 @@
+{
+  "description": "询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。",
+  "summary": "order-from-quotation-procurement-negotiation#inquire",
+  "value": {
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "self": {
+        "href": "/inquiries/{inquiryId}",
+        "templated": true
+      }
+    },
+    "expired_at": "2026-07-05T09:00:00Z",
+    "id": "order-from-quotation-inquire",
+    "quantity": 12,
+    "sku": "cotton-01",
+    "started_at": "2026-07-02T09:00:00Z"
+  }
+}

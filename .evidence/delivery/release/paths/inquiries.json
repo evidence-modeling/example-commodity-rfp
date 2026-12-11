@@ -16,8 +16,8 @@
       "content": {
         "application/json": {
           "examples": {
-            "route_open_rfp_inquiry_order-from-quotation_inquire_1": {
-              "$ref": "../components/examples/route_open_rfp_inquiry_order-from-quotation_inquire_1_32d0c9e72f37.json"
+            "route_open_rfp_inquiry_order-from-quotation-procurement-negotiation_inquire_1": {
+              "$ref": "../components/examples/route_open_rfp_inquiry_order-from-quotation-procurement-negotiation_inquire_1_9f3e2f574497.json"
             }
           },
           "schema": {
@@ -61,8 +61,8 @@
         "content": {
           "application/hal+json": {
             "examples": {
-              "route_open_rfp_inquiry_order-from-quotation_inquire_1": {
-                "$ref": "../components/examples/route_open_rfp_inquiry_order-from-quotation_inquire_1_dca661844483.json"
+              "route_open_rfp_inquiry_order-from-quotation-procurement-negotiation_inquire_1": {
+                "$ref": "../components/examples/route_open_rfp_inquiry_order-from-quotation-procurement-negotiation_inquire_1_a0b15b7dedb5.json"
               }
             },
             "schema": {
