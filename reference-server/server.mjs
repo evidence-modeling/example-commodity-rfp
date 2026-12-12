@@ -1,7 +1,14 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import {
+  httpSurface,
+  sendProblem,
+  serviceLink,
+} from '../../../tools/examples/hal-http.mjs';
+
+const surface = httpSurface(fileURLToPath(new URL('../', import.meta.url)));
 
 const HAL_MEDIA_TYPE = 'application/hal+json';
 const JSON_MEDIA_TYPE = 'application/json';
@@ -17,60 +24,12 @@ const ERROR_CODES = {
 const fromProject = (file) =>
   JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
 const config = fromProject('.evidence/config.json');
-const index = fromProject('.evidence/acceptance/index/manifest.json');
 const { idempotency } = config.delivery;
 const { projection } = fromProject(
   '.evidence/acceptance/evidence-acceptance.json',
 );
 const { auth, acceptance } = projection.execution;
-const openapi = fromProject(index.paths.openapiEntryFile);
-const pathsByUnit = new Map(
-  Object.entries(openapi.paths).map(([path, { $ref }]) => [
-    index.paths.releaseDir + '/' + $ref.slice(2),
-    path,
-  ]),
-);
-function routeOf(operation, roles) {
-  const [unit, method] = operation.split('#/');
-  return {
-    method: method.toUpperCase(),
-    segments: pathsByUnit.get(unit).split('/'),
-    roles,
-    contract: fromProject(unit)[method],
-  };
-}
-const indexedRoutes = [
-  ...index.slices.flatMap(({ file }) => {
-    const { refs, runtime } = fromProject(file);
-    return [
-      routeOf(refs.post.operation, runtime.allowedRoles),
-      ...(refs.get
-        ? [routeOf(refs.get.operation, runtime.readAllowedRoles)]
-        : []),
-    ];
-  }),
-  ...index.domainResources.routes.map(({ refs, allowedRoles }) =>
-    routeOf(refs.operation, allowedRoles),
-  ),
-];
-const publishedRoutes = [
-  ...indexedRoutes,
-  ...Object.entries(openapi.paths).flatMap(([path, { $ref }]) => {
-    const unit = index.paths.releaseDir + '/' + $ref.slice(2);
-    if (
-      !fromProject(unit).get ||
-      indexedRoutes.some(
-        (route) => route.method === 'GET' && route.segments.join('/') === path,
-      )
-    )
-      return [];
-    const owner = indexedRoutes.find(
-      (route) =>
-        route.method === 'GET' && route.segments[1] === path.split('/')[1],
-    );
-    return [routeOf(`${unit}#/get`, owner?.roles ?? [])];
-  }),
-];
+const findRoute = surface.routeFor;
 const CURIES = [
   {
     name: 'ev',
@@ -80,10 +39,16 @@ const CURIES = [
 ];
 
 class HttpError extends Error {
-  constructor(status, error, message = error, code = ERROR_CODES[status]) {
+  constructor(
+    status,
+    error,
+    message = error,
+    code = ERROR_CODES[status],
+    field,
+  ) {
     super(message);
     this.status = status;
-    this.error = error;
+    this.field = field;
     this.code = code;
   }
 }
@@ -106,20 +71,6 @@ export function fixtureProfiles() {
         [...roles].map((role) => [role, { actor: fixtureActor(role, tenant) }]),
       ),
     ]),
-  );
-}
-
-function findRoute(method, pathname) {
-  const segments = pathname.split('/');
-  return publishedRoutes.find(
-    (route) =>
-      route.method === method &&
-      route.segments.length === segments.length &&
-      route.segments.every(
-        (segment, index) =>
-          segment === segments[index] ||
-          (segment.startsWith('{') && segments[index]),
-      ),
   );
 }
 
@@ -160,8 +111,15 @@ function sendRepresentation(req, res, body, contract) {
   const validators = req.headers['if-none-match']
     ?.split(',')
     .map((value) => value.trim().replace(/^W\//, ''));
+  const match = req.headers['if-match'];
+  if (
+    etag &&
+    match &&
+    !match.split(',').some((value) => ['*', etag].includes(value.trim()))
+  )
+    return sendProblem(res, 412, 'request.preconditionFailed');
   if (etag && validators?.some((value) => value === '*' || value === etag)) {
-    res.writeHead(304, headers).end();
+    res.writeHead(304, { ...headers, Link: serviceLink }).end();
   } else sendJson(res, 200, body, HAL_MEDIA_TYPE, headers);
 }
 
@@ -203,15 +161,24 @@ function assertPlainObject(value) {
 function assertExactKeys(obj, expectedKeys) {
   assertPlainObject(obj);
   const actual = Object.keys(obj);
-  if (actual.some((key) => !expectedKeys.includes(key)))
+  const extra = actual.find((key) => !expectedKeys.includes(key));
+  if (extra !== undefined)
     throw new HttpError(
       422,
       'INVALID_INPUT',
       'Unexpected field',
       'input.forbiddenField',
+      extra,
     );
-  if (expectedKeys.some((key) => !Object.hasOwn(obj, key)))
-    throw new HttpError(422, 'INVALID_INPUT', 'Missing required field');
+  const missing = expectedKeys.find((key) => !Object.hasOwn(obj, key));
+  if (missing)
+    throw new HttpError(
+      422,
+      'INVALID_INPUT',
+      'Missing required field',
+      'input.invalid',
+      missing,
+    );
 }
 
 function requireString(value) {
@@ -327,10 +294,8 @@ export function createReferenceServer({
     const failure = capabilityFailure(operation) ?? fallback;
     if (!failure) return false;
     const { status, errorCode, retryable, message } = failure;
-    sendJson(res, status, {
-      code: 'capability.rejected',
-      error: 'capability.rejected',
-      message,
+    sendProblem(res, status, 'capability.rejected', {
+      detail: message,
       capabilityRef: { roleRef, operation, errorCode, retryable },
     });
     return true;
@@ -424,7 +389,11 @@ export function createReferenceServer({
       )
         delete _links[rel];
     }
-    return { ...resource, ...(requestState && { requestState }), _links };
+    return {
+      ...resource,
+      ...(requestState && { requestState }),
+      _links: surface.decorate(_links),
+    };
   }
 
   function signOrder(created, terms, clock, auditLinks = {}) {
@@ -482,22 +451,8 @@ export function createReferenceServer({
   }
 
   async function handleRequest(req, res) {
-    const method = req.method ?? 'GET';
+    const method = req.method === 'HEAD' ? 'GET' : req.method;
     const { pathname } = new URL(req.url ?? '/', 'http://127.0.0.1');
-
-    if (method === 'HEAD' && pathname === '/') {
-      res.writeHead(204);
-      res.end();
-      return;
-    }
-
-    if (method === 'GET' && pathname === '/') {
-      sendJson(res, 200, {
-        service: 'commodity-rfp-reference-server',
-        ok: true,
-      });
-      return;
-    }
 
     if (method === 'POST' && pathname === '/__reset') {
       ledger.reset();
@@ -505,9 +460,11 @@ export function createReferenceServer({
       return;
     }
 
+    if (!surface.prepare(req, res)) return;
     const route = findRoute(method, pathname);
     if (!route) throw new HttpError(404, 'NOT_FOUND', 'Route not found');
     const { tenant, actor, role } = authenticate(req, route);
+    if (pathname === '/') return surface.root(res, role);
     const parts = pathname.split('/');
     // A descendant command is authorized against its actual addressed parent.
     const parentPath = '/' + parts.slice(1, 3).join('/');
@@ -518,6 +475,22 @@ export function createReferenceServer({
         'Resource not found',
       );
     if (method === 'GET') {
+      if (surface.collectionOf(pathname)) {
+        const clock = resolveClock(req);
+        const items = [...ledger.resourcesByPath]
+          .filter(
+            ([href]) =>
+              href.startsWith(`${pathname}/`) &&
+              ledger.owners.get(href) === tenant,
+          )
+          .map(([, resource]) => representationForRole(resource, role, clock));
+        return sendRepresentation(
+          req,
+          res,
+          surface.page(req, items),
+          route.contract,
+        );
+      }
       const canonical = ledger.contextualItems.get(pathname) ?? pathname;
       const resource = ledger.resourcesByPath.get(canonical);
       if (resource)
@@ -536,10 +509,7 @@ export function createReferenceServer({
     const clock = resolveClock(req);
     const body = await readJsonBody(req);
     if (Object.hasOwn(body, 'id')) {
-      sendJson(res, 422, {
-        error: 'INVALID_INPUT',
-        code: 'input.forbiddenField',
-      });
+      sendProblem(res, 422, 'input.forbiddenField', { field: 'id' });
       return;
     }
 
@@ -889,19 +859,12 @@ export function createReferenceServer({
     try {
       await handleRequest(req, res);
     } catch (error) {
-      if (error instanceof HttpError) {
-        sendJson(res, error.status, {
-          code: error.code,
-          error: error.error,
-          message: error.message,
+      if (error instanceof HttpError || error.code === 'request.malformed')
+        return sendProblem(res, error.status, error.code, {
+          detail: error.message,
+          field: error.field,
         });
-        return;
-      }
-      sendJson(res, 500, {
-        code: 'internal.error',
-        error: 'INTERNAL_ERROR',
-        message: error instanceof Error ? error.message : String(error),
-      });
+      sendProblem(res, 500, 'internal.error');
     }
   });
 }

@@ -1,5 +1,6 @@
 """Loopback-only, in-memory implementation of the commodity RFP contract."""
 import hashlib
+import base64
 import json
 import os
 import re
@@ -7,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
 
@@ -27,6 +28,12 @@ IDEMPOTENCY = read('.evidence/config.json')['delivery']['idempotency']
 RELEASE = INDEX['paths']['releaseDir']
 UNITS = {RELEASE + '/' + ref['$ref'][2:]: path
          for path, ref in read(INDEX['paths']['openapiEntryFile'])['paths'].items()}
+SPEC = read(INDEX['paths']['openapiEntryFile'])
+DOCUMENTS = {'/openapi.json': SPEC}
+for group in (SPEC['paths'], SPEC['components']['schemas'], SPEC['components']['examples']):
+    for ref in group.values():
+        if '$ref' in ref:
+            DOCUMENTS[ref['$ref'][1:]] = read(RELEASE + '/' + ref['$ref'][2:])
 
 
 def routes():
@@ -59,9 +66,10 @@ def route(method, path):
 
 
 class Rejection(Exception):
-    def __init__(self, status, code=None, message=None):
+    def __init__(self, status, code=None, message=None, field=None):
         self.status = status
         self.code = code or ERROR[status]
+        self.field = field
         super().__init__(message or self.code)
 
 
@@ -88,7 +96,7 @@ def link(url, name=None):
 
 
 def hal(path, fields, links=None):
-    return {**fields, '_links': {'self': link(path),
+    return {**fields, '_links': {'self': link(path), 'start': link('/'),
                                  'curies': [{'name': 'ev', 'href': 'https://evidence.local/rels/{rel}', 'templated': True}],
                                  **(links or {})}}
 
@@ -115,12 +123,11 @@ class ReferenceServer(ThreadingHTTPServer):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def do_HEAD(self):
-        self.respond(204 if self.path == '/' else 404)
-
     def do_GET(self):
         with self.server.ledger_lock:
             self.handle_command()
+
+    do_HEAD = do_OPTIONS = do_PATCH = do_DELETE = do_PUT = do_TRACE = do_GET
 
     def do_POST(self):
         # Keep singleton writes and idempotency replay atomic even when the
@@ -132,6 +139,18 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def respond(self, status, body=None, content=JSON, **headers):
+        path = urlsplit(self.path).path
+        if status >= 400:
+            content = 'application/problem+json'
+            code = body['code']
+            title = self.responses[status][0]
+            body = {'type': 'https://evidence.local/problems/' + code, 'title': title,
+                    'detail': title, 'instance': path, 'status': status, **body}
+        if getattr(self, 'allowed', None):
+            headers['Allow'] = ', '.join(self.allowed)
+        if status in (204, 304) or self.command == 'HEAD':
+            headers['Link'] = '</openapi.json>; rel="service-desc"; type="application/json"'
+        headers.setdefault('Vary', 'Accept')
         data = b'' if body is None else json.dumps(body, ensure_ascii=False).encode('utf8')
         self.send_response(status)
         if body is not None:
@@ -141,7 +160,7 @@ class Handler(BaseHTTPRequestHandler):
         for name, value in headers.items():
             self.send_header(name, value)
         self.end_headers()
-        if data:
+        if data and self.command != 'HEAD':
             self.wfile.write(data)
 
     def parse_body(self, schema):
@@ -156,25 +175,80 @@ class Handler(BaseHTTPRequestHandler):
             raise Rejection(400) from exc
         if not isinstance(data, dict):
             raise Rejection(422)
-        if data.keys() - schema.get('properties', {}).keys():
-            raise Rejection(422, 'input.forbiddenField')
-        if set(schema.get('required', [])) - data.keys():
-            raise Rejection(422)
+        extra = data.keys() - schema.get('properties', {}).keys()
+        if extra:
+            raise Rejection(422, 'input.forbiddenField', field=min(extra))
+        missing = set(schema.get('required', [])) - data.keys()
+        if missing:
+            raise Rejection(422, field=min(missing))
+        for key, value in data.items():
+            prop = schema['properties'][key]
+            if prop.get('type') == 'integer' and (type(value) is not int or not prop['minimum'] <= value <= prop['maximum']):
+                raise Rejection(422, field=key)
         return data
+
+    def discovery(self, spec, role):
+        links = spec['responses']['200']['content'][HAL]['example']['_links']
+        def visible(rel, target):
+            if not rel.startswith('ev:'):
+                return True
+            path = target['href']
+            command = route('GET' if rel == 'ev:' + path[1:] else 'POST', path)
+            return command and (not command[1] or role in command[1])
+        return {'_links': {rel: target for rel, target in links.items() if visible(rel, target)}}
+
+    def collection(self, path, spec, role, tenant, now):
+        query = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+        limits = next(param['schema'] for param in spec['parameters'] if param['name'] == 'limit')
+        raw = query.get('limit', [str(limits['default'])])
+        if len(raw) != 1 or not re.fullmatch('[0-9]{1,15}', raw[0]) or not 1 <= int(raw[0]) <= limits['maximum']:
+            raise Rejection(400)
+        limit = int(raw[0])
+        db = self.server.db
+        records = [item for href, item in sorted(db['records'].items())
+                   if href.startswith(path + '/') and db['owners'][href] == tenant]
+        def token(item):
+            return base64.urlsafe_b64encode(item['id'].encode()).decode().rstrip('=')
+        offset = 0
+        if 'cursor' in query:
+            offset = next((index + 1 for index, item in enumerate(records) if [token(item)] == query['cursor']), 0)
+            if not offset:
+                raise Rejection(400)
+        page = records[offset:offset + limit]
+        cursor = token(page[-1]) if offset + limit < len(records) else None
+        links = {'first': link(f'{path}?limit={limit}'),
+                 'search': {'href': path + '{?cursor,limit}', 'templated': True}}
+        if cursor:
+            links['next'] = link(f'{path}?cursor={cursor}&limit={limit}')
+        return hal(self.path, {'nextCursor': cursor, '_embedded': {
+            'ev:' + path[1:]: [self.representation(item, role, now) for item in page]}}, links)
 
     def handle_command(self):
         db = self.server.db
         path = urlsplit(self.path).path
         try:
-            if path == '/':
-                return self.respond(200, {'ok': True, 'service': 'commodity-rfp-python'})
             if path == '/__reset' and self.command == 'POST':
                 for table in db.values():
                     table.clear()
                 return self.respond(200, {'ok': True})
-            match = route(self.command, path)
-            if match is None:
-                raise Rejection(404)
+            self.allowed = ['GET', 'HEAD'] if route('GET', path) or path in DOCUMENTS else []
+            if route('POST', path):
+                self.allowed.append('POST')
+            if not self.allowed:
+                raise Rejection(404, 'route.missing')
+            self.allowed.append('OPTIONS')
+            if self.command not in self.allowed:
+                raise Rejection(405, 'route.methodNotAllowed')
+            if self.command == 'OPTIONS':
+                return self.respond(204)
+            if path in DOCUMENTS:
+                return self.respond(200, DOCUMENTS[path])
+            method = 'GET' if self.command == 'HEAD' else self.command
+            match = route(method, path)
+            accept = [re.split(r'\s*;\s*', value.strip().lower()) for value in self.headers.get('Accept', '*/*').split(',')]
+            selected = next((parts for media in (HAL, 'application/*', '*/*') for parts in accept if parts[0] == media), None)
+            if not selected or any(re.fullmatch(r'q=0(?:\.0*)?', part.strip()) for part in selected[1:]):
+                raise Rejection(406, 'request.notAcceptable')
             spec, roles = match
             role, actor = self.headers.get('x-evidence-role'), self.headers.get('x-evidence-actor')
             tenant = next((t for t in ('a', 'b') if role and actor == f'fixture-{t}:{role}'), None)
@@ -182,6 +256,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise Rejection(401)
             if roles and role not in roles:
                 raise Rejection(403)
+            if path == '/':
+                return self.respond(200, self.discovery(spec, role), HAL, **{'Cache-Control': 'private, no-store'})
             components = path.strip('/').split('/')
             root = '/' + '/'.join(components[:2])
             nested = len(components) > 1
@@ -189,12 +265,15 @@ class Handler(BaseHTTPRequestHandler):
                 raise Rejection(404)
             now = timestamp(self.headers.get('x-evidence-asof'))
             actual = db['children'].get(path, path)
-            if self.command == 'GET':
+            if method == 'GET':
                 item = db['records'].get(actual)
-                if item is None:
+                if not nested:
+                    data = self.collection(path, spec, role, tenant, now)
+                elif item is None:
                     raise Rejection(404)
-                data = (hal(actual, {'id': item['id']}) if path.endswith('/quotation/commodity-orders')
-                        else self.representation(item, role, now))
+                else:
+                    data = (hal(actual, {'id': item['id']}) if path.endswith('/quotation/commodity-orders')
+                            else self.representation(item, role, now))
                 declarations = spec['responses']['200']['headers']
                 headers = {'Cache-Control': declarations['Cache-Control']['schema']['const']}
                 if 'Vary' in declarations:
@@ -202,6 +281,9 @@ class Handler(BaseHTTPRequestHandler):
                 if '304' in spec['responses']:
                     tag = '"' + hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest() + '"'
                     headers['ETag'] = tag
+                    matches = [part.strip() for part in self.headers.get('If-Match', '*').split(',')]
+                    if tag not in matches and '*' not in matches:
+                        raise Rejection(412, 'request.preconditionFailed')
                     validators = [value.strip().removeprefix('W/') for value in self.headers.get('If-None-Match', '').split(',')]
                     if tag in validators or '*' in validators:
                         return self.respond(304, **headers)
@@ -234,7 +316,11 @@ class Handler(BaseHTTPRequestHandler):
                 db['idem'][slot] = (fingerprint, data)
             self.respond(201, data, HAL, Location=href)
         except Rejection as exc:
-            self.respond(exc.status, {'error': exc.code, 'code': exc.code, 'message': str(exc)})
+            problem = {'code': exc.code, 'detail': str(exc)}
+            if exc.field is not None:
+                pointer = '/' + exc.field.replace('~', '~0').replace('/', '~1')
+                problem['errors'] = [{'pointer': pointer, 'code': exc.code}]
+            self.respond(exc.status, problem)
 
     def capability_rejected(self, op, role, missing_price=False):
         file = os.environ.get('CAPABILITY_FIXTURE_FILE')
@@ -244,8 +330,8 @@ class Handler(BaseHTTPRequestHandler):
                 return False
             fail = {'status': 409, 'errorCode': 'QUOTE_EXPIRED', 'retryable': False}
         code = 'capability.rejected'
-        self.respond(fail['status'], {'code': code, 'error': code,
-                     'message': 'Dependency rejected the command',
+        self.respond(fail['status'], {'code': code,
+                     'detail': 'Dependency rejected the command',
                      'capabilityRef': {'roleRef': role, 'operation': op,
                                        'errorCode': fail['errorCode'], 'retryable': fail['retryable']}})
         return True
@@ -322,6 +408,9 @@ class Handler(BaseHTTPRequestHandler):
         db = self.server.db
         links = item['_links'].copy()
         own = links['self']['href']
+        collection = own.rsplit('/', 1)[0]
+        if route('GET', collection):
+            links['collection'] = link(collection)
         state = {}
         if own.startswith('/commodity-orders/'):
             links.update({f'ev:child-{k}': link(f'{own}/{k}') for k in ('payment', 'delivery', 'invoice')
@@ -349,6 +438,8 @@ class Handler(BaseHTTPRequestHandler):
                 command = route('POST', href)
                 if not command or role not in command[1] or href in db['children'] or ('expired_at' in item and not window(now, item)):
                     del links[rel]
+                else:
+                    links[rel] = {**target, 'title': command[0]['summary']}
         return {**item, **state, '_links': links}
 
 

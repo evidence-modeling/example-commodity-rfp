@@ -316,6 +316,71 @@ try {
   assert.equal((await fetch(orderUrl, { headers: signer })).status, 403);
 
   const orderHeaders = authFor('/commodity-orders/{contractId}');
+  const discovery = await fetch(url, { headers: buyer });
+  assert.equal(discovery.status, 200);
+  assert.match(discovery.headers.get('content-type'), /application\/hal\+json/);
+  assert.equal(discovery.headers.get('link'), null);
+  const { _links } = await discovery.json();
+  assert.equal(_links['ev:commodity-orders'].href, '/commodity-orders');
+  assert.ok(_links['ev:sign-commodity-order'].title);
+  assert.equal(_links['ev:open-inquiry'], undefined);
+  const specUrl = new URL(_links['service-desc'].href, url);
+  assert.equal(_links['service-desc'].type, 'application/json');
+  const spec = await (await fetch(specUrl)).json();
+  const route = await (
+    await fetch(new URL(spec.paths['/commodity-orders'].$ref, specUrl))
+  ).json();
+  assert.ok(route.get.responses[200].content['application/hal+json']);
+  assert.equal(orderBody._links.collection.href, '/commodity-orders');
+  assert.equal(orderBody._links.start.href, '/');
+  const collection = url + _links['ev:commodity-orders'].href;
+  const firstPage = await (
+    await fetch(`${collection}?limit=1`, { headers: orderHeaders })
+  ).json();
+  assert.equal(firstPage._links.search.templated, true);
+  assert.equal(firstPage._embedded['ev:commodity-orders'].length, 1);
+  assert.ok(firstPage.nextCursor);
+  const secondPage = await (
+    await fetch(url + firstPage._links.next.href, { headers: orderHeaders })
+  ).json();
+  assert.notEqual(
+    firstPage._embedded['ev:commodity-orders'][0].id,
+    secondPage._embedded['ev:commodity-orders'][0].id,
+  );
+  const invalidPage = await fetch(`${collection}?limit=0`, {
+    headers: orderHeaders,
+  });
+  assert.equal(invalidPage.status, 400);
+  assert.equal((await invalidPage.json()).code, 'request.malformed');
+  const options = await fetch(collection, { method: 'OPTIONS' });
+  assert.equal(options.status, 204);
+  assert.match(options.headers.get('allow'), /GET.*POST/);
+  assert.match(options.headers.get('link'), /service-desc/);
+  const patch = await fetch(orderUrl, {
+    method: 'PATCH',
+    headers: orderHeaders,
+  });
+  assert.equal(patch.status, 405);
+  assert.equal(patch.headers.get('allow'), 'GET, HEAD, OPTIONS');
+  assert.equal((await patch.json()).code, 'route.methodNotAllowed');
+  const head = await fetch(orderUrl, { method: 'HEAD', headers: orderHeaders });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+  assert.match(head.headers.get('link'), /service-desc/);
+  const unchanged = await fetch(orderUrl, {
+    headers: { ...orderHeaders, 'if-none-match': head.headers.get('etag') },
+  });
+  assert.equal(unchanged.status, 304);
+  assert.match(unchanged.headers.get('link'), /service-desc/);
+  const stale = await fetch(orderUrl, {
+    headers: { ...orderHeaders, 'if-match': '"stale"' },
+  });
+  assert.equal(stale.status, 412);
+  assert.equal((await stale.json()).code, 'request.preconditionFailed');
+  const unacceptable = await fetch(orderUrl, {
+    headers: { ...orderHeaders, accept: 'application/hal+json;q=0, */*' },
+  });
+  assert.equal(unacceptable.status, 406);
   const missingOrder = await fetch(`${url}/commodity-orders/nonexistent-id`, {
     headers: orderHeaders,
   });
@@ -337,7 +402,19 @@ try {
     quantity: 1,
   });
   assert.equal(attemptedOverride.status, 422);
-  assert.equal((await attemptedOverride.json()).code, 'input.forbiddenField');
+  assert.match(
+    attemptedOverride.headers.get('content-type'),
+    /application\/problem\+json/,
+  );
+  const problem = await attemptedOverride.json();
+  assert.equal(problem.code, 'input.forbiddenField');
+  assert.equal(problem.status, 422);
+  assert.equal(problem.instance, '/inquiries');
+  assert.equal(problem.errors[0].pointer, '/id');
+  assert.equal(
+    (await openInquiry({ sku: 'cotton-01', quantity: '1' })).status,
+    422,
+  );
   for (const [type, body] of [
     ['application/json', '{'],
     ['text/plain', '{}'],
@@ -390,6 +467,12 @@ try {
 
   const afterReset = await fetch(orderUrl, { headers: orderHeaders });
   assert.equal(afterReset.status, 404, 'Expected 404 after /__reset');
+  const empty = await (
+    await fetch(collection, { headers: orderHeaders })
+  ).json();
+  assert.deepEqual(empty._embedded['ev:commodity-orders'], []);
+  assert.equal(empty.nextCursor, null);
+  assert.equal(empty._links.next, undefined);
 
   console.log(
     `PASS: commodity-rfp reference server verified (${projection.flows.length} flows, ${steps.length} steps, 0 drift issues)`,
