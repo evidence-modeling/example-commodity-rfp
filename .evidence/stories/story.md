@@ -144,8 +144,6 @@
 
 ### 经询价报价签约
 
-**端到端旅程** [经询价报价签约](journeys.md#journey-order-from-quotation)
-
 **业务目标**：逐步核对经询价报价签约中的单据流转、经办责任与履约依据。
 
 #### 1. 询价方签署《商品订单合同》
@@ -276,8 +274,6 @@
 <a id="story-order-from-quotation-procurement-negotiation"></a>
 
 ### 经询价报价签约：商品询价磋商
-
-**端到端旅程** [经询价报价签约](journeys.md#journey-order-from-quotation-step-1)
 
 **业务目标**：逐步核对经询价报价签约：商品询价磋商中的单据流转、经办责任与履约依据。
 
