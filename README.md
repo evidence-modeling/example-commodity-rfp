@@ -36,6 +36,8 @@ pnpm evidence export --workspace examples/commodity-rfp --verify
 
 ### 运行 HTTP 黑盒验收
 
+Node.js 与 Python 版本共用同一组 HTTP 检查。以订单参与方身份访问 `GET /`，沿 `ev:commodity-orders` 进入订单集合。请求 `GET /commodity-orders?limit=1` 后可直接跟随 `_links.next.href` 翻页，末页的 `nextCursor` 为 `null`。签约时若提交服务端核算的总额，HTTP 422 的 `application/problem+json` 响应会指出 `errors[0].pointer` 为 `/total_amount_minor`。
+
 案例自带零依赖参考后端（[reference-server/server.mjs](reference-server/server.mjs)）。可直接运行主流程，或用 `--rule` 核对特定的技术拒收：
 
 ```sh
