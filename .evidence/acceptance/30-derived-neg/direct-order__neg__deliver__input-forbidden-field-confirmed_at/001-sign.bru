@@ -13,6 +13,7 @@ post {
 headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
+  Idempotency-Key: {{$randomUUID}}
   x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
   x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
   x-evidence-asof: {{asOf_3}}
@@ -29,7 +30,7 @@ body:json {
 vars:post-response {
   capture_49_1_1: res.body?.id
   address_49_1: req.getUrl()
-  address_49_1_1: res.getHeader("location")
+  address_49_1_1: res.headers.location
   identity_49_1: res.body?.id
 }
 
@@ -40,10 +41,6 @@ assert {
   res.body?.sku: eq "cotton-01"
   res.body?.total_amount_minor: eq 4500
   res.body?.unit_price_minor: eq 1500
-}
-
-script:pre-request {
-  req.setHeader("Idempotency-Key", require("crypto").randomUUID());
 }
 
 tests {

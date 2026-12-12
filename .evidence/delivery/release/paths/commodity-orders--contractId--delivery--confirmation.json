@@ -273,12 +273,12 @@
             "properties": {
               "delivered_quantity": {
                 "description": "实际交付件数",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "实际交付件数",
                 "type": "integer"
               },
               "dispatch_note_id": {
                 "description": "仓储发货单编号",
+                "title": "仓储发货单编号",
                 "type": "string"
               }
             },

@@ -58,35 +58,35 @@
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "quantity": {
       "description": "按件计量的订购数量",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "订购数量",
       "type": "integer"
     },
     "signed_at": {
       "description": "签订时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "签订时间",
       "type": "string"
     },
     "sku": {
       "description": "订购货号",
+      "title": "订购货号",
       "type": "string"
     },
     "total_amount_minor": {
       "description": "订单总价，单位为人民币分",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
       "readOnly": true,
+      "title": "订单总价",
       "type": "integer"
     },
     "unit_price_minor": {
       "description": "每件单价，单位为人民币分",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
+      "title": "每件单价",
       "type": "integer"
     }
   },

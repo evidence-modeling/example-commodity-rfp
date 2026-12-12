@@ -13,6 +13,7 @@ post {
 headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
+  Idempotency-Key: {{$randomUUID}}
   x-evidence-asof: {{asOf_3}}
 }
 
@@ -28,10 +29,6 @@ assert {
   res.status: eq 401
   res.body?.code: eq "auth.unauthenticated"
   res.body?.status: eq 401
-}
-
-script:pre-request {
-  req.setHeader("Idempotency-Key", require("crypto").randomUUID());
 }
 
 tests {

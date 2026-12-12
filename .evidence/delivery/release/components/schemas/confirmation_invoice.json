@@ -55,30 +55,31 @@
       "description": "确认时间",
       "format": "date-time",
       "readOnly": true,
+      "title": "确认时间",
       "type": "string"
     },
     "id": {
       "description": "凭证编号",
       "readOnly": true,
+      "title": "凭证编号",
       "type": "string"
     },
     "invoice_number": {
       "description": "电子发票号码",
       "readOnly": true,
+      "title": "电子发票号码",
       "type": "string"
     },
     "invoiced_minor": {
       "description": "票面金额（分）",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
       "readOnly": true,
+      "title": "票面金额（分）",
       "type": "integer"
     },
     "tax_minor": {
       "description": "税务通道提供的税额",
-      "maximum": 9007199254740991,
-      "minimum": -9007199254740991,
       "readOnly": true,
+      "title": "税额（分）",
       "type": "integer"
     }
   },

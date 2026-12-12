@@ -273,6 +273,7 @@
             "properties": {
               "payment_proof_id": {
                 "description": "渠道支付凭证编号",
+                "title": "渠道支付凭证编号",
                 "type": "string"
               }
             },

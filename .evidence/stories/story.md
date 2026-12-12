@@ -12,6 +12,8 @@
 
 ## 商品销售订单
 
+<a id="story-direct-order"></a>
+
 ### 直接签约
 
 **业务目标**：逐步核对直接签约中的单据流转、经办责任与履约依据。
@@ -19,6 +21,8 @@
 #### 1. 采购方签署《商品订单合同》
 
 2026年7月5日 12:00 UTC · 采购方（采购企业） → 供货方（供货企业）
+
+[`signContractCommodityOrder`](../delivery/release/paths/commodity-orders.json#/post) · `ev:sign-commodity-order`
 
 采购方与供货方签署《商品订单合同》，直接订购3件货号为 cotton\-01 的商品。合同单价为15元，合计45元。
 
@@ -36,6 +40,8 @@
 
 2026年7月5日 13:00 UTC · 供货方（供货企业） → 采购方（采购企业）
 
+[`requestRequestPayment`](../delivery/release/paths/commodity-orders--contractId--payment.json#/post) · `ev:request-payment`
+
 - **承接第 1 步**：采购方签署《商品订单合同》
 
 供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款45元。付款申请有效至7月6日 13:00（UTC）。
@@ -50,6 +56,8 @@
 #### 3. 采购方出具《货款支付回执》
 
 2026年7月5日 14:00 UTC · 采购方（采购企业） → 供货方（供货企业）
+
+[`confirmConfirmationPayment`](../delivery/release/paths/commodity-orders--contractId--payment--confirmation.json#/post) · `ev:confirm-payment`
 
 - **承接第 2 步**：供货方发出《货款支付申请》
 
@@ -67,6 +75,8 @@
 
 2026年7月5日 15:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
+[`requestRequestDelivery`](../delivery/release/paths/commodity-orders--contractId--delivery.json#/post) · `ev:request-delivery`
+
 - **承接第 3 步**：采购方出具《货款支付回执》
 
 采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。
@@ -81,6 +91,8 @@
 #### 5. 供货方出具《商品交付回执》
 
 2026年7月6日 09:00 UTC · 供货方（供货企业） → 采购方（采购企业）
+
+[`confirmConfirmationDelivery`](../delivery/release/paths/commodity-orders--contractId--delivery--confirmation.json#/post) · `ev:confirm-delivery`
 
 - **承接第 4 步**：采购方提交《商品交付申请》
 
@@ -98,6 +110,8 @@
 
 2026年7月6日 10:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
+[`requestRequestInvoice`](../delivery/release/paths/commodity-orders--contractId--invoice.json#/post) · `ev:request-invoice`
+
 - **承接第 3 步**：采购方出具《货款支付回执》
 - **承接第 5 步**：供货方出具《商品交付回执》
 
@@ -114,6 +128,8 @@
 
 2026年7月6日 11:00 UTC · 税务开票服务 → 采购方（采购企业）
 
+[`confirmConfirmationInvoice`](../delivery/release/paths/commodity-orders--contractId--invoice--confirmation.json#/post) · `ev:confirm-invoice`
+
 - **承接第 6 步**：采购方提交《发票开具申请》
 
 税务开票服务响应《发票开具申请》，开具《电子发票》，并将《发票开具确认》回传给采购方。确认单载明电子发票号码和45元票面金额。
@@ -124,20 +140,19 @@
 - 票面金额（分）：4500（由税务开票服务的「开具电子发票」提供）
 - 电子发票号码：direct\-order\-invoice（由税务开票服务的「开具电子发票」提供）
 
+<a id="story-order-from-quotation"></a>
+
 ### 经询价报价签约
 
-<details>
-<summary>前置事实摘要</summary>
-
-- 经询价报价签约：商品询价磋商 · 商品报价单
-
-</details>
+**端到端旅程** [经询价报价签约](journeys.md#journey-order-from-quotation)
 
 **业务目标**：逐步核对经询价报价签约中的单据流转、经办责任与履约依据。
 
 #### 1. 询价方签署《商品订单合同》
 
 2026年7月2日 12:00 UTC · 询价方（采购企业） → 报价方（供货企业）
+
+[`sign-from-proposal.quotationContractCommodityOrder`](../delivery/release/paths/inquiries--inquiryId--quotation--commodity-orders.json#/post) · `ev:sign-commodity-order`
 
 
 询价方在采购磋商渠道接受报价方的《商品报价单》，签署《商品订单合同》，订购12件货号为 cotton\-01 的商品。合同单价为12\.50元，合计150元。
@@ -156,6 +171,8 @@
 
 2026年7月2日 13:00 UTC · 供货方（供货企业） → 采购方（采购企业）
 
+[`requestRequestPayment`](../delivery/release/paths/commodity-orders--contractId--payment.json#/post) · `ev:request-payment`
+
 - **承接第 1 步**：询价方签署《商品订单合同》
 
 供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款150元。付款申请有效至7月3日 13:00（UTC）。
@@ -170,6 +187,8 @@
 #### 3. 采购方出具《货款支付回执》
 
 2026年7月2日 14:00 UTC · 采购方（采购企业） → 供货方（供货企业）
+
+[`confirmConfirmationPayment`](../delivery/release/paths/commodity-orders--contractId--payment--confirmation.json#/post) · `ev:confirm-payment`
 
 - **承接第 2 步**：供货方发出《货款支付申请》
 
@@ -187,6 +206,8 @@
 
 2026年7月2日 15:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
+[`requestRequestDelivery`](../delivery/release/paths/commodity-orders--contractId--delivery.json#/post) · `ev:request-delivery`
+
 - **承接第 3 步**：采购方出具《货款支付回执》
 
 采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。
@@ -201,6 +222,8 @@
 #### 5. 供货方出具《商品交付回执》
 
 2026年7月3日 09:00 UTC · 供货方（供货企业） → 采购方（采购企业）
+
+[`confirmConfirmationDelivery`](../delivery/release/paths/commodity-orders--contractId--delivery--confirmation.json#/post) · `ev:confirm-delivery`
 
 - **承接第 4 步**：采购方提交《商品交付申请》
 
@@ -218,6 +241,8 @@
 
 2026年7月3日 10:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
+[`requestRequestInvoice`](../delivery/release/paths/commodity-orders--contractId--invoice.json#/post) · `ev:request-invoice`
+
 - **承接第 3 步**：采购方出具《货款支付回执》
 - **承接第 5 步**：供货方出具《商品交付回执》
 
@@ -234,6 +259,8 @@
 
 2026年7月3日 11:00 UTC · 税务开票服务 → 采购方（采购企业）
 
+[`confirmConfirmationInvoice`](../delivery/release/paths/commodity-orders--contractId--invoice--confirmation.json#/post) · `ev:confirm-invoice`
+
 - **承接第 6 步**：采购方提交《发票开具申请》
 
 税务开票服务响应《发票开具申请》，开具《电子发票》，并将《发票开具确认》回传给采购方。确认单载明电子发票号码和150元票面金额。
@@ -246,13 +273,19 @@
 
 ## 商品询价磋商
 
+<a id="story-order-from-quotation-procurement-negotiation"></a>
+
 ### 经询价报价签约：商品询价磋商
+
+**端到端旅程** [经询价报价签约](journeys.md#journey-order-from-quotation-step-1)
 
 **业务目标**：逐步核对经询价报价签约：商品询价磋商中的单据流转、经办责任与履约依据。
 
 #### 1. 询价方发出《商品询价书》
 
 2026年7月2日 09:00 UTC · 询价方（采购企业） → 报价方（供货企业）
+
+[`openRfpInquiry`](../delivery/release/paths/inquiries.json#/post) · `ev:open-inquiry`
 
 询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton\-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。
 
@@ -268,6 +301,8 @@
 #### 2. 报价方提交《商品报价单》
 
 2026年7月2日 11:00 UTC · 报价方（供货企业） → 询价方（采购企业）
+
+[`proposeProposalQuotation`](../delivery/release/paths/inquiries--inquiryId--quotation.json#/post) · `ev:propose-quotation`
 
 - **承接第 1 步**：询价方发出《商品询价书》
 

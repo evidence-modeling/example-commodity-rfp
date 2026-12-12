@@ -13,6 +13,7 @@ post {
 headers {
   Accept: application/hal+json, application/problem+json
   Content-Type: application/json
+  Idempotency-Key: {{$randomUUID}}
   x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
   x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
   x-evidence-asof: {{asOf_3}}
@@ -31,10 +32,6 @@ assert {
   res.body?.errors?.[0]?.code: eq "input.invalid"
   res.body?.errors?.[0]?.pointer: eq "/quantity"
   res.body?.status: eq 422
-}
-
-script:pre-request {
-  req.setHeader("Idempotency-Key", require("crypto").randomUUID());
 }
 
 tests {

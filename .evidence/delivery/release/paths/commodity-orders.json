@@ -300,18 +300,17 @@
             "properties": {
               "quantity": {
                 "description": "按件计量的订购数量",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "订购数量",
                 "type": "integer"
               },
               "sku": {
                 "description": "订购货号",
+                "title": "订购货号",
                 "type": "string"
               },
               "unit_price_minor": {
                 "description": "每件单价，单位为人民币分",
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
+                "title": "每件单价",
                 "type": "integer"
               }
             },

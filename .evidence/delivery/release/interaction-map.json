@@ -1,0 +1,1122 @@
+{
+  "modelId": "commodity-rfp",
+  "problems": [
+    {
+      "category": "not_found",
+      "code": "route.missing"
+    },
+    {
+      "category": "transient_error",
+      "code": "route.methodNotAllowed"
+    },
+    {
+      "category": "field_validation",
+      "code": "request.malformed"
+    },
+    {
+      "category": "transient_error",
+      "code": "request.notAcceptable"
+    },
+    {
+      "category": "state_conflict",
+      "code": "request.preconditionFailed"
+    },
+    {
+      "category": "auth_required",
+      "code": "auth.unauthenticated"
+    },
+    {
+      "category": "permission_denied",
+      "code": "role.forbidden"
+    },
+    {
+      "category": "not_found",
+      "code": "resource.missing"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.invalid"
+    },
+    {
+      "category": "field_validation",
+      "code": "input.forbiddenField"
+    },
+    {
+      "category": "business_rule",
+      "code": "guard.rejected"
+    },
+    {
+      "category": "business_rule",
+      "code": "invariant.violated"
+    },
+    {
+      "category": "business_rule",
+      "code": "derivation.failed"
+    },
+    {
+      "category": "state_conflict",
+      "code": "state.conflict"
+    },
+    {
+      "category": "state_conflict",
+      "code": "idempotency.conflict"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.missingProvider"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.rejected"
+    },
+    {
+      "category": "transient_error",
+      "code": "capability.contractViolation"
+    },
+    {
+      "category": "transient_error",
+      "code": "internal.error"
+    }
+  ],
+  "resources": [
+    {
+      "entityKey": "confirmation.delivery",
+      "entityRef": "f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "initialState": "recorded",
+      "label": "商品交付回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestDelivery",
+              "path": "/delivery-requests/{deliveryRequestId}",
+              "targetResource": "request.delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.invoice",
+      "entityRef": "fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "initialState": "recorded",
+      "label": "发票开具确认",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestInvoice",
+              "path": "/invoice-requests/{invoiceRequestId}",
+              "targetResource": "request.invoice",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "confirmation.payment",
+      "entityRef": "bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "initialState": "recorded",
+      "label": "货款支付回执",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-delivery / requestRequestDelivery\n  recorded : ev:request-invoice / requestRequestInvoice",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-delivery",
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery",
+              "targetResource": "request.delivery",
+              "targetState": "open",
+              "title": "发起商品交付申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-invoice",
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice",
+              "targetResource": "request.invoice",
+              "targetState": "open",
+              "title": "发起发票开具申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:request",
+              "method": "GET",
+              "operationId": "readRequestPayment",
+              "path": "/payment-requests/{paymentRequestId}",
+              "targetResource": "request.payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "contract.commodity-order",
+      "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "initialState": "recorded",
+      "label": "商品订单合同",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:request-delivery / requestRequestDelivery\n  recorded : ev:request-invoice / requestRequestInvoice\n  recorded : ev:request-payment / requestRequestPayment",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:request-delivery",
+              "method": "POST",
+              "operationId": "requestRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery",
+              "targetResource": "request.delivery",
+              "targetState": "open",
+              "title": "发起商品交付申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-invoice",
+              "method": "POST",
+              "operationId": "requestRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice",
+              "targetResource": "request.invoice",
+              "targetState": "open",
+              "title": "发起发票开具申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:request-payment",
+              "method": "POST",
+              "operationId": "requestRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment",
+              "targetResource": "request.payment",
+              "targetState": "open",
+              "title": "发起货款支付申请，开启一个有截止时间的履约窗口"
+            },
+            {
+              "halRel": "ev:child-delivery",
+              "method": "GET",
+              "operationId": "read-from-contract.commodity-orderRequestDelivery",
+              "path": "/commodity-orders/{contractId}/delivery",
+              "targetResource": "request.delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-invoice",
+              "method": "GET",
+              "operationId": "read-from-contract.commodity-orderRequestInvoice",
+              "path": "/commodity-orders/{contractId}/invoice",
+              "targetResource": "request.invoice",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:child-payment",
+              "method": "GET",
+              "operationId": "read-from-contract.commodity-orderRequestPayment",
+              "path": "/commodity-orders/{contractId}/payment",
+              "targetResource": "request.payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:proposal",
+              "method": "GET",
+              "operationId": "readProposalQuotation",
+              "path": "/quotations/{quotationId}",
+              "targetResource": "proposal.quotation",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.delivery",
+      "entityRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "initialState": "open",
+      "label": "商品交付申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open --> completed : confirmConfirmationDelivery\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-delivery",
+              "method": "POST",
+              "operationId": "confirmConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation",
+              "targetResource": "confirmation.delivery",
+              "targetState": "recorded",
+              "title": "登记商品交付回执",
+              "transitions": [
+                {
+                  "ruleRef": "rule.delivery-completed",
+                  "to": "completed"
+                }
+              ]
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.deliveryConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation",
+              "targetResource": "confirmation.delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationDelivery",
+              "path": "/delivery-confirmations/{deliveryConfirmationId}",
+              "targetResource": "confirmation.delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.deliveryConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation",
+              "targetResource": "confirmation.delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationDelivery",
+              "path": "/delivery-confirmations/{deliveryConfirmationId}",
+              "targetResource": "confirmation.delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.deliveryConfirmationDelivery",
+              "path": "/commodity-orders/{contractId}/delivery/confirmation",
+              "targetResource": "confirmation.delivery",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationDelivery",
+              "path": "/delivery-confirmations/{deliveryConfirmationId}",
+              "targetResource": "confirmation.delivery",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": [
+        {
+          "event": "on_emit",
+          "from": "open",
+          "operationIds": [
+            "confirmConfirmationDelivery"
+          ],
+          "requestRef": "ef856da5-0362-5997-ba39-b1a54a6fdb70",
+          "ruleRef": "rule.delivery-completed",
+          "to": "completed"
+        }
+      ]
+    },
+    {
+      "entityKey": "request.invoice",
+      "entityRef": "7396b080-fd2e-5593-b77e-e6100c2181da",
+      "initialState": "open",
+      "label": "发票开具申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-invoice / confirmConfirmationInvoice\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-invoice",
+              "method": "POST",
+              "operationId": "confirmConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation",
+              "targetResource": "confirmation.invoice",
+              "targetState": "recorded",
+              "title": "登记发票开具确认"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.invoiceConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation",
+              "targetResource": "confirmation.invoice",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationInvoice",
+              "path": "/invoice-confirmations/{invoiceConfirmationId}",
+              "targetResource": "confirmation.invoice",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.invoiceConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation",
+              "targetResource": "confirmation.invoice",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationInvoice",
+              "path": "/invoice-confirmations/{invoiceConfirmationId}",
+              "targetResource": "confirmation.invoice",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.invoiceConfirmationInvoice",
+              "path": "/commodity-orders/{contractId}/invoice/confirmation",
+              "targetResource": "confirmation.invoice",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationInvoice",
+              "path": "/invoice-confirmations/{invoiceConfirmationId}",
+              "targetResource": "confirmation.invoice",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "request.payment",
+      "entityRef": "50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "initialState": "open",
+      "label": "货款支付申请",
+      "mermaid": "stateDiagram-v2\n  [*] --> open\n  open : ev:confirm-payment / confirmConfirmationPayment\n  completed --> [*]\n  breached --> [*]",
+      "stateField": "requestState",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:confirm-payment",
+              "method": "POST",
+              "operationId": "confirmConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation",
+              "targetResource": "confirmation.payment",
+              "targetState": "recorded",
+              "title": "登记货款支付回执"
+            },
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.paymentConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPayment",
+              "path": "/payment-confirmations/{paymentConfirmationId}",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "open",
+          "terminal": false
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.paymentConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPayment",
+              "path": "/payment-confirmations/{paymentConfirmationId}",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "completed",
+          "terminal": true
+        },
+        {
+          "links": [
+            {
+              "halRel": "ev:confirmations",
+              "method": "GET",
+              "operationId": "read-from-request.paymentConfirmationPayment",
+              "path": "/commodity-orders/{contractId}/payment/confirmation",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:contract",
+              "method": "GET",
+              "operationId": "readContractCommodityOrder",
+              "path": "/commodity-orders/{contractId}",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:result",
+              "method": "GET",
+              "operationId": "readConfirmationPayment",
+              "path": "/payment-confirmations/{paymentConfirmationId}",
+              "targetResource": "confirmation.payment",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "breached",
+          "terminal": true
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "rfp.inquiry",
+      "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "initialState": "recorded",
+      "label": "商品询价书",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:propose-quotation / proposeProposalQuotation",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:propose-quotation",
+              "method": "POST",
+              "operationId": "proposeProposalQuotation",
+              "path": "/inquiries/{inquiryId}/quotation",
+              "targetResource": "proposal.quotation",
+              "targetState": "recorded",
+              "title": "提交商品报价单，回应商品询价书"
+            },
+            {
+              "halRel": "ev:proposals",
+              "method": "GET",
+              "operationId": "read-from-rfp.inquiryProposalQuotation",
+              "path": "/inquiries/{inquiryId}/quotation",
+              "targetResource": "proposal.quotation",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    },
+    {
+      "entityKey": "proposal.quotation",
+      "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "initialState": "recorded",
+      "label": "商品报价单",
+      "mermaid": "stateDiagram-v2\n  [*] --> recorded\n  recorded : ev:sign-commodity-order / sign-from-proposal.quotationContractCommodityOrder",
+      "states": [
+        {
+          "links": [
+            {
+              "halRel": "ev:sign-commodity-order",
+              "method": "POST",
+              "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+              "targetResource": "contract.commodity-order",
+              "targetState": "recorded",
+              "title": "接受商品报价单并签署商品订单合同"
+            },
+            {
+              "halRel": "ev:contracts",
+              "method": "GET",
+              "operationId": "read-from-proposal.quotationContractCommodityOrder",
+              "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+              "targetResource": "contract.commodity-order",
+              "title": "读取资源详情"
+            },
+            {
+              "halRel": "ev:rfp",
+              "method": "GET",
+              "operationId": "readRfpInquiry",
+              "path": "/inquiries/{inquiryId}",
+              "targetResource": "rfp.inquiry",
+              "title": "读取资源详情"
+            }
+          ],
+          "state": "recorded",
+          "terminal": false
+        }
+      ],
+      "transitions": []
+    }
+  ],
+  "roles": [
+    {
+      "entryRels": [
+        "ev:commodity-orders",
+        "ev:sign-commodity-order"
+      ],
+      "label": "供货方",
+      "operations": [
+        {
+          "halRel": "ev:confirm-delivery",
+          "method": "POST",
+          "operationId": "confirmConfirmationDelivery",
+          "path": "/commodity-orders/{contractId}/delivery/confirmation",
+          "resource": "confirmation.delivery"
+        },
+        {
+          "halRel": "ev:confirm-invoice",
+          "method": "POST",
+          "operationId": "confirmConfirmationInvoice",
+          "path": "/commodity-orders/{contractId}/invoice/confirmation",
+          "resource": "confirmation.invoice"
+        },
+        {
+          "halRel": "ev:commodity-orders",
+          "method": "GET",
+          "operationId": "listContractCommodityOrder",
+          "path": "/commodity-orders",
+          "resource": "contract.commodity-order"
+        },
+        {
+          "halRel": "ev:child-delivery",
+          "method": "GET",
+          "operationId": "read-from-contract.commodity-orderRequestDelivery",
+          "path": "/commodity-orders/{contractId}/delivery",
+          "resource": "request.delivery"
+        },
+        {
+          "halRel": "ev:child-invoice",
+          "method": "GET",
+          "operationId": "read-from-contract.commodity-orderRequestInvoice",
+          "path": "/commodity-orders/{contractId}/invoice",
+          "resource": "request.invoice"
+        },
+        {
+          "halRel": "ev:child-payment",
+          "method": "GET",
+          "operationId": "read-from-contract.commodity-orderRequestPayment",
+          "path": "/commodity-orders/{contractId}/payment",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.deliveryConfirmationDelivery",
+          "path": "/commodity-orders/{contractId}/delivery/confirmation",
+          "resource": "confirmation.delivery"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.invoiceConfirmationInvoice",
+          "path": "/commodity-orders/{contractId}/invoice/confirmation",
+          "resource": "confirmation.invoice"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.paymentConfirmationPayment",
+          "path": "/commodity-orders/{contractId}/payment/confirmation",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationDelivery",
+          "path": "/delivery-confirmations/{deliveryConfirmationId}",
+          "resource": "confirmation.delivery"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationInvoice",
+          "path": "/invoice-confirmations/{invoiceConfirmationId}",
+          "resource": "confirmation.invoice"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationPayment",
+          "path": "/payment-confirmations/{paymentConfirmationId}",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractCommodityOrder",
+          "path": "/commodity-orders/{contractId}",
+          "resource": "contract.commodity-order"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestDelivery",
+          "path": "/delivery-requests/{deliveryRequestId}",
+          "resource": "request.delivery"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestInvoice",
+          "path": "/invoice-requests/{invoiceRequestId}",
+          "resource": "request.invoice"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestPayment",
+          "path": "/payment-requests/{paymentRequestId}",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:request-payment",
+          "method": "POST",
+          "operationId": "requestRequestPayment",
+          "path": "/commodity-orders/{contractId}/payment",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:sign-commodity-order",
+          "method": "POST",
+          "operationId": "signContractCommodityOrder",
+          "path": "/commodity-orders",
+          "resource": "contract.commodity-order"
+        }
+      ],
+      "resources": [
+        "confirmation.delivery",
+        "confirmation.invoice",
+        "confirmation.payment",
+        "contract.commodity-order",
+        "request.delivery",
+        "request.invoice",
+        "request.payment"
+      ],
+      "roleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+    },
+    {
+      "entryRels": [
+        "ev:commodity-orders",
+        "ev:sign-commodity-order"
+      ],
+      "label": "采购方",
+      "operations": [
+        {
+          "halRel": "ev:confirm-payment",
+          "method": "POST",
+          "operationId": "confirmConfirmationPayment",
+          "path": "/commodity-orders/{contractId}/payment/confirmation",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:commodity-orders",
+          "method": "GET",
+          "operationId": "listContractCommodityOrder",
+          "path": "/commodity-orders",
+          "resource": "contract.commodity-order"
+        },
+        {
+          "halRel": "ev:child-delivery",
+          "method": "GET",
+          "operationId": "read-from-contract.commodity-orderRequestDelivery",
+          "path": "/commodity-orders/{contractId}/delivery",
+          "resource": "request.delivery"
+        },
+        {
+          "halRel": "ev:child-invoice",
+          "method": "GET",
+          "operationId": "read-from-contract.commodity-orderRequestInvoice",
+          "path": "/commodity-orders/{contractId}/invoice",
+          "resource": "request.invoice"
+        },
+        {
+          "halRel": "ev:child-payment",
+          "method": "GET",
+          "operationId": "read-from-contract.commodity-orderRequestPayment",
+          "path": "/commodity-orders/{contractId}/payment",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.deliveryConfirmationDelivery",
+          "path": "/commodity-orders/{contractId}/delivery/confirmation",
+          "resource": "confirmation.delivery"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.invoiceConfirmationInvoice",
+          "path": "/commodity-orders/{contractId}/invoice/confirmation",
+          "resource": "confirmation.invoice"
+        },
+        {
+          "halRel": "ev:confirmations",
+          "method": "GET",
+          "operationId": "read-from-request.paymentConfirmationPayment",
+          "path": "/commodity-orders/{contractId}/payment/confirmation",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationDelivery",
+          "path": "/delivery-confirmations/{deliveryConfirmationId}",
+          "resource": "confirmation.delivery"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationInvoice",
+          "path": "/invoice-confirmations/{invoiceConfirmationId}",
+          "resource": "confirmation.invoice"
+        },
+        {
+          "halRel": "ev:result",
+          "method": "GET",
+          "operationId": "readConfirmationPayment",
+          "path": "/payment-confirmations/{paymentConfirmationId}",
+          "resource": "confirmation.payment"
+        },
+        {
+          "halRel": "ev:contract",
+          "method": "GET",
+          "operationId": "readContractCommodityOrder",
+          "path": "/commodity-orders/{contractId}",
+          "resource": "contract.commodity-order"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestDelivery",
+          "path": "/delivery-requests/{deliveryRequestId}",
+          "resource": "request.delivery"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestInvoice",
+          "path": "/invoice-requests/{invoiceRequestId}",
+          "resource": "request.invoice"
+        },
+        {
+          "halRel": "ev:request",
+          "method": "GET",
+          "operationId": "readRequestPayment",
+          "path": "/payment-requests/{paymentRequestId}",
+          "resource": "request.payment"
+        },
+        {
+          "halRel": "ev:request-delivery",
+          "method": "POST",
+          "operationId": "requestRequestDelivery",
+          "path": "/commodity-orders/{contractId}/delivery",
+          "resource": "request.delivery"
+        },
+        {
+          "halRel": "ev:request-invoice",
+          "method": "POST",
+          "operationId": "requestRequestInvoice",
+          "path": "/commodity-orders/{contractId}/invoice",
+          "resource": "request.invoice"
+        },
+        {
+          "halRel": "ev:sign-commodity-order",
+          "method": "POST",
+          "operationId": "signContractCommodityOrder",
+          "path": "/commodity-orders",
+          "resource": "contract.commodity-order"
+        }
+      ],
+      "resources": [
+        "confirmation.delivery",
+        "confirmation.invoice",
+        "confirmation.payment",
+        "contract.commodity-order",
+        "request.delivery",
+        "request.invoice",
+        "request.payment"
+      ],
+      "roleRef": "7e478f09-9208-5ddf-92c7-d48551a25827"
+    },
+    {
+      "entryRels": [],
+      "label": "税务开票服务",
+      "operations": [
+        {
+          "halRel": "ev:confirm-invoice",
+          "method": "POST",
+          "operationId": "confirmConfirmationInvoice",
+          "path": "/commodity-orders/{contractId}/invoice/confirmation",
+          "resource": "confirmation.invoice"
+        }
+      ],
+      "resources": [
+        "confirmation.invoice"
+      ],
+      "roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
+    },
+    {
+      "entryRels": [
+        "ev:inquiries",
+        "ev:open-inquiry"
+      ],
+      "label": "询价方",
+      "operations": [
+        {
+          "halRel": "ev:inquiries",
+          "method": "GET",
+          "operationId": "listRfpInquiry",
+          "path": "/inquiries",
+          "resource": "rfp.inquiry"
+        },
+        {
+          "halRel": "ev:open-inquiry",
+          "method": "POST",
+          "operationId": "openRfpInquiry",
+          "path": "/inquiries",
+          "resource": "rfp.inquiry"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.quotationContractCommodityOrder",
+          "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+          "resource": "contract.commodity-order"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "read-from-rfp.inquiryProposalQuotation",
+          "path": "/inquiries/{inquiryId}/quotation",
+          "resource": "proposal.quotation"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalQuotation",
+          "path": "/quotations/{quotationId}",
+          "resource": "proposal.quotation"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpInquiry",
+          "path": "/inquiries/{inquiryId}",
+          "resource": "rfp.inquiry"
+        },
+        {
+          "halRel": "ev:sign-commodity-order",
+          "method": "POST",
+          "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+          "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+          "resource": "contract.commodity-order"
+        }
+      ],
+      "resources": [
+        "contract.commodity-order",
+        "proposal.quotation",
+        "rfp.inquiry"
+      ],
+      "roleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d"
+    },
+    {
+      "entryRels": [
+        "ev:inquiries"
+      ],
+      "label": "报价方",
+      "operations": [
+        {
+          "halRel": "ev:inquiries",
+          "method": "GET",
+          "operationId": "listRfpInquiry",
+          "path": "/inquiries",
+          "resource": "rfp.inquiry"
+        },
+        {
+          "halRel": "ev:propose-quotation",
+          "method": "POST",
+          "operationId": "proposeProposalQuotation",
+          "path": "/inquiries/{inquiryId}/quotation",
+          "resource": "proposal.quotation"
+        },
+        {
+          "halRel": "ev:contracts",
+          "method": "GET",
+          "operationId": "read-from-proposal.quotationContractCommodityOrder",
+          "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+          "resource": "contract.commodity-order"
+        },
+        {
+          "halRel": "ev:proposals",
+          "method": "GET",
+          "operationId": "read-from-rfp.inquiryProposalQuotation",
+          "path": "/inquiries/{inquiryId}/quotation",
+          "resource": "proposal.quotation"
+        },
+        {
+          "halRel": "ev:proposal",
+          "method": "GET",
+          "operationId": "readProposalQuotation",
+          "path": "/quotations/{quotationId}",
+          "resource": "proposal.quotation"
+        },
+        {
+          "halRel": "ev:rfp",
+          "method": "GET",
+          "operationId": "readRfpInquiry",
+          "path": "/inquiries/{inquiryId}",
+          "resource": "rfp.inquiry"
+        }
+      ],
+      "resources": [
+        "contract.commodity-order",
+        "proposal.quotation",
+        "rfp.inquiry"
+      ],
+      "roleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    }
+  ]
+}
