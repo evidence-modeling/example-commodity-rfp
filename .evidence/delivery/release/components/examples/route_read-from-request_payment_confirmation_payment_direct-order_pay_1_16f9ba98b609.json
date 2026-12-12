@@ -23,15 +23,20 @@
       ],
       "ev:request-delivery": {
         "href": "/commodity-orders/{contractId}/delivery",
-        "templated": true
+        "templated": true,
+        "title": "发起商品交付申请，开启一个有截止时间的履约窗口"
       },
       "ev:request-invoice": {
         "href": "/commodity-orders/{contractId}/invoice",
-        "templated": true
+        "templated": true,
+        "title": "发起发票开具申请，开启一个有截止时间的履约窗口"
       },
       "self": {
         "href": "/payment-confirmations/{paymentConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-07-05T14:00:00Z",

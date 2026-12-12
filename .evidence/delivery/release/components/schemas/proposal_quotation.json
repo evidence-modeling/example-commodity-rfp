@@ -14,6 +14,9 @@
         "self": {
           "href": "/quotations/{quotationId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "expired_at": "2026-07-04T11:00:00Z",
@@ -39,19 +42,11 @@
       "type": "string"
     },
     "quoted_total_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
       "description": "整单报价金额（分）",
-      "readOnly": true
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "readOnly": true,
+      "type": "integer"
     },
     "started_at": {
       "description": "发起时间",
@@ -60,19 +55,11 @@
       "type": "string"
     },
     "unit_price_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
       "description": "每件单价，单位为人民币分",
-      "readOnly": true
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "readOnly": true,
+      "type": "integer"
     }
   },
   "required": [

@@ -25,7 +25,8 @@
         "publicReadContexts": [],
         "roleHeader": "x-evidence-role",
         "scheme": "header"
-      }
+      },
+      "curieHrefTemplate": "https://evidence.local/rels/{rel}"
     },
     "flows": [
       {
@@ -65,7 +66,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -103,6 +105,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -218,6 +221,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -261,6 +265,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -723,7 +728,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -761,6 +767,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -912,6 +919,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposal"
             ],
             "requiresLocation": true,
@@ -949,6 +957,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:proposal",
               "ev:request-payment"
             ],
@@ -1391,7 +1400,8 @@
             "actingRoleRef": "role.unauthorized",
             "asOf": "2026-07-05T12:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -1441,7 +1451,8 @@
             "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
             "asOf": "2026-07-02T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
@@ -1489,7 +1500,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T12:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [],
@@ -1541,7 +1555,10 @@
           {
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [],
@@ -1695,7 +1712,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T12:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "idempotency.conflict",
+              "$.status": 422
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [],
@@ -1753,7 +1773,10 @@
           {
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "idempotency.conflict",
+              "$.status": 422
+            },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [],
@@ -1810,7 +1833,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T12:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/quantity",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -1859,7 +1885,10 @@
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/quantity",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
@@ -1907,7 +1936,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T12:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/total_amount_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -1958,7 +1990,10 @@
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
@@ -2038,6 +2073,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -2059,7 +2095,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T12:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -2139,7 +2178,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -2159,7 +2199,10 @@
           {
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
@@ -2242,6 +2285,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -2264,7 +2308,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "actorSlot": "foreign",
             "asOf": "2026-07-05T12:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -2343,7 +2390,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -2364,7 +2412,10 @@
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "actorSlot": "foreign",
             "asOf": "2026-07-02T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
@@ -2446,6 +2497,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -2547,7 +2599,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -2650,6 +2703,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -2693,6 +2747,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -2715,7 +2770,8 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T13:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -2788,7 +2844,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -2826,6 +2883,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -2848,7 +2906,8 @@
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T11:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "capabilityResults": {
               "role.price-calculator.calculate_quote_price": {
@@ -2932,6 +2991,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -2975,6 +3035,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -2996,7 +3057,10 @@
           {
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-05T13:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -3073,7 +3137,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -3111,6 +3176,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -3132,7 +3198,10 @@
           {
             "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
             "asOf": "2026-07-02T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.price-calculator.calculate_quote_price": {
                 "ok": true,
@@ -3220,6 +3289,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -3263,6 +3333,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -3285,7 +3356,10 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "actorSlot": "foreign",
             "asOf": "2026-07-05T13:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -3361,7 +3435,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -3399,6 +3474,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -3421,7 +3497,10 @@
             "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
             "actorSlot": "foreign",
             "asOf": "2026-07-02T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "capabilityResults": {
               "role.price-calculator.calculate_quote_price": {
                 "ok": true,
@@ -3508,6 +3587,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -3551,6 +3631,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -3649,7 +3730,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -3687,6 +3769,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -3796,6 +3879,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -3839,6 +3923,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -3861,7 +3946,10 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-05T13:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -3936,7 +4024,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -3974,6 +4063,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -3996,7 +4086,10 @@
             "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
             "asOf": "2026-07-02T11:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "capabilityResults": {
               "role.price-calculator.calculate_quote_price": {
@@ -4079,7 +4172,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -4117,6 +4211,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -4143,7 +4238,8 @@
               "$.capabilityRef.operation": "calculate_quote_price",
               "$.capabilityRef.retryable": false,
               "$.capabilityRef.roleRef": "01627e19-0787-5fac-bfa8-13a251d8c045",
-              "$.code": "capability.rejected"
+              "$.code": "capability.rejected",
+              "$.status": 409
             },
             "capabilityResults": {
               "role.price-calculator.calculate_quote_price": {
@@ -4225,6 +4321,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -4268,6 +4365,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -4334,7 +4432,10 @@
           {
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-05T13:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -4414,7 +4515,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -4452,6 +4554,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -4526,7 +4629,10 @@
           {
             "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
             "asOf": "2026-07-02T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.price-calculator.calculate_quote_price": {
                 "ok": true,
@@ -4617,6 +4723,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -4660,6 +4767,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -4727,7 +4835,10 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "actorSlot": "foreign",
             "asOf": "2026-07-05T13:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -4806,7 +4917,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -4844,6 +4956,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -4919,7 +5032,10 @@
             "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
             "actorSlot": "foreign",
             "asOf": "2026-07-02T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "capabilityResults": {
               "role.price-calculator.calculate_quote_price": {
                 "ok": true,
@@ -5009,6 +5125,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -5052,6 +5169,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -5198,7 +5316,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -5236,6 +5355,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -5401,6 +5521,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -5444,6 +5565,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -5511,7 +5633,8 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-05T13:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -5587,6 +5710,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -5630,6 +5754,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -5739,7 +5864,8 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-05T14:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -5817,6 +5943,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -5860,6 +5987,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -5968,7 +6096,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T14:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -6047,6 +6178,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -6090,6 +6222,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -6199,7 +6332,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "actorSlot": "foreign",
             "asOf": "2026-07-05T14:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -6277,6 +6413,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -6320,6 +6457,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -6507,6 +6645,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -6550,6 +6689,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -6659,7 +6799,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T14:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/payment_proof_id",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -6735,6 +6878,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -6778,6 +6922,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -6887,7 +7032,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T14:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/paid_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -6966,6 +7114,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -7009,6 +7158,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -7164,7 +7314,8 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-05T15:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -7239,6 +7390,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -7282,6 +7434,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -7436,7 +7589,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T14:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -7516,6 +7672,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -7559,6 +7716,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -7713,7 +7871,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T15:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -7792,6 +7953,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -7835,6 +7997,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -7990,7 +8153,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "actorSlot": "foreign",
             "asOf": "2026-07-05T14:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -8069,6 +8235,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -8112,6 +8279,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -8267,7 +8435,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "actorSlot": "foreign",
             "asOf": "2026-07-05T15:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -8345,6 +8516,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -8388,6 +8560,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -8622,6 +8795,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -8665,6 +8839,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -8898,6 +9073,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -8941,6 +9117,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -9096,7 +9273,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T15:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -9173,6 +9353,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -9216,6 +9397,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -9371,7 +9553,8 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T14:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -9449,6 +9632,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -9492,6 +9676,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -9690,7 +9875,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T15:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -9773,6 +9961,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -9816,6 +10005,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -10015,7 +10205,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "actorSlot": "foreign",
             "asOf": "2026-07-05T15:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -10097,6 +10290,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -10140,6 +10334,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -10421,6 +10616,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -10464,6 +10660,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -10663,7 +10860,8 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-05T15:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -10738,6 +10936,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -10781,6 +10980,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -11022,7 +11222,8 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-06T09:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -11101,6 +11302,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -11144,6 +11346,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -11384,7 +11587,10 @@
           {
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-06T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -11464,6 +11670,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -11507,6 +11714,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -11748,7 +11956,10 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "actorSlot": "foreign",
             "asOf": "2026-07-06T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -11827,6 +12038,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -11870,6 +12082,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -12190,6 +12403,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -12233,6 +12447,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -12474,7 +12689,10 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-06T09:00:00Z",
             "assertions": {
-              "$.code": "input.invalid"
+              "$.code": "input.invalid",
+              "$.errors[0].code": "input.invalid",
+              "$.errors[0].pointer": "/delivered_quantity",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -12552,6 +12770,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -12595,6 +12814,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -12836,7 +13056,10 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-06T09:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -12916,6 +13139,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -12959,6 +13183,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -13244,7 +13469,10 @@
           {
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-06T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -13324,6 +13552,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -13367,6 +13596,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -13653,7 +13883,10 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "actorSlot": "foreign",
             "asOf": "2026-07-06T09:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -13732,6 +13965,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -13775,6 +14009,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -14140,6 +14375,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -14183,6 +14419,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -14469,7 +14706,8 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-06T09:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -14548,6 +14786,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -14591,6 +14830,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -14924,7 +15164,8 @@
             "actingRoleRef": "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
             "asOf": "2026-07-06T10:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -15000,6 +15241,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -15043,6 +15285,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -15375,7 +15618,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-06T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -15455,6 +15701,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -15498,6 +15745,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -15831,7 +16079,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "actorSlot": "foreign",
             "asOf": "2026-07-06T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -15910,6 +16161,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -15953,6 +16205,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -16365,6 +16618,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -16408,6 +16662,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -16741,7 +16996,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-06T10:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/expired_at",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -16819,6 +17077,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -16862,6 +17121,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -17238,7 +17498,8 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-06T11:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "capabilityResults": {
               "role.tax-invoicing.issue_electronic_invoice": {
@@ -17322,6 +17583,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -17365,6 +17627,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -17740,7 +18003,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-06T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -17823,6 +18089,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -17866,6 +18133,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -18241,7 +18509,10 @@
           {
             "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
             "asOf": "2026-07-06T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.tax-invoicing.issue_electronic_invoice": {
                 "ok": true,
@@ -18325,6 +18596,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -18368,6 +18640,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -18744,7 +19017,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "actorSlot": "foreign",
             "asOf": "2026-07-06T10:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
             "dependencies": [
@@ -18826,6 +19102,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -18869,6 +19146,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -19245,7 +19523,10 @@
             "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
             "actorSlot": "foreign",
             "asOf": "2026-07-06T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "capabilityResults": {
               "role.tax-invoicing.issue_electronic_invoice": {
                 "ok": true,
@@ -19328,6 +19609,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -19371,6 +19653,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -19829,6 +20112,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -19872,6 +20156,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -20331,6 +20616,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -20374,6 +20660,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -20750,7 +21037,10 @@
             "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
             "asOf": "2026-07-06T11:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/confirmed_at",
+              "$.status": 422
             },
             "capabilityResults": {
               "role.tax-invoicing.issue_electronic_invoice": {
@@ -20836,6 +21126,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -20879,6 +21170,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -21255,7 +21547,8 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-06T10:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "captures": {},
             "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
@@ -21331,6 +21624,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -21374,6 +21668,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -21754,7 +22049,8 @@
               "$.capabilityRef.operation": "issue_electronic_invoice",
               "$.capabilityRef.retryable": false,
               "$.capabilityRef.roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
-              "$.code": "capability.rejected"
+              "$.code": "capability.rejected",
+              "$.status": 422
             },
             "capabilityResults": {
               "role.tax-invoicing.issue_electronic_invoice": {
@@ -21835,6 +22131,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -21878,6 +22175,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -22258,7 +22556,8 @@
               "$.capabilityRef.operation": "issue_electronic_invoice",
               "$.capabilityRef.retryable": true,
               "$.capabilityRef.roleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
-              "$.code": "capability.rejected"
+              "$.code": "capability.rejected",
+              "$.status": 503
             },
             "capabilityResults": {
               "role.tax-invoicing.issue_electronic_invoice": {
@@ -22339,6 +22638,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -22382,6 +22682,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -22806,7 +23107,10 @@
           {
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "asOf": "2026-07-06T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "capabilityResults": {
               "role.tax-invoicing.issue_electronic_invoice": {
                 "ok": true,
@@ -22895,6 +23199,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -22938,6 +23243,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -23363,7 +23669,10 @@
             "actingRoleRef": "7e478f09-9208-5ddf-92c7-d48551a25827",
             "actorSlot": "foreign",
             "asOf": "2026-07-06T11:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "capabilityResults": {
               "role.tax-invoicing.issue_electronic_invoice": {
                 "ok": true,
@@ -23451,6 +23760,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -23494,6 +23804,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -24007,6 +24318,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-delivery",
               "ev:request-invoice"
             ],
@@ -24050,6 +24362,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:request-payment"
             ],
             "responseSchemaRef": "contract.commodity-order",
@@ -24475,7 +24788,8 @@
             "actingRoleRef": "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77",
             "asOf": "2026-07-06T11:00:00Z",
             "assertions": {
-              "$.code": "state.conflict"
+              "$.code": "state.conflict",
+              "$.status": 409
             },
             "capabilityResults": {
               "role.tax-invoicing.issue_electronic_invoice": {
@@ -24556,7 +24870,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -24594,6 +24909,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -24711,7 +25027,8 @@
             "actingRoleRef": "bcf7ec24-960e-5c7d-b93e-c00e2744e37b",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
-              "$.code": "role.forbidden"
+              "$.code": "role.forbidden",
+              "$.status": 403
             },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
@@ -24784,7 +25101,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -24822,6 +25140,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -24938,7 +25257,10 @@
           {
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "auth.unauthenticated",
+              "$.status": 401
+            },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
@@ -25017,7 +25339,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -25055,6 +25378,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -25172,7 +25496,10 @@
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "actorSlot": "foreign",
             "asOf": "2026-07-02T12:00:00Z",
-            "assertions": {},
+            "assertions": {
+              "$.code": "resource.missing",
+              "$.status": 404
+            },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
             "dependencies": [
@@ -25250,7 +25577,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -25288,6 +25616,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -25483,7 +25812,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -25521,6 +25851,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -25638,7 +25969,10 @@
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/quantity",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
@@ -25713,7 +26047,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -25751,6 +26086,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -25868,7 +26204,10 @@
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/sku",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
@@ -25943,7 +26282,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -25981,6 +26321,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -26098,7 +26439,10 @@
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/total_amount_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
@@ -26173,7 +26517,8 @@
             "ref": "order-from-quotation-procurement-negotiation#inquire",
             "requiredLinkRels": [
               "self",
-              "curies"
+              "curies",
+              "collection"
             ],
             "requiresLocation": true,
             "responseSchemaRef": "rfp.inquiry",
@@ -26211,6 +26556,7 @@
             "requiredLinkRels": [
               "self",
               "curies",
+              "collection",
               "ev:propose-quotation"
             ],
             "responseSchemaRef": "rfp.inquiry",
@@ -26328,7 +26674,10 @@
             "actingRoleRef": "afcb98fa-15d1-5ab4-9b33-78b41085755d",
             "asOf": "2026-07-02T12:00:00Z",
             "assertions": {
-              "$.code": "input.forbiddenField"
+              "$.code": "input.forbiddenField",
+              "$.errors[0].code": "input.forbiddenField",
+              "$.errors[0].pointer": "/unit_price_minor",
+              "$.status": 422
             },
             "captures": {},
             "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
@@ -26568,6 +26917,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -26611,6 +26963,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -26632,18 +26990,10 @@
             "type": "string"
           },
           "delivered_quantity": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "实际交付件数"
+            "description": "实际交付件数",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "dispatch_note_id": {
             "description": "仓储发货单编号",
@@ -26716,6 +27066,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -26759,6 +27112,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -26790,34 +27149,18 @@
             "type": "string"
           },
           "invoiced_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "票面金额（分）",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "tax_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "税务通道提供的税额",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           }
         },
         "required": [
@@ -26881,6 +27224,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -26924,6 +27270,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -26950,19 +27302,11 @@
             "type": "string"
           },
           "paid_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "已付货款，单位为人民币分",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "payment_proof_id": {
             "description": "渠道支付凭证编号",
@@ -27030,6 +27374,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -27073,6 +27420,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -27093,18 +27446,10 @@
             "type": "string"
           },
           "quantity": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "按件计量的订购数量"
+            "description": "按件计量的订购数量",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "signed_at": {
             "description": "签订时间",
@@ -27117,33 +27462,17 @@
             "type": "string"
           },
           "total_amount_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "订单总价，单位为人民币分",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "unit_price_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "每件单价，单位为人民币分"
+            "description": "每件单价，单位为人民币分",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           }
         },
         "required": [
@@ -27209,6 +27538,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -27252,6 +27584,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -27278,19 +27616,11 @@
             "type": "string"
           },
           "quoted_total_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "整单报价金额（分）",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           },
           "started_at": {
             "description": "发起时间",
@@ -27299,19 +27629,11 @@
             "type": "string"
           },
           "unit_price_minor": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
             "description": "每件单价，单位为人民币分",
-            "readOnly": true
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "readOnly": true,
+            "type": "integer"
           }
         },
         "required": [
@@ -27376,6 +27698,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -27418,6 +27743,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -27520,6 +27851,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -27562,6 +27896,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -27664,6 +28004,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -27706,6 +28049,12 @@
                   "type": "array"
                 },
                 "self": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
                   "$ref": "#/components/schemas/HALLink"
                 }
               },
@@ -27808,6 +28157,9 @@
                 ]
               },
               "properties": {
+                "collection": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
                 "curies": {
                   "items": {
                     "additionalProperties": false,
@@ -27851,6 +28203,12 @@
                 },
                 "self": {
                   "$ref": "#/components/schemas/HALLink"
+                },
+                "start": {
+                  "$ref": "#/components/schemas/HALLink"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/HALLink"
                 }
               },
               "required": [
@@ -27877,18 +28235,10 @@
             "type": "string"
           },
           "quantity": {
-            "anyOf": [
-              {
-                "maximum": 9007199254740991,
-                "minimum": -9007199254740991,
-                "type": "integer"
-              },
-              {
-                "pattern": "^(?:0|-?[1-9][0-9]*)$",
-                "type": "string"
-              }
-            ],
-            "description": "按件计量的订购数量"
+            "description": "按件计量的订购数量",
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
           },
           "sku": {
             "description": "订购货号",

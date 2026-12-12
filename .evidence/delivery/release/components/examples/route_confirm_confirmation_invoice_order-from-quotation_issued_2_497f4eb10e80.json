@@ -24,6 +24,9 @@
       "self": {
         "href": "/invoice-confirmations/{invoiceConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-07-03T11:00:00Z",

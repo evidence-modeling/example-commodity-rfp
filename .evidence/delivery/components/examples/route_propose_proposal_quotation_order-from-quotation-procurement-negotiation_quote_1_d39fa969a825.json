@@ -23,11 +23,15 @@
       },
       "ev:sign-commodity-order": {
         "href": "/inquiries/{inquiryId}/quotation/commodity-orders",
-        "templated": true
+        "templated": true,
+        "title": "接受商品报价单并签署商品订单合同"
       },
       "self": {
         "href": "/quotations/{quotationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-07-04T11:00:00Z",

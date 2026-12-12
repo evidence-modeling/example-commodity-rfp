@@ -13,6 +13,9 @@
       "self": {
         "href": "/delivery-confirmations/{deliveryConfirmationId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "confirmed_at": "2026-07-03T09:00:00Z",

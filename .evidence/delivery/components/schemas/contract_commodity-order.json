@@ -14,6 +14,9 @@
         "self": {
           "href": "/commodity-orders/{contractId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "id": "direct-order-sign",
@@ -35,6 +38,9 @@
         "self": {
           "href": "/commodity-orders/{contractId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "id": "order-from-quotation-sign",
@@ -55,18 +61,10 @@
       "type": "string"
     },
     "quantity": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "按件计量的订购数量"
+      "description": "按件计量的订购数量",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "signed_at": {
       "description": "签订时间",
@@ -79,33 +77,17 @@
       "type": "string"
     },
     "total_amount_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
       "description": "订单总价，单位为人民币分",
-      "readOnly": true
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "readOnly": true,
+      "type": "integer"
     },
     "unit_price_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "每件单价，单位为人民币分"
+      "description": "每件单价，单位为人民币分",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     }
   },
   "required": [

@@ -19,9 +19,9 @@
       "routeId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
       "operation": ".evidence/delivery/release/paths/commodity-orders--contractId--invoice--confirmation.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_invoice.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
       "operation": ".evidence/delivery/release/paths/invoice-confirmations--invoiceConfirmationId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/confirmation_invoice.json"
       ]
     },

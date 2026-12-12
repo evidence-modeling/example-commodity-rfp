@@ -12,7 +12,8 @@
       ],
       "ev:confirm-invoice": {
         "href": "/commodity-orders/{contractId}/invoice/confirmation",
-        "templated": true
+        "templated": true,
+        "title": "登记发票开具确认"
       },
       "ev:confirmations": [
         {
@@ -33,6 +34,9 @@
       "self": {
         "href": "/invoice-requests/{invoiceRequestId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-07-05T10:00:00Z",

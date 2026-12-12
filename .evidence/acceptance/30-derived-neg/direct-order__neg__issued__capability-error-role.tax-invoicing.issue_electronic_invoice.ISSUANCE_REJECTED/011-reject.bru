@@ -11,7 +11,7 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-role: 942e3e12-91ff-5c99-8a5d-9e7ca9e33d77
   x-evidence-actor: {{auth_primary_bf5523b88b05d9d2}}
@@ -29,6 +29,13 @@ assert {
   res.body?.capabilityRef?.retryable: eq false
   res.body?.capabilityRef?.roleRef: eq "942e3e12-91ff-5c99-8a5d-9e7ca9e33d77"
   res.body?.code: eq "capability.rejected"
+  res.body?.status: eq 422
+}
+
+tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
 }
 
 settings {

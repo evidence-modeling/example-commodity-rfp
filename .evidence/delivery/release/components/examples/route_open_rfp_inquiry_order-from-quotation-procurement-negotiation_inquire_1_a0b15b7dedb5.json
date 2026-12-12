@@ -3,6 +3,9 @@
   "summary": "order-from-quotation-procurement-negotiation#inquire",
   "value": {
     "_links": {
+      "collection": {
+        "href": "/inquiries"
+      },
       "curies": [
         {
           "href": "https://evidence.local/rels/{rel}",
@@ -17,11 +20,15 @@
       },
       "ev:propose-quotation": {
         "href": "/inquiries/{inquiryId}/quotation",
-        "templated": true
+        "templated": true,
+        "title": "提交商品报价单，回应商品询价书"
       },
       "self": {
         "href": "/inquiries/{inquiryId}",
         "templated": true
+      },
+      "start": {
+        "href": "/"
       }
     },
     "expired_at": "2026-07-05T09:00:00Z",

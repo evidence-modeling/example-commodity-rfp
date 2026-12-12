@@ -11,7 +11,7 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
   x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
@@ -65,6 +65,10 @@ tests {
   test("HAL link curies", function () {
     const value = res.body?._links?.["curies"];
     expect(Array.isArray(value) && value.some(link => link?.name === "ev" && link?.href === "https://evidence.local/rels/{rel}" && link.templated === true)).to.equal(true);
+  });
+  test("HAL link collection", function () {
+    const value = res.body?._links?.["collection"];
+    expect((Array.isArray(value) ? value : [value]).some(link => typeof link?.href === "string" && /\S/.test(link.href))).to.equal(true);
   });
   test("HAL link ev:propose-quotation is absent", function () {
     expect(res.body?._links?.["ev:propose-quotation"]).to.equal(undefined);

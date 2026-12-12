@@ -1,0 +1,57 @@
+{
+  "description": "询价方在采购磋商渠道接受报价方的《商品报价单》，签署《商品订单合同》，订购12件货号为 cotton-01 的商品。合同单价为12.50元，合计150元。",
+  "summary": "order-from-quotation#sign",
+  "value": {
+    "_embedded": {
+      "ev:commodity-orders": [
+        {
+          "_links": {
+            "curies": [
+              {
+                "href": "https://evidence.local/rels/{rel}",
+                "name": "ev",
+                "templated": true
+              }
+            ],
+            "self": {
+              "href": "/commodity-orders/{contractId}",
+              "templated": true
+            },
+            "start": {
+              "href": "/"
+            }
+          },
+          "id": "order-from-quotation-sign",
+          "quantity": 12,
+          "signed_at": "2026-07-02T12:00:00Z",
+          "sku": "cotton-01",
+          "total_amount_minor": 15000,
+          "unit_price_minor": 1250
+        }
+      ]
+    },
+    "_links": {
+      "curies": [
+        {
+          "href": "https://evidence.local/rels/{rel}",
+          "name": "ev",
+          "templated": true
+        }
+      ],
+      "first": {
+        "href": "/commodity-orders?limit=20"
+      },
+      "search": {
+        "href": "/commodity-orders{?cursor,limit}",
+        "templated": true
+      },
+      "self": {
+        "href": "/commodity-orders"
+      },
+      "start": {
+        "href": "/"
+      }
+    },
+    "nextCursor": null
+  }
+}

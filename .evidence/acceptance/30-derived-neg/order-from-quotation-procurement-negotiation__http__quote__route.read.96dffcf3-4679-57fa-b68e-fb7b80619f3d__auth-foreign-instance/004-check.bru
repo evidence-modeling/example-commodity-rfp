@@ -11,7 +11,7 @@ get {
 }
 
 headers {
-  Accept: application/hal+json, application/json
+  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-role: bcf7ec24-960e-5c7d-b93e-c00e2744e37b
   x-evidence-actor: {{auth_foreign_bb4401b9d5731fdb}}
@@ -20,6 +20,8 @@ headers {
 
 assert {
   res.status: eq 404
+  res.body?.code: eq "resource.missing"
+  res.body?.status: eq 404
 }
 
 script:pre-request {
@@ -49,6 +51,9 @@ script:pre-request {
 }
 
 tests {
+  test("Response media type", function () {
+    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
+  });
   test("HAL link ev:sign-commodity-order is absent", function () {
     expect(res.body?._links?.["ev:sign-commodity-order"]).to.equal(undefined);
   });

@@ -14,6 +14,9 @@
         "self": {
           "href": "/inquiries/{inquiryId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "expired_at": "2026-07-05T09:00:00Z",
@@ -39,18 +42,10 @@
       "type": "string"
     },
     "quantity": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
-      "description": "按件计量的订购数量"
+      "description": "按件计量的订购数量",
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "integer"
     },
     "sku": {
       "description": "订购货号",

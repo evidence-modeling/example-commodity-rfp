@@ -37,6 +37,15 @@
       "route_confirm_confirmation_payment_order-from-quotation_pay_2_dbc8d1dd7703": {
         "$ref": "./components/examples/route_confirm_confirmation_payment_order-from-quotation_pay_2_dbc8d1dd7703.json"
       },
+      "route_list_contract_commodity-order_direct-order_sign_1_17e318ec0ee1": {
+        "$ref": "./components/examples/route_list_contract_commodity-order_direct-order_sign_1_17e318ec0ee1.json"
+      },
+      "route_list_contract_commodity-order_order-from-quotation_sign_2_0caea76b53b0": {
+        "$ref": "./components/examples/route_list_contract_commodity-order_order-from-quotation_sign_2_0caea76b53b0.json"
+      },
+      "route_list_rfp_inquiry_order-from-quotation-procurement-negotiation_inquire_1_c344caed66b7": {
+        "$ref": "./components/examples/route_list_rfp_inquiry_order-from-quotation-procurement-negotiation_inquire_1_c344caed66b7.json"
+      },
       "route_open_rfp_inquiry_order-from-quotation-procurement-negotiation_inquire_1_9f3e2f574497": {
         "$ref": "./components/examples/route_open_rfp_inquiry_order-from-quotation-procurement-negotiation_inquire_1_9f3e2f574497.json"
       },
@@ -240,14 +249,17 @@
       }
     },
     "schemas": {
-      "ErrorResponse": {
-        "$ref": "./components/schemas/ErrorResponse.json"
+      "ApiRoot": {
+        "$ref": "./components/schemas/ApiRoot.json"
       },
       "HALLink": {
         "$ref": "./components/schemas/HALLink.json"
       },
       "HALLinks": {
         "$ref": "./components/schemas/HALLinks.json"
+      },
+      "ProblemDetails": {
+        "$ref": "./components/schemas/ProblemDetails.json"
       },
       "confirmation_delivery": {
         "$ref": "./components/schemas/confirmation_delivery.json"
@@ -260,6 +272,12 @@
       },
       "contract_commodity-order": {
         "$ref": "./components/schemas/contract_commodity-order.json"
+      },
+      "contract_commodity-orderCollection": {
+        "$ref": "./components/schemas/contract_commodity-orderCollection.json"
+      },
+      "contract_commodity-orderSummary": {
+        "$ref": "./components/schemas/contract_commodity-orderSummary.json"
       },
       "proposal_quotation": {
         "$ref": "./components/schemas/proposal_quotation.json"
@@ -275,6 +293,12 @@
       },
       "rfp_inquiry": {
         "$ref": "./components/schemas/rfp_inquiry.json"
+      },
+      "rfp_inquiryCollection": {
+        "$ref": "./components/schemas/rfp_inquiryCollection.json"
+      },
+      "rfp_inquirySummary": {
+        "$ref": "./components/schemas/rfp_inquirySummary.json"
       }
     },
     "securitySchemes": {
@@ -299,6 +323,9 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/": {
+      "$ref": "./paths/root-8a5edab28263.json"
+    },
     "/commodity-orders": {
       "$ref": "./paths/commodity-orders.json"
     },
@@ -360,39 +387,19 @@
   "tags": [
     {
       "description": "发起征询与提交方案。",
-      "name": "flow:pre_contract",
-      "x-displayName": "签约前征询与提案"
+      "name": "flow:pre_contract"
     },
     {
       "description": "签署契约，确立双方权责。",
-      "name": "flow:signing",
-      "x-displayName": "契约签署"
+      "name": "flow:signing"
     },
     {
       "description": "发起履约请求与登记确认凭证。",
-      "name": "flow:fulfillment",
-      "x-displayName": "正常履约"
+      "name": "flow:fulfillment"
     },
     {
       "description": "读取凭证与领域资源详情、集合及关联台账。",
-      "name": "flow:queries",
-      "x-displayName": "台账与详情查询"
-    }
-  ],
-  "x-tagGroups": [
-    {
-      "name": "正常业务流（Primary Flow）",
-      "tags": [
-        "flow:pre_contract",
-        "flow:signing",
-        "flow:fulfillment"
-      ]
-    },
-    {
-      "name": "查询与台账（Queries）",
-      "tags": [
-        "flow:queries"
-      ]
+      "name": "flow:queries"
     }
   ]
 }

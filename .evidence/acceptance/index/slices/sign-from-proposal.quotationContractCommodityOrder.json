@@ -19,9 +19,9 @@
       "routeId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "operation": ".evidence/delivery/release/paths/inquiries--inquiryId--quotation--commodity-orders.json#/post",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_commodity-order.json"
       ]
     },
@@ -29,9 +29,9 @@
       "routeId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "operation": ".evidence/delivery/release/paths/commodity-orders--contractId.json#/get",
       "schemas": [
-        ".evidence/delivery/release/components/schemas/ErrorResponse.json",
         ".evidence/delivery/release/components/schemas/HALLink.json",
         ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
         ".evidence/delivery/release/components/schemas/contract_commodity-order.json"
       ]
     },
@@ -137,6 +137,7 @@
     "outgoingLinks": [
       "self",
       "curies",
+      "collection",
       "ev:request-payment",
       "ev:proposal",
       "ev:child-delivery",

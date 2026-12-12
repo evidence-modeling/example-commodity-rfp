@@ -14,6 +14,9 @@
         "self": {
           "href": "/payment-confirmations/{paymentConfirmationId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "confirmed_at": "2026-07-05T14:00:00Z",
@@ -33,6 +36,9 @@
         "self": {
           "href": "/payment-confirmations/{paymentConfirmationId}",
           "templated": true
+        },
+        "start": {
+          "href": "/"
         }
       },
       "confirmed_at": "2026-07-02T14:00:00Z",
@@ -57,19 +63,11 @@
       "type": "string"
     },
     "paid_minor": {
-      "anyOf": [
-        {
-          "maximum": 9007199254740991,
-          "minimum": -9007199254740991,
-          "type": "integer"
-        },
-        {
-          "pattern": "^(?:0|-?[1-9][0-9]*)$",
-          "type": "string"
-        }
-      ],
       "description": "已付货款，单位为人民币分",
-      "readOnly": true
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "readOnly": true,
+      "type": "integer"
     },
     "payment_proof_id": {
       "description": "渠道支付凭证编号",

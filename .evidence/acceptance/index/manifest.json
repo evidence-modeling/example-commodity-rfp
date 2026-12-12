@@ -26,13 +26,13 @@
       "id": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
       "kind": "fulfillment",
       "name": "商品销售订单",
-      "routeCount": 20
+      "routeCount": 21
     },
     {
       "id": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
       "kind": "channel",
       "name": "商品询价磋商",
-      "routeCount": 7
+      "routeCount": 8
     }
   ],
   "tierCounts": {
@@ -63,6 +63,18 @@
       "concurrency.singleton_race"
     ],
     "credentials": "Set the auth_* secret variables locally in Bruno (never commit credentials). Use evidence test with EVIDENCE_ACCEPTANCE_AUTH_PROFILES for the full suite.",
+    "problemDetails": {
+      "mediaType": "application/problem+json",
+      "fields": [
+        "type",
+        "title",
+        "status",
+        "detail",
+        "instance",
+        "code"
+      ],
+      "fieldErrors": "errors[].pointer"
+    },
     "pipelineOrder": [
       {
         "step": 1,
@@ -77,22 +89,19 @@
           401,
           403
         ],
-        "code": "role.forbidden",
-        "error": "role.forbidden"
+        "code": "role.forbidden"
       },
       {
         "step": 3,
         "check": "forbidden_fields",
         "status": 422,
-        "code": "input.forbiddenField",
-        "error": "INVALID_INPUT"
+        "code": "input.forbiddenField"
       },
       {
         "step": 4,
         "check": "schema_validation",
         "status": 422,
-        "code": "input.invalid",
-        "error": "INVALID_INPUT"
+        "code": "input.invalid"
       },
       {
         "step": 5,
@@ -137,7 +146,7 @@
         "Use the declared media type for successful representations; always emit _links.self and _links.curies.",
         "On 201/202, publish the concrete itemPath in Location; the decoded leaf of Location and _links.self.href must equal the generated body.id.",
         "Emit modeled structural links and select available actions using resource state, caller role and asOf.",
-        "Emit POST actions as _links[rel] with href and templated: true when the URI requires bindings.",
+        "Emit available POST actions as _links[rel] with href and title. Set templated to true for URI templates.",
         "On 202, Location addresses the request item; its GET exposes ev:result when the result becomes available."
       ]
     },
@@ -169,7 +178,7 @@
         "requestRequestDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:eb560fdb9a3a6c38f9af33f3fe6ca5a647544dba3e942a9662d36c3e5df51855",
+      "digest": "sha256:48a9484a5d2a08dda7abc95c22282944a3ee67dfce90cf522fbbe9e70c45481b",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDelivery.json"
     },
     {
@@ -183,7 +192,7 @@
         "requestRequestInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:90a36f6a3d4479303a448ec978222b4c4bed9ede8cd7e4aa7d0b6e491ddd99f3",
+      "digest": "sha256:0e2e2f6642e9ae95bff45c2bd1910b51e8e184d5a1bd5bfe582e085ce8f0881e",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationInvoice.json"
     },
     {
@@ -197,7 +206,7 @@
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:78167d366168279f889034106ae7b254c471fecaa69c88fdeac71fa7b264674f",
+      "digest": "sha256:fe2591b6954f5205ba744456fb04f2e35e2c6f0ef47b195f2eef4ac60f0a7348",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
@@ -209,7 +218,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:221c3ae6bcbed3383c15aa6eb35903efe57e15c8a9d18c6cdfbe1cd0b0d72df1",
+      "digest": "sha256:a3e0277541ea909db9745a7c7c1c5db3da1a0b8166280c54bc047635ed3c2150",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
@@ -223,7 +232,7 @@
         "openRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0fa3d5b8a44f91555f7d2a5a4fe7e668d06e6684ddf4b912de151a31a9717a67",
+      "digest": "sha256:5aa384b45e97c30a655d4b7f0f48d3c6b37bdd04e17fa5e798f00ee9c924840d",
       "file": ".evidence/acceptance/index/slices/proposeProposalQuotation.json"
     },
     {
@@ -237,7 +246,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:58e66b7d6730549139b254944a92bed2586824a6fbcd3a7580f0803e3f33f0ca",
+      "digest": "sha256:7a8dd218b9dd3dad7cc877ad7b35bf61136dc98e23a031c5bc0d39c359f3fa13",
       "file": ".evidence/acceptance/index/slices/requestRequestDelivery.json"
     },
     {
@@ -252,7 +261,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f338b376c1279ef60234f601a88b1b04e3c48f9915f64f516f1f1b694a2c47f0",
+      "digest": "sha256:090c65608c7fd461ae7a87e95e4724272fa9595823087c36157f9d3dcd9160ec",
       "file": ".evidence/acceptance/index/slices/requestRequestInvoice.json"
     },
     {
@@ -266,7 +275,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:81a7b647d6040509bb4a0a3854038919205d172d6ff604516d0e9292649574b8",
+      "digest": "sha256:ef45a72e3cdc8803fb37ff83e1b816badca336395d47dff50ac50106cb89a8ee",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
@@ -280,7 +289,7 @@
         "proposeProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9eda4088cec48eaf22dad90c470a230e2ec54d9fb89d16360a588c3959292092",
+      "digest": "sha256:e48eef0ec9148c4da9645cf81a048d6272f28a91e3e0152786bbb3015227c1a5",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.quotationContractCommodityOrder.json"
     },
     {
@@ -292,7 +301,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0b89a7f0beb6c86daf798d2d6c2cff19a39a184b7654e392cc189174ede6cea6",
+      "digest": "sha256:5cbda725cd33f9042b5d32ed1689034c3a06df4169b50af9e8b707ba94184f81",
       "file": ".evidence/acceptance/index/slices/signContractCommodityOrder.json"
     }
   ],
@@ -305,6 +314,6 @@
   "flowIsolation": "Tier commands require per-flow ledger isolation. If isolation is manual, run one generated flow folder at a time with --env test and reset the ledger before the next folder. A null command means no flows in that gate.",
   "unexercisedPostRoutes": [],
   "limitations": [
-    "派生属性 confirmation.payment.paid_minor、request.delivery.expired_at、request.invoice.expired_at、request.payment.expired_at、contract.commodity-order.total_amount_minor、rfp.inquiry.expired_at、proposal.quotation.expired_at、proposal.quotation.quoted_total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
+    "派生属性 confirmation.payment.paid_minor、contract.commodity-order.total_amount_minor、request.delivery.expired_at、request.invoice.expired_at、request.payment.expired_at、rfp.inquiry.expired_at、proposal.quotation.expired_at、proposal.quotation.quoted_total_minor 需要服务端的规则运行时求值，本契约只声明其来源。"
   ]
 }
