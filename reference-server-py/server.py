@@ -183,7 +183,7 @@ class Handler(BaseHTTPRequestHandler):
             raise Rejection(422, field=min(missing))
         for key, value in data.items():
             prop = schema['properties'][key]
-            if prop.get('type') == 'integer' and (type(value) is not int or not prop['minimum'] <= value <= prop['maximum']):
+            if prop.get('type') == 'integer' and (type(value) is not int or not prop.get('minimum', -(2**53 - 1)) <= value <= prop.get('maximum', 2**53 - 1)):
                 raise Rejection(422, field=key)
         return data
 
@@ -220,8 +220,14 @@ class Handler(BaseHTTPRequestHandler):
                  'search': {'href': path + '{?cursor,limit}', 'templated': True}}
         if cursor:
             links['next'] = link(f'{path}?cursor={cursor}&limit={limit}')
-        return hal(self.path, {'nextCursor': cursor, '_embedded': {
-            'ev:' + path[1:]: [self.representation(item, role, now) for item in page]}}, links)
+        def schema(ref):
+            return DOCUMENTS['/components/schemas/' + ref['$ref'].split('/')[-1]]
+        collection = schema(spec['responses']['200']['content'][HAL]['schema'])
+        rel, array = next(iter(collection['properties']['_embedded']['properties'].items()))
+        fields = schema(array['items'])['properties']
+        summaries = [{key: value for key, value in self.representation(item, role, now).items()
+                      if key in fields} for item in page]
+        return hal(self.path, {'nextCursor': cursor, '_embedded': {rel: summaries}}, links)
 
     def handle_command(self):
         db = self.server.db
