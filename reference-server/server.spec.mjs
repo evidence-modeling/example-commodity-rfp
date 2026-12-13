@@ -1,12 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import {
-  existsSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { createInterface } from 'node:readline';
@@ -18,23 +12,20 @@ import {
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readAcceptanceSuite } from '../../../libs/evidence-acceptance/dist/index.js';
 
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 const cliPath = path.join(root, 'apps/cli/dist/cli.js');
 const workspace = 'examples/commodity-rfp';
-const { projection } = JSON.parse(
-  readFileSync(
-    path.join(root, workspace, '.evidence/acceptance/evidence-acceptance.json'),
-    'utf8',
-  ),
-);
-
 if (!existsSync(cliPath)) {
   throw new Error(
     `CLI build output missing at ${cliPath}. Run: pnpm nx build cli`,
   );
 }
 
+const projection = await readAcceptanceSuite(
+  path.join(root, workspace, '.evidence/acceptance'),
+);
 const { auth } = projection.execution;
 const profiles = fixtureProfiles();
 const authFor = (path) => {
@@ -426,6 +417,42 @@ try {
     });
     assert.equal(malformed.status, 400);
     assert.equal((await malformed.json()).code, 'request.malformed');
+  }
+  const allowedRole = authFor('/inquiries')[auth.roleHeader];
+  const forbiddenRole = projection.flows
+    .filter(({ derivation }) => derivation?.rule === 'auth.forbidden_role')
+    .map(({ steps }) => steps.at(-1))
+    .find(
+      ({ route }) => route.method === 'POST' && route.path === '/inquiries',
+    )?.actingRoleRef;
+  assert.ok(forbiddenRole && forbiddenRole !== allowedRole);
+  for (const tenant of ['a', 'b']) {
+    for (const [role, actor, status, code] of [
+      [
+        forbiddenRole,
+        fixtureActor(allowedRole, tenant),
+        401,
+        'auth.unauthenticated',
+      ],
+      [
+        forbiddenRole,
+        fixtureActor(forbiddenRole, tenant),
+        403,
+        'role.forbidden',
+      ],
+    ]) {
+      const rejected = await fetch(`${url}/inquiries`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          [auth.roleHeader]: role,
+          [auth.actorHeader]: actor,
+        },
+        body: JSON.stringify({ sku: 'cotton-01', quantity: 1 }),
+      });
+      assert.equal(rejected.status, status);
+      assert.equal((await rejected.json()).code, code);
+    }
   }
   const inquiry = await openInquiry({ sku: 'unknown-sku', quantity: 1 });
   assert.equal(inquiry.status, 201);

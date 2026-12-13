@@ -3,14 +3,15 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
+  halType as HAL_MEDIA_TYPE,
   httpSurface,
+  sendJson,
   sendProblem,
   serviceLink,
 } from '../../../tools/examples/hal-http.mjs';
 
 const surface = httpSurface(fileURLToPath(new URL('../', import.meta.url)));
 
-const HAL_MEDIA_TYPE = 'application/hal+json';
 const JSON_MEDIA_TYPE = 'application/json';
 const MAX_BODY_BYTES = 1024 * 1024;
 const ERROR_CODES = {
@@ -25,7 +26,7 @@ const fromProject = (file) =>
   JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
 const config = fromProject('.evidence/config.json');
 const { idempotency } = config.delivery;
-const { projection } = fromProject(
+const { projection, stepDefinitions } = fromProject(
   '.evidence/acceptance/evidence-acceptance.json',
 );
 const { auth, acceptance } = projection.execution;
@@ -58,7 +59,10 @@ export const fixtureActor = (role, tenant = 'a') => `fixture-${tenant}:${role}`;
 export function fixtureProfiles() {
   const roles = new Set(
     projection.flows.flatMap(({ steps }) =>
-      steps.map(({ actingRoleRef }) => actingRoleRef),
+      steps.map(
+        (step) =>
+          (stepDefinitions ? stepDefinitions[step] : step).actingRoleRef,
+      ),
     ),
   );
   return Object.fromEntries(
@@ -120,7 +124,8 @@ function sendRepresentation(req, res, body, contract) {
     return sendProblem(res, 412, 'request.preconditionFailed');
   if (etag && validators?.some((value) => value === '*' || value === etag)) {
     res.writeHead(304, { ...headers, Link: serviceLink }).end();
-  } else sendJson(res, 200, body, HAL_MEDIA_TYPE, headers);
+  } else
+    sendJson(res, 200, body, { 'content-type': HAL_MEDIA_TYPE, ...headers });
 }
 
 function formatUtcIso(ms) {
@@ -235,14 +240,6 @@ async function readJsonBody(req) {
   }
   assertPlainObject(parsed);
   return parsed;
-}
-
-function sendJson(res, status, body, contentType = JSON_MEDIA_TYPE, headers) {
-  res.writeHead(status, {
-    'content-type': contentType,
-    ...headers,
-  });
-  res.end(JSON.stringify(body));
 }
 
 function halResource(selfHref, fields, rels = {}) {
@@ -532,7 +529,8 @@ export function createReferenceServer({
           'Idempotency key already used with a different payload',
           'idempotency.conflict',
         );
-      sendJson(res, 201, prior.body, HAL_MEDIA_TYPE, {
+      sendJson(res, 201, prior.body, {
+        'content-type': HAL_MEDIA_TYPE,
         Location: prior.selfHref,
       });
       return;
@@ -546,7 +544,10 @@ export function createReferenceServer({
       if (parts.length > 2) ledger.contextualItems.set(pathname, selfHref);
       const body = representationForRole(resource, role, clock);
       if (slot) ledger.idempotency.set(slot, { payload, selfHref, body });
-      sendJson(res, 201, body, HAL_MEDIA_TYPE, { Location: selfHref });
+      sendJson(res, 201, body, {
+        'content-type': HAL_MEDIA_TYPE,
+        Location: selfHref,
+      });
     };
 
     if (pathname === '/inquiries') {
