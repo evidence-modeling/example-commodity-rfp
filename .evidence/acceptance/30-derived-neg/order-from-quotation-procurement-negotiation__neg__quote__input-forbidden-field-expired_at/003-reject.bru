@@ -11,7 +11,6 @@ post {
 }
 
 headers {
-  Accept: application/hal+json, application/problem+json
   Content-Type: application/json
   x-evidence-role: bcf7ec24-960e-5c7d-b93e-c00e2744e37b
   x-evidence-actor: {{auth_primary_bb4401b9d5731fdb}}
@@ -33,9 +32,7 @@ assert {
 }
 
 tests {
-  test("Response media type", function () {
-    expect(res.getHeader("content-type")?.split(";")[0]?.trim().toLowerCase()).to.equal("application/problem+json");
-  });
+  evidenceChecks.response(422);
 }
 
 settings {
