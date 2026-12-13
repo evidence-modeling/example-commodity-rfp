@@ -34,7 +34,7 @@
       "valueType": "id",
       "required": true,
       "source": {
-        "kind": "preceding-evidence",
+        "kind": "reference",
         "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
         "attribute": "sku"
       }
@@ -46,7 +46,7 @@
       "valueType": "int",
       "required": true,
       "source": {
-        "kind": "preceding-evidence",
+        "kind": "reference",
         "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
         "attribute": "quantity"
       }
@@ -58,7 +58,7 @@
       "valueType": "int",
       "required": true,
       "source": {
-        "kind": "preceding-evidence",
+        "kind": "reference",
         "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
         "attribute": "unit_price_minor"
       }

@@ -14,7 +14,7 @@
   "model": {
     "id": "commodity-rfp",
     "name": "商品询价与订单签约",
-    "digest": "sha256:b7a6701cec7c4a114eb134e6bbaf76dad74bdb044e17524512ed903087f289ee",
+    "digest": "sha256:64c151b953b094e857e9899d853a868afaf91941c2b827cf1732db1c497408b3",
     "mediaType": "application/hal+json"
   },
   "env": {
