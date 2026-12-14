@@ -642,22 +642,20 @@ export function createReferenceServer({
           'CONFLICT',
           'An order already exists for this quotation',
         );
-      assertExactKeys(body, []);
+      const terms = orderTerms(body);
       if (!withinWindow(clock, quotation.started_at, quotation.expired_at)) {
         throw new HttpError(409, 'CONFLICT', 'Quotation window closed');
       }
-      signOrder(
-        created,
-        {
-          sku: inquiry.sku,
-          quantity: inquiry.quantity,
-          unit_price_minor: quotation.unit_price_minor,
-        },
-        clock,
-        {
-          'ev:proposal': `/quotations/${encodeURIComponent(quotation.id)}`,
-        },
-      );
+      if (terms.unit_price_minor !== quotation.unit_price_minor)
+        throw new HttpError(
+          409,
+          'CONFLICT',
+          'Order price differs from quotation',
+          'guard.rejected',
+        );
+      signOrder(created, terms, clock, {
+        'ev:proposal': `/quotations/${encodeURIComponent(quotation.id)}`,
+      });
       ledger.orderByInquiry.set(inquiryId, true);
       return;
     }

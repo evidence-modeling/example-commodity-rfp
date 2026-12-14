@@ -360,7 +360,9 @@ class Handler(BaseHTTPRequestHandler):
             return hal(href, {'id': key, **fields}, make_links(href))
         def request_fields(hours):
             return {'started_at': now, 'expired_at': timestamp(now, hours)}
-        def sign(terms, audit=None):
+        def sign(audit=None):
+            terms = {'sku': string(body['sku']), 'quantity': integer(body['quantity'], 1),
+                     'unit_price_minor': integer(body['unit_price_minor'])}
             return created('commodity-orders', {**terms, 'signed_at': now,
                            'total_amount_minor': terms['quantity'] * terms['unit_price_minor']},
                            lambda href: {**(audit or {}), **{f'ev:request-{k}': link(f'{href}/{k}') for k in ('payment', 'delivery', 'invoice')}})
@@ -368,7 +370,7 @@ class Handler(BaseHTTPRequestHandler):
             return created('inquiries', {**request_fields(72), 'sku': string(body['sku']), 'quantity': integer(body['quantity'], 1)},
                            lambda href: {'ev:propose-quotation': link(href + '/quotation')})
         if path == '/commodity-orders':
-            return sign({'sku': string(body['sku']), 'quantity': integer(body['quantity'], 1), 'unit_price_minor': integer(body['unit_price_minor'])})
+            return sign()
         if parts[0] == 'inquiries':
             inquiry = required(records.get(root))
             if path.endswith('/quotation'):
@@ -381,8 +383,9 @@ class Handler(BaseHTTPRequestHandler):
                                lambda _: {'ev:rfp': link(root), 'ev:sign-commodity-order': link(path + '/commodity-orders')})
             quote = required(child(root + '/quotation'))
             fresh(quote)
-            return sign({'sku': inquiry['sku'], 'quantity': inquiry['quantity'], 'unit_price_minor': quote['unit_price_minor']},
-                        {'ev:proposal': quote['_links']['self']})
+            if integer(body['unit_price_minor']) != quote['unit_price_minor']:
+                raise Rejection(409, 'guard.rejected')
+            return sign({'ev:proposal': quote['_links']['self']})
         order = required(records.get(root))
         segment = parts[2]
         parent = f'{root}/{segment}'

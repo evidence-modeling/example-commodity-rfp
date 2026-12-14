@@ -32,36 +32,21 @@
       "label": "订购货号",
       "meaning": "订购货号",
       "valueType": "id",
-      "required": true,
-      "source": {
-        "kind": "reference",
-        "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-        "attribute": "sku"
-      }
+      "required": true
     },
     {
       "name": "quantity",
       "label": "订购数量",
       "meaning": "按件计量的订购数量",
       "valueType": "int",
-      "required": true,
-      "source": {
-        "kind": "reference",
-        "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
-        "attribute": "quantity"
-      }
+      "required": true
     },
     {
       "name": "unit_price_minor",
       "label": "每件单价",
       "meaning": "每件单价，单位为人民币分",
       "valueType": "int",
-      "required": true,
-      "source": {
-        "kind": "reference",
-        "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
-        "attribute": "unit_price_minor"
-      }
+      "required": true
     },
     {
       "name": "total_amount_minor",

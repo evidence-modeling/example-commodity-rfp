@@ -14,7 +14,7 @@
   "model": {
     "id": "commodity-rfp",
     "name": "商品询价与订单签约",
-    "digest": "sha256:64c151b953b094e857e9899d853a868afaf91941c2b827cf1732db1c497408b3",
+    "digest": "sha256:c293498223ee78069941c7ac97a0cb5a10f7218b4e66d1371f2e0e8f145c0e94",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -39,7 +39,7 @@
     "smoke": 2,
     "happy": 1,
     "rule_counterexample": 0,
-    "derived_negative": 81
+    "derived_negative": 79
   },
   "contract": {
     "readOnlyPaths": [
@@ -288,7 +288,7 @@
         "proposeProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:f20e9b4a359f5c399377cdc0faee3635a75673ef5a3f36f25eeed2ec54803971",
+      "digest": "sha256:5fdd5375da8516a87626e6b8a047f17e8381c1b13ea7d37567c18238d850e78d",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.quotationContractCommodityOrder.json"
     },
     {

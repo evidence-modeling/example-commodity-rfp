@@ -265,10 +265,11 @@ try {
   assert.ok(
     steps.some(
       (step) =>
-        step.flow.endsWith('__input-forbidden-field-unit_price_minor') &&
+        step.flow ===
+          'order-from-quotation__neg__sign__input-missing-required-quantity' &&
         step.status === 422,
     ),
-    'quoted signing rejects a caller-supplied price',
+    'quoted signing requires the quantity in the submitted terms',
   );
 
   const proposalHref = orderBody._links['ev:proposal']?.href;
@@ -387,6 +388,37 @@ try {
       },
       body: JSON.stringify(body),
     });
+  const terms = { sku: 'cotton-01', quantity: 2 };
+  const inquiryForPrice = await openInquiry(terms);
+  assert.equal(inquiryForPrice.status, 201);
+  const quotePath = `${inquiryForPrice.headers.get('location')}/quotation`;
+  const quoted = await fetch(url + quotePath, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...quoter },
+    body: '{}',
+  });
+  assert.equal(quoted.status, 201);
+  const price = (await quoted.json()).unit_price_minor;
+  const acceptQuote = (unitPrice) =>
+    fetch(`${url}${quotePath}/commodity-orders`, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'Idempotency-Key': randomUUID(),
+        ...signer,
+      },
+      body: JSON.stringify({ ...terms, unit_price_minor: unitPrice }),
+    });
+  const changedPrice = await acceptQuote(price + 1);
+  assert.equal(changedPrice.status, 409);
+  assert.equal((await changedPrice.json()).code, 'guard.rejected');
+  const accepted = await acceptQuote(price);
+  assert.equal(accepted.status, 201);
+  assert.equal(
+    (await accepted.json()).total_amount_minor,
+    terms.quantity * price,
+  );
+
   const attemptedOverride = await openInquiry({
     id: 'hack',
     sku: 'unknown-sku',

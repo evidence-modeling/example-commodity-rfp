@@ -1,0 +1,16 @@
+{
+  "type": "relationship",
+  "id": "relation.proposal.quotation-signs-contract.commodity-order",
+  "kind": "signs",
+  "sourceRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+  "targetRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+  "label": "接受商品报价单并签署商品订单合同",
+  "sourceCardinality": {
+    "min": 0,
+    "max": 1
+  },
+  "targetCardinality": {
+    "min": 0,
+    "max": 1
+  }
+}
