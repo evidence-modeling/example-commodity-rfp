@@ -1,0 +1,35 @@
+meta {
+  name: read.context-commodity-order-6c9ecf5e9388__http__get-27__route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__cache-conditional-get#check#initial
+  type: http
+  seq: 38
+}
+
+get {
+  url: {{host}}/payment-requests/{{capture_103_3_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("conditional_etag", res.getHeader("etag"));
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true}});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

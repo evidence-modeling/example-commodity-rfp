@@ -1,0 +1,31 @@
+meta {
+  name: read.context-procurement-negotiation-6d284460912e#get-3
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{host}}/inquiries/{{capture_3_1_1}}/quotation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
+  x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

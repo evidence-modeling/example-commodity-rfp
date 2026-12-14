@@ -1,0 +1,41 @@
+meta {
+  name: direct-order#pay#discover
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
+  x-evidence-asof: {{asOf_5}}
+}
+
+vars:post-response {
+  address_94_4: req.getUrl()
+  address_94_4_1: res.body?._links?.["ev:confirm-payment"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_94_3", "address_94_3_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self","curies","ev:contract","ev:confirm-payment"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

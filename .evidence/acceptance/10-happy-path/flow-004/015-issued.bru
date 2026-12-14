@@ -1,0 +1,42 @@
+meta {
+  name: order-from-quotation#issued
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{host}}/commodity-orders/{{capture_6_5_1}}/invoice/confirmation
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 942e3e12-91ff-5c99-8a5d-9e7ca9e33d77
+  x-evidence-actor: {{auth_primary_bf5523b88b05d9d2}}
+  x-evidence-asof: {{asOf_16}}
+}
+
+body:json {
+  {}
+}
+
+vars:post-response {
+  identity_6_15: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.confirmed_at: eq "2026-07-03T11:00:00Z"
+  res.body?.invoiced_minor: eq 15000
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
+  evidenceChecks.value("$[\"invoice_number\"]", () => res.body?.invoice_number, () => bru.getVar("identity_6_14"), true);
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,138 @@
+{
+  "activatedByStories": [
+    "read.context-procurement-negotiation-6d284460912e"
+  ],
+  "sliceKey": "read-from-rfp.inquiryProposalQuotation",
+  "tier": "happy",
+  "dependsOn": [
+    "openRfpInquiry",
+    "proposeProposalQuotation"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-procurement-negotiation-6d284460912e",
+    "flowFolder": "10-happy-path/flow-001",
+    "stepSeq": 6,
+    "stepRef": "read.context-procurement-negotiation-6d284460912e#get-3",
+    "bruFile": "10-happy-path/flow-001/006-get-3.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read-from-c63aa53d-78a7-5476-b9f8-ea0ecdef5d46.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "operation": ".evidence/delivery/release/paths/inquiries--inquiryId--quotation.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/proposal_quotation.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.proposal.quotation-deadline",
+        "file": ".evidence/model/rules/rule--proposal-quotation-deadline.json"
+      },
+      {
+        "id": "rule.quotation-window",
+        "file": ".evidence/model/rules/rule--quotation-window.json"
+      },
+      {
+        "id": "rule.quoted-total",
+        "file": ".evidence/model/rules/rule--quoted-total.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": [
+        "vp.channel.ea3e7c8c-c206-54ff-9e24-23a1437d3789.c4ba2d7b-cf05-58b9-95e4-d24365c36c34"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+    "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+    "purpose": "read",
+    "allowedRoles": [
+      "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+      "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "unit_price_minor",
+        "reason": "service-value"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      },
+      {
+        "name": "quoted_total_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+      "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "ev:contracts",
+      "ev:rfp",
+      "ev:sign-commodity-order"
+    ],
+    "targetSlices": [
+      "read-from-proposal.quotationContractCommodityOrder",
+      "readProposalQuotation",
+      "readRfpInquiry",
+      "sign-from-proposal.quotationContractCommodityOrder"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-001",
+    "prefixFiles": [
+      "10-happy-path/flow-001/001-inquire.bru",
+      "10-happy-path/flow-001/002-discover.bru",
+      "10-happy-path/flow-001/003-quote.bru",
+      "10-happy-path/flow-001/004-get-1.bru",
+      "10-happy-path/flow-001/005-get-2.bru",
+      "10-happy-path/flow-001/006-get-3.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-quote.bru 10-happy-path/flow-001/004-get-1.bru 10-happy-path/flow-001/005-get-2.bru 10-happy-path/flow-001/006-get-3.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "read.context-procurement-negotiation-6d284460912e__http__get-3__route.read-from-c63aa53d-78a7-5476-b9f8-ea0ecdef5d46.96dffcf3-4679-57fa-b68e-fb7b80619f3d__cache-conditional-get",
+        "folder": "30-derived-neg/read.context-procurement-negotiation-6d284460912e__http__get-3__route.read-from-c63aa53d-78a7-5476-b9f8-ea0ecdef5d46.96dffcf3-4679-57fa-b68e-fb7b80619f3d__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read-from-c63aa53d-78a7-5476-b9f8-ea0ecdef5d46.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+        "sourceFlowId": "read.context-procurement-negotiation-6d284460912e",
+        "sourceStepRef": "read.context-procurement-negotiation-6d284460912e#get-3",
+        "stepCount": 7,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.context-procurement-negotiation-6d284460912e__http__get-3__route.read-from-c63aa53d-78a7-5476-b9f8-ea0ecdef5d46.96dffcf3-4679-57fa-b68e-fb7b80619f3d__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}

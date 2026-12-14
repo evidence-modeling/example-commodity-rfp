@@ -1,8 +1,12 @@
 {
+  "activatedByStories": [
+    "order-from-quotation-procurement-negotiation"
+  ],
   "sliceKey": "proposeProposalQuotation",
   "tier": "smoke",
   "dependsOn": [
-    "openRfpInquiry"
+    "openRfpInquiry",
+    "readRfpInquiry"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
@@ -180,6 +184,9 @@
       "ev:contracts"
     ],
     "targetSlices": [
+      "read-from-proposal.quotationContractCommodityOrder",
+      "readProposalQuotation",
+      "readRfpInquiry",
       "sign-from-proposal.quotationContractCommodityOrder"
     ]
   },

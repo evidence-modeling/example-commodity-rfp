@@ -1,0 +1,32 @@
+meta {
+  name: read.context-commodity-order-6c9ecf5e9388__http__get-21__route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__cache-conditional-get#check
+  type: http
+  seq: 33
+}
+
+get {
+  url: {{host}}/commodity-orders/{{capture_100_1_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

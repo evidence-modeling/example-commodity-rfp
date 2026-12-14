@@ -1,0 +1,40 @@
+meta {
+  name: order-from-quotation-procurement-negotiation#quote#discover
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: bcf7ec24-960e-5c7d-b93e-c00e2744e37b
+  x-evidence-actor: {{auth_primary_bb4401b9d5731fdb}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+vars:post-response {
+  address_6_2: req.getUrl()
+  address_6_2_1: res.body?._links?.["ev:propose-quotation"]
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_6_1", "address_6_1_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self","curies","collection","ev:propose-quotation"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,31 @@
+meta {
+  name: read.context-commodity-order-6c9ecf5e9388#get-20
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{host}}/payment-confirmations/{{capture_100_5_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 156330a3-78e1-56eb-a7d0-f5a95e2247e2
+  x-evidence-actor: {{auth_primary_73aa6426f4d8b7d6}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,0 +1,41 @@
+meta {
+  name: order-from-quotation#deliver#discover
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{host}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 156330a3-78e1-56eb-a7d0-f5a95e2247e2
+  x-evidence-actor: {{auth_primary_73aa6426f4d8b7d6}}
+  x-evidence-asof: {{asOf_14}}
+}
+
+vars:post-response {
+  address_104_11: req.getUrl()
+  address_104_11_1: res.body?._links?.["ev:confirm-delivery"]
+}
+
+assert {
+  res.status: eq 200
+  res.body?.requestState: eq "open"
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_104_10", "address_104_10_1", null);
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self","curies","ev:contract","ev:confirm-delivery"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,7 +1,12 @@
 {
+  "activatedByStories": [
+    "direct-order",
+    "order-from-quotation"
+  ],
   "sliceKey": "confirmConfirmationPayment",
   "tier": "smoke",
   "dependsOn": [
+    "readRequestPayment",
     "requestRequestPayment"
   ],
   "dependsOnDomainSeeds": false,
@@ -92,8 +97,8 @@
     ],
     "capabilities": [],
     "readAllowedRoles": [
-      "7e478f09-9208-5ddf-92c7-d48551a25827",
-      "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+      "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+      "7e478f09-9208-5ddf-92c7-d48551a25827"
     ]
   },
   "navigation": {
@@ -106,6 +111,9 @@
       "ev:request-invoice"
     ],
     "targetSlices": [
+      "readConfirmationPayment",
+      "readContractCommodityOrder",
+      "readRequestPayment",
       "requestRequestDelivery",
       "requestRequestInvoice"
     ]

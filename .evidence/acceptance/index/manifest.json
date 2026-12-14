@@ -11,10 +11,18 @@
     "manifestFile": ".evidence/acceptance/index/manifest.json",
     "triageFile": ".evidence/acceptance/index/triage.json"
   },
+  "activatedByStories": [
+    "direct-order",
+    "order-from-quotation",
+    "order-from-quotation-procurement-negotiation",
+    "read.context-commodity-order-6c9ecf5e9388",
+    "read.context-procurement-negotiation-459f1e9bae1c",
+    "read.context-procurement-negotiation-6d284460912e"
+  ],
   "model": {
     "id": "commodity-rfp",
     "name": "商品询价与订单签约",
-    "digest": "sha256:c293498223ee78069941c7ac97a0cb5a10f7218b4e66d1371f2e0e8f145c0e94",
+    "digest": "sha256:2cb7fc65ba4b12d59fbb7869481a64e5a566395435b02158c185be9663f383cc",
     "mediaType": "application/hal+json"
   },
   "env": {
@@ -37,9 +45,9 @@
   ],
   "tierCounts": {
     "smoke": 2,
-    "happy": 1,
+    "happy": 4,
     "rule_counterexample": 0,
-    "derived_negative": 79
+    "derived_negative": 98
   },
   "contract": {
     "readOnlyPaths": [
@@ -167,6 +175,10 @@
   },
   "slices": [
     {
+      "activatedByStories": [
+        "direct-order",
+        "order-from-quotation"
+      ],
       "sliceKey": "confirmConfirmationDelivery",
       "routeId": "route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e",
       "method": "POST",
@@ -174,13 +186,18 @@
       "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
       "tier": "smoke",
       "dependsOn": [
+        "readRequestDelivery",
         "requestRequestDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:dc7de65e4aced54efadeddc83e9696f8c4a26901e71649934ba2056e441199e4",
+      "digest": "sha256:9fa024f233642bd85fee8acbb35ac306d4b7665d06b2d66a69a259e23103c7ae",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationDelivery.json"
     },
     {
+      "activatedByStories": [
+        "direct-order",
+        "order-from-quotation"
+      ],
       "sliceKey": "confirmConfirmationInvoice",
       "routeId": "route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
       "method": "POST",
@@ -191,10 +208,14 @@
         "requestRequestInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:9ef27171e1f3fa7a957e82a4577807d3414795e76febd163098ec046f8ab2f9d",
+      "digest": "sha256:d7c6106985a926de3b7c11c1edfc29f972c86a47a6fa616daf0ee8876891f209",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationInvoice.json"
     },
     {
+      "activatedByStories": [
+        "direct-order",
+        "order-from-quotation"
+      ],
       "sliceKey": "confirmConfirmationPayment",
       "routeId": "route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f",
       "method": "POST",
@@ -202,13 +223,51 @@
       "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
       "tier": "smoke",
       "dependsOn": [
+        "readRequestPayment",
         "requestRequestPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:cd93898a518087150e60d2a434bcae6df46c8dd029c89a33a30ba24651129b7f",
+      "digest": "sha256:318b196c450e51b915767ebcfea2f243ea63a76f6cbe54193ca99b8176a898a1",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationPayment.json"
     },
     {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "listContractCommodityOrder",
+      "routeId": "route.list.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "method": "GET",
+      "path": "/commodity-orders",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "signContractCommodityOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:2f285a0501eec417290854f60410e6d5d9b06166010a9db57d7942242ce8cb58",
+      "file": ".evidence/acceptance/index/slices/listContractCommodityOrder.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-procurement-negotiation-6d284460912e"
+      ],
+      "sliceKey": "listRfpInquiry",
+      "routeId": "route.list.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "method": "GET",
+      "path": "/inquiries",
+      "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e70712b1262059aed3282ee67fdd3bce7bcd529a4010f25526765ec237665471",
+      "file": ".evidence/acceptance/index/slices/listRfpInquiry.json"
+    },
+    {
+      "activatedByStories": [
+        "order-from-quotation-procurement-negotiation"
+      ],
       "sliceKey": "openRfpInquiry",
       "routeId": "route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
       "method": "POST",
@@ -217,10 +276,13 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1ba1f674ef0194a9b7e02b97fd32c9e0402b4400ed7df9ac1168e9d9470cec89",
+      "digest": "sha256:cf4320c5bca5418b65d1265a03bf50dac1a81d2a0fb366ee33394a31840aefd3",
       "file": ".evidence/acceptance/index/slices/openRfpInquiry.json"
     },
     {
+      "activatedByStories": [
+        "order-from-quotation-procurement-negotiation"
+      ],
       "sliceKey": "proposeProposalQuotation",
       "routeId": "route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
       "method": "POST",
@@ -228,13 +290,315 @@
       "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
       "tier": "smoke",
       "dependsOn": [
-        "openRfpInquiry"
+        "openRfpInquiry",
+        "readRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:06095e2e297fee47ec7a1dd97e5ebec7f5d79502178acfe61e00c46c468541fc",
+      "digest": "sha256:f962963128aabfe0aaf4fa4f50ba84a20792f4d95df579c165ab14d269fd81da",
       "file": ".evidence/acceptance/index/slices/proposeProposalQuotation.json"
     },
     {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "read-from-contract.commodity-orderRequestDelivery",
+      "routeId": "route.read-from-58bdffd7-04fb-5037-9f60-d1ae62f1a4d5.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "method": "GET",
+      "path": "/commodity-orders/{contractId}/delivery",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestDelivery",
+        "signContractCommodityOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:b482ed1e17d8b6b6b1167858502a125934220f8ed0e98a3c0aaa46b105e2983d",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.commodity-orderRequestDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "read-from-contract.commodity-orderRequestInvoice",
+      "routeId": "route.read-from-58bdffd7-04fb-5037-9f60-d1ae62f1a4d5.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "method": "GET",
+      "path": "/commodity-orders/{contractId}/invoice",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestInvoice",
+        "signContractCommodityOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:02e9f4b599f3fac4d408a097853fac18a31701832bde400024a8c2be1a4650a7",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.commodity-orderRequestInvoice.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "read-from-contract.commodity-orderRequestPayment",
+      "routeId": "route.read-from-58bdffd7-04fb-5037-9f60-d1ae62f1a4d5.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "method": "GET",
+      "path": "/commodity-orders/{contractId}/payment",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestPayment",
+        "signContractCommodityOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:c8d5b1fab074bf3594240bae81e3ac06f097e8b6540efe4f1fd7da306e55abea",
+      "file": ".evidence/acceptance/index/slices/read-from-contract.commodity-orderRequestPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-procurement-negotiation-459f1e9bae1c"
+      ],
+      "sliceKey": "read-from-proposal.quotationContractCommodityOrder",
+      "routeId": "route.read-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "method": "GET",
+      "path": "/inquiries/{inquiryId}/quotation/commodity-orders",
+      "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpInquiry",
+        "sign-from-proposal.quotationContractCommodityOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:fe6a884f7574ab80f58f0c86fd19ae928a7cf1541e18ce5ff8319bec105cc599",
+      "file": ".evidence/acceptance/index/slices/read-from-proposal.quotationContractCommodityOrder.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "read-from-request.deliveryConfirmationDelivery",
+      "routeId": "route.read-from-ef856da5-0362-5997-ba39-b1a54a6fdb70.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "method": "GET",
+      "path": "/commodity-orders/{contractId}/delivery/confirmation",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationDelivery",
+        "signContractCommodityOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:70b8e4263692456b1dff43bb3bc97b21645ded815a362c90d04957658c12d25f",
+      "file": ".evidence/acceptance/index/slices/read-from-request.deliveryConfirmationDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "read-from-request.invoiceConfirmationInvoice",
+      "routeId": "route.read-from-7396b080-fd2e-5593-b77e-e6100c2181da.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "method": "GET",
+      "path": "/commodity-orders/{contractId}/invoice/confirmation",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationInvoice",
+        "signContractCommodityOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:68565245f976a7dd45178bdd1e873ea8e4a5f913e9bbb4538800133167770e28",
+      "file": ".evidence/acceptance/index/slices/read-from-request.invoiceConfirmationInvoice.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "read-from-request.paymentConfirmationPayment",
+      "routeId": "route.read-from-50acae6b-003e-5c2e-9fc6-e2c8e62e6e84.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "method": "GET",
+      "path": "/commodity-orders/{contractId}/payment/confirmation",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationPayment",
+        "signContractCommodityOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:0c92b82b1fc780f287741a4b02eb51403bd7861bea0f2f94546dd6e81197b4e5",
+      "file": ".evidence/acceptance/index/slices/read-from-request.paymentConfirmationPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-procurement-negotiation-6d284460912e"
+      ],
+      "sliceKey": "read-from-rfp.inquiryProposalQuotation",
+      "routeId": "route.read-from-c63aa53d-78a7-5476-b9f8-ea0ecdef5d46.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "method": "GET",
+      "path": "/inquiries/{inquiryId}/quotation",
+      "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "tier": "happy",
+      "dependsOn": [
+        "openRfpInquiry",
+        "proposeProposalQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:6759697b79c6c0e704a573d9b270d435cadb13701d0450fefabeea5db618fce1",
+      "file": ".evidence/acceptance/index/slices/read-from-rfp.inquiryProposalQuotation.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "readConfirmationDelivery",
+      "routeId": "route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e",
+      "method": "GET",
+      "path": "/delivery-confirmations/{deliveryConfirmationId}",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:1b27fa29a2dba0bcd05a9de01b87bfe70883cee05d0d7b98a5e589ca9e13a07f",
+      "file": ".evidence/acceptance/index/slices/readConfirmationDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "readConfirmationInvoice",
+      "routeId": "route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31",
+      "method": "GET",
+      "path": "/invoice-confirmations/{invoiceConfirmationId}",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationInvoice"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:fd62835367dc828dc46e17d48489f41f710217d05951810624179434cedefcc8",
+      "file": ".evidence/acceptance/index/slices/readConfirmationInvoice.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "readConfirmationPayment",
+      "routeId": "route.read.bbe6000e-09f7-5523-bd9c-5882059d572f",
+      "method": "GET",
+      "path": "/payment-confirmations/{paymentConfirmationId}",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "confirmConfirmationPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:6df679bf6cfeb771f429b448a9dbaa49002cc829d434a7c92126b0b9e2393b58",
+      "file": ".evidence/acceptance/index/slices/readConfirmationPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "readContractCommodityOrder",
+      "routeId": "route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "method": "GET",
+      "path": "/commodity-orders/{contractId}",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "smoke",
+      "dependsOn": [
+        "signContractCommodityOrder"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:e548c675beb36402193db47b898788f28aecad9fde5b835a90be7d3cd2830cfa",
+      "file": ".evidence/acceptance/index/slices/readContractCommodityOrder.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-procurement-negotiation-6d284460912e"
+      ],
+      "sliceKey": "readProposalQuotation",
+      "routeId": "route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d",
+      "method": "GET",
+      "path": "/quotations/{quotationId}",
+      "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "tier": "happy",
+      "dependsOn": [
+        "proposeProposalQuotation"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:8f1b334f0aad7ef6187c90cbea1700707bb4fde4bedffdf4829cdbd06e12a385",
+      "file": ".evidence/acceptance/index/slices/readProposalQuotation.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "readRequestDelivery",
+      "routeId": "route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70",
+      "method": "GET",
+      "path": "/delivery-requests/{deliveryRequestId}",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestDelivery"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:453032a12f237b63489a6c2ab5203c946e2ad83eec41daa6444561688bd2ce78",
+      "file": ".evidence/acceptance/index/slices/readRequestDelivery.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "readRequestInvoice",
+      "routeId": "route.read.7396b080-fd2e-5593-b77e-e6100c2181da",
+      "method": "GET",
+      "path": "/invoice-requests/{invoiceRequestId}",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "happy",
+      "dependsOn": [
+        "requestRequestInvoice"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:ecc833d8263c5ccd7bba06f2ba9673b9c1fc821fc9de72536f87ae73e86d369d",
+      "file": ".evidence/acceptance/index/slices/readRequestInvoice.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-commodity-order-6c9ecf5e9388"
+      ],
+      "sliceKey": "readRequestPayment",
+      "routeId": "route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
+      "method": "GET",
+      "path": "/payment-requests/{paymentRequestId}",
+      "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
+      "tier": "smoke",
+      "dependsOn": [
+        "requestRequestPayment"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:8363dd5c207809dee588b56500a8890b6bfd2cf467b0288af90942e4583db6f4",
+      "file": ".evidence/acceptance/index/slices/readRequestPayment.json"
+    },
+    {
+      "activatedByStories": [
+        "read.context-procurement-negotiation-6d284460912e"
+      ],
+      "sliceKey": "readRfpInquiry",
+      "routeId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "method": "GET",
+      "path": "/inquiries/{inquiryId}",
+      "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+      "tier": "smoke",
+      "dependsOn": [
+        "openRfpInquiry"
+      ],
+      "dependsOnDomainSeeds": false,
+      "digest": "sha256:48a7bf5fbee193fa8b48f9dfdee29f1827968e07f5b83daad5688b8baddc991e",
+      "file": ".evidence/acceptance/index/slices/readRfpInquiry.json"
+    },
+    {
+      "activatedByStories": [
+        "direct-order",
+        "order-from-quotation"
+      ],
       "sliceKey": "requestRequestDelivery",
       "routeId": "route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70",
       "method": "POST",
@@ -245,10 +609,14 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5d709951a46cf513831b10b00ecf5ce0cef57e36e9c3a7104d3b8b8161f00d3b",
+      "digest": "sha256:ed491aa3cdd1189f45951264d8fc47e3ab71871c4ded17d7e60ea5b900a11d58",
       "file": ".evidence/acceptance/index/slices/requestRequestDelivery.json"
     },
     {
+      "activatedByStories": [
+        "direct-order",
+        "order-from-quotation"
+      ],
       "sliceKey": "requestRequestInvoice",
       "routeId": "route.request.7396b080-fd2e-5593-b77e-e6100c2181da",
       "method": "POST",
@@ -260,10 +628,14 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fb06d9c0f00afb4019e3caa0b2d65b038e1311d04da6580ac4533a1cdd4c290b",
+      "digest": "sha256:e1996402ed24b94c277c91cad28b42ca2e154d611a995f19e8ae8fc58583f123",
       "file": ".evidence/acceptance/index/slices/requestRequestInvoice.json"
     },
     {
+      "activatedByStories": [
+        "direct-order",
+        "order-from-quotation"
+      ],
       "sliceKey": "requestRequestPayment",
       "routeId": "route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84",
       "method": "POST",
@@ -271,13 +643,17 @@
       "contextRef": "c4ba2d7b-cf05-58b9-95e4-d24365c36c34",
       "tier": "smoke",
       "dependsOn": [
+        "readContractCommodityOrder",
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:986c754f9ff0a1dcced14c9ff1ed13d6d2a3fe56f1941f0586b071278b3ca8ec",
+      "digest": "sha256:27f0bc38bef39c0f9f6116f890e0c63bd32f46a48fbd6d4d46120db4f66acf3d",
       "file": ".evidence/acceptance/index/slices/requestRequestPayment.json"
     },
     {
+      "activatedByStories": [
+        "order-from-quotation"
+      ],
       "sliceKey": "sign-from-proposal.quotationContractCommodityOrder",
       "routeId": "route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "method": "POST",
@@ -285,13 +661,17 @@
       "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
       "tier": "happy",
       "dependsOn": [
-        "proposeProposalQuotation"
+        "proposeProposalQuotation",
+        "readProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:5fdd5375da8516a87626e6b8a047f17e8381c1b13ea7d37567c18238d850e78d",
+      "digest": "sha256:0c302d81e5988ed933515194abeda819e00aa3c10df2784b9b8635ed3aaf5692",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.quotationContractCommodityOrder.json"
     },
     {
+      "activatedByStories": [
+        "direct-order"
+      ],
       "sliceKey": "signContractCommodityOrder",
       "routeId": "route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
       "method": "POST",
@@ -300,7 +680,7 @@
       "tier": "smoke",
       "dependsOn": [],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:7877a37c0f1e2439085c9e1a76549b774716eb06e7dee176d2b782afa1381480",
+      "digest": "sha256:8eaffd23e73d4fa7fa82c28d4891aa6a3f42740148eceaa150fb46b81d7d4646",
       "file": ".evidence/acceptance/index/slices/signContractCommodityOrder.json"
     }
   ],

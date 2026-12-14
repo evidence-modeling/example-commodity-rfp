@@ -41,7 +41,7 @@ def routes():
     for ref in INDEX['slices']:
         card = read(ref['file'])
         for verb, name in [('post', 'allowedRoles'), ('get', 'readAllowedRoles')]:
-            if verb in card['refs']:
+            if card['refs'].get(verb):
                 unit, method = card['refs'][verb]['operation'].split('#/')
                 result[method, UNITS[unit]] = (read(unit)[method], card['runtime'][name])
     for card in INDEX['domainResources']['routes']:

@@ -1,0 +1,31 @@
+meta {
+  name: read.context-procurement-negotiation-459f1e9bae1c#get-2
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{host}}/inquiries/{{capture_6_1_1}}/quotation/commodity-orders
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: bcf7ec24-960e-5c7d-b93e-c00e2744e37b
+  x-evidence-actor: {{auth_primary_bb4401b9d5731fdb}}
+  x-evidence-asof: {{asOf_16}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

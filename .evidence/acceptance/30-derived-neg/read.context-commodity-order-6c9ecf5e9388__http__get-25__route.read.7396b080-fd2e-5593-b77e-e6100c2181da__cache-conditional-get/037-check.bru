@@ -1,0 +1,32 @@
+meta {
+  name: read.context-commodity-order-6c9ecf5e9388__http__get-25__route.read.7396b080-fd2e-5593-b77e-e6100c2181da__cache-conditional-get#check
+  type: http
+  seq: 37
+}
+
+get {
+  url: {{host}}/invoice-requests/{{capture_102_10_1}}
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

@@ -1,16 +1,20 @@
 {
+  "activatedByStories": [
+    "order-from-quotation"
+  ],
   "sliceKey": "sign-from-proposal.quotationContractCommodityOrder",
   "tier": "happy",
   "dependsOn": [
-    "proposeProposalQuotation"
+    "proposeProposalQuotation",
+    "readProposalQuotation"
   ],
   "dependsOnDomainSeeds": false,
   "introducedIn": {
     "flowId": "order-from-quotation",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "stepSeq": 5,
     "stepRef": "order-from-quotation#sign",
-    "bruFile": "10-happy-path/flow-001/005-sign.bru",
+    "bruFile": "10-happy-path/flow-002/005-sign.bru",
     "expectedStatus": 201,
     "asyncPoll": null
   },
@@ -100,8 +104,8 @@
     "capabilities": [],
     "channelBasisRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",
     "readAllowedRoles": [
-      "7e478f09-9208-5ddf-92c7-d48551a25827",
-      "156330a3-78e1-56eb-a7d0-f5a95e2247e2"
+      "156330a3-78e1-56eb-a7d0-f5a95e2247e2",
+      "7e478f09-9208-5ddf-92c7-d48551a25827"
     ]
   },
   "navigation": {
@@ -118,6 +122,12 @@
       "ev:request-invoice"
     ],
     "targetSlices": [
+      "listContractCommodityOrder",
+      "read-from-contract.commodity-orderRequestDelivery",
+      "read-from-contract.commodity-orderRequestInvoice",
+      "read-from-contract.commodity-orderRequestPayment",
+      "readContractCommodityOrder",
+      "readProposalQuotation",
       "requestRequestDelivery",
       "requestRequestInvoice",
       "requestRequestPayment"
@@ -125,15 +135,15 @@
   },
   "bruno": {
     "cwd": ".evidence/acceptance",
-    "flowFolder": "10-happy-path/flow-001",
+    "flowFolder": "10-happy-path/flow-002",
     "prefixFiles": [
-      "10-happy-path/flow-001/001-inquire.bru",
-      "10-happy-path/flow-001/002-discover.bru",
-      "10-happy-path/flow-001/003-quote.bru",
-      "10-happy-path/flow-001/004-discover.bru",
-      "10-happy-path/flow-001/005-sign.bru"
+      "10-happy-path/flow-002/001-inquire.bru",
+      "10-happy-path/flow-002/002-discover.bru",
+      "10-happy-path/flow-002/003-quote.bru",
+      "10-happy-path/flow-002/004-discover.bru",
+      "10-happy-path/flow-002/005-sign.bru"
     ],
-    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-001/001-inquire.bru 10-happy-path/flow-001/002-discover.bru 10-happy-path/flow-001/003-quote.bru 10-happy-path/flow-001/004-discover.bru 10-happy-path/flow-001/005-sign.bru --env test --bail)",
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-002/001-inquire.bru 10-happy-path/flow-002/002-discover.bru 10-happy-path/flow-002/003-quote.bru 10-happy-path/flow-002/004-discover.bru 10-happy-path/flow-002/005-sign.bru --env test --bail)",
     "inPlaceDerived": [
       {
         "id": "order-from-quotation__neg__sign__auth-forbidden-role",

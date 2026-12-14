@@ -1,4 +1,7 @@
 {
+  "activatedByStories": [
+    "order-from-quotation-procurement-negotiation"
+  ],
   "sliceKey": "openRfpInquiry",
   "tier": "smoke",
   "dependsOn": [],
@@ -103,7 +106,10 @@
       "ev:proposals"
     ],
     "targetSlices": [
-      "proposeProposalQuotation"
+      "listRfpInquiry",
+      "proposeProposalQuotation",
+      "read-from-rfp.inquiryProposalQuotation",
+      "readRfpInquiry"
     ]
   },
   "bruno": {

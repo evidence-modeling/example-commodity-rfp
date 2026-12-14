@@ -156,6 +156,12 @@ const protocolRules = [
 ];
 const run = async (options) => {
   const result = await runAcceptance(url, options);
+  if (result.code && result.stdout)
+    console.error(
+      JSON.parse(result.stdout)
+        .suites.flatMap((s) => s.steps.filter((t) => !t.passed && !t.skipped))
+        .slice(0, 3),
+    );
   assert.equal(
     result.code,
     0,
@@ -192,7 +198,12 @@ const run = async (options) => {
 };
 try {
   const authored = await run(['--tier', 'smoke', '--tier', 'happy']);
-  const protocol = await run(protocolRules.flatMap((rule) => ['--rule', rule]));
+  // A collection can change between GET and If-None-Match when a sibling flow writes to it.
+  const protocol = await run([
+    '--concurrency',
+    '1',
+    ...protocolRules.flatMap((rule) => ['--rule', rule]),
+  ]);
   const capabilitySuites = [];
   for (const [operation, errorCode, status, retryable] of [
     ['calculate_quote_price', 'QUOTE_EXPIRED', 409, false],

@@ -1,0 +1,55 @@
+meta {
+  name: order-from-quotation#sign
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
+  x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
+  x-evidence-asof: {{asOf_10}}
+}
+
+body:json {
+  {
+    "quantity": 12,
+    "sku": "cotton-01",
+    "unit_price_minor": 1250
+  }
+}
+
+vars:post-response {
+  capture_4_5_1: res.body?.id
+  address_4_5: req.getUrl()
+  address_4_5_1: res.headers.location
+  identity_4_5: res.body?.id
+}
+
+assert {
+  res.status: eq 201
+  res.body?.quantity: eq 12
+  res.body?.signed_at: eq "2026-07-02T12:00:00Z"
+  res.body?.sku: eq "cotton-01"
+  res.body?.total_amount_minor: eq 15000
+  res.body?.unit_price_minor: eq 1250
+}
+
+script:pre-request {
+  globalThis.followEvidenceLink("address_4_4", "address_4_4_1", "ev:sign-commodity-order", null, {"inquiryId":"capture_4_1_1"});
+}
+
+tests {
+  evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","collection","ev:proposal"],"forbidden":["ev:request-delivery","ev:request-invoice","ev:request-payment"],"curieHref":"https://evidence.local/rels/{rel}"});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

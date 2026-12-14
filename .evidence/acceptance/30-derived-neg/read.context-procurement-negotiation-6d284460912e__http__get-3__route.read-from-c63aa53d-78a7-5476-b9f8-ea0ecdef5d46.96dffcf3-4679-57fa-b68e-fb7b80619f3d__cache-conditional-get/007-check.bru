@@ -1,0 +1,32 @@
+meta {
+  name: read.context-procurement-negotiation-6d284460912e__http__get-3__route.read-from-c63aa53d-78a7-5476-b9f8-ea0ecdef5d46.96dffcf3-4679-57fa-b68e-fb7b80619f3d__cache-conditional-get#check
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{host}}/inquiries/{{capture_87_1_1}}/quotation
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  If-None-Match: {{conditional_etag}}
+  x-evidence-role: afcb98fa-15d1-5ab4-9b33-78b41085755d
+  x-evidence-actor: {{auth_primary_955e18d9cf1ab555}}
+  x-evidence-asof: {{asOf_2}}
+}
+
+assert {
+  res.status: eq 304
+}
+
+tests {
+  evidenceChecks.response(304, {"empty":true});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

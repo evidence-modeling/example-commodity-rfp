@@ -1,0 +1,31 @@
+meta {
+  name: read.context-commodity-order-6c9ecf5e9388#get-5
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{host}}/commodity-orders/{{capture_99_1_1}}/invoice
+  body: none
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
+  x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
+  x-evidence-asof: {{asOf_9}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"required":["self"]});
+}
+
+settings {
+  followRedirects: false
+  timeout: 5000
+}

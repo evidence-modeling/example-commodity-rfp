@@ -1,0 +1,153 @@
+{
+  "activatedByStories": [
+    "read.context-procurement-negotiation-6d284460912e"
+  ],
+  "sliceKey": "readRfpInquiry",
+  "tier": "smoke",
+  "dependsOn": [
+    "openRfpInquiry"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "order-from-quotation-procurement-negotiation",
+    "flowFolder": "00-smoke/flow-001",
+    "stepSeq": 2,
+    "stepRef": "order-from-quotation-procurement-negotiation#quote#discover",
+    "bruFile": "00-smoke/flow-001/002-discover.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+      "operation": ".evidence/delivery/release/paths/inquiries--inquiryId.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json",
+        ".evidence/delivery/release/components/schemas/rfp_inquiry.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.rfp.inquiry-deadline",
+        "file": ".evidence/model/rules/rule--rfp-inquiry-deadline.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [
+        "seam.pre_contract.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46"
+      ],
+      "variationPointIds": [
+        "vp.channel.ea3e7c8c-c206-54ff-9e24-23a1437d3789.c4ba2d7b-cf05-58b9-95e4-d24365c36c34"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+    "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+    "purpose": "read",
+    "allowedRoles": [
+      "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+      "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "started_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "expired_at",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "collection"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+      "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "curies",
+      "collection",
+      "ev:propose-quotation",
+      "ev:proposals"
+    ],
+    "targetSlices": [
+      "listRfpInquiry",
+      "proposeProposalQuotation",
+      "read-from-rfp.inquiryProposalQuotation"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "00-smoke/flow-001",
+    "prefixFiles": [
+      "00-smoke/flow-001/001-inquire.bru",
+      "00-smoke/flow-001/002-discover.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 00-smoke/flow-001/001-inquire.bru 00-smoke/flow-001/002-discover.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated",
+        "folder": "30-derived-neg/order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated",
+        "origin": "derived",
+        "rule": "auth.unauthenticated",
+        "key": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "sourceFlowId": "order-from-quotation-procurement-negotiation",
+        "sourceStepRef": "order-from-quotation-procurement-negotiation#inquire",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated --env test --bail)"
+      },
+      {
+        "id": "order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-foreign-instance",
+        "folder": "30-derived-neg/order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-foreign-instance",
+        "origin": "derived",
+        "rule": "auth.foreign_instance",
+        "key": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "sourceFlowId": "order-from-quotation-procurement-negotiation",
+        "sourceStepRef": "order-from-quotation-procurement-negotiation#inquire",
+        "stepCount": 2,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-foreign-instance --env test --bail)"
+      },
+      {
+        "id": "order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get",
+        "folder": "30-derived-neg/order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "sourceFlowId": "order-from-quotation-procurement-negotiation",
+        "sourceStepRef": "order-from-quotation-procurement-negotiation#inquire",
+        "stepCount": 3,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": [
+      {
+        "id": "read.context-procurement-negotiation-6d284460912e__http__get-7__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get",
+        "folder": "30-derived-neg/read.context-procurement-negotiation-6d284460912e__http__get-7__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46",
+        "sourceFlowId": "read.context-procurement-negotiation-6d284460912e",
+        "sourceStepRef": "read.context-procurement-negotiation-6d284460912e#get-7",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.context-procurement-negotiation-6d284460912e__http__get-7__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get --env test --bail)"
+      }
+    ]
+  }
+}

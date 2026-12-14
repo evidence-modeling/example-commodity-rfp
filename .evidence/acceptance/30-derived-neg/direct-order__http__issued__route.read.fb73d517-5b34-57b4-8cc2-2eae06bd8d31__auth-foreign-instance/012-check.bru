@@ -12,8 +12,8 @@ get {
 
 headers {
   Content-Type: application/json
-  x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
-  x-evidence-actor: {{auth_foreign_ce4f4ae675317963}}
+  x-evidence-role: 156330a3-78e1-56eb-a7d0-f5a95e2247e2
+  x-evidence-actor: {{auth_foreign_73aa6426f4d8b7d6}}
   x-evidence-asof: {{asOf_9}}
 }
 
@@ -24,7 +24,7 @@ assert {
 }
 
 script:pre-request {
-  globalThis.followEvidenceLink("address_75_11", "address_75_11_1", null);
+  globalThis.followEvidenceLink("address_78_11", "address_78_11_1", null);
 }
 
 tests {

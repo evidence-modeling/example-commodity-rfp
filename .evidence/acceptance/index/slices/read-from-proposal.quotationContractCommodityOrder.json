@@ -1,0 +1,135 @@
+{
+  "activatedByStories": [
+    "read.context-procurement-negotiation-459f1e9bae1c"
+  ],
+  "sliceKey": "read-from-proposal.quotationContractCommodityOrder",
+  "tier": "happy",
+  "dependsOn": [
+    "openRfpInquiry",
+    "sign-from-proposal.quotationContractCommodityOrder"
+  ],
+  "dependsOnDomainSeeds": false,
+  "introducedIn": {
+    "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+    "flowFolder": "10-happy-path/flow-004",
+    "stepSeq": 16,
+    "stepRef": "read.context-procurement-negotiation-459f1e9bae1c#get-1",
+    "bruFile": "10-happy-path/flow-004/016-get-1.bru",
+    "expectedStatus": 200,
+    "asyncPoll": null
+  },
+  "refs": {
+    "post": null,
+    "get": {
+      "routeId": "route.read-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+      "operation": ".evidence/delivery/release/paths/inquiries--inquiryId--quotation--commodity-orders.json#/get",
+      "schemas": [
+        ".evidence/delivery/release/components/schemas/HALLink.json",
+        ".evidence/delivery/release/components/schemas/HALLinks.json",
+        ".evidence/delivery/release/components/schemas/ProblemDetails.json"
+      ]
+    },
+    "rules": [
+      {
+        "id": "rule.order-total",
+        "file": ".evidence/model/rules/rule--order-total.json"
+      },
+      {
+        "id": "rule.quoted-price",
+        "file": ".evidence/model/rules/rule--quoted-price.json"
+      }
+    ],
+    "topology": {
+      "file": ".evidence/delivery/release/topology.json",
+      "asyncSeamIds": [],
+      "variationPointIds": [
+        "vp.channel.ea3e7c8c-c206-54ff-9e24-23a1437d3789.c4ba2d7b-cf05-58b9-95e4-d24365c36c34"
+      ]
+    }
+  },
+  "runtime": {
+    "entityRef": "58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+    "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
+    "purpose": "read",
+    "allowedRoles": [
+      "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+      "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ],
+    "forbiddenFields": [
+      {
+        "name": "id",
+        "reason": "service-id"
+      },
+      {
+        "name": "signed_at",
+        "reason": "service-time"
+      },
+      {
+        "name": "total_amount_minor",
+        "reason": "derived"
+      }
+    ],
+    "breachBranch": null,
+    "concurrency": {
+      "shape": "singleton"
+    },
+    "lineageRefs": [],
+    "causalPredecessors": [],
+    "capabilities": [],
+    "readAllowedRoles": [
+      "afcb98fa-15d1-5ab4-9b33-78b41085755d",
+      "bcf7ec24-960e-5c7d-b93e-c00e2744e37b"
+    ]
+  },
+  "navigation": {
+    "outgoingLinks": [
+      "self",
+      "ev:request-delivery",
+      "ev:request-invoice",
+      "ev:request-payment"
+    ],
+    "targetSlices": [
+      "readContractCommodityOrder",
+      "requestRequestDelivery",
+      "requestRequestInvoice",
+      "requestRequestPayment"
+    ]
+  },
+  "bruno": {
+    "cwd": ".evidence/acceptance",
+    "flowFolder": "10-happy-path/flow-004",
+    "prefixFiles": [
+      "10-happy-path/flow-004/001-inquire.bru",
+      "10-happy-path/flow-004/002-discover.bru",
+      "10-happy-path/flow-004/003-quote.bru",
+      "10-happy-path/flow-004/004-discover.bru",
+      "10-happy-path/flow-004/005-sign.bru",
+      "10-happy-path/flow-004/006-discover.bru",
+      "10-happy-path/flow-004/007-bill.bru",
+      "10-happy-path/flow-004/008-discover.bru",
+      "10-happy-path/flow-004/009-pay.bru",
+      "10-happy-path/flow-004/010-ship.bru",
+      "10-happy-path/flow-004/011-discover.bru",
+      "10-happy-path/flow-004/012-deliver.bru",
+      "10-happy-path/flow-004/013-ship.bru",
+      "10-happy-path/flow-004/014-invoice.bru",
+      "10-happy-path/flow-004/015-issued.bru",
+      "10-happy-path/flow-004/016-get-1.bru"
+    ],
+    "prefixCommand": "(cd .evidence/acceptance && npx @usebruno/cli run 10-happy-path/flow-004/001-inquire.bru 10-happy-path/flow-004/002-discover.bru 10-happy-path/flow-004/003-quote.bru 10-happy-path/flow-004/004-discover.bru 10-happy-path/flow-004/005-sign.bru 10-happy-path/flow-004/006-discover.bru 10-happy-path/flow-004/007-bill.bru 10-happy-path/flow-004/008-discover.bru 10-happy-path/flow-004/009-pay.bru 10-happy-path/flow-004/010-ship.bru 10-happy-path/flow-004/011-discover.bru 10-happy-path/flow-004/012-deliver.bru 10-happy-path/flow-004/013-ship.bru 10-happy-path/flow-004/014-invoice.bru 10-happy-path/flow-004/015-issued.bru 10-happy-path/flow-004/016-get-1.bru --env test --bail)",
+    "inPlaceDerived": [
+      {
+        "id": "read.context-procurement-negotiation-459f1e9bae1c__http__get-1__route.read-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__cache-conditional-get",
+        "folder": "30-derived-neg/read.context-procurement-negotiation-459f1e9bae1c__http__get-1__route.read-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__cache-conditional-get",
+        "origin": "derived",
+        "rule": "cache.conditional_get",
+        "key": "route.read-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5",
+        "sourceFlowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "sourceStepRef": "read.context-procurement-negotiation-459f1e9bae1c#get-1",
+        "stepCount": 17,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/read.context-procurement-negotiation-459f1e9bae1c__http__get-1__route.read-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__cache-conditional-get --env test --bail)"
+      }
+    ],
+    "otherDerived": []
+  }
+}
