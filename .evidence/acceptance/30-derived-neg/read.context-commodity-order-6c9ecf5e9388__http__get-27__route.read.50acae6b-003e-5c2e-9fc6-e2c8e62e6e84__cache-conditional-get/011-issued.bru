@@ -5,7 +5,7 @@ meta {
 }
 
 post {
-  url: {{host}}/commodity-orders/{{capture_103_1_1}}/invoice/confirmation
+  url: {{host}}/commodity-orders/{{capture_104_1_1}}/invoice/confirmation
   body: json
   auth: none
 }
@@ -22,8 +22,8 @@ body:json {
 }
 
 vars:post-response {
-  capture_103_11_1: res.body?.id
-  identity_103_11: res.body?.id
+  capture_104_11_1: res.body?.id
+  identity_104_11: res.body?.id
 }
 
 assert {
@@ -34,7 +34,7 @@ assert {
 
 tests {
   evidenceChecks.response(201, {"location":true,"singleton":false,"required":["self","curies","ev:contract","ev:request"],"curieHref":"https://evidence.local/rels/{rel}"});
-  evidenceChecks.value("$[\"invoice_number\"]", () => res.body?.invoice_number, () => bru.getVar("identity_103_10"), true);
+  evidenceChecks.value("$[\"invoice_number\"]", () => res.body?.invoice_number, () => bru.getVar("identity_104_10"), true);
 }
 
 settings {

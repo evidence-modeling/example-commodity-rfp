@@ -47,7 +47,7 @@
     "smoke": 2,
     "happy": 4,
     "rule_counterexample": 0,
-    "derived_negative": 98
+    "derived_negative": 99
   },
   "contract": {
     "readOnlyPaths": [
@@ -208,7 +208,7 @@
         "requestRequestInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:d7c6106985a926de3b7c11c1edfc29f972c86a47a6fa616daf0ee8876891f209",
+      "digest": "sha256:61828f9da94eb5bcec0b3928a520ca579e2870bfc8c6ea7833f9ee3f5b990d9f",
       "file": ".evidence/acceptance/index/slices/confirmConfirmationInvoice.json"
     },
     {
@@ -244,7 +244,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:2f285a0501eec417290854f60410e6d5d9b06166010a9db57d7942242ce8cb58",
+      "digest": "sha256:2bdfd42b5a37940f6c84ce24482ed22b28f525127789a5d95e45d2b9e5e427f3",
       "file": ".evidence/acceptance/index/slices/listContractCommodityOrder.json"
     },
     {
@@ -261,7 +261,7 @@
         "openRfpInquiry"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:e70712b1262059aed3282ee67fdd3bce7bcd529a4010f25526765ec237665471",
+      "digest": "sha256:184b108b02ef2b322b79114f5dad03df18f2d3ed8a44d97a9ff86d41c3cc774b",
       "file": ".evidence/acceptance/index/slices/listRfpInquiry.json"
     },
     {
@@ -312,7 +312,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:b482ed1e17d8b6b6b1167858502a125934220f8ed0e98a3c0aaa46b105e2983d",
+      "digest": "sha256:086d85c0a80061a001640beeab0f60f1426b84a596f375394388d50fe7fcf817",
       "file": ".evidence/acceptance/index/slices/read-from-contract.commodity-orderRequestDelivery.json"
     },
     {
@@ -330,7 +330,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:02e9f4b599f3fac4d408a097853fac18a31701832bde400024a8c2be1a4650a7",
+      "digest": "sha256:c9b07fdde92bb643feb06563e36034caa84002be3ef54307f0510548b6a05458",
       "file": ".evidence/acceptance/index/slices/read-from-contract.commodity-orderRequestInvoice.json"
     },
     {
@@ -348,7 +348,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:c8d5b1fab074bf3594240bae81e3ac06f097e8b6540efe4f1fd7da306e55abea",
+      "digest": "sha256:8042c64f3cc91549a5bf5ca504b9f54c1f8e0eb1cc0da22f162482de202d9576",
       "file": ".evidence/acceptance/index/slices/read-from-contract.commodity-orderRequestPayment.json"
     },
     {
@@ -366,7 +366,7 @@
         "sign-from-proposal.quotationContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fe6a884f7574ab80f58f0c86fd19ae928a7cf1541e18ce5ff8319bec105cc599",
+      "digest": "sha256:72ac2727ac272ad9a6736696f8a9a4f4b50ecba45fa2c8b798371f9f7340f04d",
       "file": ".evidence/acceptance/index/slices/read-from-proposal.quotationContractCommodityOrder.json"
     },
     {
@@ -384,7 +384,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:70b8e4263692456b1dff43bb3bc97b21645ded815a362c90d04957658c12d25f",
+      "digest": "sha256:aea8799f9ae45840779958a38e226ae7774c2b7c64795bc533c3ea6e95398199",
       "file": ".evidence/acceptance/index/slices/read-from-request.deliveryConfirmationDelivery.json"
     },
     {
@@ -402,7 +402,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:68565245f976a7dd45178bdd1e873ea8e4a5f913e9bbb4538800133167770e28",
+      "digest": "sha256:3bf3fc0d7287d4b6f63ded0c799d91e0674d99df1f7748953cf1798ca8c8d2df",
       "file": ".evidence/acceptance/index/slices/read-from-request.invoiceConfirmationInvoice.json"
     },
     {
@@ -420,7 +420,7 @@
         "signContractCommodityOrder"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0c92b82b1fc780f287741a4b02eb51403bd7861bea0f2f94546dd6e81197b4e5",
+      "digest": "sha256:20511c72c8ff478e25dcd1b122a1e3d6a9594ad0a38ea4ee7dbea55ba58b2287",
       "file": ".evidence/acceptance/index/slices/read-from-request.paymentConfirmationPayment.json"
     },
     {
@@ -438,7 +438,7 @@
         "proposeProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6759697b79c6c0e704a573d9b270d435cadb13701d0450fefabeea5db618fce1",
+      "digest": "sha256:316b999d16469029042c4bbd7fafd40a81ccacaa178ff2b033d58b4d45cd6952",
       "file": ".evidence/acceptance/index/slices/read-from-rfp.inquiryProposalQuotation.json"
     },
     {
@@ -455,7 +455,7 @@
         "confirmConfirmationDelivery"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:1b27fa29a2dba0bcd05a9de01b87bfe70883cee05d0d7b98a5e589ca9e13a07f",
+      "digest": "sha256:3e71893e3b278052118843827684a565899c629284627106d51fa07fe57cbb16",
       "file": ".evidence/acceptance/index/slices/readConfirmationDelivery.json"
     },
     {
@@ -472,7 +472,7 @@
         "confirmConfirmationInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:fd62835367dc828dc46e17d48489f41f710217d05951810624179434cedefcc8",
+      "digest": "sha256:7cf375806908bb0312a277d0a4fc3c159f570b4f8d9513ef32fc02e7c403b882",
       "file": ".evidence/acceptance/index/slices/readConfirmationInvoice.json"
     },
     {
@@ -489,7 +489,7 @@
         "confirmConfirmationPayment"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:6df679bf6cfeb771f429b448a9dbaa49002cc829d434a7c92126b0b9e2393b58",
+      "digest": "sha256:4e3b6844ab799d1590cc0dd315a0ae244b78bad98b6061e744308a0b417879ec",
       "file": ".evidence/acceptance/index/slices/readConfirmationPayment.json"
     },
     {
@@ -523,7 +523,7 @@
         "proposeProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:8f1b334f0aad7ef6187c90cbea1700707bb4fde4bedffdf4829cdbd06e12a385",
+      "digest": "sha256:b120a218d49aec5dec707f78977bd8c77c6d161bb7c2cfb2b1d00f78af67738c",
       "file": ".evidence/acceptance/index/slices/readProposalQuotation.json"
     },
     {
@@ -557,7 +557,7 @@
         "requestRequestInvoice"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:ecc833d8263c5ccd7bba06f2ba9673b9c1fc821fc9de72536f87ae73e86d369d",
+      "digest": "sha256:d7da938bfc635b140c92357a00b8a796059444318039a87c00f95a87ce93a485",
       "file": ".evidence/acceptance/index/slices/readRequestInvoice.json"
     },
     {
@@ -665,7 +665,7 @@
         "readProposalQuotation"
       ],
       "dependsOnDomainSeeds": false,
-      "digest": "sha256:0c302d81e5988ed933515194abeda819e00aa3c10df2784b9b8635ed3aaf5692",
+      "digest": "sha256:5e3c48e2290c7b7d93fc0d96f8cb94eab7b907ba67fd358e4a9c563000aa05c5",
       "file": ".evidence/acceptance/index/slices/sign-from-proposal.quotationContractCommodityOrder.json"
     },
     {

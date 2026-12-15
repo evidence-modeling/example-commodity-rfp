@@ -146,6 +146,12 @@
             "label": "税务通道暂不可用",
             "httpStatus": 503,
             "retryable": true
+          },
+          {
+            "code": "UPSTREAM_BAD_GATEWAY",
+            "label": "上游响应异常",
+            "httpStatus": 502,
+            "retryable": true
           }
         ],
         "idempotency": "idempotency-key",
@@ -273,6 +279,17 @@
         "sourceStepRef": "direct-order#issued",
         "stepCount": 11,
         "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.TAX_SERVICE_UNAVAILABLE --env test --bail)"
+      },
+      {
+        "id": "direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.UPSTREAM_BAD_GATEWAY",
+        "folder": "30-derived-neg/direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.UPSTREAM_BAD_GATEWAY",
+        "origin": "derived",
+        "rule": "capability.error",
+        "key": "role.tax-invoicing.issue_electronic_invoice.UPSTREAM_BAD_GATEWAY",
+        "sourceFlowId": "direct-order",
+        "sourceStepRef": "direct-order#issued",
+        "stepCount": 11,
+        "command": "(cd .evidence/acceptance && npx @usebruno/cli run 30-derived-neg/direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.UPSTREAM_BAD_GATEWAY --env test --bail)"
       },
       {
         "id": "direct-order__neg__issued__state-duplicate-singleton",

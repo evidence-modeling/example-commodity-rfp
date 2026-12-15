@@ -208,6 +208,7 @@ try {
   for (const [operation, errorCode, status, retryable] of [
     ['calculate_quote_price', 'QUOTE_EXPIRED', 409, false],
     ['issue_electronic_invoice', 'ISSUANCE_REJECTED', 422, false],
+    ['issue_electronic_invoice', 'UPSTREAM_BAD_GATEWAY', 502, true],
     ['issue_electronic_invoice', 'TAX_SERVICE_UNAVAILABLE', 503, true],
   ]) {
     target.setFailure({
