@@ -17,9 +17,7 @@
         "id": "direct-order-sign",
         "sku": "cotton-01",
         "quantity": 3,
-        "unit_price_minor": 1500,
-        "total_amount_minor": 4500,
-        "signed_at": "2026-07-05T12:00:00Z"
+        "unit_price_minor": 1500
       },
       "narration": "采购方与供货方签署《商品订单合同》，直接订购3件货号为 cotton-01 的商品。合同单价为15元，合计45元。"
     },
@@ -33,9 +31,7 @@
       "asOf": "2026-07-05T13:00:00Z",
       "basedOn": ["sign"],
       "values": {
-        "id": "direct-order-bill",
-        "started_at": "2026-07-05T13:00:00Z",
-        "expired_at": "2026-07-06T13:00:00Z"
+        "id": "direct-order-bill"
       },
       "narration": "供货方根据《商品订单合同》向采购方发出《货款支付申请》，请付货款45元。付款申请有效至7月6日 13:00（UTC）。"
     },
@@ -50,8 +46,6 @@
       "basedOn": ["bill"],
       "values": {
         "id": "direct-order-pay",
-        "paid_minor": 4500,
-        "confirmed_at": "2026-07-05T14:00:00Z",
         "payment_proof_id": "direct-order-payment-trace"
       },
       "narration": "采购方按《货款支付申请》通过快捷支付渠道付款，取得《支付凭证》后向供货方出具《货款支付回执》。回执记载实付45元及对应的支付流水。"
@@ -66,9 +60,7 @@
       "asOf": "2026-07-05T15:00:00Z",
       "basedOn": ["pay"],
       "values": {
-        "id": "direct-order-ship",
-        "started_at": "2026-07-05T15:00:00Z",
-        "expired_at": "2026-07-08T15:00:00Z"
+        "id": "direct-order-ship"
       },
       "narration": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。"
     },
@@ -84,7 +76,6 @@
       "values": {
         "id": "direct-order-deliver",
         "delivered_quantity": 3,
-        "confirmed_at": "2026-07-06T09:00:00Z",
         "dispatch_note_id": "direct-order-dispatch-note"
       },
       "narration": "供货方根据《商品交付申请》，凭仓储履约服务出具的《发货单》完成3件商品交付，并向采购方出具《商品交付回执》。回执记载实际交付件数和发货单号。"
@@ -99,9 +90,7 @@
       "asOf": "2026-07-06T10:00:00Z",
       "basedOn": ["pay", "deliver"],
       "values": {
-        "id": "direct-order-invoice",
-        "started_at": "2026-07-06T10:00:00Z",
-        "expired_at": "2026-07-08T10:00:00Z"
+        "id": "direct-order-invoice"
       },
       "narration": "采购方凭《货款支付回执》和《商品交付回执》向供货方提交《发票开具申请》，请求按实付的45元开票。申请有效至7月8日 10:00（UTC）。"
     },
@@ -117,8 +106,7 @@
       "values": {
         "id": "direct-order-issued",
         "invoice_number": "direct-order-invoice",
-        "invoiced_minor": 4500,
-        "confirmed_at": "2026-07-06T11:00:00Z"
+        "invoiced_minor": 4500
       },
       "narration": "税务开票服务响应《发票开具申请》，开具《电子发票》，并将《发票开具确认》回传给采购方。确认单载明电子发票号码和45元票面金额。"
     }
