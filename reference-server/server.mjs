@@ -10,8 +10,6 @@ import {
   serviceLink,
 } from '../../../tools/examples/hal-http.mjs';
 
-const surface = httpSurface(fileURLToPath(new URL('../', import.meta.url)));
-
 const JSON_MEDIA_TYPE = 'application/json';
 const MAX_BODY_BYTES = 1024 * 1024;
 const ERROR_CODES = {
@@ -24,12 +22,62 @@ const ERROR_CODES = {
 };
 const fromProject = (file) =>
   JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
+
+function readAcceptanceManifest() {
+  const file = '.evidence/acceptance/evidence-acceptance.json';
+  const invalid = (detail) =>
+    new Error(
+      `Invalid acceptance manifest ${file}: ${detail}. Run evidence export --tests from the commodity-rfp project to regenerate the indexed manifest.`,
+    );
+  let manifest;
+  try {
+    manifest = fromProject(file);
+  } catch (error) {
+    if (error instanceof SyntaxError) throw invalid('expected valid JSON');
+    throw error;
+  }
+
+  const { projection, stepDefinitions } = manifest ?? {};
+  if (!Array.isArray(stepDefinitions) || stepDefinitions.length === 0)
+    throw invalid('expected a nonempty stepDefinitions array');
+  for (const [index, step] of stepDefinitions.entries()) {
+    const role = step?.actingRoleRef;
+    if (typeof role !== 'string' || role.length === 0)
+      throw invalid(
+        `stepDefinitions[${index}].actingRoleRef must be a nonempty string`,
+      );
+  }
+
+  const flows = projection?.flows;
+  if (!Array.isArray(flows) || flows.length === 0)
+    throw invalid('expected a nonempty projection.flows array');
+  const roles = new Set();
+  for (const [flowIndex, flow] of flows.entries()) {
+    const steps = flow?.steps;
+    if (!Array.isArray(steps) || steps.length === 0)
+      throw invalid(
+        `projection.flows[${flowIndex}].steps must be a nonempty array`,
+      );
+    for (const [position, index] of steps.entries()) {
+      if (
+        !Number.isInteger(index) ||
+        index < 0 ||
+        index >= stepDefinitions.length
+      )
+        throw invalid(
+          `projection.flows[${flowIndex}].steps[${position}] must be an integer stepDefinitions index between 0 and ${stepDefinitions.length - 1}`,
+        );
+      roles.add(stepDefinitions[index].actingRoleRef);
+    }
+  }
+  return { projection, roles };
+}
+
+const { projection, roles } = readAcceptanceManifest();
+const { auth, acceptance } = projection.execution;
 const config = fromProject('.evidence/config.json');
 const { idempotency } = config.delivery;
-const { projection, stepDefinitions } = fromProject(
-  '.evidence/acceptance/evidence-acceptance.json',
-);
-const { auth, acceptance } = projection.execution;
+const surface = httpSurface(fileURLToPath(new URL('../', import.meta.url)));
 const findRoute = surface.routeFor;
 const CURIES = [
   {
@@ -57,14 +105,6 @@ class HttpError extends Error {
 export const fixtureActor = (role, tenant = 'a') => `fixture-${tenant}:${role}`;
 
 export function fixtureProfiles() {
-  const roles = new Set(
-    projection.flows.flatMap(({ steps }) =>
-      steps.map(
-        (step) =>
-          (stepDefinitions ? stepDefinitions[step] : step).actingRoleRef,
-      ),
-    ),
-  );
   return Object.fromEntries(
     [
       ['primary', 'a'],
