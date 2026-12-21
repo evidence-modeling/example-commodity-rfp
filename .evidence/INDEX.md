@@ -30,7 +30,7 @@ Find the operation or story in `.evidence/delivery/implementation/manifest.json`
 
 ## Verification Rhythm
 
-1. From the project root, follow the selected occurrence in `acceptance/bruno-tool-binding.json` under `data.bySlice[sliceKey]` and use its command under `prefixCommands`. Check the canonical GET separately when the prefix omits it.
+1. From the project root, follow the selected occurrence in `.evidence/acceptance/bruno-tool-binding.json` under `data.bySlice[sliceKey]` and use its command under `prefixCommands`. Check the canonical GET separately when the prefix omits it.
 2. Use the smoke or full command under `data.gates` in that same mapping.
 3. Run `evidence export --verify` for publication integrity and `evidence test` for formal acceptance.
 

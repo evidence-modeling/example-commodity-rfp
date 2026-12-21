@@ -1,0 +1,594 @@
+{
+  "data": {
+    "bindings": [
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-eeb603b3a613a73b997ef1e6c3f7e7e05480b9bbd320d4ddd6a01f41e5a81ec5"
+        ],
+        "flowId": "order-from-quotation",
+        "implementationTaskRef": "implementation-task-d04df64a0d41a8ea54bfcc09002aa1dc955fdec871b547563cb76c39beb283e2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/payment_proof_id"
+          }
+        ],
+        "interactionId": "interaction-288eebe09dfcbc3395940f1277e8d911ba0113b1ac1aac65b7cb6188f54483eb",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-412827714d9464e42eda7da4b69cb749e31007260f08433248f3d1e6f36c295e"
+        ],
+        "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "implementationTaskRef": "implementation-task-d04df64a0d41a8ea54bfcc09002aa1dc955fdec871b547563cb76c39beb283e2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/payment_proof_id"
+          }
+        ],
+        "interactionId": "interaction-288eebe09dfcbc3395940f1277e8d911ba0113b1ac1aac65b7cb6188f54483eb",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-bb54bfc72301eb41b027ab9481a798484ccd3d1448fc8a239df67744b4539189"
+        ],
+        "flowId": "direct-order",
+        "implementationTaskRef": "implementation-task-d04df64a0d41a8ea54bfcc09002aa1dc955fdec871b547563cb76c39beb283e2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/payment_proof_id"
+          }
+        ],
+        "interactionId": "interaction-59f155e091f6740bf590d751ef4395d1238a6aa2a3124b36c8eed417571d3c28",
+        "observations": [],
+        "occurrenceId": "direct-order#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-cd6e6270cb4cef33c9866a400bcde09d4e19400a4cb51542aa8675c8339569ba"
+        ],
+        "flowId": "read.context-commodity-order-6c9ecf5e9388",
+        "implementationTaskRef": "implementation-task-d04df64a0d41a8ea54bfcc09002aa1dc955fdec871b547563cb76c39beb283e2",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/payment_proof_id"
+          }
+        ],
+        "interactionId": "interaction-59f155e091f6740bf590d751ef4395d1238a6aa2a3124b36c8eed417571d3c28",
+        "observations": [],
+        "occurrenceId": "direct-order#pay"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-77243410b2218f698bd10ed0108d65fdc502607a82f5b2f35cfcde8657e1303f"
+        ],
+        "flowId": "order-from-quotation",
+        "implementationTaskRef": "implementation-task-3f5b109c199966976e80cd87c61ee83ee55fa8bc0217ea18a7d167ec6e73f6ed",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/delivered_quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/dispatch_note_id"
+          }
+        ],
+        "interactionId": "interaction-3dcce93253762b6852e1461e1f23ce3916e64a75d6ed8def45613c8f2a4a17e6",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#deliver"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-95ddefd201110f489a4dc77bbd7decf20c20e08889fd849522581ea71660803e"
+        ],
+        "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "implementationTaskRef": "implementation-task-3f5b109c199966976e80cd87c61ee83ee55fa8bc0217ea18a7d167ec6e73f6ed",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/delivered_quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/dispatch_note_id"
+          }
+        ],
+        "interactionId": "interaction-3dcce93253762b6852e1461e1f23ce3916e64a75d6ed8def45613c8f2a4a17e6",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#deliver"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a5011722bc384a7b6b4cdbffd1856674276e133d68ca9e9cc39398088ebc56b7"
+        ],
+        "flowId": "direct-order",
+        "implementationTaskRef": "implementation-task-3f5b109c199966976e80cd87c61ee83ee55fa8bc0217ea18a7d167ec6e73f6ed",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/delivered_quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/dispatch_note_id"
+          }
+        ],
+        "interactionId": "interaction-8a91b03f9f180e7aff2feec18d05e3abedac4b5e8873526688861aa5d0287aca",
+        "observations": [],
+        "occurrenceId": "direct-order#deliver"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-77d2e378057a09a8f49fc384b1e78febf1efa5fa21717a93bc6b249a15680ae9"
+        ],
+        "flowId": "read.context-commodity-order-6c9ecf5e9388",
+        "implementationTaskRef": "implementation-task-3f5b109c199966976e80cd87c61ee83ee55fa8bc0217ea18a7d167ec6e73f6ed",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/delivered_quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/dispatch_note_id"
+          }
+        ],
+        "interactionId": "interaction-8a91b03f9f180e7aff2feec18d05e3abedac4b5e8873526688861aa5d0287aca",
+        "observations": [],
+        "occurrenceId": "direct-order#deliver"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-c0f73e01e0d4bc02919956aa733ae5cf94ef43730a6c8a580d2857f36d9fa981"
+        ],
+        "flowId": "direct-order",
+        "implementationTaskRef": "implementation-task-82b2d0096e6216e935a0968df4194fc69bdca29d0782850d565e98ed59d4fd89",
+        "inputs": [],
+        "interactionId": "interaction-3fd77e099e0a62a681dcc291f59e39e05c0574194f59a837c2d499503d2d301e",
+        "observations": [],
+        "occurrenceId": "direct-order#issued"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-931f0876470fae4978d7d220dcba847be12da79f6a7ea1a23fc13a412b118107"
+        ],
+        "flowId": "read.context-commodity-order-6c9ecf5e9388",
+        "implementationTaskRef": "implementation-task-82b2d0096e6216e935a0968df4194fc69bdca29d0782850d565e98ed59d4fd89",
+        "inputs": [],
+        "interactionId": "interaction-3fd77e099e0a62a681dcc291f59e39e05c0574194f59a837c2d499503d2d301e",
+        "observations": [],
+        "occurrenceId": "direct-order#issued"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-397652085e844af2c0b2b82aaaa8b087c03a428e196d9ddbf0709f510adaeb32"
+        ],
+        "flowId": "order-from-quotation",
+        "implementationTaskRef": "implementation-task-82b2d0096e6216e935a0968df4194fc69bdca29d0782850d565e98ed59d4fd89",
+        "inputs": [],
+        "interactionId": "interaction-c36445f720a27208fe33f8adbd2410f7c13164aa8d7e4fbf954da1ee39fb2d90",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#issued"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-2dd672564bc015a6e42e1960e5c10922f1713fcc6348b59215a10e87abc5127e"
+        ],
+        "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "implementationTaskRef": "implementation-task-82b2d0096e6216e935a0968df4194fc69bdca29d0782850d565e98ed59d4fd89",
+        "inputs": [],
+        "interactionId": "interaction-c36445f720a27208fe33f8adbd2410f7c13164aa8d7e4fbf954da1ee39fb2d90",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#issued"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-0cc70b8d5259739e88a52d7bc0f4a20f2755ecbee30c1f0cf1ed2a332194ddbc"
+        ],
+        "flowId": "order-from-quotation-procurement-negotiation",
+        "implementationTaskRef": "implementation-task-acd55bfebcb2bb59905341c0b9dd04eff7b8284dcd4dc4c3fb4582d0f7babce0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          }
+        ],
+        "interactionId": "interaction-ab9e07be22282b81a614dbbd8b97097b68a41d037e11d7b086d7b5bae8bf9ecb",
+        "observations": [],
+        "occurrenceId": "order-from-quotation-procurement-negotiation#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-1f18913561cf7c6c52d2d97de469e385ad8a268e37ffc5e38cc8c9c92aed6dd3"
+        ],
+        "flowId": "read.context-procurement-negotiation-6d284460912e",
+        "implementationTaskRef": "implementation-task-acd55bfebcb2bb59905341c0b9dd04eff7b8284dcd4dc4c3fb4582d0f7babce0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          }
+        ],
+        "interactionId": "interaction-ab9e07be22282b81a614dbbd8b97097b68a41d037e11d7b086d7b5bae8bf9ecb",
+        "observations": [],
+        "occurrenceId": "order-from-quotation-procurement-negotiation#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-fa6519c8fd15357497f7e2cb2f1932e068591472a7cee5f705bb5a53b84be85b"
+        ],
+        "flowId": "order-from-quotation",
+        "implementationTaskRef": "implementation-task-acd55bfebcb2bb59905341c0b9dd04eff7b8284dcd4dc4c3fb4582d0f7babce0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          }
+        ],
+        "interactionId": "interaction-cc506e985eb507b023718f93b97690f9576df80fdc8f7f19ac72267bd5103780",
+        "observations": [],
+        "occurrenceId": "order-from-quotation-procurement-negotiation#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-4988bb29b9ef0945be58ad24fdda962d52e95c7bb87695aceb6e5349656833ec"
+        ],
+        "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "implementationTaskRef": "implementation-task-acd55bfebcb2bb59905341c0b9dd04eff7b8284dcd4dc4c3fb4582d0f7babce0",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          }
+        ],
+        "interactionId": "interaction-cc506e985eb507b023718f93b97690f9576df80fdc8f7f19ac72267bd5103780",
+        "observations": [],
+        "occurrenceId": "order-from-quotation-procurement-negotiation#inquire"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-315aed005de7304e84463ad999ab7f4412161a18f8074d7f48818e1e00c60607"
+        ],
+        "flowId": "order-from-quotation",
+        "implementationTaskRef": "implementation-task-0e9164b62ef9941888cae7e048112e1d9ac7feed06872bb842321578cf7bd922",
+        "inputs": [],
+        "interactionId": "interaction-14f8051b471120b6af3859a37102b03d65e7165646fcdfde67d11cbedee6be74",
+        "observations": [],
+        "occurrenceId": "order-from-quotation-procurement-negotiation#quote"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-7ce744e45dc58b4a72966200f5cf3c1b63184c94dc94d96f2b2a6a0c845bde13"
+        ],
+        "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "implementationTaskRef": "implementation-task-0e9164b62ef9941888cae7e048112e1d9ac7feed06872bb842321578cf7bd922",
+        "inputs": [],
+        "interactionId": "interaction-14f8051b471120b6af3859a37102b03d65e7165646fcdfde67d11cbedee6be74",
+        "observations": [],
+        "occurrenceId": "order-from-quotation-procurement-negotiation#quote"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f078a605f38d883f28a7d773422a3e9fc9f15cca6ca78a7bf7c29eae3f0c3a0a"
+        ],
+        "flowId": "order-from-quotation-procurement-negotiation",
+        "implementationTaskRef": "implementation-task-0e9164b62ef9941888cae7e048112e1d9ac7feed06872bb842321578cf7bd922",
+        "inputs": [],
+        "interactionId": "interaction-ddb40bb316417387a5828c569db1619bd11e0b3a5bb32f5277a8097471cee23a",
+        "observations": [],
+        "occurrenceId": "order-from-quotation-procurement-negotiation#quote"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8c619a0610e3df6c06f01f06137699f49e151a8b3fddd425de4ef3cafb536f62"
+        ],
+        "flowId": "read.context-procurement-negotiation-6d284460912e",
+        "implementationTaskRef": "implementation-task-0e9164b62ef9941888cae7e048112e1d9ac7feed06872bb842321578cf7bd922",
+        "inputs": [],
+        "interactionId": "interaction-ddb40bb316417387a5828c569db1619bd11e0b3a5bb32f5277a8097471cee23a",
+        "observations": [],
+        "occurrenceId": "order-from-quotation-procurement-negotiation#quote"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e4128a4307be6cffb732eeeec412a232d849331ebb010fd8f2384fa2adfba86b"
+        ],
+        "flowId": "order-from-quotation",
+        "implementationTaskRef": "implementation-task-90d649068a6164b1d36496461dc15fd364a9b5ef5659e7b6557bc635eab5ce3a",
+        "inputs": [],
+        "interactionId": "interaction-247e6c8000684c848e2363c92c211adfa9416491bae114cbb2081f1826cc3178",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#bill"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-e0d00f6e8c513cfd3c85b73af0459d47ab1b78eb5d0312a9172703c378de77f6"
+        ],
+        "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "implementationTaskRef": "implementation-task-90d649068a6164b1d36496461dc15fd364a9b5ef5659e7b6557bc635eab5ce3a",
+        "inputs": [],
+        "interactionId": "interaction-247e6c8000684c848e2363c92c211adfa9416491bae114cbb2081f1826cc3178",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#bill"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-0542a6116a89461e8e93a078fdcf979d313b7d4fb29a4999d4adee50c3b42e41"
+        ],
+        "flowId": "direct-order",
+        "implementationTaskRef": "implementation-task-90d649068a6164b1d36496461dc15fd364a9b5ef5659e7b6557bc635eab5ce3a",
+        "inputs": [],
+        "interactionId": "interaction-c359b2a07d5516d40d86427cbf4bcd95ec555543e5a46b75e2efc9206b87a850",
+        "observations": [],
+        "occurrenceId": "direct-order#bill"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b5f236cb2d71bb65e8b0cab704bad9374926e9bb23195d5c7b9f1a5de933cdc1"
+        ],
+        "flowId": "read.context-commodity-order-6c9ecf5e9388",
+        "implementationTaskRef": "implementation-task-90d649068a6164b1d36496461dc15fd364a9b5ef5659e7b6557bc635eab5ce3a",
+        "inputs": [],
+        "interactionId": "interaction-c359b2a07d5516d40d86427cbf4bcd95ec555543e5a46b75e2efc9206b87a850",
+        "observations": [],
+        "occurrenceId": "direct-order#bill"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-8c737b8c1bffe69b2077b49df6f94099eb2a59a75ffda6d9cf5cb545cdc0ee4e"
+        ],
+        "flowId": "order-from-quotation",
+        "implementationTaskRef": "implementation-task-059c6e4348480e53ccd23ea0fcd01f67862cc85455c62ed35c9f2a6c516473f5",
+        "inputs": [],
+        "interactionId": "interaction-20634552bce28c671abc42f6ef72806116453b4a00ad88b42e0b464f0d3abcea",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#invoice"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-b9a0900e82af0dd6501868d773da4c3a78544c5df69f8c892b12a4a46253f46d"
+        ],
+        "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "implementationTaskRef": "implementation-task-059c6e4348480e53ccd23ea0fcd01f67862cc85455c62ed35c9f2a6c516473f5",
+        "inputs": [],
+        "interactionId": "interaction-20634552bce28c671abc42f6ef72806116453b4a00ad88b42e0b464f0d3abcea",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#invoice"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-a70a09ab88cbbe38c58a160b294f23199ef0944656a8cff30ecbeadbe07a8328"
+        ],
+        "flowId": "direct-order",
+        "implementationTaskRef": "implementation-task-059c6e4348480e53ccd23ea0fcd01f67862cc85455c62ed35c9f2a6c516473f5",
+        "inputs": [],
+        "interactionId": "interaction-f22727cb20b39b481b4346371a1653d0052b63e58cc998eeb67cd330da1b085c",
+        "observations": [],
+        "occurrenceId": "direct-order#invoice"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6a804815e7af8c83770611f196740bca31785416ec429e8cace243b6d70238ed"
+        ],
+        "flowId": "read.context-commodity-order-6c9ecf5e9388",
+        "implementationTaskRef": "implementation-task-059c6e4348480e53ccd23ea0fcd01f67862cc85455c62ed35c9f2a6c516473f5",
+        "inputs": [],
+        "interactionId": "interaction-f22727cb20b39b481b4346371a1653d0052b63e58cc998eeb67cd330da1b085c",
+        "observations": [],
+        "occurrenceId": "direct-order#invoice"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-7d40fc831cbb14b888825abf5dcc1c6e730a75b103b4d85d2bf4c43ab9a91742"
+        ],
+        "flowId": "order-from-quotation",
+        "implementationTaskRef": "implementation-task-25dcac7c2b50676500f83f2684510d0ec32d180e5e62112ba2b282987b22138c",
+        "inputs": [],
+        "interactionId": "interaction-4d77b804c5d27153af0e3389321bc322fc5270d61e99ca1c10afe4c2656d22b7",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d5b8eb0d38e19870fbd2ea989fb5932f49b468270d8c4e4fe740ae3c108fd6a5"
+        ],
+        "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "implementationTaskRef": "implementation-task-25dcac7c2b50676500f83f2684510d0ec32d180e5e62112ba2b282987b22138c",
+        "inputs": [],
+        "interactionId": "interaction-4d77b804c5d27153af0e3389321bc322fc5270d61e99ca1c10afe4c2656d22b7",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-6922e760b81315e60e71ef666dbb613436282b658330280c831f391159658b5f"
+        ],
+        "flowId": "direct-order",
+        "implementationTaskRef": "implementation-task-25dcac7c2b50676500f83f2684510d0ec32d180e5e62112ba2b282987b22138c",
+        "inputs": [],
+        "interactionId": "interaction-9638e56fd3af1c67e069048ec63f58d8171ac32e723118b5561d4403edc06d98",
+        "observations": [],
+        "occurrenceId": "direct-order#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-d16a2227c94059589c37795778f99f975f237afe6900085f232ca80bd8086933"
+        ],
+        "flowId": "read.context-commodity-order-6c9ecf5e9388",
+        "implementationTaskRef": "implementation-task-25dcac7c2b50676500f83f2684510d0ec32d180e5e62112ba2b282987b22138c",
+        "inputs": [],
+        "interactionId": "interaction-9638e56fd3af1c67e069048ec63f58d8171ac32e723118b5561d4403edc06d98",
+        "observations": [],
+        "occurrenceId": "direct-order#ship"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-3ee3565c36512a8dd02455f78f72f63586e327e5211d3a6c22a250ca157d8748"
+        ],
+        "flowId": "order-from-quotation",
+        "implementationTaskRef": "implementation-task-b89a82d06543c6a96d01afc7c86a08ab75254b45937c04e4d2fb0d747796ba8e",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-c3793baa8b8b4ad5ba485264e3da4bc8f9bcc53e08f17502ae4daaac74a8bc33",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#sign"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-0667d345c55ceda4191ed2bdb7e438980dd650baa8d878fe0214d44ff961a79e"
+        ],
+        "flowId": "read.context-procurement-negotiation-459f1e9bae1c",
+        "implementationTaskRef": "implementation-task-b89a82d06543c6a96d01afc7c86a08ab75254b45937c04e4d2fb0d747796ba8e",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-c3793baa8b8b4ad5ba485264e3da4bc8f9bcc53e08f17502ae4daaac74a8bc33",
+        "observations": [],
+        "occurrenceId": "order-from-quotation#sign"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-f7aa0b0be7860b6b7d0751913bbe3c25cb82a157695a23e307fb295163cb5108"
+        ],
+        "flowId": "direct-order",
+        "implementationTaskRef": "implementation-task-b89a82d06543c6a96d01afc7c86a08ab75254b45937c04e4d2fb0d747796ba8e",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-d8166b50035114da9bda9203bc22b159cf8f1cb4a6bcb30c9ab8bac4f0f81675",
+        "observations": [],
+        "occurrenceId": "direct-order#sign"
+      },
+      {
+        "action": null,
+        "clientObligationIds": [
+          "client-obligation-20ac2618cfab85527c97dd8572c60f16b32dc5a2f0251c8b26248c45291f1bda"
+        ],
+        "flowId": "read.context-commodity-order-6c9ecf5e9388",
+        "implementationTaskRef": "implementation-task-b89a82d06543c6a96d01afc7c86a08ab75254b45937c04e4d2fb0d747796ba8e",
+        "inputs": [
+          {
+            "locator": null,
+            "pointer": "/quantity"
+          },
+          {
+            "locator": null,
+            "pointer": "/sku"
+          },
+          {
+            "locator": null,
+            "pointer": "/unit_price_minor"
+          }
+        ],
+        "interactionId": "interaction-d8166b50035114da9bda9203bc22b159cf8f1cb4a6bcb30c9ab8bac4f0f81675",
+        "observations": [],
+        "occurrenceId": "direct-order#sign"
+      }
+    ],
+    "build": null,
+    "identity": null,
+    "platform": null,
+    "ready": null,
+    "specificationDigest": "sha256:f719127caadf4cc93cb6773bdd1f7f288b24ef78f0e7f95657f774b798647f07"
+  },
+  "kind": "ClientBindingTemplate",
+  "source": {
+    "kind": "workspace",
+    "modelDigest": "sha256:5414bf30685eff43d390f0844b2ee4733988359d055093323aed11384cb0dea7",
+    "modelId": "commodity-rfp",
+    "policyDigest": "sha256:b16da6312ae6bd977c2fc69bf5253c34fc52182708727b831200917e68d779d5"
+  }
+}
