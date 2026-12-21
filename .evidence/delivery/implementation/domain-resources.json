@@ -1,8 +1,7 @@
 {
   "data": {
-    "bindingIndex": "bruno-tool-binding.json",
     "reads": [],
-    "reset": "Reset the test ledger and reload seeds before each independent flow, including derived flows and retries. When isolation is manual, run one folder at a time.",
+    "reset": "Reset the test ledger and reload seeds before each independent flow, including derived flows and retries.",
     "seeds": []
   },
   "kind": "ImplementationDomainResources",
