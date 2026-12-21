@@ -119,12 +119,11 @@
     }
   },
   "kind": "ImplementationProtocol",
-  "schemaVersion": 1,
   "source": {
     "kind": "publication",
     "modelDigest": "sha256:5414bf30685eff43d390f0844b2ee4733988359d055093323aed11384cb0dea7",
     "modelId": "commodity-rfp",
-    "planDigest": "sha256:2a3973259f4fbae7c01c2cabd4257e5abf3f23f3474c35bd560593e46e035a97",
+    "planDigest": "sha256:ed2568cad8be6c29cf2a52c1e67e19a690d4ca71fb1a8a70e8006013f8380101",
     "policyDigest": "sha256:b16da6312ae6bd977c2fc69bf5253c34fc52182708727b831200917e68d779d5"
   }
 }

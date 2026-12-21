@@ -1118,10 +1118,10 @@
   "30-derived-neg/read.context-procurement-negotiation-6d284460912e__http__get-7__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get/010-initial.bru": "3df637c88d0d07fe89e0c597f3c1b2cf9e6318c91e445d6a3644707834345e04",
   "30-derived-neg/read.context-procurement-negotiation-6d284460912e__http__get-7__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get/011-check.bru": "e18cf8550de8c94357500b18fce00e6d0638a5ec64fb64c5426ea8e479c9e6eb",
   "30-derived-neg/read.context-procurement-negotiation-6d284460912e__http__get-7__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get/folder.bru": "4fa5caed233423a7487fe45405ef74bdba2e2903f194f1cd1b22b484172daf2c",
-  "README.md": "7e3bb5c8eee170cca3e8628519613292f75dc21d00edf12beb3edf5dfaf58e0f",
-  "bruno-tool-binding.json": "0ad088cd098b40e3ece064d5c3144a01c49f1ca1585f2e47328c5729a7ab0b94",
+  "README.md": "2ef4cf08972eead273f311a4122ac5971fe338ef0221e42663346e7e1d64a9df",
+  "bruno-tool-binding.json": "ac3b267aa71c26d685a9dd5e7f808c7afa971089d7af4aed359b989c39054d30",
   "bruno.json": "60d36ee667f09ffbdec7e04941db70d7993856e829b7dcc4f7c0488ffc645556",
   "collection.bru": "2cc31a2a12029acb5c4e97a9f849fd13f44e4eecee4dcdd345fa78963068e81b",
   "environments/test.bru": "f10eb2eb190029faa5d6e2981b05c57a353541dfa1adce2c2820f7d18a0039b4",
-  "evidence-acceptance.json": "2a3973259f4fbae7c01c2cabd4257e5abf3f23f3474c35bd560593e46e035a97"
+  "evidence-acceptance.json": "ed2568cad8be6c29cf2a52c1e67e19a690d4ca71fb1a8a70e8006013f8380101"
 }

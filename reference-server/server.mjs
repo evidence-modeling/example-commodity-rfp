@@ -36,6 +36,17 @@ function canonicalJson(value) {
   return JSON.stringify(value);
 }
 
+function isOwnedContract(value, kind) {
+  return (
+    value !== null &&
+    typeof value === 'object' &&
+    value.kind === kind &&
+    Object.keys(value).length === 3 &&
+    Object.hasOwn(value, 'source') &&
+    Object.hasOwn(value, 'data')
+  );
+}
+
 function readAcceptancePlan() {
   const file = '.evidence/acceptance/evidence-acceptance.json';
   const invalid = (detail) =>
@@ -49,20 +60,19 @@ function readAcceptancePlan() {
   }
   const data = plan?.data;
   if (
-    plan?.kind !== 'AcceptancePlan' ||
-    plan.schemaVersion !== 1 ||
+    !isOwnedContract(plan, 'AcceptancePlan') ||
     !Array.isArray(data?.flows) ||
     !data.flows.length
   )
-    throw invalid('expected version 1 with nonempty data.flows');
+    throw invalid('expected current AcceptancePlan with nonempty data.flows');
   const manifest = fromProject(
     '.evidence/delivery/implementation/manifest.json',
   );
   if (
-    manifest?.kind !== 'ImplementationManifest' ||
-    manifest.schemaVersion !== 2
+    !isOwnedContract(manifest, 'ImplementationManifest') ||
+    Object.hasOwn(manifest.data ?? {}, 'sliceVersion')
   )
-    throw invalid('expected ImplementationManifest v2');
+    throw invalid('expected current ImplementationManifest');
   const text = (value) => typeof value === 'string' && value.trim().length > 0;
   const source = plan.source;
   if (

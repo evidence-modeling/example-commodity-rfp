@@ -26,6 +26,11 @@ def read(file):
     return json.loads((ROOT / file).read_text(encoding='utf8'))
 
 
+def is_owned_contract(value, kind):
+    return (isinstance(value, dict) and value.get('kind') == kind
+            and set(value) == {'kind', 'source', 'data'})
+
+
 def canonical_json(value):
     if isinstance(value, list):
         return '[' + ','.join(map(canonical_json, value)) + ']'
@@ -58,9 +63,9 @@ def execution_policy(manifest):
     plan = read('.evidence/acceptance/evidence-acceptance.json')
     data = plan.get('data', {})
     flows = data.get('flows')
-    if (plan.get('kind') != 'AcceptancePlan' or type(plan.get('schemaVersion')) is not int
-            or plan['schemaVersion'] != 1 or not isinstance(flows, list) or not flows):
-        raise ValueError('Expected AcceptancePlan v1 with nonempty data.flows')
+    if (not is_owned_contract(plan, 'AcceptancePlan')
+            or not isinstance(flows, list) or not flows):
+        raise ValueError('Expected current AcceptancePlan with nonempty data.flows')
 
     def text(value):
         return isinstance(value, str) and bool(value.strip())
@@ -97,11 +102,12 @@ def execution_policy(manifest):
 
 MANIFEST = read('.evidence/delivery/implementation/manifest.json')
 INDEX = MANIFEST.get('data', {})
-if (MANIFEST.get('kind') != 'ImplementationManifest' or MANIFEST.get('schemaVersion') != 2
+if (not is_owned_contract(MANIFEST, 'ImplementationManifest')
+        or 'sliceVersion' in INDEX
         or INDEX.get('fileBase') != 'implementation-root' or INDEX.get('openApiBase') != 'release-root'
         or INDEX.get('openApi', {}).get('file') != 'openapi.json'
         or INDEX.get('shared', {}).get('domainResources', {}).get('file') != 'domain-resources.json'):
-    raise ValueError('Expected ImplementationManifest v2 with published OpenAPI and domain resources')
+    raise ValueError('Expected current ImplementationManifest with published OpenAPI and domain resources')
 AUTH, ACCEPTANCE, IDEMPOTENCY = execution_policy(MANIFEST)
 
 
@@ -116,12 +122,12 @@ SPEC = published('release/openapi.json', INDEX['openApi']['byteDigest'])
 if not re.fullmatch(r'3\.1\.\d+', SPEC.get('openapi', '')):
     raise ValueError('Expected a single OpenAPI 3.1 document')
 RESOURCES = published('implementation/domain-resources.json', INDEX['shared']['domainResources']['byteDigest'])
-if (RESOURCES.get('kind') != 'ImplementationDomainResources' or RESOURCES.get('schemaVersion') != 2
+if (not is_owned_contract(RESOURCES, 'ImplementationDomainResources')
         or RESOURCES['source']['planDigest'] != INDEX['planDigest']
         or any(RESOURCES['source'][key] != MANIFEST['source'][key]
                for key in ('modelId', 'modelDigest', 'policyDigest'))
         or not isinstance(RESOURCES['data']['reads'], list) or not isinstance(RESOURCES['data']['seeds'], list)):
-    raise ValueError('Expected matching ImplementationDomainResources v2')
+    raise ValueError('Expected matching current ImplementationDomainResources')
 
 
 def pointer_parts(pointer):
