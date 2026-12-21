@@ -25,6 +25,8 @@
 - [完整故事报告](.evidence/stories/story.md) · [OpenAPI 3.1 契约](.evidence/delivery/release/openapi.json) · [HTTP 验收计划](.evidence/acceptance/evidence-acceptance.json)
 - [实现清单](.evidence/delivery/implementation/manifest.json) · [离线 Scalar 接口文档](.evidence/delivery/docs/index.html) · [Bruno 交接说明](.evidence/acceptance/README.md)
 
+从 `.evidence/INDEX.md` 进入 `delivery/implementation/tasks.md` 按批次分派。用 `plan.json` 查看任务前置，按 `interactions.md` 和同一张能力卡区分 `direct-order#sign` 与 `order-from-quotation#sign`。客户端验收计划 `acceptance/interaction-acceptance.json` 与其 `client-binding.example.json` 在完整导出和 `--tests` 中一起生成。路径均相对于 `.evidence/`。
+
 ## 运行案例
 
 先在仓库根目录完成 `pnpm install` 和 `pnpm nx build cli`，然后执行以下三条命令。
@@ -61,13 +63,34 @@ pnpm example:commodity-rfp:accept
 
 ### 用同一套验收切换到 Python
 
-[Python 标准库参考后端](reference-server-py/server.py) 与 Node 版共用自包含 OpenAPI 和 AcceptancePlan v1，独立实现计价、订单状态和拒收逻辑。安装 Python 3.9+ 后从仓库根目录运行：
+[Python 标准库参考后端](reference-server-py/server.py) 与 Node 版共用自包含 OpenAPI 和 AcceptancePlan，独立实现计价、订单状态和拒收逻辑。安装 Python 3.9+ 后从仓库根目录运行：
 
 ```sh
 pnpm example:commodity-rfp:accept-python
 ```
 
 它复用 Node 版的黑盒回归脚本和认证样例，验证所有验收流（含注入的报价、开票拒绝），不要求安装 Python 包。若只想启动服务，将原命令换成 `python3 examples/commodity-rfp/reference-server-py/server.py`，再用同一条 `evidence test --target` 命令访问本机端口。普通 Node 构建与验收不依赖 Python。
+
+### 运行 Web 客户端验收
+
+在仓库根目录安装依赖并构建 CLI。用 `pnpm exec playwright install chromium` 安装相配的 Chromium，或把 `EVIDENCE_CHROMIUM_EXECUTABLE` 指向本机可用的 Chromium 可执行文件。安装 Python 3.9+ 以同时验证两种后端。运行采购参考客户端的验证矩阵。
+
+```sh
+pnpm nx build cli
+node examples/commodity-rfp/reference-client/matrix.mjs
+```
+
+矩阵在用完即清理的工作区副本中声明采购方可见最终总额，以及签约动作的角色和时机要求。它对 Node 和 Python 后端分别运行 HTTP 验收，再以同源测试网关部署真实页面。每轮重置账本，并按角色隔离测试身份。正常直接签约发出一次请求，提交 `sku`、`quantity`、`unit_price_minor`，并在读取详情后显示 4,500 分。服务返回 4,500 分而客户端显示 4,499 分时，HTTP 通过、客户端失败。服务返回 4,499 分时，服务验收与依赖该值的客户端验收各自失败。禁填反例核对 HTTP `422` 和 `/total_amount_minor`。汇总记录两侧运行身份、覆盖数与结论，矩阵按预期结果判定命令是否成功。
+
+要单独离线读取同一业务场景，先准备一份空目录中的夹具，再用 Python 读取交互验收计划：
+
+```sh
+fixture=$(mktemp -d)
+node examples/commodity-rfp/reference-client/prepare.mjs "$fixture"
+python3 examples/commodity-rfp/reference-client/read-client.py "$fixture"
+```
+
+离线输出含 `interactionId`、调用实例、客户端义务和原始金额，`executed` 为 `false`。它证明规格可独立读取。实际客户端结论来自浏览器运行。生产项目请使用下游正式绑定和授权测试部署，见 [CLI 预检和执行](https://jayclock.github.io/Evidence/reference/cli#verify)。
 
 ## 在桌面端体验
 
