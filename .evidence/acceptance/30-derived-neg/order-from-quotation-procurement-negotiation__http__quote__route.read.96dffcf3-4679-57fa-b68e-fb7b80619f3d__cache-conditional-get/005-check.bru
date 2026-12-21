@@ -12,7 +12,7 @@ get {
 
 headers {
   Content-Type: application/json
-  If-None-Match: {{conditional_etag}}
+  If-None-Match: {{conditional_etag_35_4}}
   x-evidence-role: bcf7ec24-960e-5c7d-b93e-c00e2744e37b
   x-evidence-actor: {{auth_primary_bb4401b9d5731fdb}}
   x-evidence-asof: {{asOf_2}}
@@ -27,7 +27,7 @@ script:pre-request {
 }
 
 tests {
-  evidenceChecks.response(304, {"empty":true,"forbidden":["ev:sign-commodity-order"]});
+  evidenceChecks.response(304, {"empty":true,"conditionalEtag":"conditional_etag_35_4","forbidden":["ev:sign-commodity-order"]});
 }
 
 settings {

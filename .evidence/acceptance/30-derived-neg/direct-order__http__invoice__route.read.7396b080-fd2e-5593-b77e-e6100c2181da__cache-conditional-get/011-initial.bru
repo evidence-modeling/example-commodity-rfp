@@ -26,11 +26,11 @@ script:pre-request {
 }
 
 script:post-response {
-  bru.setVar("conditional_etag", res.getHeader("etag"));
+  bru.setVar("conditional_etag_72_11", res.getHeader("etag"));
 }
 
 tests {
-  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"forbidden":["ev:confirm-invoice"]});
+  evidenceChecks.response(200, {"cache":{"control":["private","no-cache"],"vary":["accept"],"etag":true},"initialEtag":true,"forbidden":["ev:confirm-invoice"]});
 }
 
 settings {

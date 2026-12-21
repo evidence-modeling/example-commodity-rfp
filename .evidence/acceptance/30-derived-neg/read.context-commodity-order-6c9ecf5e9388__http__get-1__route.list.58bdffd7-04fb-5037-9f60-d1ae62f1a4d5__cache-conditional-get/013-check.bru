@@ -12,7 +12,7 @@ get {
 
 headers {
   Content-Type: application/json
-  If-None-Match: {{conditional_etag}}
+  If-None-Match: {{conditional_etag_91_12}}
   x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
   x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
   x-evidence-asof: {{asOf_9}}
@@ -23,7 +23,7 @@ assert {
 }
 
 tests {
-  evidenceChecks.response(304, {"empty":true});
+  evidenceChecks.response(304, {"empty":true,"conditionalEtag":"conditional_etag_91_12"});
 }
 
 settings {

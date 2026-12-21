@@ -22,13 +22,13 @@
 
 2026年7月5日 12:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
-[`signContractCommodityOrder`](../delivery/release/paths/commodity-orders.json#/post) · `ev:sign-commodity-order`
+[`signContractCommodityOrder`](../delivery/release/openapi.json#/paths/~1commodity-orders/post) · `ev:sign-commodity-order`
 
 采购方与供货方签署《商品订单合同》，直接订购3件货号为 cotton\-01 的商品。合同单价为15元，合计45元。
 
 ##### 商品订单合同
 
-- 订购数量：3
+- 订购数量：3 件
 - 每件单价：¥15\.00
 - 订购货号：cotton\-01
 - 签订时间：2026年7月5日 12:00 UTC
@@ -40,7 +40,7 @@
 
 2026年7月5日 13:00 UTC · 供货方（供货企业） → 采购方（采购企业）
 
-[`requestRequestPayment`](../delivery/release/paths/commodity-orders--contractId--payment.json#/post) · `ev:request-payment`
+[`requestRequestPayment`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1payment/post) · `ev:request-payment`
 
 - **承接第 1 步**：采购方签署《商品订单合同》
 
@@ -57,7 +57,7 @@
 
 2026年7月5日 14:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
-[`confirmConfirmationPayment`](../delivery/release/paths/commodity-orders--contractId--payment--confirmation.json#/post) · `ev:confirm-payment`
+[`confirmConfirmationPayment`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1payment~1confirmation/post) · `ev:confirm-payment`
 
 - **承接第 2 步**：供货方发出《货款支付申请》
 
@@ -75,7 +75,7 @@
 
 2026年7月5日 15:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
-[`requestRequestDelivery`](../delivery/release/paths/commodity-orders--contractId--delivery.json#/post) · `ev:request-delivery`
+[`requestRequestDelivery`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1delivery/post) · `ev:request-delivery`
 
 - **承接第 3 步**：采购方出具《货款支付回执》
 
@@ -92,7 +92,7 @@
 
 2026年7月6日 09:00 UTC · 供货方（供货企业） → 采购方（采购企业）
 
-[`confirmConfirmationDelivery`](../delivery/release/paths/commodity-orders--contractId--delivery--confirmation.json#/post) · `ev:confirm-delivery`
+[`confirmConfirmationDelivery`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1delivery~1confirmation/post) · `ev:confirm-delivery`
 
 - **承接第 4 步**：采购方提交《商品交付申请》
 
@@ -110,7 +110,7 @@
 
 2026年7月6日 10:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
-[`requestRequestInvoice`](../delivery/release/paths/commodity-orders--contractId--invoice.json#/post) · `ev:request-invoice`
+[`requestRequestInvoice`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1invoice/post) · `ev:request-invoice`
 
 - **承接第 3 步**：采购方出具《货款支付回执》
 - **承接第 5 步**：供货方出具《商品交付回执》
@@ -128,7 +128,7 @@
 
 2026年7月6日 11:00 UTC · 税务开票服务 → 采购方（采购企业）
 
-[`confirmConfirmationInvoice`](../delivery/release/paths/commodity-orders--contractId--invoice--confirmation.json#/post) · `ev:confirm-invoice`
+[`confirmConfirmationInvoice`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1invoice~1confirmation/post) · `ev:confirm-invoice`
 
 - **承接第 6 步**：采购方提交《发票开具申请》
 
@@ -150,14 +150,14 @@
 
 2026年7月2日 12:00 UTC · 询价方（采购企业） → 报价方（供货企业）
 
-[`sign-from-proposal.quotationContractCommodityOrder`](../delivery/release/paths/inquiries--inquiryId--quotation--commodity-orders.json#/post) · `ev:sign-commodity-order`
+[`sign-from-proposal.quotationContractCommodityOrder`](../delivery/release/openapi.json#/paths/~1inquiries~1%7BinquiryId%7D~1quotation~1commodity-orders/post) · `ev:sign-commodity-order`
 
 
 询价方在采购磋商渠道接受报价方的《商品报价单》，签署《商品订单合同》，订购12件货号为 cotton\-01 的商品。合同单价为12\.50元，合计150元。
 
 ##### 商品订单合同
 
-- 订购数量：12
+- 订购数量：12 件
 - 每件单价：¥12\.50
 - 订购货号：cotton\-01
 - 签订时间：2026年7月2日 12:00 UTC
@@ -169,7 +169,7 @@
 
 2026年7月2日 13:00 UTC · 供货方（供货企业） → 采购方（采购企业）
 
-[`requestRequestPayment`](../delivery/release/paths/commodity-orders--contractId--payment.json#/post) · `ev:request-payment`
+[`requestRequestPayment`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1payment/post) · `ev:request-payment`
 
 - **承接第 1 步**：询价方签署《商品订单合同》
 
@@ -186,7 +186,7 @@
 
 2026年7月2日 14:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
-[`confirmConfirmationPayment`](../delivery/release/paths/commodity-orders--contractId--payment--confirmation.json#/post) · `ev:confirm-payment`
+[`confirmConfirmationPayment`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1payment~1confirmation/post) · `ev:confirm-payment`
 
 - **承接第 2 步**：供货方发出《货款支付申请》
 
@@ -204,7 +204,7 @@
 
 2026年7月2日 15:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
-[`requestRequestDelivery`](../delivery/release/paths/commodity-orders--contractId--delivery.json#/post) · `ev:request-delivery`
+[`requestRequestDelivery`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1delivery/post) · `ev:request-delivery`
 
 - **承接第 3 步**：采购方出具《货款支付回执》
 
@@ -221,7 +221,7 @@
 
 2026年7月3日 09:00 UTC · 供货方（供货企业） → 采购方（采购企业）
 
-[`confirmConfirmationDelivery`](../delivery/release/paths/commodity-orders--contractId--delivery--confirmation.json#/post) · `ev:confirm-delivery`
+[`confirmConfirmationDelivery`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1delivery~1confirmation/post) · `ev:confirm-delivery`
 
 - **承接第 4 步**：采购方提交《商品交付申请》
 
@@ -239,7 +239,7 @@
 
 2026年7月3日 10:00 UTC · 采购方（采购企业） → 供货方（供货企业）
 
-[`requestRequestInvoice`](../delivery/release/paths/commodity-orders--contractId--invoice.json#/post) · `ev:request-invoice`
+[`requestRequestInvoice`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1invoice/post) · `ev:request-invoice`
 
 - **承接第 3 步**：采购方出具《货款支付回执》
 - **承接第 5 步**：供货方出具《商品交付回执》
@@ -257,7 +257,7 @@
 
 2026年7月3日 11:00 UTC · 税务开票服务 → 采购方（采购企业）
 
-[`confirmConfirmationInvoice`](../delivery/release/paths/commodity-orders--contractId--invoice--confirmation.json#/post) · `ev:confirm-invoice`
+[`confirmConfirmationInvoice`](../delivery/release/openapi.json#/paths/~1commodity-orders~1%7BcontractId%7D~1invoice~1confirmation/post) · `ev:confirm-invoice`
 
 - **承接第 6 步**：采购方提交《发票开具申请》
 
@@ -281,13 +281,13 @@
 
 2026年7月2日 09:00 UTC · 询价方（采购企业） → 报价方（供货企业）
 
-[`openRfpInquiry`](../delivery/release/paths/inquiries.json#/post) · `ev:open-inquiry`
+[`openRfpInquiry`](../delivery/release/openapi.json#/paths/~1inquiries/post) · `ev:open-inquiry`
 
 询价方（采购企业）向报价方（供货企业）发出《商品询价书》，询问货号 cotton\-01 的12件商品如何计价。询价截止时间为7月5日 09:00（UTC）。
 
 ##### 商品询价书
 
-- 订购数量：12
+- 订购数量：12 件
 - 订购货号：cotton\-01
 - 发起时间：2026年7月2日 09:00 UTC
 - 截止时间：2026年7月5日 09:00 UTC（按「商品询价书自发起起 72 小时有效」自动核算）
@@ -298,7 +298,7 @@
 
 2026年7月2日 11:00 UTC · 报价方（供货企业） → 询价方（采购企业）
 
-[`proposeProposalQuotation`](../delivery/release/paths/inquiries--inquiryId--quotation.json#/post) · `ev:propose-quotation`
+[`proposeProposalQuotation`](../delivery/release/openapi.json#/paths/~1inquiries~1%7BinquiryId%7D~1quotation/post) · `ev:propose-quotation`
 
 - **承接第 1 步**：询价方发出《商品询价书》
 

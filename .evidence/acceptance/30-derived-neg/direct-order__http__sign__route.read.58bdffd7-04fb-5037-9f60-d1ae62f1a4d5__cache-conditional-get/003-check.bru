@@ -12,7 +12,7 @@ get {
 
 headers {
   Content-Type: application/json
-  If-None-Match: {{conditional_etag}}
+  If-None-Match: {{conditional_etag_19_2}}
   x-evidence-role: 7e478f09-9208-5ddf-92c7-d48551a25827
   x-evidence-actor: {{auth_primary_ce4f4ae675317963}}
   x-evidence-asof: {{asOf_3}}
@@ -27,7 +27,7 @@ script:pre-request {
 }
 
 tests {
-  evidenceChecks.response(304, {"empty":true,"forbidden":["ev:request-payment"]});
+  evidenceChecks.response(304, {"empty":true,"conditionalEtag":"conditional_etag_19_2","forbidden":["ev:request-payment"]});
 }
 
 settings {
