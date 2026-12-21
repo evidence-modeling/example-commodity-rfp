@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { createInterface } from 'node:readline';
@@ -12,7 +18,6 @@ import {
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { readAcceptanceSuite } from '../../../libs/evidence-acceptance/dist/index.js';
 
 const root = fileURLToPath(new URL('../../..', import.meta.url));
 const cliPath = path.join(root, 'apps/cli/dist/cli.js');
@@ -23,13 +28,24 @@ if (!existsSync(cliPath)) {
   );
 }
 
-const projection = await readAcceptanceSuite(
-  path.join(root, workspace, '.evidence/acceptance'),
+const plan = JSON.parse(
+  readFileSync(
+    new URL(
+      '../.evidence/acceptance/evidence-acceptance.json',
+      import.meta.url,
+    ),
+    'utf8',
+  ),
 );
-const { auth } = projection.execution;
+assert.equal(plan.kind, 'AcceptancePlan');
+assert.equal(plan.schemaVersion, 1);
+const {
+  flows,
+  execution: { auth },
+} = plan.data;
 const profiles = fixtureProfiles();
 const authFor = (path) => {
-  const role = projection.flows
+  const role = flows
     .flatMap(({ steps }) => steps)
     .find(
       ({ route, actorSlot, omitAuth }) =>
@@ -51,6 +67,8 @@ function runAcceptance(targetUrl, options) {
         '--target',
         targetUrl,
         '--json',
+        '--concurrency',
+        '1',
         ...options,
       ],
       {
@@ -147,7 +165,7 @@ const target = await startTarget();
 const { url } = target;
 const protocolRules = [
   ...new Set(
-    projection.flows.flatMap(({ derivation }) =>
+    flows.flatMap(({ derivation }) =>
       derivation && derivation.rule !== 'capability.error'
         ? [derivation.rule]
         : [],
@@ -199,11 +217,7 @@ const run = async (options) => {
 try {
   const authored = await run(['--tier', 'smoke', '--tier', 'happy']);
   // A collection can change between GET and If-None-Match when a sibling flow writes to it.
-  const protocol = await run([
-    '--concurrency',
-    '1',
-    ...protocolRules.flatMap((rule) => ['--rule', rule]),
-  ]);
+  const protocol = await run(protocolRules.flatMap((rule) => ['--rule', rule]));
   const capabilitySuites = [];
   for (const [operation, errorCode, status, retryable] of [
     ['calculate_quote_price', 'QUOTE_EXPIRED', 409, false],
@@ -233,7 +247,7 @@ try {
   );
   assert.deepEqual(
     new Set(steps.map(({ flow }) => flow)),
-    new Set(projection.flows.map(({ id }) => id)),
+    new Set(flows.map(({ id }) => id)),
   );
   const negativeSteps = protocol.steps.filter(
     (step) =>
@@ -331,10 +345,20 @@ try {
   const specUrl = new URL(_links['service-desc'].href, url);
   assert.equal(_links['service-desc'].type, 'application/json');
   const spec = await (await fetch(specUrl)).json();
-  const route = await (
-    await fetch(new URL(spec.paths['/commodity-orders'].$ref, specUrl))
-  ).json();
-  assert.ok(route.get.responses[200].content['application/hal+json']);
+  assert.match(spec.openapi, /^3\.1\.\d+$/);
+  const schemaRef =
+    spec.paths['/commodity-orders'].get.responses[200].content[
+      'application/hal+json'
+    ].schema.$ref;
+  assert.match(schemaRef, /^#\/components\/schemas\//);
+  assert.ok(spec.components.schemas[schemaRef.split('/').at(-1)]);
+  const split = await fetch(
+    new URL(
+      './components/schemas/' + schemaRef.split('/').at(-1) + '.json',
+      specUrl,
+    ),
+  );
+  assert.equal(split.status, 404);
   assert.equal(orderBody._links.collection.href, '/commodity-orders');
   assert.equal(orderBody._links.start.href, '/');
   const collection = url + _links['ev:commodity-orders'].href;
@@ -463,7 +487,7 @@ try {
     assert.equal((await malformed.json()).code, 'request.malformed');
   }
   const allowedRole = authFor('/inquiries')[auth.roleHeader];
-  const forbiddenRole = projection.flows
+  const forbiddenRole = flows
     .filter(({ derivation }) => derivation?.rule === 'auth.forbidden_role')
     .map(({ steps }) => steps.at(-1))
     .find(
@@ -546,7 +570,7 @@ try {
   assert.equal(empty._links.next, undefined);
 
   console.log(
-    `PASS: commodity-rfp reference server verified (${projection.flows.length} flows, ${steps.length} steps, 0 drift issues)`,
+    `PASS: commodity-rfp reference server verified (${flows.length} flows, ${steps.length} steps, 0 drift issues)`,
   );
 } finally {
   await target.close();

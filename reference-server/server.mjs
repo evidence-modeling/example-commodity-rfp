@@ -23,60 +23,96 @@ const ERROR_CODES = {
 const fromProject = (file) =>
   JSON.parse(readFileSync(new URL('../' + file, import.meta.url), 'utf8'));
 
-function readAcceptanceManifest() {
+function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map(canonicalJson).join(',')}]`;
+  if (value !== null && typeof value === 'object') {
+    const properties = Object.keys(value)
+      .sort()
+      .map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`);
+    return `{${properties.join(',')}}`;
+  }
+  if (typeof value === 'number' && !Number.isFinite(value))
+    throw new Error('AcceptancePlan canonical JSON requires finite numbers');
+  return JSON.stringify(value);
+}
+
+function readAcceptancePlan() {
   const file = '.evidence/acceptance/evidence-acceptance.json';
   const invalid = (detail) =>
-    new Error(
-      `Invalid acceptance manifest ${file}: ${detail}. Run evidence export --tests from the commodity-rfp project to regenerate the indexed manifest.`,
-    );
-  let manifest;
+    new Error(`Invalid AcceptancePlan ${file}: ${detail}`);
+  let plan;
   try {
-    manifest = fromProject(file);
+    plan = fromProject(file);
   } catch (error) {
     if (error instanceof SyntaxError) throw invalid('expected valid JSON');
     throw error;
   }
+  const data = plan?.data;
+  if (
+    plan?.kind !== 'AcceptancePlan' ||
+    plan.schemaVersion !== 1 ||
+    !Array.isArray(data?.flows) ||
+    !data.flows.length
+  )
+    throw invalid('expected version 1 with nonempty data.flows');
+  const manifest = fromProject(
+    '.evidence/delivery/implementation/manifest.json',
+  );
+  if (
+    manifest?.kind !== 'ImplementationManifest' ||
+    manifest.schemaVersion !== 2
+  )
+    throw invalid('expected ImplementationManifest v2');
+  const text = (value) => typeof value === 'string' && value.trim().length > 0;
+  const source = plan.source;
+  if (
+    !['kind', 'modelId', 'modelDigest', 'policyDigest'].every((key) =>
+      text(source?.[key]),
+    ) ||
+    canonicalJson(source) !== canonicalJson(manifest.source)
+  )
+    throw invalid('source identity differs from ImplementationManifest');
+  // The published plan digest hashes compact canonical JSON and one newline.
+  const digest = createHash('sha256')
+    .update(`${canonicalJson(plan)}\n`)
+    .digest('hex');
+  if (`sha256:${digest}` !== manifest.data?.planDigest)
+    throw invalid('plan digest differs from ImplementationManifest');
 
-  const { projection, stepDefinitions } = manifest ?? {};
-  if (!Array.isArray(stepDefinitions) || stepDefinitions.length === 0)
-    throw invalid('expected a nonempty stepDefinitions array');
-  for (const [index, step] of stepDefinitions.entries()) {
-    const role = step?.actingRoleRef;
-    if (typeof role !== 'string' || role.length === 0)
-      throw invalid(
-        `stepDefinitions[${index}].actingRoleRef must be a nonempty string`,
-      );
-  }
-
-  const flows = projection?.flows;
-  if (!Array.isArray(flows) || flows.length === 0)
-    throw invalid('expected a nonempty projection.flows array');
+  const { auth, acceptance } = data.execution ?? {};
+  const idempotency = data.routePolicy?.idempotency;
+  if (
+    auth?.scheme !== 'header' ||
+    !text(auth.roleHeader) ||
+    !text(auth.actorHeader) ||
+    (acceptance?.clockHeader !== null && !text(acceptance?.clockHeader)) ||
+    ![403, 404].includes(acceptance?.ownership?.rejectionStatus) ||
+    !text(idempotency?.headerName) ||
+    !Number.isInteger(idempotency.payloadMismatchStatus)
+  )
+    throw invalid(
+      'expected resolved header, clock, ownership and idempotency policies',
+    );
   const roles = new Set();
-  for (const [flowIndex, flow] of flows.entries()) {
-    const steps = flow?.steps;
-    if (!Array.isArray(steps) || steps.length === 0)
-      throw invalid(
-        `projection.flows[${flowIndex}].steps must be a nonempty array`,
-      );
-    for (const [position, index] of steps.entries()) {
+  for (const flow of data.flows) {
+    if (!Array.isArray(flow?.steps) || !flow.steps.length)
+      throw invalid(`flow ${flow?.id} must have complete steps`);
+    for (const step of flow.steps) {
       if (
-        !Number.isInteger(index) ||
-        index < 0 ||
-        index >= stepDefinitions.length
+        !text(step?.actingRoleRef) ||
+        !text(step.route?.id) ||
+        !text(step.occurrenceId) ||
+        (step.actorSlot !== undefined &&
+          !['primary', 'foreign'].includes(step.actorSlot))
       )
-        throw invalid(
-          `projection.flows[${flowIndex}].steps[${position}] must be an integer stepDefinitions index between 0 and ${stepDefinitions.length - 1}`,
-        );
-      roles.add(stepDefinitions[index].actingRoleRef);
+        throw invalid(`flow ${flow.id} has an invalid step or identity slot`);
+      roles.add(step.actingRoleRef);
     }
   }
-  return { projection, roles };
+  return { auth, acceptance, idempotency, roles };
 }
 
-const { projection, roles } = readAcceptanceManifest();
-const { auth, acceptance } = projection.execution;
-const config = fromProject('.evidence/config.json');
-const { idempotency } = config.delivery;
+const { auth, acceptance, idempotency, roles } = readAcceptancePlan();
 const surface = httpSurface(fileURLToPath(new URL('../', import.meta.url)));
 const findRoute = surface.routeFor;
 const CURIES = [
@@ -340,14 +376,6 @@ export function createReferenceServer({
   const ledger = createLedger();
   const priceList = new Map([['cotton-01', 1250]]);
 
-  function newResourcePath(collection, id) {
-    const href = `/${collection}/${encodeURIComponent(id)}`;
-    if (ledger.resourcesByPath.has(href)) {
-      throw new HttpError(409, 'CONFLICT', 'Resource ID already exists');
-    }
-    return href;
-  }
-
   function orderTerms(body) {
     assertExactKeys(body, ['sku', 'quantity', 'unit_price_minor']);
     return {
@@ -447,13 +475,12 @@ export function createReferenceServer({
     };
     ledger.orders.set(id, order);
 
-    const selfHref = `/commodity-orders/${encodeURIComponent(id)}`;
-    created(selfHref, order, {
+    created(order, (selfHref) => ({
       ...auditLinks,
       'ev:request-payment': `${selfHref}/payment`,
       'ev:request-delivery': `${selfHref}/delivery`,
       'ev:request-invoice': `${selfHref}/invoice`,
-    });
+    }));
   }
 
   function createFulfillmentRequest(
@@ -474,17 +501,16 @@ export function createReferenceServer({
 
     assertExactKeys(body, []);
     const id = `r${randomUUID()}`;
-    const selfHref = newResourcePath(`${segment}-requests`, id);
     const startedAt = clock;
     const expiredAt = addHours(startedAt, ttlHours);
     const record = { id, started_at: startedAt, expired_at: expiredAt };
     store.set(contractId, record);
 
     const owner = `/commodity-orders/${encodeURIComponent(contractId)}`;
-    created(selfHref, record, {
+    created(record, () => ({
       'ev:contract': owner,
       [confirmRel]: `${owner}/${segment}/confirmation`,
-    });
+    }));
   }
 
   async function handleRequest(req, res) {
@@ -577,8 +603,11 @@ export function createReferenceServer({
     }
     // All ledger mutations after body parsing are synchronous; concurrent requests
     // cannot interleave the check for a singleton or idempotency slot and its write.
-    const created = (selfHref, fields, rels) => {
-      const resource = halResource(selfHref, fields, rels);
+    const created = (fields, links) => {
+      const selfHref = surface.locationFor(route, pathname, fields.id);
+      if (ledger.resourcesByPath.has(selfHref))
+        throw new HttpError(409, 'CONFLICT', 'Resource ID already exists');
+      const resource = halResource(selfHref, fields, links?.(selfHref));
       ledger.resourcesByPath.set(selfHref, resource);
       ledger.owners.set(selfHref, tenant);
       if (parts.length > 2) ledger.contextualItems.set(pathname, selfHref);
@@ -608,10 +637,9 @@ export function createReferenceServer({
         quantity,
       };
       ledger.inquiries.set(id, inquiry);
-      const selfHref = `/inquiries/${encodeURIComponent(id)}`;
-      created(selfHref, inquiry, {
+      created(inquiry, (selfHref) => ({
         'ev:propose-quotation': `${selfHref}/quotation`,
-      });
+      }));
       return;
     }
 
@@ -656,13 +684,12 @@ export function createReferenceServer({
         unit_price_minor: unitPriceMinor,
         quoted_total_minor: inquiry.quantity * unitPriceMinor,
       };
-      const selfHref = newResourcePath('quotations', id);
       ledger.quotations.set(inquiryId, quotation);
       const inquiryHref = `/inquiries/${encodeURIComponent(inquiryId)}`;
-      created(selfHref, quotation, {
+      created(quotation, () => ({
         'ev:rfp': inquiryHref,
         'ev:sign-commodity-order': `${inquiryHref}/quotation/commodity-orders`,
-      });
+      }));
       return;
     }
 
@@ -741,10 +768,9 @@ export function createReferenceServer({
         paid_minor: order.total_amount_minor,
         payment_proof_id: paymentProofId,
       };
-      const selfHref = newResourcePath('payment-confirmations', id);
       ledger.paymentConfirmations.set(contractId, confirmation);
       const base = `/commodity-orders/${encodeURIComponent(contractId)}`;
-      created(selfHref, confirmation, {
+      created(confirmation, () => ({
         'ev:contract': base,
         'ev:request': [
           {
@@ -754,7 +780,7 @@ export function createReferenceServer({
         ],
         'ev:request-delivery': `${base}/delivery`,
         'ev:request-invoice': `${base}/invoice`,
-      });
+      }));
       return;
     }
 
@@ -804,9 +830,8 @@ export function createReferenceServer({
         delivered_quantity: deliveredQuantity,
         dispatch_note_id: dispatchNoteId,
       };
-      const selfHref = newResourcePath('delivery-confirmations', id);
       ledger.deliveryConfirmations.set(contractId, confirmation);
-      created(selfHref, confirmation, {
+      created(confirmation, () => ({
         'ev:contract': `/commodity-orders/${encodeURIComponent(contractId)}`,
         'ev:request': [
           {
@@ -814,7 +839,7 @@ export function createReferenceServer({
             name: 'request.delivery',
           },
         ],
-      });
+      }));
       return;
     }
 
@@ -877,9 +902,8 @@ export function createReferenceServer({
         invoice_number: invoiceNumber,
         invoiced_minor: paymentConf.paid_minor,
       };
-      const selfHref = newResourcePath('invoice-confirmations', id);
       ledger.invoiceConfirmations.set(contractId, confirmation);
-      created(selfHref, confirmation, {
+      created(confirmation, () => ({
         'ev:contract': `/commodity-orders/${encodeURIComponent(contractId)}`,
         'ev:request': [
           {
@@ -887,7 +911,7 @@ export function createReferenceServer({
             name: 'request.invoice',
           },
         ],
-      });
+      }));
       return;
     }
 

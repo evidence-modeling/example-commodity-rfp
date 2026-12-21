@@ -2,13 +2,16 @@
 import hashlib
 import base64
 import json
+import math
 import os
 import re
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import quote as url_quote
 from uuid import uuid4
 
 
@@ -23,46 +26,206 @@ def read(file):
     return json.loads((ROOT / file).read_text(encoding='utf8'))
 
 
-INDEX = read('.evidence/acceptance/index/manifest.json')
-IDEMPOTENCY = read('.evidence/config.json')['delivery']['idempotency']
-RELEASE = INDEX['paths']['releaseDir']
-UNITS = {RELEASE + '/' + ref['$ref'][2:]: path
-         for path, ref in read(INDEX['paths']['openapiEntryFile'])['paths'].items()}
-SPEC = read(INDEX['paths']['openapiEntryFile'])
-DOCUMENTS = {'/openapi.json': SPEC}
-for group in (SPEC['paths'], SPEC['components']['schemas'], SPEC['components']['examples']):
-    for ref in group.values():
-        if '$ref' in ref:
-            DOCUMENTS[ref['$ref'][1:]] = read(RELEASE + '/' + ref['$ref'][2:])
+def canonical_json(value):
+    if isinstance(value, list):
+        return '[' + ','.join(map(canonical_json, value)) + ']'
+    if isinstance(value, dict):
+        # The producer sorts object keys by UTF-16 code units.
+        keys = sorted(value, key=lambda key: key.encode('utf-16-be', 'surrogatepass'))
+        return '{' + ','.join(canonical_json(key) + ':' + canonical_json(value[key])
+                              for key in keys) + '}'
+    if isinstance(value, str):
+        return re.sub(r'[\ud800-\udfff]', lambda match: f'\\u{ord(match[0]):04x}',
+                      json.dumps(value, ensure_ascii=False))
+    if type(value) in (int, float):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError('AcceptancePlan canonical JSON requires finite numbers')
+        if number == 0:
+            return '0'
+        # Use the shortest round-trip digits with ECMAScript's notation thresholds.
+        shortest = repr(number)
+        coefficient, _, exponent = shortest.partition('e')
+        if not exponent:
+            return coefficient.removesuffix('.0')
+        if 1e-6 <= abs(number) < 1e21:
+            return format(Decimal(shortest), 'f')
+        return f'{coefficient}e{int(exponent):+d}'
+    return json.dumps(value)
+
+
+def execution_policy(manifest):
+    plan = read('.evidence/acceptance/evidence-acceptance.json')
+    data = plan.get('data', {})
+    flows = data.get('flows')
+    if (plan.get('kind') != 'AcceptancePlan' or type(plan.get('schemaVersion')) is not int
+            or plan['schemaVersion'] != 1 or not isinstance(flows, list) or not flows):
+        raise ValueError('Expected AcceptancePlan v1 with nonempty data.flows')
+
+    def text(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    source = plan.get('source')
+    if (not isinstance(source, dict)
+            or any(not text(source.get(key)) for key in ('kind', 'modelId', 'modelDigest', 'policyDigest'))
+            or canonical_json(source) != canonical_json(manifest.get('source'))):
+        raise ValueError('AcceptancePlan source identity differs from ImplementationManifest')
+    digest = hashlib.sha256((canonical_json(plan) + '\n').encode('utf8')).hexdigest()
+    if 'sha256:' + digest != manifest['data'].get('planDigest'):
+        raise ValueError('AcceptancePlan plan digest differs from ImplementationManifest')
+
+    execution = data.get('execution', {})
+    auth, acceptance = execution.get('auth', {}), execution.get('acceptance', {})
+    idem = data.get('routePolicy', {}).get('idempotency', {})
+    if (auth.get('scheme') != 'header' or not text(auth.get('roleHeader'))
+            or not text(auth.get('actorHeader')) or 'clockHeader' not in acceptance
+            or (acceptance['clockHeader'] is not None and not text(acceptance['clockHeader']))
+            or acceptance.get('ownership', {}).get('rejectionStatus') not in (403, 404)
+            or not text(idem.get('headerName')) or type(idem.get('payloadMismatchStatus')) is not int):
+        raise ValueError('AcceptancePlan requires resolved header, clock, ownership and idempotency policies')
+    for flow in flows:
+        steps = flow.get('steps')
+        if not isinstance(steps, list) or not steps:
+            raise ValueError(f'AcceptancePlan flow {flow.get("id")} must have complete steps')
+        for step in steps:
+            if (not isinstance(step, dict) or not text(step.get('actingRoleRef'))
+                    or not text(step.get('route', {}).get('id')) or not text(step.get('occurrenceId'))
+                    or step.get('actorSlot', 'primary') not in ('primary', 'foreign')):
+                raise ValueError(f'AcceptancePlan flow {flow.get("id")} has an invalid step or identity slot')
+    return auth, acceptance, idem
+
+
+MANIFEST = read('.evidence/delivery/implementation/manifest.json')
+INDEX = MANIFEST.get('data', {})
+if (MANIFEST.get('kind') != 'ImplementationManifest' or MANIFEST.get('schemaVersion') != 2
+        or INDEX.get('fileBase') != 'implementation-root' or INDEX.get('openApiBase') != 'release-root'
+        or INDEX.get('openApi', {}).get('file') != 'openapi.json'
+        or INDEX.get('shared', {}).get('domainResources', {}).get('file') != 'domain-resources.json'):
+    raise ValueError('Expected ImplementationManifest v2 with published OpenAPI and domain resources')
+AUTH, ACCEPTANCE, IDEMPOTENCY = execution_policy(MANIFEST)
+
+
+def published(file, digest):
+    data = (ROOT / '.evidence/delivery' / file).read_bytes()
+    if 'sha256:' + hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError(f'Published asset digest differs: {file}')
+    return json.loads(data)
+
+
+SPEC = published('release/openapi.json', INDEX['openApi']['byteDigest'])
+if not re.fullmatch(r'3\.1\.\d+', SPEC.get('openapi', '')):
+    raise ValueError('Expected a single OpenAPI 3.1 document')
+RESOURCES = published('implementation/domain-resources.json', INDEX['shared']['domainResources']['byteDigest'])
+if (RESOURCES.get('kind') != 'ImplementationDomainResources' or RESOURCES.get('schemaVersion') != 2
+        or RESOURCES['source']['planDigest'] != INDEX['planDigest']
+        or any(RESOURCES['source'][key] != MANIFEST['source'][key]
+               for key in ('modelId', 'modelDigest', 'policyDigest'))
+        or not isinstance(RESOURCES['data']['reads'], list) or not isinstance(RESOURCES['data']['seeds'], list)):
+    raise ValueError('Expected matching ImplementationDomainResources v2')
+
+
+def pointer_parts(pointer):
+    if not pointer.startswith('#/'):
+        raise ValueError(f'Expected a local OpenAPI reference: {pointer}')
+    parts = [unquote(part, errors='strict') for part in pointer[2:].split('/')]
+    if any(re.search(r'~(?![01])', part) for part in parts):
+        raise ValueError(f'Invalid OpenAPI pointer: {pointer}')
+    return [part.replace('~1', '/').replace('~0', '~') for part in parts]
+
+
+def resolve(value, seen=frozenset()):
+    if not isinstance(value, dict) or '$ref' not in value:
+        return value
+    reference = value['$ref']
+    if reference in seen:
+        raise ValueError(f'Cyclic OpenAPI reference: {reference}')
+    target = SPEC
+    for part in pointer_parts(reference):
+        target = target[int(part) if isinstance(target, list) else part]
+    resolved = resolve(target, seen | {reference})
+    siblings = {key: item for key, item in value.items() if key != '$ref'}
+    return {**resolved, **siblings} if siblings else resolved
 
 
 def routes():
-    result = {}
-    for ref in INDEX['slices']:
-        card = read(ref['file'])
-        for verb, name in [('post', 'allowedRoles'), ('get', 'readAllowedRoles')]:
-            if card['refs'].get(verb):
-                unit, method = card['refs'][verb]['operation'].split('#/')
-                result[method, UNITS[unit]] = (read(unit)[method], card['runtime'][name])
-    for card in INDEX['domainResources']['routes']:
-        unit, method = card['refs']['operation'].split('#/')
-        result[method, UNITS[unit]] = (read(unit)[method], card['allowedRoles'])
-    for unit, path in UNITS.items():
-        get = read(unit).get('get')
-        if get and ('get', path) not in result:
-            roles = next((entry[1] for (verb, pattern), entry in result.items()
-                          if verb == 'get' and pattern.split('/')[1] == path.split('/')[1]), [])
-            result['get', path] = (get, roles)
-    return [(verb.upper(), re.compile(re.sub(r'\{[^}]+\}', r'([^/]+)', path)), spec, roles)
-            for (verb, path), (spec, roles) in result.items()]
+    paths = {path: resolve(item) for path, item in SPEC['paths'].items()}
+    by_route, by_address, operation_ids = {}, {}, set()
+    context_kinds = {context['id']: context['kind'] for context in INDEX['contexts']}
+
+    def register(address, slice_key, context_ref, roles):
+        verb, path = address['method'].lower(), address['path']
+        route_id, operation_id = address['routeId'], address['operationId']
+        spec = resolve(paths.get(path, {}).get(verb))
+        if (pointer_parts(address['pointer']) != ['paths', path, verb]
+                or not spec or spec.get('operationId') != operation_id
+                or route_id in by_route or operation_id in operation_ids or (verb, path) in by_address):
+            raise ValueError(f'Invalid OpenAPI operation binding: {route_id} {verb} {path}')
+        operation = {**address, 'spec': spec, 'sliceKey': slice_key, 'contextRef': context_ref, 'roles': roles}
+        by_route[route_id] = by_address[verb, path] = operation
+        operation_ids.add(operation_id)
+
+    for card in INDEX['slices']:
+        if card['contextRef'] not in context_kinds:
+            raise ValueError(f'Unknown context for {card["sliceKey"]}')
+        for address in card['operations']:
+            if not isinstance(address.get('allowedRoles'), list):
+                raise ValueError(f'Missing role policy for {address["routeId"]}')
+            register(address, card['sliceKey'], card['contextRef'], address['allowedRoles'])
+    for address in INDEX['excludedOperations']:
+        if address['method'] != 'GET' or address['path'] != '/':
+            raise ValueError(f'Unexpected excluded operation: {address["routeId"]}')
+        register(address, None, None, [])
+    for path, methods in paths.items():
+        for verb in ('get', 'post', 'patch', 'put', 'delete'):
+            if verb in methods and (verb, path) not in by_address:
+                raise ValueError(f'Missing implementation operation: {verb} {path}')
+    domain_reads = set()
+    for read_policy in RESOURCES['data']['reads']:
+        route_id = read_policy['routeId']
+        operation = by_route.get(route_id)
+        if (not operation or operation['method'] != 'GET' or route_id in domain_reads
+                or any(operation[key] != read_policy[key] for key in ('operationId', 'pointer', 'sliceKey'))
+                or not isinstance(read_policy['allowedRoles'], list)):
+            raise ValueError(f'Invalid domain read binding: {route_id}')
+        domain_reads.add(route_id)
+        operation['roles'] = read_policy['allowedRoles']
+    for operation in by_route.values():
+        if (operation['method'] == 'GET' and context_kinds.get(operation['contextRef']) == 'domain'
+                and operation['routeId'] not in domain_reads):
+            raise ValueError(f'Missing domain read policy: {operation["routeId"]}')
+        spec = operation['spec']
+        parameters = [resolve(item) for item in spec.get('parameters', [])]
+        if operation['method'] == 'GET':
+            limit = next((item for item in parameters if item['name'] == 'limit'), None)
+            if limit:
+                response = resolve(spec['responses']['200'])
+                collection = resolve(response['content'][HAL]['schema'])
+                rel, array = next(iter(collection['properties']['_embedded']['properties'].items()))
+                fields = resolve(resolve(array)['items'])['properties']
+                operation['collection'] = (resolve(limit['schema']), rel, fields)
+        if operation['method'] == 'POST':
+            detail = by_route.get(operation.get('canonicalReadRouteId'))
+            if (not detail or detail['method'] != 'GET' or detail['entityRef'] != operation['entityRef']
+                    or len(re.findall(r'\{[^}]+\}', detail['path'])) != 1):
+                raise ValueError(f'Invalid canonical detail GET for {operation["operationId"]}')
+            operation['canonicalReadPath'] = detail['path']
+            operation['requestSchema'] = resolve(resolve(spec['requestBody'])['content'][JSON]['schema'])
+            operation['idempotency'] = next((item for item in parameters if item.get('in') == 'header'
+                                             and item['name'] == IDEMPOTENCY['headerName']), None)
+
+    templates = [(verb.upper(), re.compile(''.join('([^/]+)' if index % 2 else re.escape(part)
+                  for index, part in enumerate(re.split(r'(\{[^}]+\})', path)))), operation)
+                 for (verb, path), operation in by_address.items() if '{' in path]
+    return by_address, templates
 
 
-ROUTES = routes()
+ADDRESSES, TEMPLATES = routes()
 
 
 def route(method, path):
-    return next(((spec, roles) for verb, pattern, spec, roles in ROUTES
-                 if verb == method and pattern.fullmatch(path)), None)
+    exact = ADDRESSES.get((method.lower(), path))
+    return exact or next((operation for verb, pattern, operation in TEMPLATES
+                          if verb == method and pattern.fullmatch(path)), None)
 
 
 class Rejection(Exception):
@@ -188,18 +351,18 @@ class Handler(BaseHTTPRequestHandler):
         return data
 
     def discovery(self, spec, role):
-        links = spec['responses']['200']['content'][HAL]['example']['_links']
+        links = resolve(resolve(spec['responses']['200'])['content'][HAL]['example'])['_links']
         def visible(rel, target):
             if not rel.startswith('ev:'):
                 return True
             path = target['href']
             command = route('GET' if rel == 'ev:' + path[1:] else 'POST', path)
-            return command and (not command[1] or role in command[1])
+            return command and (not command['roles'] or role in command['roles'])
         return {'_links': {rel: target for rel, target in links.items() if visible(rel, target)}}
 
-    def collection(self, path, spec, role, tenant, now):
+    def collection(self, path, contract, role, tenant, now):
         query = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
-        limits = next(param['schema'] for param in spec['parameters'] if param['name'] == 'limit')
+        limits, rel, fields = contract
         raw = query.get('limit', [str(limits['default'])])
         if len(raw) != 1 or not re.fullmatch('[0-9]{1,15}', raw[0]) or not 1 <= int(raw[0]) <= limits['maximum']:
             raise Rejection(400)
@@ -220,11 +383,6 @@ class Handler(BaseHTTPRequestHandler):
                  'search': {'href': path + '{?cursor,limit}', 'templated': True}}
         if cursor:
             links['next'] = link(f'{path}?cursor={cursor}&limit={limit}')
-        def schema(ref):
-            return DOCUMENTS['/components/schemas/' + ref['$ref'].split('/')[-1]]
-        collection = schema(spec['responses']['200']['content'][HAL]['schema'])
-        rel, array = next(iter(collection['properties']['_embedded']['properties'].items()))
-        fields = schema(array['items'])['properties']
         summaries = [{key: value for key, value in self.representation(item, role, now).items()
                       if key in fields} for item in page]
         return hal(self.path, {'nextCursor': cursor, '_embedded': {rel: summaries}}, links)
@@ -237,7 +395,8 @@ class Handler(BaseHTTPRequestHandler):
                 for table in db.values():
                     table.clear()
                 return self.respond(200, {'ok': True})
-            self.allowed = ['GET', 'HEAD'] if route('GET', path) or path in DOCUMENTS else []
+            document = path == '/openapi.json'
+            self.allowed = ['GET', 'HEAD'] if route('GET', path) or document else []
             if route('POST', path):
                 self.allowed.append('POST')
             if not self.allowed:
@@ -247,16 +406,17 @@ class Handler(BaseHTTPRequestHandler):
                 raise Rejection(405, 'route.methodNotAllowed')
             if self.command == 'OPTIONS':
                 return self.respond(204)
-            if path in DOCUMENTS:
-                return self.respond(200, DOCUMENTS[path])
+            if document:
+                return self.respond(200, SPEC)
             method = 'GET' if self.command == 'HEAD' else self.command
             match = route(method, path)
             accept = [re.split(r'\s*;\s*', value.strip().lower()) for value in self.headers.get('Accept', '*/*').split(',')]
             selected = next((parts for media in (HAL, 'application/*', '*/*') for parts in accept if parts[0] == media), None)
             if not selected or any(re.fullmatch(r'q=0(?:\.0*)?', part.strip()) for part in selected[1:]):
                 raise Rejection(406, 'request.notAcceptable')
-            spec, roles = match
-            role, actor = self.headers.get('x-evidence-role'), self.headers.get('x-evidence-actor')
+            spec, roles = match['spec'], match['roles']
+            role = self.headers.get(AUTH['roleHeader'])
+            actor = self.headers.get(AUTH['actorHeader'])
             tenant = next((t for t in ('a', 'b') if role and actor == f'fixture-{t}:{role}'), None)
             if tenant is None:
                 raise Rejection(401)
@@ -268,19 +428,20 @@ class Handler(BaseHTTPRequestHandler):
             root = '/' + '/'.join(components[:2])
             nested = len(components) > 1
             if nested and db['owners'].get(root) != tenant:
-                raise Rejection(404)
-            now = timestamp(self.headers.get('x-evidence-asof'))
+                raise Rejection(ACCEPTANCE['ownership']['rejectionStatus'])
+            clock_header = ACCEPTANCE['clockHeader']
+            now = timestamp(self.headers.get(clock_header) if clock_header is not None else None)
             actual = db['children'].get(path, path)
             if method == 'GET':
                 item = db['records'].get(actual)
-                if not nested:
-                    data = self.collection(path, spec, role, tenant, now)
+                if 'collection' in match:
+                    data = self.collection(path, match['collection'], role, tenant, now)
                 elif item is None:
                     raise Rejection(404)
                 else:
                     data = (hal(actual, {'id': item['id']}) if path.endswith('/quotation/commodity-orders')
                             else self.representation(item, role, now))
-                declarations = spec['responses']['200']['headers']
+                declarations = resolve(spec['responses']['200'])['headers']
                 headers = {'Cache-Control': declarations['Cache-Control']['schema']['const']}
                 if 'Vary' in declarations:
                     headers['Vary'] = declarations['Vary']['schema']['example']
@@ -294,10 +455,9 @@ class Handler(BaseHTTPRequestHandler):
                     if tag in validators or '*' in validators:
                         return self.respond(304, **headers)
                 return self.respond(200, data, HAL, **headers)
-            body = self.parse_body(spec['requestBody']['content'][JSON]['schema'])
-            header = IDEMPOTENCY['headerName']
-            parameter = next((p for p in spec.get('parameters', []) if p.get('in') == 'header' and p['name'] == header), None)
-            key = self.headers.get(header) if parameter else None
+            body = self.parse_body(match['requestSchema'])
+            parameter = match['idempotency']
+            key = self.headers.get(IDEMPOTENCY['headerName']) if parameter else None
             if parameter and parameter.get('required') and not key:
                 raise Rejection(400)
             slot = (actor, path, key) if key else None
@@ -309,7 +469,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.respond(201, data, HAL, Location=data['_links']['self']['href'])
             if path in db['children']:
                 raise Rejection(409)
-            item = self.command_result(path, root, components, body, now)
+            item = self.command_result(path, root, components, body, now, match['canonicalReadPath'])
             if item is None:
                 return  # An injected dependency rejection already sent a response.
             href = item['_links']['self']['href']
@@ -342,7 +502,7 @@ class Handler(BaseHTTPRequestHandler):
                                        'errorCode': fail['errorCode'], 'retryable': fail['retryable']}})
         return True
 
-    def command_result(self, path, root, parts, body, now):
+    def command_result(self, path, root, parts, body, now, canonical_path):
         db = self.server.db
         children, records = db['children'], db['records']
         def child(path):
@@ -354,20 +514,20 @@ class Handler(BaseHTTPRequestHandler):
         def fresh(item):
             if not window(now, item):
                 raise Rejection(409)
-        def created(collection, fields, make_links=lambda _path: {}):
+        def created(fields, make_links=lambda _path: {}):
             key = unique_id()
-            href = f'/{collection}/{key}'
+            href = re.sub(r'\{[^}]+\}', url_quote(key, safe=''), canonical_path)
             return hal(href, {'id': key, **fields}, make_links(href))
         def request_fields(hours):
             return {'started_at': now, 'expired_at': timestamp(now, hours)}
         def sign(audit=None):
             terms = {'sku': string(body['sku']), 'quantity': integer(body['quantity'], 1),
                      'unit_price_minor': integer(body['unit_price_minor'])}
-            return created('commodity-orders', {**terms, 'signed_at': now,
+            return created({**terms, 'signed_at': now,
                            'total_amount_minor': terms['quantity'] * terms['unit_price_minor']},
                            lambda href: {**(audit or {}), **{f'ev:request-{k}': link(f'{href}/{k}') for k in ('payment', 'delivery', 'invoice')}})
         if path == '/inquiries':
-            return created('inquiries', {**request_fields(72), 'sku': string(body['sku']), 'quantity': integer(body['quantity'], 1)},
+            return created({**request_fields(72), 'sku': string(body['sku']), 'quantity': integer(body['quantity'], 1)},
                            lambda href: {'ev:propose-quotation': link(href + '/quotation')})
         if path == '/commodity-orders':
             return sign()
@@ -378,7 +538,7 @@ class Handler(BaseHTTPRequestHandler):
                 price = {'cotton-01': 1250}.get(inquiry['sku'])
                 if self.capability_rejected('calculate_quote_price', '01627e19-0787-5fac-bfa8-13a251d8c045', price is None):
                     return None
-                return created('quotations', {**request_fields(48), 'unit_price_minor': price,
+                return created({**request_fields(48), 'unit_price_minor': price,
                                'quoted_total_minor': inquiry['quantity'] * price},
                                lambda _: {'ev:rfp': link(root), 'ev:sign-commodity-order': link(path + '/commodity-orders')})
             quote = required(child(root + '/quotation'))
@@ -394,7 +554,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == parent:
             if (segment == 'delivery' and not paid) or (segment == 'invoice' and not (paid and delivered)):
                 raise Rejection(409)
-            return created(f'{segment}-requests', request_fields({'payment': 24, 'delivery': 72, 'invoice': 48}[segment]),
+            return created(request_fields({'payment': 24, 'delivery': 72, 'invoice': 48}[segment]),
                            lambda _: {'ev:contract': link(root), f'ev:confirm-{segment}': link(path + '/confirmation')})
         request = required(child(parent))
         fresh(request)
@@ -410,7 +570,7 @@ class Handler(BaseHTTPRequestHandler):
             if not paid:
                 raise Rejection(409)
             fields = {'invoice_number': request['id'], 'invoiced_minor': paid['paid_minor']}
-        return created(f'{segment}-confirmations', {'confirmed_at': now, **fields},
+        return created({'confirmed_at': now, **fields},
                        lambda _: {'ev:contract': link(root), 'ev:request': [link(request['_links']['self']['href'], f'request.{segment}')], **extra})
 
     def representation(self, item, role, now):
@@ -445,10 +605,10 @@ class Handler(BaseHTTPRequestHandler):
             if re.match(r'^ev:(open|propose|sign|request|confirm)-', rel):
                 href = target['href']
                 command = route('POST', href)
-                if not command or role not in command[1] or href in db['children'] or ('expired_at' in item and not window(now, item)):
+                if not command or role not in command['roles'] or href in db['children'] or ('expired_at' in item and not window(now, item)):
                     del links[rel]
                 else:
-                    links[rel] = {**target, 'title': command[0]['summary']}
+                    links[rel] = {**target, 'title': command['spec']['summary']}
         return {**item, **state, '_links': links}
 
 
