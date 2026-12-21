@@ -16,13 +16,14 @@
 | `order-from-quotation` | 在询价下选中报价后签约          | 12 件 × 1,250 分，订单总价 15,000 分。 |
 | `direct-order`         | 直接向 `/commodity-orders` 签约 | 3 件 × 1,500 分，订单总价 4,500 分。   |
 
-两条故事分别从空业务记录开始。只提交货号、数量和单价，核对服务端计算的总价、实付货款及实际交付件数；在签约请求中伪造 `total_amount_minor` 预期返回 HTTP 422，由验收层自动派生的 `input.forbidden_field` 用例验证。
+两条故事分别从空业务记录开始。直接签约提交货号、数量和单价。经报价签约跟随报价详情的 `ev:sign-commodity-order` 链接，提交 `{"sku":"cotton-01","quantity":12,"unit_price_minor":1250}`。服务端核算总价，后续读取核对各自的金额。尝试覆盖 `total_amount_minor` 时返回 HTTP 422，由 `input.forbidden_field` 用例验证。
 
 价格计算器按商品、询价数量和报价时点核定单价，报价单据此计算总额。快捷支付渠道用一个尚未展开的服务占位扮演支付凭证。付款回执记录 `payment_proof_id`，交付回执记录仓储服务的 `dispatch_note_id`。采购方随后申请开票，税务开票服务以 `role.tax-invoicing` 回调，返回电子发票号码和根据实付货款开具的票面金额。
 
 ## 产物流转与探索入口
 
-- [完整故事报告](.evidence/stories/story.md) · [OpenAPI 3.1 契约](.evidence/delivery/release/openapi.json) · [HTTP 验收套件](.evidence/acceptance/evidence-acceptance.json)
+- [完整故事报告](.evidence/stories/story.md) · [OpenAPI 3.1 契约](.evidence/delivery/release/openapi.json) · [HTTP 验收计划](.evidence/acceptance/evidence-acceptance.json)
+- [实现清单](.evidence/delivery/implementation/manifest.json) · [离线 Scalar 接口文档](.evidence/delivery/docs/index.html) · [Bruno 交接说明](.evidence/acceptance/README.md)
 
 ## 运行案例
 
@@ -60,7 +61,7 @@ pnpm example:commodity-rfp:accept
 
 ### 用同一套验收切换到 Python
 
-[Python 标准库参考后端](reference-server-py/server.py) 与 Node 版共用原有 OpenAPI 和验收流，独立实现计价、订单状态和拒收逻辑。安装 Python 3.9+ 后从仓库根目录运行：
+[Python 标准库参考后端](reference-server-py/server.py) 与 Node 版共用自包含 OpenAPI 和 AcceptancePlan v1，独立实现计价、订单状态和拒收逻辑。安装 Python 3.9+ 后从仓库根目录运行：
 
 ```sh
 pnpm example:commodity-rfp:accept-python
