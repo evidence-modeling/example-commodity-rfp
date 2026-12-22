@@ -1,6 +1,7 @@
 {
   "delivery": {
     "auth": { "scheme": "header" },
+    "development": { "types": ["typescript"], "mock": ["http", "msw"] },
     "idempotency": {
       "collectionWriteMode": "required",
       "headerName": "Idempotency-Key",

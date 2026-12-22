@@ -65,6 +65,8 @@ function readAcceptancePlan() {
     !data.flows.length
   )
     throw invalid('expected current AcceptancePlan with nonempty data.flows');
+  if (Object.hasOwn(data, 'exampleValues') || !data.examples || Array.isArray(data.examples) || typeof data.examples !== 'object')
+    throw invalid('expected data.examples, run a full evidence export');
   const manifest = fromProject(
     '.evidence/delivery/implementation/manifest.json',
   );

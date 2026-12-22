@@ -23,11 +23,146 @@ Run `evidence render` to restore Markdown from the published JSON and `.evidence
 
 Find the operation or story in `.evidence/delivery/implementation/manifest.json` and open its capability card. Use `evidence context <operationId> --audience frontend` for request and response constraints, `--audience backend` for rules and implementation prerequisites, or `--audience testing` for instances, obligations and gaps.
 
-- Generate types with `openapi-typescript .evidence/delivery/release/openapi.json -o api.d.ts` or point Orval at the same self-contained document.
+- OpenAPI examples illustrate schemas. Only published scenario steps define replayable requests and responses. External tools can read the self-contained `.evidence/delivery/release/openapi.json` directly.
 - Use each field's `title` as its short name and `description` for its meaning. Collection summaries omit detail fields. Follow `_links.self` for the full resource.
 - When published, start at `GET /` with `Accept: application/hal+json, application/problem+json`. Follow collection links, read `_embedded` arrays and use the advertised pagination links.
 - Follow available actions through `ev:` relations in the current representation's `_links`. Use the advertised `href` and the method and input constraints from OpenAPI.
 - For `application/problem+json`, use `errors[].pointer` to identify the affected input and `detail` for errors without a field.
+
+## Local development
+
+See the [generated files and input digests](delivery/development/manifest.json).
+Import `operations` from [api.d.ts](delivery/development/types/api.d.ts) for request, success and Problem Details types.
+
+The [scenario pack](delivery/development/mock/scenarios.json) replays 109 flows. Match the capability card’s flowId and occurrenceId, then follow the steps in order. Use each step’s synthetic X-Evidence-Role and X-Evidence-Actor headers.
+
+- Start HTTP replay with `evidence mock --workspace . --flow order-from-quotation-procurement-negotiation --port 4010`. Send `POST /__evidence/reset` to restart the session.
+- Import `handlersFor` from [handlers.ts](delivery/development/mock/msw/handlers.ts) into your own MSW setup. Supply scenarios, baseUrl, flowId and session.
+
+Stop MSW or switch the API base URL to your test deployment for real acceptance. Mock responses cannot pass the service gate.
+
+<details>
+<summary>Replayable flows and gaps</summary>
+
+- `order-from-quotation-procurement-negotiation`
+- `direct-order`
+- `read.context-procurement-negotiation-6d284460912e`
+- `order-from-quotation`
+- `read.context-commodity-order-6c9ecf5e9388`
+- `read.context-procurement-negotiation-459f1e9bae1c`
+- `direct-order__neg__sign__auth-forbidden-role`
+- `order-from-quotation-procurement-negotiation__neg__inquire__auth-forbidden-role`
+- `direct-order__http__sign__route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated`
+- `order-from-quotation-procurement-negotiation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated`
+- `direct-order__http__sign__route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__idempotency-replay`
+- `order-from-quotation-procurement-negotiation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__idempotency-replay`
+- `direct-order__http__sign__route.sign.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__idempotency-conflict`
+- `order-from-quotation-procurement-negotiation__http__inquire__route.open.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__idempotency-conflict`
+- `direct-order__neg__sign__input-missing-required-quantity`
+- `order-from-quotation-procurement-negotiation__neg__inquire__input-missing-required-quantity`
+- `direct-order__neg__sign__input-forbidden-field-total_amount_minor`
+- `order-from-quotation-procurement-negotiation__neg__inquire__input-forbidden-field-expired_at`
+- `direct-order__http__sign__route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated`
+- `order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-unauthenticated`
+- `direct-order__http__sign__route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-foreign-instance`
+- `order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__auth-foreign-instance`
+- `direct-order__http__sign__route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__cache-conditional-get`
+- `order-from-quotation-procurement-negotiation__http__inquire__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get`
+- `direct-order__neg__bill__auth-forbidden-role`
+- `order-from-quotation-procurement-negotiation__neg__quote__auth-forbidden-role`
+- `direct-order__http__bill__route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__auth-unauthenticated`
+- `order-from-quotation-procurement-negotiation__http__quote__route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d__auth-unauthenticated`
+- `direct-order__http__bill__route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__auth-foreign-instance`
+- `order-from-quotation-procurement-negotiation__http__quote__route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d__auth-foreign-instance`
+- `direct-order__neg__bill__input-forbidden-field-expired_at`
+- `order-from-quotation-procurement-negotiation__neg__quote__input-forbidden-field-expired_at`
+- `order-from-quotation-procurement-negotiation__neg__quote__capability-error-role.price-calculator.calculate_quote_price.QUOTE_EXPIRED`
+- `direct-order__http__bill__route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__auth-unauthenticated`
+- `order-from-quotation-procurement-negotiation__http__quote__route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d__auth-unauthenticated`
+- `direct-order__http__bill__route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__auth-foreign-instance`
+- `order-from-quotation-procurement-negotiation__http__quote__route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d__auth-foreign-instance`
+- `direct-order__http__bill__route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__cache-conditional-get`
+- `order-from-quotation-procurement-negotiation__http__quote__route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d__cache-conditional-get`
+- `direct-order__neg__bill__state-duplicate-singleton`
+- `direct-order__neg__pay__auth-forbidden-role`
+- `direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-unauthenticated`
+- `direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-foreign-instance`
+- `direct-order__neg__pay__input-missing-required-payment_proof_id`
+- `direct-order__neg__pay__input-forbidden-field-paid_minor`
+- `direct-order__neg__ship__auth-forbidden-role`
+- `direct-order__http__pay__route.read.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-unauthenticated`
+- `direct-order__http__ship__route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70__auth-unauthenticated`
+- `direct-order__http__pay__route.read.bbe6000e-09f7-5523-bd9c-5882059d572f__auth-foreign-instance`
+- `direct-order__http__ship__route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70__auth-foreign-instance`
+- `direct-order__http__pay__route.read.bbe6000e-09f7-5523-bd9c-5882059d572f__cache-conditional-get`
+- `direct-order__neg__ship__input-forbidden-field-expired_at`
+- `direct-order__neg__pay__state-duplicate-singleton`
+- `direct-order__http__ship__route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70__auth-unauthenticated`
+- `direct-order__http__ship__route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70__auth-foreign-instance`
+- `direct-order__http__ship__route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70__cache-conditional-get`
+- `direct-order__neg__ship__state-duplicate-singleton`
+- `direct-order__neg__deliver__auth-forbidden-role`
+- `direct-order__http__deliver__route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e__auth-unauthenticated`
+- `direct-order__http__deliver__route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e__auth-foreign-instance`
+- `direct-order__neg__deliver__input-missing-required-delivered_quantity`
+- `direct-order__neg__deliver__input-forbidden-field-confirmed_at`
+- `direct-order__http__deliver__route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e__auth-unauthenticated`
+- `direct-order__http__deliver__route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e__auth-foreign-instance`
+- `direct-order__http__deliver__route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e__cache-conditional-get`
+- `direct-order__neg__deliver__state-duplicate-singleton`
+- `direct-order__neg__invoice__auth-forbidden-role`
+- `direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__auth-unauthenticated`
+- `direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__auth-foreign-instance`
+- `direct-order__neg__invoice__input-forbidden-field-expired_at`
+- `direct-order__neg__issued__auth-forbidden-role`
+- `direct-order__http__invoice__route.read.7396b080-fd2e-5593-b77e-e6100c2181da__auth-unauthenticated`
+- `direct-order__http__issued__route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__auth-unauthenticated`
+- `direct-order__http__invoice__route.read.7396b080-fd2e-5593-b77e-e6100c2181da__auth-foreign-instance`
+- `direct-order__http__issued__route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__auth-foreign-instance`
+- `direct-order__http__invoice__route.read.7396b080-fd2e-5593-b77e-e6100c2181da__cache-conditional-get`
+- `direct-order__neg__issued__input-forbidden-field-confirmed_at`
+- `direct-order__neg__invoice__state-duplicate-singleton`
+- `direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.ISSUANCE_REJECTED`
+- `direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.TAX_SERVICE_UNAVAILABLE`
+- `direct-order__neg__issued__capability-error-role.tax-invoicing.issue_electronic_invoice.UPSTREAM_BAD_GATEWAY`
+- `direct-order__http__issued__route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__auth-unauthenticated`
+- `direct-order__http__issued__route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__auth-foreign-instance`
+- `direct-order__http__issued__route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__cache-conditional-get`
+- `direct-order__neg__issued__state-duplicate-singleton`
+- `read.context-procurement-negotiation-6d284460912e__http__get-1__route.list.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get`
+- `order-from-quotation__neg__sign__auth-forbidden-role`
+- `order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-unauthenticated`
+- `order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__auth-foreign-instance`
+- `order-from-quotation__neg__sign__input-missing-required-quantity`
+- `order-from-quotation__neg__sign__input-forbidden-field-total_amount_minor`
+- `read.context-procurement-negotiation-6d284460912e__http__get-3__route.read-from-c63aa53d-78a7-5476-b9f8-ea0ecdef5d46.96dffcf3-4679-57fa-b68e-fb7b80619f3d__cache-conditional-get`
+- `read.context-procurement-negotiation-6d284460912e__http__get-5__route.read.96dffcf3-4679-57fa-b68e-fb7b80619f3d__cache-conditional-get`
+- `read.context-procurement-negotiation-6d284460912e__http__get-7__route.read.c63aa53d-78a7-5476-b9f8-ea0ecdef5d46__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-1__route.list.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-3__route.read-from-58bdffd7-04fb-5037-9f60-d1ae62f1a4d5.ef856da5-0362-5997-ba39-b1a54a6fdb70__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-5__route.read-from-58bdffd7-04fb-5037-9f60-d1ae62f1a4d5.7396b080-fd2e-5593-b77e-e6100c2181da__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-7__route.read-from-58bdffd7-04fb-5037-9f60-d1ae62f1a4d5.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-9__route.read-from-ef856da5-0362-5997-ba39-b1a54a6fdb70.f99ee3f1-ece4-559c-b8f9-a484898c705e__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-11__route.read-from-7396b080-fd2e-5593-b77e-e6100c2181da.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-13__route.read-from-50acae6b-003e-5c2e-9fc6-e2c8e62e6e84.bbe6000e-09f7-5523-bd9c-5882059d572f__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-15__route.read.f99ee3f1-ece4-559c-b8f9-a484898c705e__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-17__route.read.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-19__route.read.bbe6000e-09f7-5523-bd9c-5882059d572f__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-21__route.read.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-23__route.read.ef856da5-0362-5997-ba39-b1a54a6fdb70__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-25__route.read.7396b080-fd2e-5593-b77e-e6100c2181da__cache-conditional-get`
+- `read.context-commodity-order-6c9ecf5e9388__http__get-27__route.read.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__cache-conditional-get`
+- `read.context-procurement-negotiation-459f1e9bae1c__http__get-1__route.read-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__cache-conditional-get`
+- Unsupported `direct-order__http__bill__route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__concurrency-singleton-race` / `direct-order__http__bill__route.request.50acae6b-003e-5c2e-9fc6-e2c8e62e6e84__concurrency-singleton-race#check` — Concurrent requests require a live service
+- Unsupported `order-from-quotation-procurement-negotiation__http__quote__route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d__concurrency-singleton-race` / `order-from-quotation-procurement-negotiation__http__quote__route.propose.96dffcf3-4679-57fa-b68e-fb7b80619f3d__concurrency-singleton-race#check` — Concurrent requests require a live service
+- Unsupported `direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__concurrency-singleton-race` / `direct-order__http__pay__route.confirm.bbe6000e-09f7-5523-bd9c-5882059d572f__concurrency-singleton-race#check` — Concurrent requests require a live service
+- Unsupported `direct-order__http__ship__route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70__concurrency-singleton-race` / `direct-order__http__ship__route.request.ef856da5-0362-5997-ba39-b1a54a6fdb70__concurrency-singleton-race#check` — Concurrent requests require a live service
+- Unsupported `direct-order__http__deliver__route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e__concurrency-singleton-race` / `direct-order__http__deliver__route.confirm.f99ee3f1-ece4-559c-b8f9-a484898c705e__concurrency-singleton-race#check` — Concurrent requests require a live service
+- Unsupported `direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__concurrency-singleton-race` / `direct-order__http__invoice__route.request.7396b080-fd2e-5593-b77e-e6100c2181da__concurrency-singleton-race#check` — Concurrent requests require a live service
+- Unsupported `direct-order__http__issued__route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__concurrency-singleton-race` / `direct-order__http__issued__route.confirm.fb73d517-5b34-57b4-8cc2-2eae06bd8d31__concurrency-singleton-race#check` — Concurrent requests require a live service
+- Unsupported `order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__concurrency-singleton-race` / `order-from-quotation__http__sign__route.sign-from-96dffcf3-4679-57fa-b68e-fb7b80619f3d.58bdffd7-04fb-5037-9f60-d1ae62f1a4d5__concurrency-singleton-race#check` — Concurrent requests require a live service
+
+</details>
 
 ## Verification Rhythm
 

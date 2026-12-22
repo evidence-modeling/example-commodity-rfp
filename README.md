@@ -94,6 +94,16 @@ pnpm evidence context 'order-from-quotation#sign' --flow order-from-quotation --
 
 前端团队在产品仓库测试请求只提交 `sku`、`quantity` 和 `unit_price_minor`，并按产品设计检查金额格式、出现时机和错误提示。直接签约返回 `201` 后，订单及其详情的总价都应为 4,500 分。服务返回 4,499 分时，对应的 HTTP 断言和已映射的 Bruno 检查会失败。若只有页面显示了 4,499 分，由产品测试判定，Evidence 的报告只记录服务行为。
 
+### 后端部署前回放场景
+
+本例在 `.evidence/config.json` 里启用了 TypeScript、HTTP 和 MSW。用 [api.d.ts](.evidence/delivery/development/types/api.d.ts) 中的 `operations['signContractCommodityOrder']` 读取请求和响应类型。用 [场景包](.evidence/delivery/development/mock/scenarios.json) 核对角色、请求头、时钟和请求顺序。
+
+```sh
+pnpm evidence mock --workspace examples/commodity-rfp --flow direct-order --port 4010
+```
+
+把 API 地址指向 `http://127.0.0.1:4010`，按 `data.flows` 中对应流程的步骤发出请求。也可在自己的 MSW 环境中从 [handlers.ts](.evidence/delivery/development/mock/msw/handlers.ts) 导入 `handlersFor`，传入 `scenarios`、`baseUrl`、`flowId` 和 `session`。切换到真实测试服务时停用拦截并更换地址。带 `X-Evidence-Mock` 标识的响应不能用于验收。
+
 ### 离线读取交付物
 
 只需 Python 3.9+ 和一份 HTTP 计划，就能读取两次签约的调用实例、前置、总价断言、详情读取路径和禁填反例。以下命令从仓库根目录运行。

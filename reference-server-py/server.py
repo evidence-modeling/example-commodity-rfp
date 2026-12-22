@@ -66,6 +66,8 @@ def execution_policy(manifest):
     if (not is_owned_contract(plan, 'AcceptancePlan')
             or not isinstance(flows, list) or not flows):
         raise ValueError('Expected current AcceptancePlan with nonempty data.flows')
+    if 'exampleValues' in data or not isinstance(data.get('examples'), dict):
+        raise ValueError('Expected data.examples, run a full evidence export')
 
     def text(value):
         return isinstance(value, str) and bool(value.strip())

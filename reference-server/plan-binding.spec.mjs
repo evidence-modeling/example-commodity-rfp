@@ -88,6 +88,14 @@ test('both reference servers accept the same plan with reordered keys and whites
   );
 });
 
+test('both reference servers require a full export of legacy plans', (t) => {
+  assertStartup(t, (plan) => {
+    delete plan.data.examples;
+    plan.data.exampleValues = {};
+    return JSON.stringify(plan);
+  }, /run a full evidence export/);
+});
+
 test('both reference servers reject a plan with another source identity', (t) => {
   assertStartup(
     t,
