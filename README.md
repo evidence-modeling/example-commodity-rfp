@@ -13,7 +13,10 @@ mvn -f backend/pom.xml spring-boot:run
 npm --prefix frontend run dev
 ```
 
-选择采购方，填写货号、数量和单价，提交后核对订单详情。切到供货方后可查阅订单。开发库使用 MySQL 8.4，`docker compose down` 停止服务并保留数据。身份由本地角色切换模拟，测试头和数据库口令仅限本机，禁止暴露到公网。
+- **直接签约**。选择采购方，填写货号、数量和单价，提交后核对订单详情。切到供货方后可查阅订单。
+- **询价签约**。采购方为 `cotton-01` 发起 12 件的询价。切换到供货方，打开询价并报价。切回采购方核对单价 12.50 元、总价 150.00 元，按报价签约并打开订单。签约后该报价不再提供签约动作。示例价目表之外的货号可以询价，报价时会提示没有有效价格。
+
+开发库使用 MySQL 8.4，`docker compose down` 停止服务并保留数据。身份由本地角色切换模拟，测试头和数据库口令仅限本机，禁止暴露到公网。
 
 ## 业务背景
 
@@ -46,11 +49,23 @@ npm --prefix frontend run dev
 
 ```sh
 scripts/evidence story --flow direct-order
-scripts/evidence export --verify
-scripts/accept
+scripts/tasks direct-order 'direct-order#sign'
+scripts/tasks order-from-quotation 'order-from-quotation#sign'
+scripts/accept --with-ui
 ```
 
-`scripts/accept` 先验证已发布的交付物，再构建 Spring Boot 服务并在隔离的 MySQL 上执行直接签约、订单履约、查阅和派生拒收用例。它会在退出时清理自己创建的服务和临时库。报告在 `.evidence/reports/`。开票依赖故障仅由测试进程通过独立文件注入，普通启动不启用。
+`scripts/accept --with-ui` 构建前后端，核对已发布的交付物并运行 Java 单元测试。它在独立 MySQL 上启动真实服务，先执行完整 HTTP 验收，再用 Playwright 访问同一服务。页面测试默认占用本机 15173 端口，可用 `RFP_UI_PORT` 调整。省略 `--with-ui` 仅执行服务端检查。退出时自动清理测试进程和临时库，不改开发库。
+
+原始报告和服务日志保存在 `.evidence/reports/run.*/`。`expected` 与 `actual` 分别列出计划与执行的流程。报价和开票故障仅由测试进程通过独立文件注入。失败时按报告中的 `flow` 与 `occurrenceId` 定位能力卡，修复后重跑相同命令。脚本遇到错误即停止，修复由开发者或 `dev-build` 组织的编码助手执行。
+
+### 领取任务
+
+| 技能 | 使用时机 |
+| --- | --- |
+| `evidence-understand` | 选择故事和调用实例，核对角色、字段和拒绝条件 |
+| `evidence-plan` | 用 `scripts/tasks` 按实现批次领取任务，区分工程依赖与调用前置 |
+| `evidence-accept` | 在隔离环境验收、定位失败并交回 `dev-build` 复测 |
+| `evidence-impact` | 与已发布基线比较业务任务影响和 OpenAPI 兼容性 |
 
 开发时可以在运行中的服务上单独执行 `npm --prefix frontend run e2e`。用例验证真实页面和 API 交互。开发自测、界面评审与代码评审使用 [AI4SE Harness 0.4.1](https://github.com/InspireChina/ai4se-harness-suite/tree/615a3cbe8479e2be22013fd5849092a7059e57de) 的四个开发技能，已按本例调整路径和检查项。上游技能适用 [Apache-2.0](.agents/harness/LICENSE)。
 

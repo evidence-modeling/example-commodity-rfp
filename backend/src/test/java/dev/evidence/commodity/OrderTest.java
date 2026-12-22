@@ -28,7 +28,7 @@ class OrderTest {
         Instant paidAt = SIGNED.plusSeconds(90);
         Fulfillment bill = new Fulfillment("request", SIGNED, SIGNED.plus(Kind.PAYMENT.window),
                 new Confirmation("receipt", paidAt, new Payment("proof", TERMS.totalMinor())));
-        Order order = new Order("contract", SIGNED, TERMS, Map.of(Kind.PAYMENT, bill));
+        Order order = new Order("contract", SIGNED, TERMS, null, Map.of(Kind.PAYMENT, bill));
         assertThrows(Rejection.class, () -> order.open(Kind.INVOICE, SIGNED));
         assertThrows(Rejection.class, () -> order.open(Kind.DELIVERY, SIGNED));
         assertThrows(Rejection.class, () -> order.open(Kind.PAYMENT, paidAt));
@@ -40,7 +40,7 @@ class OrderTest {
     void exactQuantityAtDeadlineCompletesDeliveryButPartialAndLateDeliveriesDoNot() {
         Instant end = SIGNED.plus(Kind.DELIVERY.window);
         Fulfillment request = new Fulfillment("ship", SIGNED, end, null);
-        Order order = new Order("contract", SIGNED, TERMS, Map.of(Kind.DELIVERY, request));
+        Order order = new Order("contract", SIGNED, TERMS, null, Map.of(Kind.DELIVERY, request));
         assertEquals(request, order.awaitingConfirmation(Kind.DELIVERY, end));
         assertThrows(Rejection.class, () -> order.awaitingConfirmation(Kind.DELIVERY, end.plusNanos(1)));
         Fulfillment recorded = new Fulfillment("ship", SIGNED, end,
@@ -52,7 +52,7 @@ class OrderTest {
     @Test
     void invoiceFailuresAreLocalAndRetryUsesTheRecordedAmount(@TempDir Path directory) throws IOException {
         Path file = directory.resolve("failure");
-        InvoiceIssuer issuer = new InvoiceIssuer(file.toString());
+        InvoiceIssuer issuer = new InvoiceIssuer(new FailureFile(file.toString()));
         Payment payment = new Payment("proof", 414);
         Files.writeString(file, "TAX_SERVICE_UNAVAILABLE\n");
         Rejection error = assertThrows(Rejection.class, () -> issuer.issue("bill", payment));

@@ -34,15 +34,8 @@ class OrderController {
     ResponseEntity<?> list(Caller caller, @RequestHeader HttpHeaders headers,
                            @RequestParam(required = false) String cursor,
                            @RequestParam(name = "limit", required = false) String size) {
-        int limit = 20;
-        if (size != null) {
-            if (!size.matches("[1-9][0-9]?|100")) throw Rejection.malformed("limit 必须是 1 至 100 的整数。");
-            limit = Integer.parseInt(size);
-        }
-        String self = ORDERS;
-        if (cursor != null) self += "?cursor=" + cursor;
-        if (size != null) self += (cursor == null ? "?" : "&") + "limit=" + limit;
-        return responses.read(headers, Hal.page(service.page(caller, cursor, limit), limit, self));
+        Hal.Page page = Hal.Page.parse(ORDERS, cursor, size);
+        return responses.read(headers, Hal.page(service.page(caller, page.cursor(), page.limit()), page));
     }
 
     @PostMapping(path = ORDERS, consumes = MediaType.APPLICATION_JSON_VALUE)

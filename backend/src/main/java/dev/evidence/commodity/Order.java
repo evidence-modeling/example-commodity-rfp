@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
-record Order(String id, Instant signedAt, Terms terms, Map<Kind, Fulfillment> requests) {
+record Order(String id, Instant signedAt, Terms terms, String quotationId, Map<Kind, Fulfillment> requests) {
     record Terms(String sku, long quantity, long unitPriceMinor) {
         long totalMinor() {
             try {

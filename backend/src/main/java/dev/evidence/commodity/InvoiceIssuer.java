@@ -1,31 +1,20 @@
 package dev.evidence.commodity;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Map;
 
 @Component
 class InvoiceIssuer {
-    private final Path failureFile;
+    private final FailureFile failures;
 
-    InvoiceIssuer(@Value("${RFP_FAILURE_FILE:}") String file) {
-        failureFile = file.isBlank() ? null : Path.of(file);
+    InvoiceIssuer(FailureFile failures) {
+        this.failures = failures;
     }
 
     Order.Invoice issue(String requestId, Order.Payment payment) {
-        if (failureFile != null) {
-            try {
-                String code = Files.readString(failureFile).strip();
-                if (!code.isEmpty()) throw rejected(code);
-            } catch (IOException e) {
-                throw new UncheckedIOException(e);
-            }
-        }
+        String code = failures.code();
+        if (!code.isEmpty() && !code.equals("QUOTE_EXPIRED")) throw rejected(code);
         // The request identifier is the stable invoice number for this local issuer.
         return new Order.Invoice(requestId, payment.paidMinor());
     }

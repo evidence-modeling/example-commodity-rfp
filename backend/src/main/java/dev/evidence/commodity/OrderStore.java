@@ -5,14 +5,12 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.time.ZoneOffset;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import static dev.evidence.commodity.JdbcTime.*;
 import static dev.evidence.commodity.Order.*;
 
 @Repository
@@ -34,7 +32,7 @@ class OrderStore {
                 """, caller.tenant(), UUID.randomUUID().toString(), caller.role(), key,
                 utc(caller.now()), terms.sku(), terms.quantity(), terms.unitPriceMinor());
         Order order = db.queryForObject("""
-                SELECT id, signed_at, sku, quantity, unit_price_minor FROM commodity_orders
+                SELECT id, signed_at, sku, quantity, unit_price_minor, NULL AS quotation_id FROM commodity_orders
                 WHERE tenant = ? AND signer = ? AND idempotency_digest = UNHEX(SHA2(?, 256))
                 """, OrderStore::order, caller.tenant(), caller.role(), key);
         if (!terms.equals(order.terms())) {
@@ -51,7 +49,7 @@ class OrderStore {
                     .orElseThrow(() -> Rejection.malformed("分页游标无效。"));
         }
         return db.query("""
-                SELECT id, signed_at, sku, quantity, unit_price_minor FROM commodity_orders
+                SELECT id, signed_at, sku, quantity, unit_price_minor, NULL AS quotation_id FROM commodity_orders
                 WHERE tenant = ? AND sequence_no < ? ORDER BY sequence_no DESC LIMIT ?
                 """, OrderStore::order, tenant, before, limit);
     }
@@ -65,10 +63,15 @@ class OrderStore {
 
     Order load(String tenant, String id, boolean forUpdate) {
         // Writers lock the contract before reading any of its singleton children.
-        Order order = db.query("""
-                SELECT id, signed_at, sku, quantity, unit_price_minor FROM commodity_orders
-                WHERE tenant = ? AND id = ?
-                """ + (forUpdate ? " FOR UPDATE" : ""), OrderStore::order, tenant, id)
+        String query = forUpdate ? """
+                SELECT id, signed_at, sku, quantity, unit_price_minor, NULL AS quotation_id FROM commodity_orders
+                WHERE tenant = ? AND id = ? FOR UPDATE
+                """ : """
+                SELECT o.id, o.signed_at, o.sku, o.quantity, o.unit_price_minor, q.id AS quotation_id
+                FROM commodity_orders o LEFT JOIN quotations q ON q.tenant = o.tenant AND q.contract_id = o.id
+                WHERE o.tenant = ? AND o.id = ?
+                """;
+        Order order = db.query(query, OrderStore::order, tenant, id)
                 .stream().findFirst().orElseThrow(Rejection::missing);
         Map<Kind, Fulfillment> requests = new EnumMap<>(Kind.class);
         db.query("SELECT * FROM fulfillment_requests WHERE tenant = ? AND contract_id = ?", rs -> {
@@ -79,7 +82,7 @@ class OrderStore {
             requests.put(kind, new Fulfillment(rs.getString("request_id"), instant(rs, "started_at"),
                     instant(rs, "expired_at"), result));
         }, tenant, id);
-        return new Order(order.id(), order.signedAt(), order.terms(), requests);
+        return new Order(order.id(), order.signedAt(), order.terms(), order.quotationId(), requests);
     }
 
     void open(String tenant, String contractId, Kind kind, Fulfillment request) {
@@ -108,7 +111,7 @@ class OrderStore {
 
     private static Order order(ResultSet rs, int row) throws SQLException {
         Terms terms = new Terms(rs.getString("sku"), rs.getLong("quantity"), rs.getLong("unit_price_minor"));
-        return new Order(rs.getString("id"), instant(rs, "signed_at"), terms, Map.of());
+        return new Order(rs.getString("id"), instant(rs, "signed_at"), terms, rs.getString("quotation_id"), Map.of());
     }
 
     private static Details details(Kind kind, ResultSet rs) throws SQLException {
@@ -119,11 +122,4 @@ class OrderStore {
         };
     }
 
-    private static LocalDateTime utc(Instant time) {
-        return LocalDateTime.ofInstant(time, ZoneOffset.UTC);
-    }
-
-    private static Instant instant(ResultSet rs, String field) throws SQLException {
-        return rs.getObject(field, LocalDateTime.class).toInstant(ZoneOffset.UTC);
-    }
 }

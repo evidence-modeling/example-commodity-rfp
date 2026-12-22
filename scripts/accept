@@ -2,6 +2,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+case ${1:-} in
+  --with-ui) npm --prefix frontend run build ;;
+  '') ;;
+  *) echo 'usage: scripts/accept [--with-ui]' >&2; exit 2 ;;
+esac
 scripts/evidence export --verify
 mvn -q -f backend/pom.xml package
 plan=.evidence/acceptance/evidence-acceptance.json
@@ -42,7 +47,7 @@ check() {
          .passed and (.skippedDerivations | length == 0) and (.steps | length > 0) and
          all(.steps[]; .passed and (.skipped | not) and (.errored | not) and (.driftIssues | length == 0)))' "$report" >/dev/null; then
     printf 'Failed: %s\n' "$report" >&2
-    jq '.suites[].steps[] | select(.passed != true or .skipped or .errored or (.driftIssues | length > 0)) | {flow,name,status,failureDetails,driftIssues}' "$report" >&2
+    jq '.suites[].steps[] | select(.passed != true or .skipped or .errored or (.driftIssues | length > 0)) | {flow,occurrenceId,name,status,failureDetails,driftIssues}' "$report" >&2
     exit 1
   fi
   jq -r '.suites[].steps[].flow' "$report" >> "$run/executed"
@@ -52,16 +57,19 @@ rules=()
 while read -r rule; do rules+=(--rule "$rule"); done < <(
   jq -r '[.data.flows[].derivation.rule | select(. and . != "capability.error")] | unique[]' "$plan"
 )
-for prefix in direct-order read.context-commodity-order; do
-  check "$prefix" --filter "$prefix*" --tier smoke --tier happy
-  check "$prefix-protocol" --filter "$prefix*" "${rules[@]}"
-done
-for error in ISSUANCE_REJECTED UPSTREAM_BAD_GATEWAY TAX_SERVICE_UNAVAILABLE; do
+check stories --tier smoke --tier happy --tier rule_counterexample
+check protocol "${rules[@]}"
+for error in ISSUANCE_REJECTED UPSTREAM_BAD_GATEWAY TAX_SERVICE_UNAVAILABLE QUOTE_EXPIRED; do
   echo "$error" > "$RFP_FAILURE_FILE"
   check "$error" --rule capability.error --filter "*capability-error*$error"
 done
 : > "$RFP_FAILURE_FILE"
-jq -r '.data.flows[].id | select(startswith("direct-order") or startswith("read.context-commodity-order"))' "$plan" | sort > "$run/expected"
+jq -r '.data.flows[].id' "$plan" | sort > "$run/expected"
 sort -u "$run/executed" > "$run/actual"
 diff -u "$run/expected" "$run/actual"
 printf 'Passed %s flows\n' "$(wc -l < "$run/actual" | tr -d ' ')"
+
+if [[ ${1:-} == --with-ui ]]; then
+  unset E2E_BASE_URL
+  API_TARGET="$target" RFP_UI_PORT="${RFP_UI_PORT:-15173}" npm --prefix frontend run e2e
+fi

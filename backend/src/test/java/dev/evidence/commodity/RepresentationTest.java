@@ -18,7 +18,7 @@ class RepresentationTest {
     @Test
     void validatorsReflectCallerActionsAndUseStrongComparisonForIfMatch() {
         Instant now = Instant.EPOCH;
-        Order order = new Order("order", now, new Order.Terms("oats", 1, 99), Map.of());
+        Order order = new Order("order", now, new Order.Terms("oats", 1, 99), null, Map.of());
         var buyer = Hal.order(new Caller("tenant", Caller.BUYER, now), order);
         var supplier = Hal.order(new Caller("tenant", Caller.SUPPLIER, now), order);
         HttpHeaders headers = new HttpHeaders();

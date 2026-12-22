@@ -3,6 +3,7 @@ package dev.evidence.commodity;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 import static dev.evidence.commodity.Order.*;
 
@@ -14,11 +15,11 @@ final class Hal {
 
     private Hal() {}
 
-    private static Map<String, String> link(String href) {
+    static Map<String, String> link(String href) {
         return Map.of("href", href);
     }
 
-    private static Map<String, Object> links(String self) {
+    static Map<String, Object> links(String self) {
         Map<String, Object> links = new LinkedHashMap<>();
         links.put("self", link(self));
         links.put("curies", CURIES);
@@ -32,6 +33,10 @@ final class Hal {
         if (caller.tradingParty()) {
             links.put(COLLECTION, link(ORDERS));
             links.put("ev:sign-commodity-order", link(ORDERS));
+        }
+        if (caller.negotiatingParty()) {
+            links.put(InquiryHal.COLLECTION, link(InquiryHal.INQUIRIES));
+            if (Caller.INQUIRER.equals(caller.role())) links.put("ev:open-inquiry", link(InquiryHal.INQUIRIES));
         }
         return Map.of("_links", links);
     }
@@ -48,24 +53,41 @@ final class Hal {
         return "/" + kind.slug() + "-confirmations/" + id;
     }
 
-    static Map<String, ?> page(List<Order> orders, int limit, String self) {
-        boolean more = orders.size() > limit;
-        String next = more ? orders.get(limit - 1).id() : null;
-        Map<String, Object> links = links(self);
-        links.put("first", link(ORDERS + "?limit=" + limit));
-        links.put("search", Map.of("href", ORDERS + "{?cursor,limit}", "templated", true));
-        if (more) links.put("next", link(ORDERS + "?cursor=" + next + "&limit=" + limit));
-        Map<String, Object> body = new LinkedHashMap<>();
-        body.put("_links", links);
-        body.put("_embedded", Map.of(COLLECTION, orders.stream().limit(limit)
-                .map(order -> terms(order, links(contract(order.id())))).toList()));
-        body.put("nextCursor", next);
-        return body;
+    record Page(String path, String self, String cursor, int limit) {
+        static Page parse(String path, String cursor, String size) {
+            int limit = 20;
+            if (size != null) {
+                if (!size.matches("[1-9][0-9]?|100")) throw Rejection.malformed("limit 必须是 1 至 100 的整数。");
+                limit = Integer.parseInt(size);
+            }
+            String self = path;
+            if (cursor != null) self += "?cursor=" + cursor;
+            if (size != null) self += (cursor == null ? "?" : "&") + "limit=" + limit;
+            return new Page(path, self, cursor, limit);
+        }
+
+        <T> Map<String, ?> render(String rel, List<T> rows, Function<T, String> id, Function<T, Map<String, ?>> summary) {
+            String next = rows.size() > limit ? id.apply(rows.get(limit - 1)) : null;
+            Map<String, Object> links = links(self);
+            links.put("first", link(path + "?limit=" + limit));
+            links.put("search", Map.of("href", path + "{?cursor,limit}", "templated", true));
+            if (next != null) links.put("next", link(path + "?cursor=" + next + "&limit=" + limit));
+            Map<String, Object> body = new LinkedHashMap<>();
+            body.put("_links", links);
+            body.put("_embedded", Map.of(rel, rows.stream().limit(limit).map(summary).toList()));
+            body.put("nextCursor", next);
+            return body;
+        }
+    }
+
+    static Map<String, ?> page(List<Order> orders, Page page) {
+        return page.render(COLLECTION, orders, Order::id, order -> terms(order, links(contract(order.id()))));
     }
 
     static Map<String, ?> order(Caller caller, Order order) {
         Map<String, Object> links = links(contract(order.id()));
         links.put("collection", link(ORDERS));
+        if (order.quotationId() != null) links.put("ev:proposal", link(InquiryHal.quotationPath(order.quotationId())));
         for (Kind kind : Kind.values()) {
             String path = contract(order.id()) + "/" + kind.slug();
             if (order.requests().containsKey(kind)) {

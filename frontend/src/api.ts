@@ -10,7 +10,23 @@ export const roles = [
   { id: '7e478f09-9208-5ddf-92c7-d48551a25827', name: '采购方' },
   { id: '156330a3-78e1-56eb-a7d0-f5a95e2247e2', name: '供货方' },
 ] as const
-export type Role = typeof roles[number]
+export const inquiryRoles = [
+  { id: 'afcb98fa-15d1-5ab4-9b33-78b41085755d', name: '采购方' },
+  { id: 'bcf7ec24-960e-5c7d-b93e-c00e2744e37b', name: '供货方' },
+] as const
+export type Role = typeof roles[number] | typeof inquiryRoles[number]
+
+export type Inquiries = components['schemas']['rfp_inquiryCollection']
+export type Inquiry = components['schemas']['rfp_inquiry']
+export type InquiryInput = operations['openRfpInquiry']['requestBody']['content']['application/json']
+export type Quotation = components['schemas']['proposal_quotation']
+export type ContractEntry = operations['read-from-proposal.quotationContractCommodityOrder']['responses'][200]['content']['application/hal+json']
+
+// The generated HALLinks index permits both a single link and a link array.
+export function links(resource: Inquiry | Quotation, rel: string) {
+  const value = resource._links[rel]
+  return Array.isArray(value) ? value : value ? [value] : []
+}
 
 export class RequestProblem extends Error {
   constructor(readonly problem: Problem) {
@@ -48,11 +64,15 @@ export async function request<T>(role: Role, href: string, init: RequestInit = {
   return response.json()
 }
 
-export function signOrder(role: Role, href: string, input: SignInput, key: string) {
-  return request<Order>(role, href, {
+export function post<T>(role: Role, href: string, input: object, key?: string) {
+  return request<T>(role, href, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+    headers: { 'Content-Type': 'application/json', ...(key ? { 'Idempotency-Key': key } : {}) },
     body: JSON.stringify(input),
     signal: AbortSignal.timeout(15000),
   })
+}
+
+export function signOrder(role: Role, href: string, input: SignInput, key?: string) {
+  return post<Order>(role, href, input, key)
 }

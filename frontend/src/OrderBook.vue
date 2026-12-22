@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, CircleCheck, ClipboardList, Packa
 import { type Order, type Orders, type Role } from './api'
 import { dateTime, money } from './format'
 import { useResource } from './useResource'
+import OrderReceipt from './OrderReceipt.vue'
 
 const props = defineProps<{ role: Role; href: string; signed?: Order }>()
 const heading = ref<HTMLElement>()
@@ -47,16 +48,7 @@ onMounted(() => {
     <div v-if="error" role="alert" class="feedback">
       {{ error }}<button type="button" class="text-action" @click="reload">重试</button>
     </div>
-    <div v-else-if="order" class="receipt">
-      <div class="heading"><h3>{{ order.sku }}</h3><span class="badge">已签署</span></div>
-      <dl>
-        <dt id="order-id-label">凭证编号</dt><dd aria-labelledby="order-id-label">{{ order.id }}</dd>
-        <dt>签订时间</dt><dd><time :datetime="order.signed_at">{{ dateTime(order.signed_at) }}</time></dd>
-        <dt>订购数量</dt><dd>{{ order.quantity }} 件</dd>
-        <dt>每件单价</dt><dd>{{ money(order.unit_price_minor) }}</dd>
-      </dl>
-      <div class="estimate"><span>订单总价</span><strong>{{ money(order.total_amount_minor) }}</strong></div>
-    </div>
+    <OrderReceipt v-else-if="order" :order="order" />
     <template v-else-if="collection">
       <ul v-if="collection._embedded['ev:commodity-orders'].length" aria-label="已签署的订单">
         <li v-for="item in collection._embedded['ev:commodity-orders']" :key="item.id">

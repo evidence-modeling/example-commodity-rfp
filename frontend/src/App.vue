@@ -1,20 +1,26 @@
 <script setup lang="ts">
-import { ref, shallowRef } from 'vue'
+import { computed, ref, shallowRef } from 'vue'
 import { RefreshCw, ShoppingBag, Store } from '@lucide/vue'
-import { roles, type Order, type Role, type Root } from './api'
+import { inquiryRoles, roles, type Order, type Root } from './api'
+import InquiryDesk from './InquiryDesk.vue'
 import { useResource } from './useResource'
-import DirectOrder from './DirectOrder.vue'
+import PurchaseForm from './PurchaseForm.vue'
 import OrderBook from './OrderBook.vue'
 
-const role = shallowRef<Role>(roles[0])
+const inquiries = new URLSearchParams(location.search).get('view') === 'inquiries'
+const title = inquiries ? '询价与报价' : '商品订单'
+document.title = title + ' · 采供台'
+const actor = ref(sessionStorage.getItem('actor') === 'supplier' ? 1 : 0)
+const role = computed(() => (inquiries ? inquiryRoles : roles)[actor.value])
 const busy = ref(false)
 const signed = shallowRef<Order>()
 const { data: root, error, reload } = useResource<Root>(() => role.value, () => '/')
 
-function changeRole(next: Role) {
-  if (role.value === next) return
+function changeRole(index: number) {
+  if (actor.value === index) return
   signed.value = undefined
-  role.value = next
+  actor.value = index
+  sessionStorage.setItem('actor', index === 1 ? 'supplier' : 'buyer')
 }
 </script>
 
@@ -22,22 +28,28 @@ function changeRole(next: Role) {
   <header class="topbar">
     <div class="shell">
       <div class="brand"><img src="/mark.svg" alt="" width="36" height="36" />采供台</div>
+      <nav class="sections" aria-label="业务导航">
+        <a href="/" :aria-current="!inquiries ? 'page' : undefined">商品订单</a>
+        <a href="/?view=inquiries" :aria-current="inquiries ? 'page' : undefined">询价与报价</a>
+      </nav>
       <div class="switcher" role="group" aria-label="切换角色">
-        <button v-for="item in roles" :key="item.id" type="button" :aria-pressed="item === role"
-          :disabled="busy" @click="changeRole(item)">
+        <button v-for="(item, index) in roles" :key="item.id" type="button" :aria-pressed="index === actor"
+          :disabled="busy" @click="changeRole(index)">
           <component :is="item === roles[0] ? ShoppingBag : Store" aria-hidden="true" />{{ item.name }}
         </button>
       </div>
     </div>
   </header>
   <main class="shell">
-    <h1>商品订单</h1>
+    <h1>{{ title }}</h1>
     <div v-if="error" class="panel feedback" role="alert">
       {{ error }}<button type="button" class="text-action" @click="reload"><RefreshCw />重新连接</button>
     </div>
-    <p v-else-if="!root" role="status">正在读取{{ role.name }}的订单权限…</p>
+    <p v-else-if="!root" role="status">正在读取{{ role.name }}的操作权限…</p>
+    <InquiryDesk v-else-if="inquiries" :key="role.id" v-model:busy="busy" :role="role"
+      :order-role="roles[actor]" :root="root" />
     <div v-else class="workspace" :class="{ split: root._links['ev:sign-commodity-order'] }">
-      <DirectOrder v-if="root._links['ev:sign-commodity-order']" :key="role.id"
+      <PurchaseForm v-if="root._links['ev:sign-commodity-order']" :key="role.id"
         v-model:busy="busy" :role="role" :href="root._links['ev:sign-commodity-order'].href"
         @signed="signed = $event" />
       <OrderBook v-if="root._links['ev:commodity-orders']" :key="signed?.id ?? role.id"

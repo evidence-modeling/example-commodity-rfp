@@ -13,6 +13,7 @@ export function useResource<T>(role: () => Role, href: () => string) {
     onCleanup(() => controller.abort())
     data.value = undefined
     error.value = ''
+    if (!url) return
     try {
       const result = await request<T>(actor, url, {
         signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]),
