@@ -263,6 +263,31 @@ try {
     assert.equal(step.status, 422, `Expected 422 for ${step.name}`);
   }
 
+  const directSign = authored.steps.find(
+    (step) => step.name === 'direct-order#sign',
+  );
+  assert.equal(directSign?.status, 201);
+  const total = directSign.assertions.find(
+    ({ path }) => path === 'jsonpath.$["total_amount_minor"]',
+  );
+  assert.equal(total?.expected, 4500);
+  assert.equal(total.actual, 4500);
+  const directId = directSign.assertions.find(
+    ({ path }) => path === 'jsonpath.$["id"]',
+  )?.actual;
+  assert.ok(directId);
+  const directRead = await fetch(
+    `${url}/commodity-orders/${encodeURIComponent(directId)}`,
+    {
+      headers: authFor('/commodity-orders/{contractId}'),
+    },
+  );
+  assert.equal(directRead.status, 200);
+  const direct = await directRead.json();
+  assert.equal(direct.quantity, 3);
+  assert.equal(direct.unit_price_minor, 1500);
+  assert.equal(direct.total_amount_minor, 4500);
+
   const quotedSignStep = authored.steps.find(
     (step) => step.name === 'order-from-quotation#sign',
   );
@@ -434,9 +459,18 @@ try {
     body: '{}',
   });
   assert.equal(quoted.status, 201);
-  const price = (await quoted.json()).unit_price_minor;
+  const quotation = await quoted.json();
+  const price = quotation.unit_price_minor;
+  assert.equal(quotation._links['ev:sign-commodity-order'], undefined);
+  const available = await fetch(new URL(quotation._links.self.href, url), {
+    headers: signer,
+  });
+  assert.equal(available.status, 200);
+  const signHref = (await available.json())._links['ev:sign-commodity-order']
+    .href;
+  assert.equal(signHref, `${quotePath}/commodity-orders`);
   const acceptQuote = (unitPrice) =>
-    fetch(`${url}${quotePath}/commodity-orders`, {
+    fetch(new URL(signHref, url), {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
@@ -454,6 +488,25 @@ try {
     (await accepted.json()).total_amount_minor,
     terms.quantity * price,
   );
+
+  const override = await fetch(collection, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'Idempotency-Key': randomUUID(),
+      ...buyer,
+    },
+    body: JSON.stringify({
+      sku: 'cotton-01',
+      quantity: 3,
+      unit_price_minor: 1500,
+      total_amount_minor: 4499,
+    }),
+  });
+  assert.equal(override.status, 422);
+  const rejectedOrder = await override.json();
+  assert.equal(rejectedOrder.code, 'input.forbiddenField');
+  assert.equal(rejectedOrder.errors[0].pointer, '/total_amount_minor');
 
   const attemptedOverride = await openInquiry({
     id: 'hack',

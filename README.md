@@ -25,7 +25,7 @@
 - [完整故事报告](.evidence/stories/story.md) · [OpenAPI 3.1 契约](.evidence/delivery/release/openapi.json) · [HTTP 验收计划](.evidence/acceptance/evidence-acceptance.json)
 - [实现清单](.evidence/delivery/implementation/manifest.json) · [离线 Scalar 接口文档](.evidence/delivery/docs/index.html) · [Bruno 交接说明](.evidence/acceptance/README.md)
 
-从 `.evidence/INDEX.md` 进入 `delivery/implementation/tasks.md` 按批次分派。用 `plan.json` 查看任务前置，按 `interactions.md` 和同一张能力卡区分 `direct-order#sign` 与 `order-from-quotation#sign`。客户端验收计划 `acceptance/interaction-acceptance.json` 与其 `client-binding.example.json` 在完整导出和 `--tests` 中一起生成。路径均相对于 `.evidence/`。
+从 `.evidence/INDEX.md` 进入 `delivery/implementation/tasks.md` 按批次分派。用 `plan.json` 查看任务前置，按 `interactions.md` 和同一张能力卡区分 `direct-order#sign` 与 `order-from-quotation#sign`。沿能力卡的调用实例查 HTTP 义务，再按 `acceptance/bruno-tool-binding.json` 找到已映射的 Bruno 请求。路径均相对于 `.evidence/`。
 
 ## 运行案例
 
@@ -71,26 +71,30 @@ pnpm example:commodity-rfp:accept-python
 
 它复用 Node 版的黑盒回归脚本和认证样例，验证所有验收流（含注入的报价、开票拒绝），不要求安装 Python 包。若只想启动服务，将原命令换成 `python3 examples/commodity-rfp/reference-server-py/server.py`，再用同一条 `evidence test --target` 命令访问本机端口。普通 Node 构建与验收不依赖 Python。
 
-### 运行 Web 客户端验收
+### 前端怎样接入签约
 
-在仓库根目录安装依赖并构建 CLI。用 `pnpm exec playwright install chromium` 安装相配的 Chromium，或把 `EVIDENCE_CHROMIUM_EXECUTABLE` 指向本机可用的 Chromium 可执行文件。安装 Python 3.9+ 以同时验证两种后端。运行采购参考客户端的验证矩阵。
-
-```sh
-pnpm nx build cli
-node examples/commodity-rfp/reference-client/matrix.mjs
-```
-
-矩阵在用完即清理的工作区副本中声明采购方可见最终总额，以及签约动作的角色和时机要求。它对 Node 和 Python 后端分别运行 HTTP 验收，再以同源测试网关部署真实页面。每轮重置账本，并按角色隔离测试身份。正常直接签约发出一次请求，提交 `sku`、`quantity`、`unit_price_minor`，并在读取详情后显示 4,500 分。服务返回 4,500 分而客户端显示 4,499 分时，HTTP 通过、客户端失败。服务返回 4,499 分时，服务验收与依赖该值的客户端验收各自失败。禁填反例核对 HTTP `422` 和 `/total_amount_minor`。汇总记录两侧运行身份、覆盖数与结论，矩阵按预期结果判定命令是否成功。
-
-要单独离线读取同一业务场景，先准备一份空目录中的夹具，再用 Python 读取交互验收计划：
+在仓库根目录查询两个调用实例，比较角色、字段责任和操作前置。
 
 ```sh
-fixture=$(mktemp -d)
-node examples/commodity-rfp/reference-client/prepare.mjs "$fixture"
-python3 examples/commodity-rfp/reference-client/read-client.py "$fixture"
+pnpm evidence context 'direct-order#sign' --flow direct-order --workspace examples/commodity-rfp --audience frontend
+pnpm evidence context 'order-from-quotation#sign' --flow order-from-quotation --workspace examples/commodity-rfp --audience frontend
 ```
 
-离线输出含 `interactionId`、调用实例、客户端义务和原始金额，`executed` 为 `false`。它证明规格可独立读取。实际客户端结论来自浏览器运行。生产项目请使用下游正式绑定和授权测试部署，见 [CLI 预检和执行](https://jayclock.github.io/Evidence/reference/cli#verify)。
+直接签约时，从采购方的 `GET /` 响应查 `ev:sign-commodity-order`。经报价签约时，先取得有效报价，再以有权签约的角色读取报价详情，跟随当次响应的动作链接。供货方收到报价结果时没有这条签约链接，签约后再查报价也不能重复签约。
+
+前端团队在产品仓库测试请求只提交 `sku`、`quantity` 和 `unit_price_minor`，并按产品设计检查金额格式、出现时机和错误提示。直接签约返回 `201` 后，订单及其详情的总价都应为 4,500 分。服务返回 4,499 分时，对应的 HTTP 断言和已映射的 Bruno 检查会失败。若只有页面显示了 4,499 分，由产品测试判定，Evidence 的报告只记录服务行为。
+
+### 离线读取交付物
+
+只需 Python 3.9+ 和一份 HTTP 计划，就能读取两次签约的调用实例、前置、总价断言、详情读取路径和禁填反例。以下命令从仓库根目录运行。
+
+```sh
+python3 libs/evidence-acceptance/tests/support/read-scenario-evidence.py procurement < examples/commodity-rfp/.evidence/acceptance/evidence-acceptance.json
+```
+
+这些是计划中的预期值。服务实际返回的金额和拒收结果需通过上面的 HTTP 黑盒验收核对。
+
+`node --test examples/commodity-rfp/reference-server/plan-binding.spec.mjs` 让 Node.js 和 Python 在临时目录中读取同一份 HTTP 计划，检查它和实现清单的来源、摘要是否一致。这个检查不启动服务。需要在没有模型的目录重建 Markdown 时，按原路径复制同次发布的 `.evidence/markdown.json` 和其中所列的 JSON，再执行 `evidence render --workspace <dir>`。故事和旅程的输入是 `.evidence/stories/stories.json`。
 
 ## 在桌面端体验
 
