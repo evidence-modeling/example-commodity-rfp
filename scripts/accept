@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+scripts/evidence export --verify
+mvn -q -f backend/pom.xml package
+plan=.evidence/acceptance/evidence-acceptance.json
+mkdir -p .evidence/reports
+run=$(mktemp -d "$PWD/.evidence/reports/run.XXXXXXXX")
+export RFP_DB_PORT=0 COMPOSE_PROJECT_NAME="rfp-$(basename "$run" | tr '[:upper:].' '[:lower:]-')"
+cleanup() {
+  if [[ -n ${server:-} ]]; then kill "$server" 2>/dev/null || true; wait "$server" || true; fi
+  docker compose down --volumes
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+docker compose up -d --wait
+port=$(docker compose port db 3306)
+export SPRING_DATASOURCE_URL="jdbc:mysql://$port/commodity?allowPublicKeyRetrieval=true&useSSL=false"
+export RFP_FAILURE_FILE="$run/failure"
+: > "$RFP_FAILURE_FILE"
+java -jar backend/target/commodity-rfp-*.jar --server.port=0 > "$run/service.log" 2>&1 &
+server=$!
+for ((attempt=0; attempt<120; attempt++)); do
+  port=$(sed -nE 's/.*Tomcat started on port ([0-9]+).*/\1/p' "$run/service.log")
+  if [[ -n $port ]] || ! kill -0 "$server" 2>/dev/null; then break; fi
+  sleep .25
+done
+if [[ -z $port ]]; then cat "$run/service.log" >&2; exit 1; fi
+target=http://127.0.0.1:$port
+printf 'Service %s · reports %s\n' "$target" "$run"
+
+profiles=$(jq -c '[.data.flows[].steps[].actingRoleRef] | unique |
+  def actors($tenant): map({key: ., value: {actor: ("fixture-" + $tenant + ":" + .)}}) | from_entries;
+  {primary: actors("a"), foreign: actors("b")}' "$plan")
+export EVIDENCE_ACCEPTANCE_AUTH_PROFILES="$profiles"
+check() {
+  local report="$run/$1.json"
+  shift
+  if ! scripts/evidence test --target "$target" --concurrency 1 --json "$@" > "$report" ||
+     ! jq -e '.passed and (.suites | length > 0) and all(.suites[];
+         .passed and (.skippedDerivations | length == 0) and (.steps | length > 0) and
+         all(.steps[]; .passed and (.skipped | not) and (.errored | not) and (.driftIssues | length == 0)))' "$report" >/dev/null; then
+    printf 'Failed: %s\n' "$report" >&2
+    jq '.suites[].steps[] | select(.passed != true or .skipped or .errored or (.driftIssues | length > 0)) | {flow,name,status,failureDetails,driftIssues}' "$report" >&2
+    exit 1
+  fi
+  jq -r '.suites[].steps[].flow' "$report" >> "$run/executed"
+}
+
+rules=()
+while read -r rule; do rules+=(--rule "$rule"); done < <(
+  jq -r '[.data.flows[].derivation.rule | select(. and . != "capability.error")] | unique[]' "$plan"
+)
+for prefix in direct-order read.context-commodity-order; do
+  check "$prefix" --filter "$prefix*" --tier smoke --tier happy
+  check "$prefix-protocol" --filter "$prefix*" "${rules[@]}"
+done
+for error in ISSUANCE_REJECTED UPSTREAM_BAD_GATEWAY TAX_SERVICE_UNAVAILABLE; do
+  echo "$error" > "$RFP_FAILURE_FILE"
+  check "$error" --rule capability.error --filter "*capability-error*$error"
+done
+: > "$RFP_FAILURE_FILE"
+jq -r '.data.flows[].id | select(startswith("direct-order") or startswith("read.context-commodity-order"))' "$plan" | sort > "$run/expected"
+sort -u "$run/executed" > "$run/actual"
+diff -u "$run/expected" "$run/actual"
+printf 'Passed %s flows\n' "$(wc -l < "$run/actual" | tr -d ' ')"

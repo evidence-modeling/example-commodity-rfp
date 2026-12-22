@@ -3,7 +3,11 @@ node_modules/
 .env.*
 !.env.example
 .DS_Store
-__pycache__/
+backend/target/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
 **/.evidence/cache/
 **/.evidence/reports/
 **/.evidence/delivery/components/

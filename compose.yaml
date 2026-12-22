@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+      MYSQL_DATABASE: commodity
+      MYSQL_USER: commodity
+      MYSQL_PASSWORD: commodity
+    ports:
+      - '127.0.0.1:${RFP_DB_PORT:-3306}:3306'
+    volumes:
+      - orders:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysql', '-h127.0.0.1', '-ucommodity', '-pcommodity', 'commodity', '-e', 'SELECT 1']
+      interval: 2s
+      timeout: 3s
+      retries: 40
+volumes:
+  orders:
