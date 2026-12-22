@@ -15,3 +15,4 @@ frontend/playwright-report/
 **/.evidence/delivery/openapi.json
 **/.evidence/delivery/manifest.json
 **/.evidence/delivery/delivery-status.json
+/.evidence-cli/

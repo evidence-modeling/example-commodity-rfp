@@ -1,8 +1,15 @@
 # 商品询价与订单签约
 
-在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+在 Evidence 桌面端打开本仓库根目录。
 
-本仓库包含 Evidence 发布物和使用它们的采购应用。所有命令从本仓库根目录运行。应用需要 JDK 17、Maven 3.9、Docker Compose v2 或更高版本、Node.js 22.22+、npm 和 jq。`scripts/evidence` 使用已安装的 Evidence CLI。在 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的 `examples/commodity-rfp` 中可先在主仓库执行 `pnpm install && pnpm nx build cli`，直接使用构建结果。
+本仓库包含 Evidence 发布物和使用它们的采购应用。所有命令从本仓库根目录运行。应用需要 JDK 17、Maven 3.9、Docker Compose v2 或更高版本、Node.js 22.22+、npm 和 jq。
+
+使用 Node.js 22.22.2 或更高的 22.x 版本和 npm。在本仓库根目录运行以下命令。安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 一起装入 `.evidence-cli/`。请核对打印的版本。安装失败时先检查该版本是否已发布，再检查是否允许安装可选依赖。
+
+```sh
+scripts/install-evidence
+scripts/evidence --version
+```
 
 ```sh
 npm --prefix frontend ci
@@ -94,4 +101,4 @@ scripts/evidence mock --flow direct-order --port 4010
 
 ## 在桌面端体验
 
-打开 `examples/commodity-rfp`，按 `Cmd/Ctrl+3` 进入业务流。分别播放 `order-from-quotation` 和 `direct-order`，比较两次签约的依据。选中交货申请，推演数量不足时哪张回执无法形成。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
+打开 `.`，按 `Cmd/Ctrl+3` 进入业务流。分别播放 `order-from-quotation` 和 `direct-order`，比较两次签约的依据。选中交货申请，推演数量不足时哪张回执无法形成。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
