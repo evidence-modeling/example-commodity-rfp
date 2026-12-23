@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
-import { expect, test } from '@playwright/test'
+import { expect, test } from './page-test'
 
-test('采购方直接签署后，供货方可从列表读取同一份合同', async ({ page }) => {
+test('D1-O1 采购方直接签署后，供货方可从列表读取同一份合同', async ({ page }) => {
   const sku = 'cotton-' + randomUUID().slice(0, 8)
   await page.goto('/')
   await expect(page.getByRole('button', { name: '采购方', pressed: true })).toBeVisible()
@@ -38,7 +38,7 @@ test('采购方直接签署后，供货方可从列表读取同一份合同', as
   await expect(detail.getByText('¥37.02')).toBeVisible()
 })
 
-test('移动端更正单价后可重新核对预计总价', async ({ page }) => {
+test('D1-mobile 移动端更正单价后可重新核对预计总价', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/')
   await page.getByRole('button', { name: '填入示例' }).click()
