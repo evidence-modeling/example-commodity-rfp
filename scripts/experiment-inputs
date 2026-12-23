@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export LC_ALL=C
+base=48bd63d77ef59af2b37171bc6e261b297c7f0557
+types=.evidence/delivery/development/types/api.d.ts
+out=$(mktemp -d "${TMPDIR:-/tmp}/procurement.XXXXXXXX")
+echo "Coordinator directory: $out"
+
+# Never distribute a checkout. Only read application blobs from the frozen commit.
+common=(LICENSE compose.yaml backend/pom.xml backend/src/main frontend/src frontend/public
+  frontend/index.html frontend/package.json frontend/package-lock.json frontend/tsconfig.json
+  frontend/vite.config.ts "$types")
+for arm in A B; do
+  mkdir "$out/$arm"
+  git archive "$base" -- "${common[@]}" | tar -xf - -C "$out/$arm"
+  cp docs/experiment/brief.md "$out/$arm/brief.md"
+done
+
+# Preserve the shared build dependency, not the contract examples in its JSDoc.
+node - "$out" "$types" <<'NODE'
+const fs = require('node:fs');
+const ts = require('./frontend/node_modules/typescript');
+const [, , out, file] = process.argv;
+if (ts.version !== '5.9.3') throw Error('Install the pinned frontend dependencies first');
+const source = ts.createSourceFile(file, fs.readFileSync(`${out}/A/${file}`, 'utf8'), ts.ScriptTarget.Latest);
+const declarations = ts.createPrinter({removeComments: true, newLine: ts.NewLineKind.LineFeed}).printFile(source);
+for (const arm of ['A', 'B']) fs.writeFileSync(`${out}/${arm}/${file}`, declarations);
+NODE
+
+reference="$out/B/reference"
+mkdir "$reference"
+git archive "$base" -- .evidence/INDEX.md .evidence/stories .evidence/delivery/{implementation,release,development} \
+  .evidence/acceptance/evidence-acceptance.json scripts/tasks | tar -xf - -C "$reference"
+cp docs/signing-handoff.md "$reference/hand-off.md"
+
+# Inventories stay with the coordinator. Do not expose either sibling root.
+cd "$out"
+for arm in A B; do
+  (cd "$arm"; find . -type f | sort | while IFS= read -r file; do shasum -a 256 "$file"; done) > "$arm.sha256"
+done
+grep -v '  \./reference/' B.sha256 | cmp A.sha256 -
+shasum -a 256 A.sha256 B.sha256
