@@ -33,6 +33,25 @@ class RepresentationTest {
     }
 
     @Test
+    void appOrdersKeepTheExactFilterInLinksAndOmitNextOnAnEmptyContinuation() {
+        String sku = "稻+麦 &%#{}/";
+        var order = new Order("contract", Instant.EPOCH, new Order.Terms(sku, 3, 19), null, Map.of());
+        var page = mapper.valueToTree(Hal.appOrders(new OrderService.AppPage(sku, 1, null, 2, List.of(order), "cursor")));
+        String href = "/app/orders?limit=1&sku=%E7%A8%BB%2B%E9%BA%A6%20%26%25%23%7B%7D%2F&cursor=cursor";
+        assertEquals(href, page.at("/_links/next/href").asText());
+        assertEquals(2, page.path("total").asLong());
+        var row = page.at("/_embedded/ev:commodity-orders/0");
+        assertEquals(sku, row.path("sku").asText());
+        assertEquals(57, row.path("total_amount_minor").asLong());
+        assertEquals("/commodity-orders/contract", row.at("/_links/self/href").asText());
+
+        var last = mapper.valueToTree(Hal.appOrders(new OrderService.AppPage(sku, 1, "cursor", 1, List.of(), null)));
+        assertEquals(href, last.at("/_links/self/href").asText());
+        assertTrue(last.at("/_links/next").isMissingNode());
+        assertEquals(1, last.path("total").asLong());
+    }
+
+    @Test
     void fieldErrorsEscapePointersAndDoNotCoerceNumbers() {
         var forged = mapper.createObjectNode().put("amount~/total", 99);
         Rejection error = assertThrows(Rejection.class, () -> Inputs.terms(forged));

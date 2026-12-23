@@ -1,6 +1,7 @@
 package dev.evidence.commodity;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -14,6 +15,7 @@ import static dev.evidence.commodity.Order.*;
 class OrderService {
     private final OrderStore store;
     private final InvoiceIssuer issuer;
+    private final OrderSearchCursor searchCursor = new OrderSearchCursor();
 
     OrderService(OrderStore store, InvoiceIssuer issuer) {
         this.store = store;
@@ -30,6 +32,24 @@ class OrderService {
     public List<Order> page(Caller caller, String cursor, int limit) {
         caller.requireTradingParty();
         return store.page(caller.tenant(), cursor, limit + 1);
+    }
+
+    record AppPage(String sku, int limit, String cursor, long total, List<Order> rows, String next) {}
+
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public AppPage search(Caller caller, String sku, String cursor, String size) {
+        caller.requireTradingParty();
+        String filter = sku == null ? "" : sku.strip();
+        int limit = Hal.pageLimit(size);
+        var after = cursor == null ? null : searchCursor.decode(caller, filter, limit, cursor);
+        var result = store.search(caller.tenant(), filter, after, limit + 1);
+        List<Order> rows = result.rows();
+        String next = null;
+        if (rows.size() > limit) {
+            next = searchCursor.encode(caller, filter, limit, rows.get(limit - 1));
+            rows = rows.subList(0, limit);
+        }
+        return new AppPage(filter, limit, cursor, result.total(), rows, next);
     }
 
     public Order read(Caller caller, String id) {

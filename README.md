@@ -21,6 +21,10 @@ scripts/accept --with-ui
 
 ## 本机体验
 
+- **按货号查订单（O1）**。采购方和供货方都可以在订单列表输入完整货号，点击“查询”，从结果打开合同再返回原页。“清空”恢复本身份可见的全部订单。[评审单](docs/order-search.md) · [四条线的并行交付记录](https://github.com/evidence-modeling/Evidence/issues/87)。
+- 应用读取 `GET /app/orders` 支持 `sku`、`limit` 和 `cursor`。货号去掉首尾空白后按大小写精确匹配；省略或空白查全部。按签订时间降序、同值按编号升序，`total` 是本主体筛选后的总数。每页默认 20 笔，允许 1–100 笔；只跟随 `_links.next.href`。游标绑定主体、角色、筛选和页长，服务重启后失效，收到 400 时回第一页。详情仍沿行的 `self`。不修改发布的 `/commodity-orders` 契约。
+- 这里仍使用本机测试身份，不是生产登录系统。`scripts/accept --with-ui` 现另含 [8 项独立登记的 O1 检查](https://github.com/evidence-modeling/Evidence/issues/88#issuecomment-8000607573)；原分层记录只代表所列历史提交。
+
 ```sh
 docker compose up -d --wait
 mvn -f backend/pom.xml spring-boot:run

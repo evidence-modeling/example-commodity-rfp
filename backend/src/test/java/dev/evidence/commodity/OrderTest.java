@@ -17,6 +17,31 @@ class OrderTest {
     private static final Terms TERMS = new Terms("wool", 7, 19);
 
     @Test
+    void orderSearchCursorPreservesMicrosecondsAndRejectsEveryChangedScope() {
+        var buyer = new Caller("tenant-1", Caller.BUYER, SIGNED);
+        Instant signedAt = SIGNED.plusNanos(123_456_000);
+        var order = new Order("contract", signedAt, TERMS, null, Map.of());
+        var cursors = new OrderSearchCursor();
+        String cursor = cursors.encode(buyer, "wool", 1, order);
+
+        assertEquals(new OrderSearchCursor.Position(signedAt, order.id()),
+                cursors.decode(new Caller(buyer.tenant(), buyer.role(), SIGNED.plusSeconds(1)), "wool", 1, cursor));
+        Rejection malformed = assertThrows(Rejection.class, () -> cursors.decode(buyer, "wool", 1, "not-a-cursor"));
+        var rejected = java.util.List.of(
+                assertThrows(Rejection.class, () -> cursors.decode(buyer, "wool", 1, cursor + "A")),
+                assertThrows(Rejection.class, () -> cursors.decode(new Caller("tenant-2", buyer.role(), SIGNED), "wool", 1, cursor)),
+                assertThrows(Rejection.class, () -> cursors.decode(new Caller(buyer.tenant(), Caller.SUPPLIER, SIGNED), "wool", 1, cursor)),
+                assertThrows(Rejection.class, () -> cursors.decode(buyer, "Wool", 1, cursor)),
+                assertThrows(Rejection.class, () -> cursors.decode(buyer, "wool", 2, cursor)));
+        assertEquals(400, malformed.status);
+        for (Rejection failure : rejected) {
+            assertEquals(malformed.status, failure.status);
+            assertEquals(malformed.code, failure.code);
+            assertEquals(malformed.getMessage(), failure.getMessage());
+        }
+    }
+
+    @Test
     void overflowingPriceCannotTurnIntoACheapOrder() {
         Rejection failure = assertThrows(Rejection.class, () -> new Terms("wool", Long.MAX_VALUE, 2).totalMinor());
         assertEquals("derivation.failed", failure.code);

@@ -38,6 +38,14 @@ class OrderController {
         return responses.read(headers, Hal.page(service.page(caller, page.cursor(), page.limit()), page));
     }
 
+    @GetMapping(Hal.APP_ORDERS)
+    ResponseEntity<?> search(Caller caller, @RequestHeader HttpHeaders headers,
+                             @RequestParam(required = false) String sku,
+                             @RequestParam(required = false) String cursor,
+                             @RequestParam(name = "limit", required = false) String size) {
+        return responses.read(headers, Hal.appOrders(service.search(caller, sku, cursor, size)));
+    }
+
     @PostMapping(path = ORDERS, consumes = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<?> sign(Caller caller, @RequestHeader(name = "Idempotency-Key", required = false) String key,
                            @RequestBody JsonNode body) {

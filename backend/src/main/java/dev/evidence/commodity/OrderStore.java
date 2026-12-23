@@ -5,6 +5,7 @@ import org.springframework.stereotype.Repository;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -52,6 +53,34 @@ class OrderStore {
                 SELECT id, signed_at, sku, quantity, unit_price_minor, NULL AS quotation_id FROM commodity_orders
                 WHERE tenant = ? AND sequence_no < ? ORDER BY sequence_no DESC LIMIT ?
                 """, OrderStore::order, tenant, before, limit);
+    }
+
+    record SearchResult(long total, List<Order> rows) {}
+
+    SearchResult search(String tenant, String sku, OrderSearchCursor.Position after, int limit) {
+        String scope = " WHERE tenant = ?";
+        List<Object> parameters = new ArrayList<>(6);
+        parameters.add(tenant);
+        if (!sku.isEmpty()) {
+            // The table collation is case-sensitive but pads trailing spaces, unlike exact SKU matching.
+            scope += " AND CAST(sku AS BINARY) = CAST(? AS BINARY)";
+            parameters.add(sku);
+        }
+        long total = db.queryForObject("SELECT COUNT(*) FROM commodity_orders" + scope, Long.class, parameters.toArray());
+        if (total == 0) return new SearchResult(0, List.of());
+
+        if (after != null) {
+            scope += " AND (signed_at < ? OR (signed_at = ? AND id > ?))";
+            var signedAt = utc(after.signedAt());
+            parameters.add(signedAt);
+            parameters.add(signedAt);
+            parameters.add(after.id());
+        }
+        parameters.add(limit);
+        List<Order> rows = db.query("""
+                SELECT id, signed_at, sku, quantity, unit_price_minor, NULL AS quotation_id FROM commodity_orders
+                """ + scope + " ORDER BY signed_at DESC, id ASC LIMIT ?", OrderStore::order, parameters.toArray());
+        return new SearchResult(total, rows);
     }
 
     String contractId(String tenant, Kind kind, String id, boolean confirmation) {
