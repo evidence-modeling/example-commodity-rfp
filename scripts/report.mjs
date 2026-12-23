@@ -13,7 +13,12 @@ const root = resolve('.evidence/reports')
 if (init) mkdirSync(root, { recursive: true })
 const run = init ? mkdtempSync(`${root}/run.`) : process.argv.at(-1)
 const path = `${run}/summary.json`
-const requiredUi = ['D1-O1', 'D1-mobile', 'I1-Q1-O1', 'Q1-mobile', 'Q1-expiry', 'Q1-terms']
+const javaSuites = { InquiryTest: 4, OrderTest: 5, RepresentationTest: 3 }
+const requiredUi = [
+  'D1-O1', 'D1-mobile', 'I1-Q1-O1', 'Q1-mobile', 'Q1-expiry', 'Q1-terms',
+  'O1-api-scope', 'O1-api-pages', 'O1-api-cursor', 'O1-api-filter', 'O1-api-guards',
+  'O1-buyer', 'O1-supplier', 'O1-narrow',
+]
 const check = (name, expected = 1, selected = true) => ({ name, expected, passed: 0,
   status: selected ? 'blocked' : 'not_selected', log: `${name}.log` })
 
@@ -25,9 +30,10 @@ function inventory(scope) {
     baseline: { commit: git('rev-parse', 'HEAD'), dirty: !!git('status', '--porcelain'), node: process.version },
     layers: {
       model: { checks: [check('model'), check('stories-model', 3), check('export')] },
-      engineering: { checks: [check('setup'), check('java', 10), check('frontend', 1, ui), check('database'), check('isolation', 2)] },
+      engineering: { checks: [check('setup'), check('java', Object.values(javaSuites).reduce((a, b) => a + b)),
+        check('frontend', 1, ui), check('database'), check('isolation', 2)] },
       business: { checks: ['stories', 'protocol', ...errors].map(id => check(id, 0)) },
-      product: { checks: [check('browser', requiredUi.length, ui), check('review', 1, ui)] },
+      product: { checks: [{ ...check('browser', requiredUi.length, ui), required: requiredUi }, check('review', 1, ui)] },
     },
   }
   try {
@@ -66,7 +72,6 @@ function save() {
 }
 
 function javaResults(item, code) {
-  const totals = { InquiryTest: 4, OrderTest: 4, RepresentationTest: 2 }
   const files = readdirSync(`${run}/java`).filter(f => f.endsWith('.txt'))
   item.tests = {}
   for (const file of files) {
@@ -80,7 +85,7 @@ function javaResults(item, code) {
     if (failures || errors || skipped) item.failure = raw.slice(0, 1200)
   }
   if (!files.length) return 'environment_error'
-  if (code || item.failure || Object.entries(totals).some(([suite, n]) => item.tests[suite]?.count !== n)) return 'assertion_failed'
+  if (code || item.failure || Object.entries(javaSuites).some(([suite, n]) => item.tests[suite]?.count !== n)) return 'assertion_failed'
   return item.passed === item.expected ? 'passed' : 'assertion_failed'
 }
 
@@ -91,12 +96,15 @@ function browserResults(item, code) {
     const id = s.title.split(' ')[0]
     const result = s.tests[0]?.results.at(-1)
     const passed = s.tests.length === 1 && s.tests[0].status === 'expected' && result?.status === 'passed'
-    const entry = { id, title: s.title, file: s.file, type: s.file.includes('guards') ? 'api' : 'page', passed }
+    const api = s.file.includes('guards') || id.startsWith('O1-api-')
+    const entry = { id, title: s.title, file: s.file, type: api ? 'api' : 'page', passed }
     if (!passed) {
       const quote = id === 'Q1-expiry' || id === 'Q1-mobile'
       const flow = quote ? 'order-from-quotation-procurement-negotiation' :
         id.startsWith('D1') ? 'direct-order' : 'order-from-quotation'
-      entry.work = work(flow, flow + (quote ? '#quote' : '#sign'))
+      entry.work = id.startsWith('O1-')
+        ? { feature: 'O1', lookup: 'docs/order-search.md', issue: 'https://github.com/evidence-modeling/Evidence/issues/88' }
+        : work(flow, flow + (quote ? '#quote' : '#sign'))
       entry.reason = result?.error?.message ?? result?.status ?? 'missing result'
     }
     return entry
