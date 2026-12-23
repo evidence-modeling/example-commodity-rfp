@@ -1,8 +1,16 @@
 import type { components, operations } from '../../.evidence/delivery/development/types/api'
 
 export type Root = components['schemas']['ApiRoot']
-export type Orders = components['schemas']['contract_commodity-orderCollection']
 export type Order = components['schemas']['contract_commodity-order']
+export type Orders = {
+  total: number
+  _embedded: {
+    'ev:commodity-orders': (Pick<Order, 'id' | 'sku' | 'quantity' | 'signed_at' | 'total_amount_minor'> & {
+      _links: { self: components['schemas']['HALLink'] }
+    })[]
+  }
+  _links: { next?: components['schemas']['HALLink'] }
+}
 export type SignInput = operations['signContractCommodityOrder']['requestBody']['content']['application/json']
 type Problem = components['schemas']['ProblemDetails']
 
