@@ -1,14 +1,18 @@
 package dev.evidence.commodity;
 
+import org.springframework.web.util.UriUtils;
+
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 
 import static dev.evidence.commodity.Order.*;
+import static java.nio.charset.StandardCharsets.UTF_8;
 
 final class Hal {
     static final String ORDERS = "/commodity-orders";
+    static final String APP_ORDERS = "/app/orders";
     private static final String COLLECTION = "ev:commodity-orders";
     private static final List<?> CURIES = List.of(Map.of(
             "name", "ev", "href", "https://evidence.local/rels/{rel}", "templated", true));
@@ -53,13 +57,15 @@ final class Hal {
         return "/" + kind.slug() + "-confirmations/" + id;
     }
 
+    static int pageLimit(String size) {
+        if (size == null) return 20;
+        if (!size.matches("[1-9][0-9]?|100")) throw Rejection.malformed("limit 必须是 1 至 100 的整数。");
+        return Integer.parseInt(size);
+    }
+
     record Page(String path, String self, String cursor, int limit) {
         static Page parse(String path, String cursor, String size) {
-            int limit = 20;
-            if (size != null) {
-                if (!size.matches("[1-9][0-9]?|100")) throw Rejection.malformed("limit 必须是 1 至 100 的整数。");
-                limit = Integer.parseInt(size);
-            }
+            int limit = pageLimit(size);
             String self = path;
             if (cursor != null) self += "?cursor=" + cursor;
             if (size != null) self += (cursor == null ? "?" : "&") + "limit=" + limit;
@@ -84,6 +90,17 @@ final class Hal {
         return page.render(COLLECTION, orders, Order::id, order -> terms(order, links(contract(order.id()))));
     }
 
+    static Map<String, ?> appOrders(OrderService.AppPage page) {
+        String query = APP_ORDERS + "?limit=" + page.limit();
+        if (!page.sku().isEmpty()) query += "&sku=" + UriUtils.encode(page.sku(), UTF_8);
+        Map<String, Object> links = links(page.cursor() == null ? query : query + "&cursor=" + page.cursor());
+        links.put("first", link(query));
+        links.put("search", Map.of("href", APP_ORDERS + "{?sku,cursor,limit}", "templated", true));
+        if (page.next() != null) links.put("next", link(query + "&cursor=" + page.next()));
+        return Map.of("_links", links, "_embedded", Map.of(COLLECTION, page.rows().stream()
+                .map(order -> summary(order, Map.of("self", link(contract(order.id()))))).toList()), "total", page.total());
+    }
+
     static Map<String, ?> order(Caller caller, Order order) {
         Map<String, Object> links = links(contract(order.id()));
         links.put("collection", link(ORDERS));
@@ -100,10 +117,21 @@ final class Hal {
     }
 
     private static Map<String, ?> terms(Order order, Map<String, Object> links) {
+        Map<String, Object> body = summary(order, links);
+        body.put("unit_price_minor", order.terms().unitPriceMinor());
+        return body;
+    }
+
+    private static Map<String, Object> summary(Order order, Map<String, ?> links) {
         Terms terms = order.terms();
-        return Map.of("id", order.id(), "signed_at", order.signedAt().toString(), "sku", terms.sku(),
-                "quantity", terms.quantity(), "unit_price_minor", terms.unitPriceMinor(),
-                "total_amount_minor", terms.totalMinor(), "_links", links);
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("id", order.id());
+        body.put("signed_at", order.signedAt().toString());
+        body.put("sku", terms.sku());
+        body.put("quantity", terms.quantity());
+        body.put("total_amount_minor", terms.totalMinor());
+        body.put("_links", links);
+        return body;
     }
 
     static Map<String, ?> request(Caller caller, String contractId, Kind kind, Fulfillment request, String state) {
