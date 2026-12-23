@@ -205,7 +205,8 @@ for (const [id, role] of [['O1-buyer', '采购方'], ['O1-supplier', '供货方'
     await expect(list.getByText('共 1 笔', { exact: true })).toBeVisible()
     const hit = list.getByRole('button', { name: new RegExp(sku) })
     await expect(hit).toContainText(order.id)
-    await hit.click()
+    await list.getByLabel('货号', { exact: true }).fill('unsubmitted')
+    await hit.press('Enter')
 
     const detail = page.getByRole('region', { name: '订单详情' })
     await expect(detail.getByRole('heading', { name: sku, exact: true })).toBeVisible()
@@ -216,6 +217,7 @@ for (const [id, role] of [['O1-buyer', '采购方'], ['O1-supplier', '供货方'
     await expect(list.getByLabel('货号', { exact: true })).toHaveValue(sku)
     await expect(list.getByText('共 1 笔', { exact: true })).toBeVisible()
     await expect(hit).toContainText(order.id)
+    await expect(hit).toBeFocused()
     await clear(list, 1)
   })
 }
@@ -250,6 +252,7 @@ test('O1-narrow 窄屏查询、翻页、详情返回保留页址且可清空', a
   await detail.getByRole('button', { name: '返回列表', exact: true }).click()
   await expect(list.getByLabel('货号', { exact: true })).toHaveValue(sku)
   await expect(firstHit).toHaveText(firstOnSecondPage)
+  await expect(firstHit).toBeFocused()
   await list.getByRole('button', { name: '上一页', exact: true }).click()
   await expect(firstHit).toContainText(newestId)
   await clear(list, size)

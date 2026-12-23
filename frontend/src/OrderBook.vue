@@ -9,6 +9,8 @@ import OrderReceipt from './OrderReceipt.vue'
 const props = defineProps<{ role: Role; signed?: Order }>()
 const ordersPath = '/app/orders'
 const heading = ref<HTMLElement>()
+const rowButtons = ref<HTMLButtonElement[]>([])
+let returnTo: string | undefined
 const draft = ref('')
 const activeSku = ref('')
 const pages = ref([ordersPath])
@@ -46,11 +48,21 @@ function turnPage(href?: string) {
 }
 
 function open(href?: string, signed = false) {
+  if (!href) draft.value = activeSku.value
+  returnTo = signed ? undefined : href
   justSigned.value = signed
   selected.value = href
   if (signed) reload()
   void focusHeading()
 }
+
+watch(collection, page => {
+  if (!page || !returnTo) return
+  if (document.activeElement === heading.value) {
+    rowButtons.value.find(button => button.dataset.href === returnTo)?.focus()
+  }
+  returnTo = undefined
+}, { flush: 'post' })
 
 function retry() {
   reload()
@@ -79,11 +91,10 @@ onMounted(() => {
       </button>
     </div>
     <template v-if="!selected">
-      <search aria-label="订单筛选">
-        <form class="order-search" aria-labelledby="order-sku-label" method="get" :action="apiPath(ordersPath)"
+      <form class="order-search" role="search" aria-label="订单筛选" method="get" :action="apiPath(ordersPath)"
           @submit.prevent="applySearch(draft)">
           <div class="order-search-field">
-            <label id="order-sku-label" for="order-sku">货号</label>
+            <label for="order-sku">货号</label>
             <input id="order-sku" v-model="draft" name="sku" type="text" autocomplete="off" autocapitalize="none"
               autocorrect="off" spellcheck="false" enterkeyhint="search" />
           </div>
@@ -91,8 +102,7 @@ onMounted(() => {
             <button type="submit" class="primary">查询</button>
             <button type="button" class="text-action" @click="applySearch('')">清空</button>
           </div>
-        </form>
-      </search>
+      </form>
       <p class="muted order-count" role="status">{{ collection ? `共 ${collection.total} 笔` : '' }}</p>
     </template>
     <div v-if="justSigned" class="success" role="status">
@@ -101,12 +111,14 @@ onMounted(() => {
     <div v-if="error" class="feedback">
       <p role="alert">{{ error }}</p>
       <button type="button" class="text-action" @click="retry">重试</button>
+      <button v-if="!selected && pages.length > 1" type="button" class="text-action"
+        @click="applySearch(activeSku); focusHeading()">返回第一页</button>
     </div>
     <OrderReceipt v-else-if="order" :order="order" />
     <template v-else-if="collection">
       <ul v-if="rows?.length" role="list" aria-label="已签署的订单">
         <li v-for="item in rows" :key="item.id">
-          <button class="row" type="button" @click="open(item._links.self.href)">
+          <button ref="rowButtons" class="row" type="button" :data-href="item._links.self.href" @click="open(item._links.self.href)">
             <span class="item-icon"><Package aria-hidden="true" /></span>
             <span class="identity"><strong>{{ item.sku }}</strong><span>{{ item.id }}</span></span>
             <span class="amount">
