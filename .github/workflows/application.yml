@@ -9,6 +9,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Record the baseline before setup
+        run: |
+          run=$(node scripts/report.mjs init with-ui)
+          echo "RFP_CI_REPORT=$run" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: '22.22.2'
@@ -26,9 +30,16 @@ jobs:
           (cd frontend && npx playwright install --with-deps chromium)
       - name: Run application tests against the verified export
         shell: bash
+        run: scripts/accept --with-ui 2>&1 | tee application.log
+      - name: Record incomplete setup or interrupted acceptance
+        if: always()
         run: |
-          scripts/evidence export --verify
-          scripts/accept --with-ui 2>&1 | tee application.log
+          if [[ -f "$RFP_CI_REPORT/summary.json" ]]; then
+            node scripts/report.mjs interrupted "$RFP_CI_REPORT"
+          else
+            jq -n --arg commit "$GITHUB_SHA" '{commit:$commit,scope:"with-ui",status:"environment_error",reason:"checkout or inventory failed; see job log",notRun:["model","business","engineering","product"]}' > summary.json
+            exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -36,5 +47,5 @@ jobs:
           include-hidden-files: true
           path: |
             application.log
-            .evidence/reports/
-            frontend/test-results/
+            summary.json
+            .evidence/reports/run.*/

@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品采购协作 · 离线原型</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #152343;
+      --muted: #52617b;
+      --line: #dce4ef;
+      --paper: #fff;
+      --ground: #f2f5fa;
+      --navy: #132344;
+      --primary: #1746b2;
+      --blue-wash: #edf3ff;
+      --green: #116249;
+      --green-wash: #e9f7ef;
+      --amber: #784806;
+      --amber-wash: #fff3db;
+      --radius: 1rem;
+      --pad: clamp(1rem, .7rem + 1.4vw, 2rem);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      line-height: 1.6;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--ground); overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+    a { color: var(--primary); text-underline-offset: .19em; }
+    a:hover { text-decoration-thickness: .13em; }
+    button, input { font: inherit; color: inherit; }
+    button, summary { cursor: pointer; }
+    :focus-visible, [tabindex="-1"]:focus { outline: .18rem solid #416de8; outline-offset: .2rem; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    h1 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.65rem); letter-spacing: -.035em; }
+    h2 { font-size: 1.2rem; }
+    h3 { font-size: 1rem; }
+    ul, ol { margin-block: 0; padding-inline-start: 1.25rem; }
+    code, .mono { font: .82rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+    time, .numeric { font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .small { font-size: .875rem; }
+    .icon { inline-size: 1.2rem; block-size: 1.2rem; flex: none; vertical-align: middle; }
+    .sprite { position: absolute; inline-size: 0; block-size: 0; }
+    .skip { position: fixed; z-index: 2; inset: .5rem auto auto .5rem; padding: .7rem 1rem; background: var(--paper); border-radius: .5rem; }
+    .skip:not(:focus) { clip-path: inset(50%); }
+    .vh { position: absolute; inline-size: 1px; block-size: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .shell { display: grid; grid-template-columns: 14rem minmax(0, 1fr); min-block-size: 100vh; }
+    .rail { display: flex; flex-direction: column; align-items: stretch; gap: 2rem; background: var(--navy); color: #e6edff; padding: 1.5rem 1rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; padding-inline: .35rem; color: #fff; }
+    .brand strong, .brand span { display: block; }
+    .brand-box { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; flex: none; color: #fff; background: #2758ce; border: 1px solid #7397f4; border-radius: .75rem; }
+    .brand small, .rail-label, .rail-foot p { color: #b6c6e6; }
+    .rail-label { font-size: .72rem; margin: 0 .7rem .45rem; letter-spacing: .12em; }
+    .nav-list { list-style: none; padding: 0; display: grid; gap: .28rem; }
+    .nav-link { display: flex; align-items: center; gap: .6rem; min-block-size: 3rem; padding: .45rem .7rem; border: 1px solid transparent; border-radius: .65rem; color: inherit; text-decoration: none; }
+    .nav-link:hover, .nav-link[aria-current] { background: #233b6b; color: #fff; }
+    .nav-link[aria-current] { border-color: #829eef; font-weight: 700; }
+    .nav-link .mono { margin-inline-start: auto; color: #c0d1ff; }
+    .rail-foot { margin-block-start: auto; padding: .75rem .6rem 0; border-block-start: 1px solid #425a84; }
+    .rail-foot a { display: inline-flex; align-items: center; gap: .45rem; min-block-size: 3rem; color: #e6edff; }
+    .topbar { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; justify-content: space-between; padding: .7rem var(--pad); background: var(--paper); border-block-end: 1px solid var(--line); }
+    .topbar .row { gap: .55rem; }
+    .row, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+    .row-between { justify-content: space-between; }
+    .actions { margin-block-start: 1rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-block-size: 3rem; padding: .5rem .9rem; background: var(--paper); border: 1px solid #8191ad; border-radius: .65rem; color: var(--ink); text-align: center; font-weight: 680; line-height: 1.35; text-decoration: none; }
+    .button:hover { background: #edf2fa; text-decoration: none; }
+    .primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .primary:hover { background: #103788; }
+    .button.quiet { background: transparent; border-color: transparent; color: var(--primary); }
+    .button.quiet:hover { background: var(--blue-wash); }
+    .badge, .feature { display: inline-flex; align-items: center; padding: .17rem .55rem; width: fit-content; border-radius: .45rem; font-size: .79rem; font-weight: 650; }
+    .badge.blue, .feature { color: var(--primary); background: var(--blue-wash); }
+    .badge.green { color: var(--green); background: var(--green-wash); }
+    .badge.amber { color: var(--amber); background: var(--amber-wash); }
+    .badge.neutral { color: #405171; background: #edf0f6; }
+    main { display: grid; align-content: start; gap: 1.05rem; max-inline-size: 92rem; padding: var(--pad); margin-inline: auto; }
+    .heading { display: grid; gap: .55rem; }
+    .heading p { max-inline-size: 47rem; }
+    .eyebrow { font-size: .84rem; font-weight: 700; letter-spacing: .08em; }
+    .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-block-size: 13rem; padding: clamp(1.25rem, 1rem + 2vw, 2.5rem); color: #fff; background: linear-gradient(120deg, #142d61, #1d469c 68%, #1746a1); border: 1px solid #203e79; border-radius: var(--radius); }
+    .hero .heading { z-index: 1; }
+    .hero .heading p { color: #e6efff; }
+    .hero .feature { color: white; background: #203a74; border: 1px solid #9db7ff; }
+    .hero-art { display: none; color: #b6ccff; inline-size: 100%; max-inline-size: 21rem; justify-self: end; }
+    .hero .button.primary { background: #fff; color: #163772; border-color: white; }
+    .hero .button.primary:hover { background: #e6efff; }
+    .hero .button:not(.primary) { background: #203c75; color: #fff; border-color: #a7c0ff; }
+    .hero .button:not(.primary):hover { background: #2b4e97; }
+    .hero :focus-visible, .rail :focus-visible { outline-color: #bfd0ff; }
+    .metrics, .columns { display: grid; gap: 1rem; }
+    .metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+    .metrics > div, .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+    .metrics > div { padding: .85rem 1rem; }
+    .metrics dt { color: var(--muted); font-size: .87rem; }
+    .metrics dd { font-size: 1.75rem; line-height: 1.35; font-weight: 750; }
+    .panel { min-inline-size: 0; padding: clamp(1rem, .8rem + .8vw, 1.45rem); }
+    .stack { display: grid; gap: .85rem; align-content: start; min-inline-size: 0; }
+    .card-list, .timeline { list-style: none; padding: 0; display: grid; gap: .65rem; }
+    .record { display: grid; gap: .65rem; align-items: center; padding: .85rem; background: #f7f9fd; border: 1px solid var(--line); border-radius: .7rem; }
+    .record p, .record h3 { margin-block-start: .22rem; }
+    .record .button { justify-self: start; }
+    .record-group { container-type: inline-size; }
+    @container (min-width: 30rem) {
+      .record { grid-template-columns: minmax(0, 1fr) auto; }
+      .record .button { justify-self: end; }
+    }
+    .empty { display: grid; gap: .5rem; justify-items: start; border: 1px dashed #a1aec4; border-radius: .75rem; background: #fafbfe; padding: 1.1rem; }
+    .empty .icon { padding: .45rem; inline-size: 2.25rem; block-size: 2.25rem; border-radius: .55rem; color: var(--primary); background: var(--blue-wash); }
+    .scenario { display: grid; gap: .75rem; background: #f9fbff; }
+    .scenario ol { display: grid; gap: .4rem; color: var(--muted); font-size: .9rem; }
+    .notice { border: 1px solid #c2d4fb; border-inline-start: .25rem solid #416de8; border-radius: .65rem; padding: .75rem .9rem; background: var(--blue-wash); }
+    .notice.ok { background: var(--green-wash); border-color: #7db398; }
+    .notice.warn { background: var(--amber-wash); border-color: #b78945; }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .45rem .85rem; }
+    .facts div { padding: .55rem 0; border-block-end: 1px solid var(--line); }
+    .facts dt { color: var(--muted); font-size: .85rem; }
+    .facts dd { font-weight: 650; }
+    .total { color: var(--primary); font-size: 1.1rem; }
+    .back { justify-self: start; display: inline-flex; align-items: center; gap: .4rem; min-block-size: 3rem; }
+    .field { display: grid; gap: .27rem; max-inline-size: 29rem; }
+    .field label { font-weight: 680; }
+    .field input { min-inline-size: 0; inline-size: 100%; min-block-size: 3rem; border: 1px solid #7787a3; border-radius: .55rem; padding: .5rem .7rem; background: var(--paper); font-size: max(1rem, 1em); }
+    .field [aria-invalid="true"] { border: 2px solid #a3283f; }
+    .field-error { color: #982238; font-size: .875rem; }
+    details { border-block-start: 1px solid var(--line); }
+    summary { padding-block: .62rem; min-block-size: 3rem; color: var(--primary); font-weight: 650; }
+    details :is(p, dl, ul) { margin-block-end: .55rem; }
+    .timeline { gap: 0; }
+    .timeline > li { display: grid; grid-template-columns: 2.3rem minmax(0, 1fr); gap: .85rem; }
+    .track { position: relative; display: grid; justify-items: center; }
+    .timeline > li:not(:last-child) .track::after { content: ""; position: absolute; inset: 2.3rem auto 0; inline-size: 2px; background: var(--line); }
+    .stage-number { display: grid; place-items: center; inline-size: 2.3rem; block-size: 2.3rem; border: 1px solid #96a6c1; border-radius: 50%; color: #405171; background: #f1f4fa; }
+    .stage-number.present { border-color: #669d87; color: var(--green); background: var(--green-wash); }
+    .stage { padding: .3rem 0 1.15rem; }
+    .stage h3 { margin-block-end: .35rem; }
+    .stage details { margin-block-start: .4rem; }
+    .foot { display: flex; flex-wrap: wrap; gap: .45rem 1rem; justify-content: space-between; border-block-start: 1px solid var(--line); padding: .8rem var(--pad); color: var(--muted); font-size: .83rem; }
+    dialog { inline-size: min(39rem, calc(100% - 2rem)); max-block-size: calc(100% - 2rem); padding: 0; color: var(--ink); background: var(--paper); border: 1px solid #8799bb; border-radius: var(--radius); box-shadow: 0 1.2rem 3rem #0e204b35; overflow: auto; }
+    dialog::backdrop { background: #101f43a8; }
+    .dialog-body { padding: var(--pad); }
+    @media (min-width: 63rem) {
+      .columns { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; }
+    }
+    @media (min-width: 72rem) {
+      .hero { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+      .hero-art { display: block; }
+    }
+    @media (max-width: 48rem) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      .rail { gap: .55rem; padding: .75rem var(--pad); }
+      .rail-label, .rail-foot { display: none; }
+      .nav-list { display: flex; flex-wrap: wrap; }
+      .nav-link { padding-inline: .55rem; }
+      .nav-link .mono { display: none; }
+    }
+    @media (forced-colors: active) {
+      .nav-link[aria-current] { outline: 2px solid LinkText; }
+      .button { border-color: ButtonText; }
+      .track::after { border-inline-start: 1px solid GrayText; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">跳到主要内容</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="ico-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9M8 5.3l8 4.5"/></symbol>
+    <symbol id="ico-home" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 9v12"/></symbol>
+    <symbol id="ico-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+    <symbol id="ico-swap" viewBox="0 0 24 24"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="ico-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="ico-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ico-inbox" viewBox="0 0 24 24"><path d="M4 12 6 5h12l2 7v7H4z"/><path d="M4 12h5l1 3h4l1-3h5"/></symbol>
+    <symbol id="ico-book" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol>
+  </svg>
+  <div class="shell">
+    <header class="rail">
+      <div class="brand">
+        <div class="brand-box"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><use href="#ico-box"/></svg></div>
+        <div><strong>商品采购协作</strong><small>双角色工作空间</small></div>
+      </div>
+      <nav aria-label="工作空间导航">
+        <p class="rail-label">业务导航</p>
+        <ul class="nav-list">
+          <li><a class="nav-link" id="nav-home" href="#B1"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#ico-home"/></svg><span>采购工作台</span><span class="mono" aria-hidden="true">B1</span></a></li>
+          <li><a class="nav-link" id="nav-inquiries" href="#I1"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#ico-file"/></svg><span>询价列表</span><span class="mono" aria-hidden="true">I1</span></a></li>
+          <li><a class="nav-link" id="nav-orders" href="#O1"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#ico-box"/></svg><span>订单列表</span><span class="mono" aria-hidden="true">O1</span></a></li>
+        </ul>
+      </nav>
+      <div class="rail-foot"><a href="product.md"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#ico-book"/></svg>产品规格与追踪</a><p class="small">案例 · 商品采购</p></div>
+    </header>
+    <div>
+      <div class="topbar">
+        <div class="row"><span class="badge amber">离线评审原型</span><span id="role-label">当前视角：采购方</span></div>
+        <div class="row">
+          <button class="button" id="switch-role" type="button"><svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-swap"/></svg><span>切换到供货方</span></button>
+          <button class="button quiet" type="button" data-action="seed">加载演示数据</button>
+          <button class="button quiet" type="button" data-action="reset">重置为空数据</button>
+        </div>
+      </div>
+      <main id="content" tabindex="-1">
+        <noscript><p class="notice warn">请在浏览器中启用 JavaScript，才能操作离线原型。</p></noscript>
+      </main>
+      <footer class="foot"><span>所有单据均为模拟数据，仅在本页内存保存；刷新页面会清空。不连接服务，不代表真实授权、合同或验收结果。</span><a href="product.md">产品规格与追踪</a></footer>
+    </div>
+  </div>
+  <p id="announce" class="vh" role="status"></p>
+  <dialog id="confirm" aria-labelledby="dialog-title" aria-describedby="dialog-note">
+    <div class="dialog-body stack" id="dialog-content"></div>
+  </dialog>
+  <script>
+    'use strict';
+    const content = document.getElementById('content');
+    const dialog = document.getElementById('confirm');
+    const dialogContent = document.getElementById('dialog-content');
+    const live = document.getElementById('announce');
+    const byId = id => document.getElementById(id);
+    const fmtMoney = new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY' });
+    const fmtTime = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short', timeZone: 'UTC' });
+    const HOURS = 60 * 60 * 1000;
+    const baselines = {
+      context: 'product-context.md', review: 'quotation-review.md', signing: 'signing-handoff.md',
+      negotiation: '../.evidence/stories/story.md#story-order-from-quotation-procurement-negotiation',
+      fromQuote: '../.evidence/stories/story.md#story-order-from-quotation',
+      direct: '../.evidence/stories/story.md#story-direct-order'
+    };
+    const run = { role: 'buyer', inquiries: new Map(), quotes: new Map(), orders: new Map(), flash: '' };
+    let confirmAction;
+    const isBuyer = () => run.role === 'buyer';
+    const deskRoute = () => isBuyer() ? 'B1' : 'S1';
+    const deskName = () => isBuyer() ? '采购工作台' : '供货工作台';
+    const inquiryRoute = id => `I1/${id}`;
+    const quoteRoute = id => `Q1/${id}`;
+    const orderRoute = id => `O1/${id}`;
+    const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    const svg = name => `<svg class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><use href="#ico-${name}"/></svg>`;
+    const money = cents => {
+      const amount = BigInt(cents);
+      const magnitude = amount < 0n ? -amount : amount;
+      return `${amount < 0n ? '−' : ''}${fmtMoney.formatToParts(magnitude / 100n).map(part => part.type === 'fraction' ? String(magnitude % 100n).padStart(2, '0') : part.value).join('')}`;
+    };
+    const time = epoch => `<time datetime="${new Date(epoch).toISOString()}">${fmtTime.format(epoch)} UTC</time>`;
+    const clock = iso => Date.parse(iso);
+    const idFor = (prefix, records) => `${prefix}-${String(records.size + 1).padStart(3, '0')}`;
+    const relatedInquiry = quote => quote.rfp ? run.inquiries.get(quote.rfp) : undefined;
+    const relatedOrder = quote => quote.order ? run.orders.get(quote.order) : undefined;
+    const quoteFor = inquiry => inquiry.quote ? run.quotes.get(inquiry.quote) : undefined;
+    const mayQuote = inquiry => !isBuyer() && inquiry.action === 'quote';
+    const maySign = quote => isBuyer() && quote.action === 'sign' && Boolean(relatedInquiry(quote));
+    const makeInquiry = (terms, startedAt, options = {}) => {
+      const id = idFor('INQ', run.inquiries);
+      const inquiry = { id, ...terms, startedAt, expiredAt: startedAt + 72 * HOURS, action: 'quote', ...options };
+      run.inquiries.set(id, inquiry);
+      return inquiry;
+    };
+    const makeQuote = (inquiry, startedAt, options = {}) => {
+      const id = idFor('QTN', run.quotes);
+      // These are mock response fields; the quote does not carry SKU or quantity.
+      const quote = { id, rfp: inquiry.id, unitPrice: 1250n, total: BigInt(inquiry.quantity) * 1250n,
+        startedAt, expiredAt: startedAt + 48 * HOURS, action: 'sign', ...options };
+      inquiry.quote = id;
+      inquiry.action = null;
+      run.quotes.set(id, quote);
+      return quote;
+    };
+    const makeOrder = (terms, signedAt, quote, options = {}) => {
+      const id = idFor('ORD', run.orders);
+      const order = { id, ...terms, total: BigInt(terms.quantity) * terms.unitPrice, signedAt,
+        source: quote ? 'quote' : 'direct', proposal: quote?.id,
+        fulfillment: 'awaiting-payment-request', ...options };
+      if (quote) {
+        quote.order = id;
+        quote.action = null;
+      }
+      run.orders.set(id, order);
+      return order;
+    };
+    const clearRecords = () => {
+      run.inquiries.clear();
+      run.quotes.clear();
+      run.orders.clear();
+      run.role = 'buyer';
+    };
+    function loadSamples() {
+      clearRecords();
+      const normal = makeInquiry({ sku: 'cotton-01', quantity: 12 }, clock('2026-07-02T09:00Z'));
+      const active = makeQuote(normal, clock('2026-07-02T11:00Z'));
+      makeInquiry({ sku: 'linen-02', quantity: 8 }, clock('2026-07-02T10:00Z'));
+      const noAction = makeInquiry({ sku: 'cotton-03', quantity: 5 }, clock('2026-07-02T10:30Z'));
+      makeQuote(noAction, clock('2026-07-02T11:30Z'), { action: null });
+      const noRfp = makeInquiry({ sku: 'linen-04', quantity: 4 }, clock('2026-07-02T10:45Z'));
+      makeQuote(noRfp, clock('2026-07-02T11:45Z'), { rfp: null });
+      makeOrder({ sku: 'cotton-01', quantity: 3, unitPrice: 1500n }, clock('2026-07-05T12:00Z'), null, { fulfillment: 'sample-receipts' });
+      const signed = makeInquiry({ sku: 'cotton-01', quantity: 12 }, clock('2026-07-02T09:00Z'));
+      const accepted = makeQuote(signed, clock('2026-07-02T11:00Z'));
+      makeOrder({ sku: signed.sku, quantity: signed.quantity, unitPrice: accepted.unitPrice }, clock('2026-07-02T12:00Z'), accepted);
+      return `已加载演示数据。${active.id} 可进入签约；另有无签约动作、缺少关联询价和已有履约凭证的样例。`;
+    }
+    const link = (label, route, style = '', icon = '', context = '') =>
+      `<a class="${style}" href="#${route}">${icon ? svg(icon) : ''}${label}${context ? `<span class="vh"> · ${esc(context)}</span>` : ''}</a>`;
+    const button = (label, action, style = '', id = '', icon = '') =>
+      `<button class="button ${style}" type="button" data-action="${action}"${id ? ` data-id="${id}"` : ''}>${icon ? svg(icon) : ''}${label}</button>`;
+    const tag = (text, color = 'blue') => `<span class="badge ${color}">${text}</span>`;
+    const note = (title, body, tone = '') => `<div class="notice ${tone}"><p><strong>${title}</strong></p><p>${body}</p></div>`;
+    const heading = (id, label, title, description) => `<div class="heading"><div class="row"><span class="feature">${id}</span><span class="eyebrow">${label}</span></div><h1 id="view-title" tabindex="-1">${title}</h1><p class="muted">${description}</p></div>`;
+    const facts = pairs => `<dl class="facts">${pairs.map(([label, value, style = '']) => `<div><dt>${label}</dt><dd class="${style}">${value}</dd></div>`).join('')}</dl>`;
+    const article = (title, body, style = '') => `<section class="panel stack ${style}"><h2>${title}</h2>${body}</section>`;
+    const blank = (title, detail, action = '') => `<div class="empty">${svg('inbox')}<p><strong>${title}</strong></p><p class="small muted">${detail}</p>${action}</div>`;
+    const references = (label, items) => `<details><summary>${label}</summary><ul>${items.map(([text, href]) => `<li><a href="${href}">${text}</a></li>`).join('')}</ul></details>`;
+    const back = (label, route) => link(label, route, 'back', 'back');
+    const announce = text => { live.textContent = text; };
+    function go(route, feedback = '') {
+      run.flash = feedback;
+      if (location.hash === `#${route}`) render();
+      else location.hash = route;
+    }
+    const heroArt = `<svg class="hero-art" viewBox="0 0 326 166" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="320" height="160" rx="19" fill="#254e9d" stroke="#829ee2"/>
+      <path d="M20 42h285M20 82h285M20 123h285M62 20v126M113 20v126M163 20v126M214 20v126M264 20v126" stroke="#7294e1" opacity=".28"/>
+      <path d="M72 82h42m-8-7 8 7-8 7m105-7h38m-8-7 8 7-8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="31" y="54" width="43" height="57" rx="9" fill="#244889" stroke="currentColor"/>
+      <path d="M43 73h19m-19 9h19m-19 9h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <rect x="124" y="33" width="78" height="99" rx="11" fill="#eaf0ff" stroke="currentColor"/>
+      <path d="M141 55h24m-24 16h45m-45 10h45m-45 10h32" stroke="#3e63ba" stroke-width="3" stroke-linecap="round"/>
+      <path d="m164 112 5 5 10-10" stroke="#16745b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="251" y="54" width="43" height="57" rx="9" fill="#244889" stroke="currentColor"/>
+      <path d="m272.5 70 11 6.4v12.3l-11 6.3-11-6.3V76.4Zm-11 6.4 11 6.3 11-6.3m-11 6.3V95" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>`;
+    function record(title, label, status, sub, action) {
+      return `<li><article class="record"><header><div class="row"><span class="mono">${label}</span>${status}</div><h3>${title}</h3><p class="small muted">${sub}</p></header>${action}</article></li>`;
+    }
+    const records = rows => `<ul class="card-list record-group">${rows.join('')}</ul>`;
+    const next = order => order.fulfillment === 'awaiting-payment-request';
+    const orderOrigin = order => order.source === 'direct' ? '直接签约' : order.source === 'quote' ? '按报价签约' : '来源暂未确认';
+    function orderStatus(order) {
+      if (!next(order)) return tag('有履约凭证', 'green');
+      return isBuyer() ? tag('等供货方请款', 'neutral') : tag('轮到供货方请款', 'amber');
+    }
+    function inquiryStatus(inquiry, quote) {
+      if (!quote) return inquiry.action === 'quote' ? tag(isBuyer() ? '等供货方报价' : '待我报价', isBuyer() ? 'neutral' : 'amber') : tag('当前无报价动作', 'neutral');
+      if (relatedOrder(quote)) return tag('已签约', 'green');
+      if (!relatedInquiry(quote)) return tag('询价资料暂不可用', 'neutral');
+      if (quote.action !== 'sign') return tag('已报价 · 当前无签约动作', 'neutral');
+      return isBuyer() ? tag('已报价 · 可进入签约', 'green') : tag('已报价 · 等询价方决定', 'neutral');
+    }
+    const orderRow = order => record(esc(order.sku), order.id, orderStatus(order),
+      `${orderOrigin(order)} · ${order.quantity} 件 · ${money(order.total)}`,
+      link('查看订单', orderRoute(order.id), 'button', 'arrow', order.id));
+    function inquiryRow(inquiry) {
+      const quote = quoteFor(inquiry);
+      const action = quote ? link('查看报价详情', quoteRoute(quote.id), 'button', 'arrow', quote.id)
+        : link('查看询价', inquiryRoute(inquiry.id), 'button', 'arrow', inquiry.id);
+      return record(esc(inquiry.sku), inquiry.id, inquiryStatus(inquiry, quote),
+        `${inquiry.quantity} 件 · ${quote ? `报价总额 ${money(quote.total)}` : `询价截止 ${time(inquiry.expiredAt)}`}`, action);
+    }
+    function workbench() {
+      const inquiries = [...run.inquiries.values()];
+      const orders = [...run.orders.values()];
+      const pendingInquiries = inquiries.filter(inquiry => {
+        if (!isBuyer()) return mayQuote(inquiry);
+        const quote = quoteFor(inquiry);
+        return quote && maySign(quote);
+      });
+      const pendingOrders = orders.filter(next);
+      const noInquiries = isBuyer()
+        ? blank('暂无可进入签约的报价', '发起询价后，可以切换到供货方视角回应。已报价但没有动作的单据仍可在询价列表查看。')
+        : blank('暂无等待报价的询价', '切换到采购方发起新的询价后，这里会出现可报价的单据。');
+      const noOrders = blank('暂无等待请款的订单', '签约后，在同一个订单视图查看合同和履约明细。', isBuyer() ? link('查看订单列表', 'O1', 'button') : '');
+      const counts = isBuyer()
+        ? [['收到报价', inquiries.filter(quoteFor).length], ['可进入签约', pendingInquiries.length], ['已签订单', orders.length]]
+        : [['待我报价', pendingInquiries.length], ['接续请款 · 故事提示', pendingOrders.length], ['可查看订单', orders.length]];
+      const actions = isBuyer()
+        ? link('发起询价', 'I1/new', 'button primary', 'plus') + link('直接签约', 'D1', 'button')
+        : link('查看询价列表', 'I1', 'button primary', 'arrow') + link('查看订单列表', 'O1', 'button');
+      return `<div class="hero"><div class="heading"><div class="row"><span class="feature">${deskRoute()}</span><span class="eyebrow">${isBuyer() ? '采购企业' : '供货企业'} · 协作概览</span></div>
+        <h1 id="view-title" tabindex="-1">${deskName()}</h1><p>${isBuyer() ? '查看已获报价的询价，核对可以签约的报价，并跟进已签订单。' : '处理正在等待报价的询价，查看轮到供货方的订单及已有履约凭证。'}</p>
+        <div class="actions">${actions}</div></div>${heroArt}</div>
+        <dl class="metrics">${counts.map(([label, count]) => `<div><dt>${label}</dt><dd class="numeric">${count}</dd></div>`).join('')}</dl>
+        <div class="columns"><div class="stack">
+          ${article(isBuyer() ? '可进入签约的报价' : '等我报价的询价', pendingInquiries.length ? records(pendingInquiries.map(inquiryRow)) : noInquiries)}
+          ${article(isBuyer() ? '等供货方接续的订单' : '轮到供货方接续的订单', pendingOrders.length ? records(pendingOrders.map(orderRow)) : noOrders)}
+        </div><aside class="panel scenario"><h2>从空数据走一次</h2><ol><li>以采购方视角发起询价。</li><li>在同一询价切换到供货方，提交报价。</li><li>切回采购方，查看报价详情并核对签约。</li><li>双方进入订单详情查看时间线；也可不经过询价直接签约。</li></ol>
+          <p class="small muted">也可选择“加载演示数据”直接查看无动作、凭证缺失和已有凭证。工作台分组是产品呈现，履约区只读。</p>
+          <details><summary>演示假设与业务依据</summary><ul class="small muted">
+            <li>切换的是评审视角，不是登录或授权；同一企业的磋商与订单身份如何关联，待确认。</li>
+            <li>按报价签约沿用原询价货号和件数。是否允许改变，待业务裁决。</li>
+            <li>开票时点与代办权限未定；不模拟履约办理。演示有效期来自模拟单据，不按本地时钟增删操作。</li>
+          </ul><p class="small"><a href="${baselines.context}">双角色材料</a> · <a href="product.md">产品规格与追踪</a></p></details></aside></div>`;
+    }
+    function inquiriesView() {
+      const items = [...run.inquiries.values()];
+      return `${heading('I1', '商品询价', '询价列表', isBuyer() ? '先看是否收到报价，再进入报价详情检查当前动作。' : '打开询价，检查当前是否提供报价动作。')}
+        ${article(isBuyer() ? '采购企业发出的询价' : '供货企业可见的询价',
+          `<p class="small muted">${items.length} 条 · 原型按单据录入次序展示</p>` + (items.length ? records(items.map(inquiryRow))
+            : blank('还没有询价', isBuyer() ? '从一张新的商品询价书开始。' : '请先从采购方视角发起询价。')) +
+          (isBuyer() ? `<div class="row">${link('发起询价', 'I1/new', 'button primary', 'plus')}</div>` : '') +
+          references('查看依据', [['商品询价与报价故事', baselines.negotiation], ['产品规格与追踪', 'product.md']]))}`;
+    }
+    function field(name, label, attrs, hint = '') {
+      const id = `input-${name}`;
+      return `<div class="field"><label for="${id}">${label}</label>${hint ? `<p class="small muted" id="${id}-hint">${hint}</p>` : ''}
+        <input id="${id}" name="${name}" aria-invalid="false" ${hint ? `aria-describedby="${id}-hint"` : ''} ${attrs}>
+        <p class="field-error" id="${id}-error" hidden></p></div>`;
+    }
+    function fieldsForm(direct) {
+      const title = direct ? '直接签约' : '发起询价';
+      return `${back(direct ? '返回订单列表' : '返回询价列表', direct ? 'O1' : 'I1')}
+        ${heading(direct ? 'D1' : 'I1', direct ? '采购方 · 订单身份' : '询价方 · 磋商身份', title,
+          direct ? '直接填写订单条款，不需要询价或报价。先核对，再签订模拟合同。' : '填写商品和数量；供货企业在报价方视角回应。')}
+        <form class="panel stack" id="terms-form" data-kind="${direct ? 'direct' : 'inquiry'}" novalidate>
+          ${field('sku', '货号（必填）', 'type="text" required autocapitalize="none" autocorrect="off" spellcheck="false"', '例如 cotton-01。')}
+          ${field('quantity', '订购件数（必填）', 'type="number" inputmode="numeric" required step="1"', direct ? '例如 3，填写整数件数。' : '例如 12，填写整数件数。')}
+          ${direct ? field('unitPrice', '每件单价（人民币分，必填）', 'type="number" inputmode="numeric" required step="1"', '例如 1500 分表示每件 15.00 元，不填订单总价。')
+            : field('spec', '规格实例 ID（选填）', 'type="text" autocapitalize="none" autocorrect="off" spellcheck="false"')}
+          <div class="row"><button class="button primary" type="submit">${direct ? '核对直签条款' : '提交询价'}</button>${link('取消', direct ? 'O1' : 'I1', 'button quiet')}</div>
+        </form>
+        ${article('单据依据', `<p class="muted">${direct ? '直接签约从订单入口办理；总价由模拟结果生成。' : '询价发起时间及截止时间显示在询价详情中。'}</p>` + references('查看业务故事', [[title, direct ? baselines.direct : baselines.negotiation]]))}`;
+    }
+    function inquiryView(inquiry) {
+      const quote = quoteFor(inquiry);
+      const box = quote
+        ? note('已有报价', '请打开报价详情查看当前报价及可用动作。') + `<div class="row">${link('查看报价详情', quoteRoute(quote.id), 'button primary', 'arrow')}</div>`
+        : mayQuote(inquiry)
+          ? note('当前可报价', '本轮报价的演示单价由模拟价格计算器提供，不需要手填报价金额。') + `<div class="row">${button('提交报价', 'quote', 'primary', inquiry.id)}</div>`
+          : note('当前无报价动作', isBuyer() && inquiry.action === 'quote' ? '采购企业在本环节是询价方。等待报价方回应，或切换到供货方体验。' : '本次表示未提供动作，不能自行推断原因。');
+      return `${back('返回询价列表', 'I1')}${heading('I1', isBuyer() ? '询价方 · 磋商身份' : '报价方 · 磋商身份', '询价详情', `商品询价书 · ${inquiry.id}`)}
+        ${article('询价条款', `<div class="row">${inquiryStatus(inquiry, quote)}</div>` + facts([['货号', esc(inquiry.sku)], ['订购件数', `${inquiry.quantity} 件`],
+          ...(inquiry.spec ? [['规格实例 ID', esc(inquiry.spec)]] : []), ['发起时间', time(inquiry.startedAt)], ['截止时间', time(inquiry.expiredAt)]]))}
+        ${article('报价', box + references('查看依据', [['询价与报价故事', baselines.negotiation], ['双角色材料', baselines.context]]))}`;
+    }
+    function quotationView(quote) {
+      const inquiry = relatedInquiry(quote);
+      const order = relatedOrder(quote);
+      const allowed = maySign(quote);
+      const origin = inquiry ? facts([['原询价', inquiry.id], ['货号', esc(inquiry.sku)], ['订购件数', `${inquiry.quantity} 件`]])
+        : note('询价资料暂不可用', '当前报价没有可读取的关联询价。货号和件数不填零，也不从报价金额反推；暂不进入签约。', 'warn');
+      const actionState = allowed
+        ? note('可进入签约', '当前报价提供签约动作。进入签约只是核对，确认提交后才会生成模拟合同。', 'ok')
+        : note(isBuyer() && quote.action === 'sign' ? '当前无法核对签约条款' : '当前未提供签约动作',
+          order ? '本报价已关联订单。请查看已有订单，不重复签约。'
+            : !inquiry ? '即使报价返回签约动作，也需先读到原询价以核对条款。可刷新重读或返回询价列表。'
+              : !isBuyer() ? '本环节由采购企业以询价方身份办理。请切回采购方视角查看其当前动作。'
+                : '报价仍可查看。动作缺失不一定是过期；可刷新重读，不会自动重试签约或转成直签。', 'warn');
+      return `${back(inquiry ? '返回询价' : '返回询价列表', inquiry ? inquiryRoute(inquiry.id) : 'I1')}
+        ${heading('Q1', isBuyer() ? '询价方 · 磋商身份' : '报价方 · 磋商身份', '报价详情', `商品报价单 · ${quote.id}。金额与有效期来自报价；货号和件数来自关联询价。`)}
+        <div class="columns"><div class="stack">
+          ${article('报价条款', facts([['每件单价', money(quote.unitPrice), 'numeric'], ['报价总额', money(quote.total), 'total numeric'],
+            ['有效期开始', time(quote.startedAt)], ['有效期截止', time(quote.expiredAt)]]))}
+          ${article('关联询价', origin)}
+        </div><div class="stack">${article('签约入口', actionState + `<div class="row">
+          ${allowed ? button('进入签约', 'review-quote', 'primary', quote.id) : ''}
+          ${order ? link('查看已有订单', orderRoute(order.id), 'button primary', 'arrow', order.id) : ''}
+          ${button('刷新', 'refresh', '', quote.id)}</div>` +
+          `<p class="small muted">刷新会重读当前视角的演示表示，不联网，不提交签约。</p>` +
+          references('查看签约依据', [['Q1 独立试用与复核', baselines.review], ['经报价签约 · order-from-quotation#sign', baselines.signing], ['经报价签约故事', baselines.fromQuote]]))}</div></div>`;
+    }
+    function ordersView() {
+      const orders = [...run.orders.values()];
+      return `${heading('O1', '商品订单', '订单列表', '两条路径进入同一张订单视图。打开合同，查看签约来源、履约时间线和已有凭证。')}
+        ${article(isBuyer() ? '采购企业的订单' : '供货企业的订单',
+          `<p class="small muted">${orders.length} 条 · 原型按单据录入次序展示</p>` + (orders.length ? records(orders.map(orderRow))
+            : blank('还没有订单', isBuyer() ? '可按报价签约，也可直接签约。' : '采购企业签约后，可在这里查看模拟订单。')) +
+          (isBuyer() ? `<div class="row">${link('直接签约', 'D1', 'button primary', 'plus')}${link('查看询价列表', 'I1', 'button')}</div>` : '') +
+          references('查看依据', [['两种签约的订单依据', baselines.signing]]))}`;
+    }
+    const receipt = (label, values) => `<details><summary>${label}</summary>${facts(values)}</details>`;
+    function completedStages(order) {
+      return [
+        ['货款支付', '已有凭证', '供货方申请，采购方出具支付回执。', receipt('查看支付凭证', [
+          ['支付申请发起', time(clock('2026-07-05T13:00Z'))], ['支付回执确认', time(clock('2026-07-05T14:00Z'))],
+          ['渠道支付凭证号', 'direct-order-payment-trace'], ['已付货款', money(order.total)]])],
+        ['商品交付', '已有凭证', '采购方申请，供货方出具交付回执。', receipt('查看交付凭证', [
+          ['交付申请发起', time(clock('2026-07-05T15:00Z'))], ['交付回执确认', time(clock('2026-07-06T09:00Z'))],
+          ['仓储发货单号', 'direct-order-dispatch-note'], ['实际交付件数', `${order.quantity} 件`]])],
+        ['发票开具', '已有凭证', '采购方申请，税务开票服务返回开具确认。', receipt('查看发票凭证', [
+          ['发票开具申请发起', time(clock('2026-07-06T10:00Z'))], ['开具确认时间', time(clock('2026-07-06T11:00Z'))],
+          ['电子发票号', 'direct-order-invoice'], ['票面金额', money(order.total)]])]
+      ];
+    }
+    function timeline(order, quote, inquiry) {
+      const stages = [];
+      if (order.source === 'quote') stages.push(
+        ['商品询价', inquiry ? '已有单据' : '资料暂不可用', inquiry ? `询价方 · ${time(inquiry.startedAt)}` : '未取得关联询价，不能判断它没有发生。',
+          inquiry ? link('查看原询价', inquiryRoute(inquiry.id), 'button') : ''],
+        ['商品报价', quote ? '已有单据' : '资料暂不可用', quote ? `报价方 · ${time(quote.startedAt)}` : '未取得关联报价，不按合同金额推断报价。',
+          quote ? link('查看报价详情', quoteRoute(quote.id), 'button') : '']);
+      stages.push(['合同签订', '已有单据', `${order.source === 'quote' ? '询价方' : '采购方'} · ${time(order.signedAt)} · ${order.id}`, '']);
+      stages.push(...(order.fulfillment === 'sample-receipts' ? completedStages(order) : [
+        ['货款支付', '凭证尚未产生', '当前模拟订单尚无支付申请与支付回执。故事下一步由供货方发起货款支付申请。', ''],
+        ['商品交付', '凭证尚未产生', '当前模拟订单尚无交付申请或交付回执，未确认实交件数或发货单号。', ''],
+        ['发票开具', '凭证尚未产生', '当前模拟订单尚无开票申请或开具确认，未确认电子发票号。', '']
+      ]));
+      return `<section class="panel stack"><div class="row"><span class="feature">T1</span><h2>履约时间线</h2></div>
+        <p class="small muted">模拟单据按故事顺序呈现。只读，不提供请款、支付、发货或开票操作；不按本地时间判断履约状态。</p>
+        ${order.source === 'direct' ? note('询价与报价：不适用', '本订单直接签约；时间线从合同签订开始。') : ''}
+        <ol class="timeline">${stages.map(([label, state, detail, entry], index) => {
+          const present = state === '已有单据' || state === '已有凭证';
+          return `<li><span class="track" aria-hidden="true"><span class="stage-number${present ? ' present' : ''}">${String(index + 1).padStart(2, '0')}</span></span>
+            <div class="stage"><div class="row"><h3>${label}</h3>${tag(state, present ? 'green' : 'neutral')}</div>
+            <p class="small muted">${detail}</p>${entry && (entry.startsWith('<a') ? `<div class="actions">${entry}</div>` : entry)}</div></li>`;
+        }).join('')}</ol>
+        ${references('查看履约依据', [['合同之后谁发起、谁确认', `${baselines.context}#已发布事实合同之后谁发起谁确认`], ['产品规格与追踪', 'product.md']])}</section>`;
+    }
+    function orderView(order) {
+      const quote = run.quotes.get(order.proposal);
+      const inquiry = quote && relatedInquiry(quote);
+      const task = next(order) ? note(isBuyer() ? '等供货方接续' : '轮到供货方接续',
+        '故事下一步是供货方凭合同发起货款支付申请。此处只供查看；提示不是现实授权，也不是订单的总状态。')
+        : note('可查看已有凭证', '支付、交付和开票凭证在下方时间线内展开查看。', 'ok');
+      return `${back('返回订单列表', 'O1')}${heading('O1', `${isBuyer() ? '采购方' : '供货方'} · 订单身份`, '订单详情', `商品订单合同 · ${order.id}。磋商身份与订单身份在真实系统中仍须分别核验。`)}
+        <div class="columns"><div class="stack">${article('合同条款', facts([['货号', esc(order.sku)], ['订购件数', `${order.quantity} 件`],
+          ['每件单价', money(order.unitPrice), 'numeric'], ['合同总价', money(order.total), 'total numeric'], ['签订时间', time(order.signedAt)]]) +
+          references('查看两种签约依据', [['签约调用与验收依据', baselines.signing]]))}</div>
+        ${article('签约来源与接续', `<p>${tag(orderOrigin(order))}</p>` + (
+          order.source === 'direct' ? '<p>无报价来源：直接签约未经过询价或报价。</p>'
+            : quote ? `<div class="row">${link('查看来源报价', quoteRoute(quote.id), 'button', 'arrow', quote.id)}</div>`
+              : '<p>来源资料暂不可用，不能据此判为直接签约。</p>') + task)}</div>
+        ${timeline(order, quote, inquiry)}`;
+    }
+    function current() {
+      const hash = location.hash.slice(1);
+      if (hash === 'content' || !hash) return [deskRoute()];
+      return hash.split('/');
+    }
+    function missing(returnRoute, label) {
+      return `${back(`返回${label}`, returnRoute)}${heading(returnRoute, '单据读取', '当前无法读取单据', '此模拟单据在当前会话里不可用；不能据此断言它从未产生。')}<p class="notice warn">可以回到${label}选择本次会话中的单据。刷新页面会清除会话数据。</p>`;
+    }
+    function render({ initial = false, refresh = false } = {}) {
+      const [page, id] = current();
+      const inquiry = run.inquiries.get(id);
+      const quote = run.quotes.get(id);
+      const order = run.orders.get(id);
+      const flash = run.flash;
+      run.flash = '';
+      let active = 'home';
+      let view;
+      if (page === 'I1') {
+        active = 'inquiries';
+        view = id === 'new' && isBuyer() ? fieldsForm(false) : id && id !== 'new'
+          ? (inquiry ? inquiryView(inquiry) : missing('I1', '询价列表')) : inquiriesView();
+      } else if (page === 'Q1') {
+        active = 'inquiries';
+        view = quote ? quotationView(quote) : missing('I1', '询价列表');
+      } else if (page === 'O1' || page === 'D1') {
+        active = 'orders';
+        view = page === 'D1' && isBuyer() ? fieldsForm(true) : id
+          ? (order ? orderView(order) : missing('O1', '订单列表')) : ordersView();
+      } else {
+        view = workbench();
+      }
+      content.innerHTML = (flash ? `<p class="notice ok">${esc(flash)}</p>` : '') + view;
+      const navHome = byId('nav-home');
+      navHome.href = `#${deskRoute()}`;
+      const [navName, navId] = navHome.querySelectorAll('span');
+      navName.textContent = deskName();
+      navId.textContent = deskRoute();
+      const role = isBuyer() ? '采购方' : '供货方';
+      byId('role-label').textContent = `当前视角：${role}`;
+      byId('switch-role').querySelector('span').textContent = isBuyer() ? '切换到供货方' : '切换到采购方';
+      for (const key of ['home', 'inquiries', 'orders']) {
+        const nav = byId(`nav-${key}`);
+        if (active === key) nav.setAttribute('aria-current', page === 'Q1' || page === 'D1' || Boolean(id) ? 'location' : 'page');
+        else nav.removeAttribute('aria-current');
+      }
+      document.title = `${byId('view-title').textContent} · 商品采购协作原型`;
+      if (!initial) (refresh ? content.querySelector('[data-action="refresh"]') : byId('view-title'))?.focus();
+      if (flash) announce(flash);
+    }
+    function openConfirm({ title, description, body = '', approve, cancel = '取消', action }) {
+      confirmAction = action;
+      dialogContent.innerHTML = `<h2 id="dialog-title">${title}</h2><p class="muted" id="dialog-note">${description}</p>${body}
+        <div class="row"><button class="button" type="button" data-action="dismiss" autofocus>${cancel}</button>
+        ${button(approve, 'confirm', 'primary')}</div>`;
+      dialog.showModal();
+    }
+    function reviewTerms(terms, quote) {
+      const view = quote ? quoteRoute(quote.id) : 'D1';
+      const total = quote ? quote.total : BigInt(terms.quantity) * terms.unitPrice;
+      openConfirm({
+        title: quote ? '核对报价并签约' : '核对直接签约条款',
+        description: quote ? '货号、件数沿用原询价，单价取自报价。确认前不会生成合同。' : '本次直接签约不关联询价或报价。确认前不会生成合同。',
+        body: facts([...(quote ? [['当前报价', quote.id]] : []), ['货号', esc(terms.sku)], ['订购件数', `${terms.quantity} 件`],
+          ['每件单价', money(terms.unitPrice)], [quote ? '报价总额' : '预计总价', money(total), 'total'],
+          ...(quote ? [['有效期开始', time(quote.startedAt)], ['有效期截止', time(quote.expiredAt)]] : [])]) +
+          '<p class="small muted">确认仅创建离线模拟合同，不构成真实签约。总额不作为提交字段。</p>',
+        approve: quote ? '确认按报价签约' : '确认直接签约',
+        cancel: quote ? '返回报价详情' : '返回修改',
+        action() {
+          if (current().join('/') !== view || !isBuyer()) return;
+          if (quote && !maySign(quote)) {
+            go(view, '当前未提供可用签约入口，未生成合同。请刷新重读。');
+            return;
+          }
+          const order = makeOrder(terms, Date.now(), quote);
+          go(orderRoute(order.id), quote
+            ? `模拟签约成功，已生成 ${order.id}。现在以同一演示企业的订单采购方身份查看合同。`
+            : `模拟直签成功，已生成 ${order.id}。`);
+        }
+      });
+    }
+    function switchRole() {
+      const [page, id] = current();
+      run.role = isBuyer() ? 'supplier' : 'buyer';
+      const label = isBuyer() ? '采购方' : '供货方';
+      const target = page === 'D1' ? 'O1' : page === 'I1' && id === 'new' ? 'I1'
+        : ['I1', 'Q1', 'O1'].includes(page) ? [page, id].filter(Boolean).join('/') : deskRoute();
+      go(target, `已切换到${label}演示视角。`);
+    }
+    function changeDataset(load) {
+      const action = () => {
+        let message = '已重置为空数据，并返回采购工作台。';
+        if (load) message = loadSamples();
+        else clearRecords();
+        go('B1', message);
+      };
+      if (!run.inquiries.size && !run.orders.size) {
+        action();
+        return;
+      }
+      openConfirm({ title: load ? '加载演示数据？' : '重置为空数据？',
+        description: '这会清除本次会话中的模拟单据，并返回采购工作台。',
+        approve: load ? '确认加载演示数据' : '确认重置', action });
+    }
+    function validateField(input) {
+      const sku = input.name === 'sku';
+      const numeric = input.type === 'number';
+      const native = input.validity;
+      const error = numeric && (native.badInput || native.stepMismatch || (!native.valueMissing && !Number.isSafeInteger(input.valueAsNumber)))
+        ? '请输入可在原型中准确表示的整数。'
+        : native.valueMissing || (sku && !input.value.trim())
+          ? ({ sku: '请输入货号。', quantity: '请输入订购件数。', unitPrice: '请输入每件单价（人民币分）。' })[input.name] : '';
+      const errorNode = byId(`${input.id}-error`);
+      errorNode.textContent = error;
+      errorNode.hidden = !error;
+      input.setAttribute('aria-invalid', String(Boolean(error)));
+      const descriptions = [byId(`${input.id}-hint`)?.id, error ? errorNode.id : ''].filter(Boolean);
+      if (descriptions.length) input.setAttribute('aria-describedby', descriptions.join(' '));
+      else input.removeAttribute('aria-describedby');
+      return error;
+    }
+    function submitTerms(event) {
+      const form = event.target;
+      if (form.id !== 'terms-form') return;
+      event.preventDefault();
+      clearTimeout(errorAnnouncement);
+      if (!isBuyer()) return;
+      const inputs = [...form.querySelectorAll('input')];
+      let firstInvalid;
+      for (const input of inputs) {
+        if (validateField(input)) firstInvalid ??= input;
+      }
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      const fields = form.elements;
+      const terms = { sku: fields.sku.value.trim(), quantity: fields.quantity.valueAsNumber };
+      if (form.dataset.kind === 'direct') {
+        reviewTerms({ ...terms, unitPrice: BigInt(fields.unitPrice.valueAsNumber) });
+      } else {
+        form.querySelector('button[type="submit"]').disabled = true;
+        const inquiry = makeInquiry({ ...terms, spec: fields.spec.value.trim() }, Date.now());
+        go(inquiryRoute(inquiry.id), `已发起询价 ${inquiry.id}。切换到供货方可接续报价。`);
+      }
+    }
+    let errorAnnouncement;
+    const edited = new WeakSet();
+    content.addEventListener('input', ({ target }) => {
+      if (!(target instanceof HTMLInputElement)) return;
+      edited.add(target);
+      clearTimeout(errorAnnouncement);
+      if (target.getAttribute('aria-invalid') === 'true') validateField(target);
+    });
+    content.addEventListener('focusout', ({ target }) => {
+      if (!edited.has(target)) return;
+      const wasInvalid = target.getAttribute('aria-invalid') === 'true';
+      const error = validateField(target);
+      if (error && !wasInvalid) {
+        clearTimeout(errorAnnouncement);
+        errorAnnouncement = setTimeout(() => {
+          if (target.isConnected) announce(error);
+        }, 160);
+      }
+    });
+    content.addEventListener('submit', submitTerms);
+    document.querySelector('.skip').addEventListener('click', event => {
+      event.preventDefault();
+      content.focus();
+    });
+    byId('switch-role').addEventListener('click', switchRole);
+    document.addEventListener('click', event => {
+      const control = event.target.closest('button[data-action]');
+      if (!control) return;
+      const { action, id } = control.dataset;
+      switch (action) {
+        case 'quote': {
+          const inquiry = run.inquiries.get(id);
+          if (inquiry && mayQuote(inquiry)) {
+            const quote = makeQuote(inquiry, Date.now());
+            go(inquiryRoute(id), `已提交报价 ${quote.id}。切回采购方，再查看报价详情。`);
+          }
+          break;
+        }
+        case 'review-quote': {
+          const quote = run.quotes.get(id);
+          if (quote && maySign(quote)) {
+            const inquiry = relatedInquiry(quote);
+            reviewTerms({ sku: inquiry.sku, quantity: inquiry.quantity, unitPrice: quote.unitPrice }, quote);
+          }
+          break;
+        }
+        case 'refresh':
+          run.flash = '已刷新当前视角的演示报价和动作；没有提交签约。';
+          render({ refresh: true });
+          break;
+        case 'seed': changeDataset(true); break;
+        case 'reset': changeDataset(false); break;
+        case 'dismiss':
+          confirmAction = undefined;
+          dialog.close();
+          break;
+        case 'confirm': {
+          const actionToRun = confirmAction;
+          confirmAction = undefined;
+          dialog.close();
+          actionToRun?.();
+          break;
+        }
+      }
+    });
+    dialog.addEventListener('cancel', () => { confirmAction = undefined; });
+    window.addEventListener('hashchange', () => {
+      if (dialog.open) {
+        confirmAction = undefined;
+        dialog.close();
+      }
+      render();
+    });
+    render({ initial: true });
+  </script>
+</body>
+</html>

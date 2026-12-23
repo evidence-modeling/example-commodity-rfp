@@ -17,6 +17,8 @@ scripts/accept --with-ui
 
 验收自行启动临时数据库和服务。若要手动操作页面，再按下面的步骤启动开发环境。
 
+[双角色产品规格与读取需求](docs/product.md) · [离线交互原型](docs/prototype.html)（下载后在浏览器打开，不连接服务） · [工作交接](docs/signing-handoff.md) · [分层验收记录](docs/acceptance-results.md)。设计稿不是已上线的工作台。
+
 ## 本机体验
 
 ```sh
@@ -70,13 +72,16 @@ scripts/tasks order-from-quotation 'order-from-quotation#sign'
 
 ### 自测与失败定位
 
-`scripts/accept --with-ui` 构建前后端，核对已发布的交付物并运行 Java 单元测试。它在独立 MySQL 上启动真实服务，先执行完整 HTTP 验收，再用 Playwright 访问同一服务。页面测试默认占用本机 15173 端口，可用 `RFP_UI_PORT` 调整。省略 `--with-ui` 仅执行服务端检查。退出时自动清理测试进程和临时库，不改开发库。
+`scripts/accept` 先打印本次 `.evidence/reports/run.*/summary.json`，检查模型、故事和发布物，构建后端并运行 Java 测试。在独立 MySQL 上启动真实服务，核对询价和订单的主体隔离，再逐条执行 HTTP 验收。加 `--with-ui` 还会构建前端并在 HTTP 通过后用 Playwright 访问同一服务。页面默认占用本机 15173 端口，可用 `RFP_UI_PORT` 调整。退出时清理进程和临时库，不改开发库。
+
+先看 `baseline`、`scope` 和 `layers`，再按 `failed` 查同名检查。层内 `passed/expected` 是本次选中检查的计数，不是覆盖率。HTTP 按流程计数；产品层分开标识页面、API 防护用例和人审。退出 0 只表示所选自动检查通过。未选产品为 `not_selected`，页面通过后人审仍为 `pending_review`。人审另附同一次运行的结论，不改原报告。应用 CI 在安装前建清单，失败也从 **Application acceptance → Artifacts → application-reports** 下载已有报告；它不能替代需要授权地址的独立部署验收。
 
 | 要定位的问题 | 检查与证据 |
 | --- | --- |
-| 编译或单元测试失败 | `npm --prefix frontend run build` 查看终端诊断；`mvn -f backend/pom.xml test` 查看 `backend/target/surefire-reports/`。构建或导出失败时可能还没有本次服务报告。 |
-| 服务或 HTTP 失败 | 在本次 `.evidence/reports/run.*/` 查 `service.log`、`stories.json`、`protocol.json` 和故障场景 JSON。按失败步骤的 `flow`、`occurrenceId` 查 `scripts/tasks` 和 `.evidence/delivery/implementation/triage.json`。全部分组跑完后比较 `expected` 和 `actual`。故障注入只用于隔离服务。 |
-| 页面失败 | 保存 `frontend/test-results/` 中的失败跟踪。开发服务运行时可用 `npm --prefix frontend run e2e` 复现；正式复验重跑 `scripts/accept --with-ui`。 |
+| 初始化、模型或发布物 | 查作业日志、`setup.log`、`model.json`、`stories-model.json` 与 `export.log`；漂移时先对照固定版本和文件差异，不自动重导出。 |
+| 编译、单元或隔离失败 | 本次目录的 `frontend.log`、`java.log`、`java/`、`database.log`、`service.log` 和 `isolation.log`。构建失败后没有本次服务结果。 |
+| HTTP 失败 | 查 `stories.json`、`protocol.json` 和故障场景 JSON。按 `first.lookup` 查任务，按 `flow`、`occurrenceId` 比对原始断言和 `unmet`。故障注入只用于隔离服务。 |
+| 页面失败 | `browser.json`、`browser.log` 和 `traces/`；按 `cases` 的功能编号、测试文件与 `work` 回查产品和能力。复验用摘要中的 `command`。 |
 
 脚本遇错即停。保留原始结果，修复后重跑失败命令和受影响的路径。交接时给出提交、CLI 版本、操作前置、期望与实际结果、脱敏后的请求和报告位置。漏跑、跳过、环境异常和契约漂移不能记作通过，Mock 回放也不能替代 HTTP 验收。
 
