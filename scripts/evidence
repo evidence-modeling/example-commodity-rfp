@@ -20,16 +20,17 @@ if [ "$actual" != "evidence/$CLI_VERSION" ]; then
   echo "Expected evidence/$CLI_VERSION, got $actual" >&2
   exit 1
 fi
-node - "$prefix" "$CLI_VERSION" <<'NODE'
+node - "$prefix" <<'NODE'
 const fs = require('node:fs');
 const path = require('node:path');
 const root = fs.realpathSync(process.argv[2]);
-const platform = '@jayclock/evidence-cli-oasdiff-' + process.platform + '-' + process.arch;
 const cli = fs.realpathSync(path.join(root, 'node_modules/.bin/evidence'));
-const file = require('node:module').createRequire(cli).resolve(platform + '/package.json');
-if (![cli, file].every(p => p.startsWith(root + path.sep)) || require(file).version !== process.argv[3])
-  throw Error('Expected local ' + platform + '@' + process.argv[3]);
-require('node:child_process').execFileSync(path.join(path.dirname(file), 'bin', process.platform === 'win32' ? 'oasdiff.exe' : 'oasdiff'), ['--version']);
+const launcher = require('node:module').createRequire(cli).resolve('@oasdiff/oasdiff/bin/oasdiff.js');
+if (![cli, launcher].every(p => p.startsWith(root + path.sep)))
+  throw Error('Expected local CLI and @oasdiff/oasdiff');
+const pin = require(path.resolve(path.dirname(cli), '../package.json')).dependencies['@oasdiff/oasdiff'];
+const version = require('node:child_process').execFileSync(process.execPath, [launcher, '--version'], { encoding: 'utf8' });
+if (version.trim() !== 'oasdiff version ' + pin) throw Error('Expected oasdiff ' + pin);
 NODE
 printf '%s\n' "$actual" >&2
 exec "$cli" "$@"

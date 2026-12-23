@@ -10,5 +10,5 @@ CLI_VERSION=$(node -e '
   process.stdout.write(value);
 ')
 npm install --prefix "$PWD/.evidence-cli" --no-save --no-package-lock --include=optional \
-  --registry https://registry.npmjs.org "@jayclock/evidence-cli@$CLI_VERSION"
+  --registry https://registry.npmjs.org "@evidence-modeling/cli@$CLI_VERSION"
 exec scripts/evidence --version
