@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if (( $# < 1 || $# > 2 )); then
+  echo 'usage: scripts/tasks FLOW [OCCURRENCE]' >&2
+  exit 2
+fi
+implementation=.evidence/delivery/implementation
+jq -e --arg flow "$1" --arg occurrence "${2:-}" --slurpfile manifest "$implementation/manifest.json" '
+  if .source != $manifest[0].source then error("manifest and plan have different sources") end |
+  INDEX($manifest[0].data.slices[]; .sliceKey) as $cards |
+  INDEX(.data.tasks[]; .taskId) as $tasks |
+  def selected: .flowId == $flow and ($occurrence == "" or .occurrenceId == $occurrence);
+  def assignment:
+    [.occurrences[] | select(selected)] as $calls | select($calls | length > 0) |
+    ($cards[.sliceKey].file // error("missing capability card")) as $file |
+    ([$calls[].occurrenceId | @uri] | INDEX(.)) as $ids |
+    {taskId, responsibility, objective, sliceKey, card: (".evidence/delivery/implementation/" + $file),
+     requires, calls: $calls, gaps,
+     prerequisites: [.scenarioPrerequisites[] | select(.occurrence | selected)],
+     obligations: [.obligationRefs[].obligationId | select(startswith($flow + "/")) |
+                   select($ids[split("/")[1]] != null)]};
+  {source, flow: $flow, batches: [.data.batches[] |
+    {batchId, tasks: [.taskIds[] | $tasks[.] | assignment]} | select(.tasks | length > 0)]} |
+  if .batches == [] then error("no task matches flow and occurrence") end
+' "$implementation/plan.json"

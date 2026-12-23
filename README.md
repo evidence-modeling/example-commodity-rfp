@@ -1,14 +1,35 @@
 # 商品询价与订单签约
 
-在 Evidence 桌面端打开本仓库根目录。已安装 Evidence CLI 时，可以在这里运行 `evidence inspect --workspace .`。
+所有命令从本仓库根目录运行。准备 JDK 17、Maven 3.9、Docker Compose v2 或更高版本、Node.js 22.22.2 或更高的 22.x 版本、npm 和 jq。不需要 Evidence 框架源码、全局 CLI 或技能包。
 
-下文的 `pnpm` 命令和参考服务使用 [Evidence 主仓库](https://github.com/evidence-modeling/Evidence) 的工具链。在主仓库根目录运行以下命令，后续命令也从该目录执行。
+## 安装与验收
+
+安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 装入 `.evidence-cli/`。核对打印版本。若 npm 返回 E404 或缺少平台包，先确认公开版本和可选依赖是否可用。不要用旧安装或全局命令代替本次安装。
 
 ```sh
-pnpm install
-pnpm examples:fetch commodity-rfp
-pnpm nx build cli
+scripts/install-evidence
+scripts/evidence --version
+scripts/evidence export --verify
+npm --prefix frontend ci
+(cd frontend && npx playwright install chromium)
+scripts/accept --with-ui
 ```
+
+验收自行启动临时数据库和服务。若要手动操作页面，再按下面的步骤启动开发环境。
+
+## 本机体验
+
+```sh
+docker compose up -d --wait
+mvn -f backend/pom.xml spring-boot:run
+# 在另一终端启动页面，打开 http://127.0.0.1:5173
+npm --prefix frontend run dev
+```
+
+- **直接签约**。选择采购方，填写货号、数量和单价，提交后核对订单详情。切到供货方后可查阅订单。
+- **询价签约**。采购方为 `cotton-01` 发起 12 件的询价。切换到供货方，打开询价并报价。切回采购方核对单价 12.50 元、总价 150.00 元，按报价签约并打开订单。签约后该报价不再提供签约动作。示例价目表之外的货号可以询价，报价时会提示没有有效价格。
+
+开发库使用 MySQL 8.4，`docker compose down` 停止服务并保留数据。身份由本地角色切换模拟，测试头和数据库口令仅限本机，禁止暴露到公网。
 
 ## 业务背景
 
@@ -37,57 +58,41 @@ pnpm nx build cli
 
 从 `.evidence/INDEX.md` 进入 `delivery/implementation/tasks.md` 按批次分派。用 `plan.json` 查看任务前置，按 `interactions.md` 和同一张能力卡区分 `direct-order#sign` 与 `order-from-quotation#sign`。沿能力卡的调用实例查 HTTP 义务，再按 `acceptance/bruno-tool-binding.json` 找到已映射的 Bruno 请求。路径均相对于 `.evidence/`。
 
-## 运行案例
-
-先在仓库根目录完成 `pnpm install` 和 `pnpm nx build cli`，然后执行以下三条命令。
+## 按签约路径定位任务
 
 ```sh
-pnpm evidence check --workspace examples/commodity-rfp --scope c4ba2d7b-cf05-58b9-95e4-d24365c36c34
-pnpm evidence story --workspace examples/commodity-rfp --flow order-from-quotation
-pnpm evidence export --workspace examples/commodity-rfp --verify
+scripts/evidence story --flow direct-order
+scripts/tasks direct-order 'direct-order#sign'
+scripts/tasks order-from-quotation 'order-from-quotation#sign'
 ```
 
-### 运行 HTTP 黑盒验收
+在输出中按 `taskId` 找到任务和 `card`。`requires` 指向工程前置任务，`prerequisites` 描述调用所需的业务数据。例如签约开发可以提前开始，但按报价签约的真实请求必须先有有效报价。把 `obligations` 对应的检查和 `gaps` 中的缺口分开记录。
 
-Node.js 与 Python 版本共用同一组 HTTP 检查。以订单参与方身份访问 `GET /`，沿 `ev:commodity-orders` 进入订单集合。请求 `GET /commodity-orders?limit=1` 后可直接跟随 `_links.next.href` 翻页，末页的 `nextCursor` 为 `null`。签约时若提交服务端核算的总额，HTTP 422 的 `application/problem+json` 响应会指出 `errors[0].pointer` 为 `/total_amount_minor`。
+### 自测与失败定位
 
-案例自带零依赖参考后端（[reference-server/server.mjs](reference-server/server.mjs)）。可直接运行主流程，或用 `--rule` 核对特定的技术拒收：
+`scripts/accept --with-ui` 构建前后端，核对已发布的交付物并运行 Java 单元测试。它在独立 MySQL 上启动真实服务，先执行完整 HTTP 验收，再用 Playwright 访问同一服务。页面测试默认占用本机 15173 端口，可用 `RFP_UI_PORT` 调整。省略 `--with-ui` 仅执行服务端检查。退出时自动清理测试进程和临时库，不改开发库。
 
-```sh
-# 终端 1：启动零依赖参考后端（默认端口 8080）
-pnpm example:commodity-rfp:server
+| 要定位的问题 | 检查与证据 |
+| --- | --- |
+| 编译或单元测试失败 | `npm --prefix frontend run build` 查看终端诊断；`mvn -f backend/pom.xml test` 查看 `backend/target/surefire-reports/`。构建或导出失败时可能还没有本次服务报告。 |
+| 服务或 HTTP 失败 | 在本次 `.evidence/reports/run.*/` 查 `service.log`、`stories.json`、`protocol.json` 和故障场景 JSON。按失败步骤的 `flow`、`occurrenceId` 查 `scripts/tasks` 和 `.evidence/delivery/implementation/triage.json`。全部分组跑完后比较 `expected` 和 `actual`。故障注入只用于隔离服务。 |
+| 页面失败 | 保存 `frontend/test-results/` 中的失败跟踪。开发服务运行时可用 `npm --prefix frontend run e2e` 复现；正式复验重跑 `scripts/accept --with-ui`。 |
 
-# 终端 2：加载只供本地使用的两个测试主体
-export EVIDENCE_ACCEPTANCE_AUTH_PROFILES="$(node --input-type=module -e 'import { fixtureProfiles } from "./examples/commodity-rfp/reference-server/server.mjs"; console.log(JSON.stringify(fixtureProfiles()))')"
+脚本遇错即停。保留原始结果，修复后重跑失败命令和受影响的路径。交接时给出提交、CLI 版本、操作前置、期望与实际结果、脱敏后的请求和报告位置。漏跑、跳过、环境异常和契约漂移不能记作通过，Mock 回放也不能替代 HTTP 验收。
 
-# 核对主流程的 15,000 分总价，并验证不可提交服务端字段
-pnpm evidence test --workspace examples/commodity-rfp --target http://127.0.0.1:8080 --tier smoke --tier happy
-pnpm evidence test --workspace examples/commodity-rfp --target http://127.0.0.1:8080 --rule input.forbidden_field
-```
+### 人工评审
 
-完整黑盒回归用以下命令。它在临时端口运行全部验收流，包括 401、跨主体拒绝、条件 GET、幂等重放及单例竞争。报价过期和开票能力错误由测试夹具注入；普通启动不会注入这些错误。示例主体只用于本机，不是生产认证凭据：
-
-```sh
-pnpm example:commodity-rfp:accept
-```
-
-### 用同一套验收切换到 Python
-
-[Python 标准库参考后端](reference-server-py/server.py) 与 Node 版共用自包含 OpenAPI 和 AcceptancePlan，独立实现计价、订单状态和拒收逻辑。安装 Python 3.9+ 后从仓库根目录运行：
-
-```sh
-pnpm example:commodity-rfp:accept-python
-```
-
-它复用 Node 版的黑盒回归脚本和认证样例，验证所有验收流（含注入的报价、开票拒绝），不要求安装 Python 包。若只想启动服务，将原命令换成 `python3 examples/commodity-rfp/reference-server-py/server.py`，再用同一条 `evidence test --target` 命令访问本机端口。普通 Node 构建与验收不依赖 Python。
+- **页面**：在桌面与窄屏分别完成两种签约。用键盘检查标签与焦点顺序，观察加载、空列表、无有效价格后的恢复、控制台错误和横向溢出。对照提交请求、响应和页面金额；切换角色后不应残留旧动作。附截图和脱敏请求，注明未核对的设计项。
+- **代码**：从签约入口追到凭证写入。核对鉴权、列表与单据的主体范围、未知字段和总价覆盖的处理。检查并发提交、同键不同参数、过期边界、事务回滚和条件读取；核对客户端是否忽略前一角色的迟到响应。记录文件位置、触发条件、影响和复验方法。
+- **变更依据**：若业务预期不明确，交回建模方裁决，不为通过测试而改断言。对比已发布的基线工作区 `BASE` 时，分别运行 `scripts/evidence impact --baseline-workspace "$BASE"` 查看任务变化、`scripts/evidence diff "$BASE" . --format json` 查看接口兼容性。接口兼容不代表业务行为未变。
 
 ### 前端怎样接入签约
 
 在仓库根目录查询两个调用实例，比较角色、字段责任和操作前置。
 
 ```sh
-pnpm evidence context 'direct-order#sign' --flow direct-order --workspace examples/commodity-rfp --audience frontend
-pnpm evidence context 'order-from-quotation#sign' --flow order-from-quotation --workspace examples/commodity-rfp --audience frontend
+scripts/evidence context 'direct-order#sign' --flow direct-order --audience frontend
+scripts/evidence context 'order-from-quotation#sign' --flow order-from-quotation --audience frontend
 ```
 
 直接签约时，从采购方的 `GET /` 响应查 `ev:sign-commodity-order`。经报价签约时，先取得有效报价，再以有权签约的角色读取报价详情，跟随当次响应的动作链接。供货方收到报价结果时没有这条签约链接，签约后再查报价也不能重复签约。
@@ -99,23 +104,11 @@ pnpm evidence context 'order-from-quotation#sign' --flow order-from-quotation --
 本例在 `.evidence/config.json` 里启用了 TypeScript、HTTP 和 MSW。用 [api.d.ts](.evidence/delivery/development/types/api.d.ts) 中的 `operations['signContractCommodityOrder']` 读取请求和响应类型。用 [场景包](.evidence/delivery/development/mock/scenarios.json) 核对角色、请求头、时钟和请求顺序。
 
 ```sh
-pnpm evidence mock --workspace examples/commodity-rfp --flow direct-order --port 4010
+scripts/evidence mock --flow direct-order --port 4010
 ```
 
 把 API 地址指向 `http://127.0.0.1:4010`，按 `data.flows` 中对应流程的步骤发出请求。也可在自己的 MSW 环境中从 [handlers.ts](.evidence/delivery/development/mock/msw/handlers.ts) 导入 `handlersFor`，传入 `scenarios`、`baseUrl`、`flowId` 和 `session`。切换到真实测试服务时停用拦截并更换地址。带 `X-Evidence-Mock` 标识的响应不能用于验收。
 
-### 离线读取交付物
-
-只需 Python 3.9+ 和一份 HTTP 计划，就能读取两次签约的调用实例、前置、总价断言、详情读取路径和禁填反例。以下命令从仓库根目录运行。
-
-```sh
-python3 libs/evidence-acceptance/tests/support/read-scenario-evidence.py procurement < examples/commodity-rfp/.evidence/acceptance/evidence-acceptance.json
-```
-
-这些是计划中的预期值。服务实际返回的金额和拒收结果需通过上面的 HTTP 黑盒验收核对。
-
-`node --test examples/commodity-rfp/reference-server/plan-binding.spec.mjs` 让 Node.js 和 Python 在临时目录中读取同一份 HTTP 计划，检查它和实现清单的来源、摘要是否一致。这个检查不启动服务。需要在没有模型的目录重建 Markdown 时，按原路径复制同次发布的 `.evidence/markdown.json` 和其中所列的 JSON，再执行 `evidence render --workspace <dir>`。故事和旅程的输入是 `.evidence/stories/stories.json`。
-
 ## 在桌面端体验
 
-打开 `examples/commodity-rfp`，按 `Cmd/Ctrl+3` 进入业务流。分别播放 `order-from-quotation` 和 `direct-order`，比较两次签约的依据。选中交货申请，推演数量不足时哪张回执无法形成。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。
+打开 `.`，按 `Cmd/Ctrl+3` 进入业务流。分别播放 `order-from-quotation` 和 `direct-order`，比较两次签约的依据。选中交货申请，推演数量不足时哪张回执无法形成。卡片按当前模型的规则显示，也可以用「和 AI 一起续写异常分支」讨论尚未建模的情况。

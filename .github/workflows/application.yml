@@ -1,0 +1,40 @@
+name: Application acceptance
+on: [pull_request, push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.2'
+      - run: scripts/install-evidence
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: |
+          docker compose version
+          mvn --version
+          jq --version
+          npm --prefix frontend ci
+          (cd frontend && npx playwright install --with-deps chromium)
+      - name: Run application tests against the verified export
+        shell: bash
+        run: |
+          scripts/evidence export --verify
+          scripts/accept --with-ui 2>&1 | tee application.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: application-reports
+          include-hidden-files: true
+          path: |
+            application.log
+            .evidence/reports/
+            frontend/test-results/
