@@ -22,7 +22,7 @@ async function inquire(request: APIRequestContext, sku: string) {
   return { headers, path, quote }
 }
 
-test('未定价或过期的询价不能产生报价凭证', async ({ request }) => {
+test('Q1-expiry 未定价或过期的询价不能产生报价凭证', async ({ request }) => {
   const unknown = await inquire(request, 'unlisted')
   const rejected = await unknown.quote()
   expect(rejected.status()).toBe(409)
@@ -32,7 +32,7 @@ test('未定价或过期的询价不能产生报价凭证', async ({ request }) 
   expect((await expired.quote(73)).status()).toBe(409)
 })
 
-test('签约校验角色、报价时限与完整条款，拒绝后仍可按原价签约', async ({ request }) => {
+test('Q1-terms 签约校验角色、报价时限与完整条款，拒绝后仍可按原价签约', async ({ request }) => {
   const { headers, quote } = await inquire(request, 'cotton-01')
   const offer = await quote()
   expect(offer.status()).toBe(201)

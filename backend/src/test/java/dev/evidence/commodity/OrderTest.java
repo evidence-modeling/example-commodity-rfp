@@ -19,7 +19,7 @@ class OrderTest {
     @Test
     void overflowingPriceCannotTurnIntoACheapOrder() {
         Rejection failure = assertThrows(Rejection.class, () -> new Terms("wool", Long.MAX_VALUE, 2).totalMinor());
-        assertEquals("derivation.failed", failure.code);
+        assertEquals("deliberate-failure", failure.code);
         assertEquals("rule.order-total", failure.extensions.get("failedRuleRef"));
     }
 

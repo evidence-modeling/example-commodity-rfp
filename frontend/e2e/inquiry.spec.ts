@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { expect, test, type Page } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { expect, test } from './page-test'
 
 async function createInquiry(page: Page, sku: string) {
   await page.goto('/')
@@ -19,7 +20,7 @@ async function createInquiry(page: Page, sku: string) {
   return id as string
 }
 
-test('供货方按目录报价，采购方核价签署后可从历史询价重新打开同一订单', async ({ page }) => {
+test('I1-Q1-O1 供货方按目录报价，采购方核价签署后可从历史询价重新打开同一订单', async ({ page }) => {
   const id = await createInquiry(page, 'cotton-01')
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   const entry = page.getByRole('region', { name: '询价列表' }).getByRole('button').filter({ hasText: id })
@@ -69,7 +70,7 @@ test('供货方按目录报价，采购方核价签署后可从历史询价重�
   await expect(detail.getByText(orderId, { exact: true })).toBeVisible()
 })
 
-test('目录中没有商品时，供货方可返回询价列表', async ({ page }) => {
+test('Q1-mobile 目录中没有商品时，供货方可返回询价列表', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })
   const sku = 'missing-' + randomUUID().slice(0, 8)
   await createInquiry(page, sku)

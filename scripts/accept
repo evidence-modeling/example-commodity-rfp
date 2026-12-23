@@ -1,75 +1,112 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-
-case ${1:-} in
-  --with-ui) npm --prefix frontend run build ;;
-  '') ;;
+case "$#:${1:-}" in
+  1:--with-ui) scope=with-ui ;;
+  0:) scope=server ;;
   *) echo 'usage: scripts/accept [--with-ui]' >&2; exit 2 ;;
 esac
-scripts/evidence export --verify
-mvn -q -f backend/pom.xml package
-plan=.evidence/acceptance/evidence-acceptance.json
-mkdir -p .evidence/reports
-run=$(mktemp -d "$PWD/.evidence/reports/run.XXXXXXXX")
-export RFP_DB_PORT=0 COMPOSE_PROJECT_NAME="rfp-$(basename "$run" | tr '[:upper:].' '[:lower:]-')"
+
+# The workflow creates its inventory before installing any tool. Local runs never resume.
+if [[ -n ${RFP_CI_REPORT:-} && ${GITHUB_ACTIONS:-} == true ]]; then
+  run=$RFP_CI_REPORT
+else
+  run=$(node scripts/report.mjs init "$scope")
+fi
+printf 'Summary: %s/summary.json\n' "$run"
+report() { node scripts/report.mjs "$@" "$run"; }
+current=setup
 cleanup() {
-  if [[ -n ${server:-} ]]; then kill "$server" 2>/dev/null || true; wait "$server" || true; fi
-  docker compose down --volumes
+  local status=$?
+  trap - EXIT INT TERM
+  set +e
+  if [[ -n ${server:-} ]]; then kill "$server" 2>/dev/null; wait "$server"; fi
+  if [[ -n ${database:-} ]]; then
+    docker compose down --volumes >> "$run/database.log" 2>&1 || status=1
+  fi
+  report finish "$current" "$status" || status=1
+  exit "$status"
 }
 trap cleanup EXIT
 trap 'exit 130' INT TERM
-docker compose up -d --wait
-port=$(docker compose port db 3306)
-export SPRING_DATASOURCE_URL="jdbc:mysql://$port/commodity?allowPublicKeyRetrieval=true&useSSL=false"
-export RFP_FAILURE_FILE="$run/failure"
-: > "$RFP_FAILURE_FILE"
-java -jar backend/target/commodity-rfp-*.jar --server.port=0 > "$run/service.log" 2>&1 &
-server=$!
-for ((attempt=0; attempt<120; attempt++)); do
-  port=$(sed -nE 's/.*Tomcat started on port ([0-9]+).*/\1/p' "$run/service.log")
-  if [[ -n $port ]] || ! kill -0 "$server" 2>/dev/null; then break; fi
-  sleep .25
-done
-if [[ -z $port ]]; then cat "$run/service.log" >&2; exit 1; fi
-target=http://127.0.0.1:$port
-printf 'Service %s · reports %s\n' "$target" "$run"
 
+# Keep the tool's output even if the command or its evidence check fails.
+stage() {
+  current=$1
+  shift
+  local status=0
+  report start "$current"
+  "$@" > "$run/$current.log" 2>&1 || status=$?
+  if ! report result "$current" "$status"; then
+    cat "$run/$current.log" >&2
+    exit 1
+  fi
+  current=cleanup
+}
+setup() {
+  node -v && java -version && mvn --version && docker compose version && jq --version &&
+    scripts/evidence --version &&
+    { [[ $scope == server ]] || (npm --version && frontend/node_modules/.bin/playwright --version); }
+}
+model() { scripts/evidence check --json > "$run/model.json"; }
+stories() { scripts/evidence story --format json > "$run/stories-model.json"; }
+start_server() {
+  database=started
+  docker compose up -d --wait || return 1
+  local port
+  port=$(docker compose port db 3306) || return 1
+  export SPRING_DATASOURCE_URL="jdbc:mysql://$port/commodity?allowPublicKeyRetrieval=true&useSSL=false"
+  export RFP_FAILURE_FILE="$run/failure"
+  : > "$RFP_FAILURE_FILE" || return 1
+  java -jar backend/target/commodity-rfp-*.jar --server.port=0 > "$run/service.log" 2>&1 &
+  server=$!
+  for ((attempt=0; attempt<120; attempt++)); do
+    port=$(sed -nE 's/.*Tomcat started on port ([0-9]+).*/\1/p' "$run/service.log")
+    if [[ -n $port ]]; then
+      target=http://127.0.0.1:$port
+      echo "$target" > "$run/target"
+      return
+    fi
+    kill -0 "$server" 2>/dev/null || break
+    sleep .25
+  done
+  cat "$run/service.log" >&2
+  return 1
+}
+http() {
+  local name=$1
+  shift
+  scripts/evidence test --target "$target" --concurrency 1 --json "$@" > "$run/$name.json"
+}
+
+stage setup setup
+stage model model
+stage stories-model stories
+stage export scripts/evidence export --verify
+stage java mvn -q -f backend/pom.xml -Dsurefire.reportsDirectory="$run/java" package
+if [[ $scope == with-ui ]]; then stage frontend npm --prefix frontend run build; fi
+export RFP_DB_PORT=0 COMPOSE_PROJECT_NAME="rfp-$(basename "$run" | tr '[:upper:].' '[:lower:]-')"
+stage database start_server
+stage isolation node scripts/query-isolation.mjs "$target"
+plan=.evidence/acceptance/evidence-acceptance.json
+current=stories
 profiles=$(jq -c '[.data.flows[].steps[].actingRoleRef] | unique |
   def actors($tenant): map({key: ., value: {actor: ("fixture-" + $tenant + ":" + .)}}) | from_entries;
   {primary: actors("a"), foreign: actors("b")}' "$plan")
 export EVIDENCE_ACCEPTANCE_AUTH_PROFILES="$profiles"
-check() {
-  local report="$run/$1.json"
-  shift
-  if ! scripts/evidence test --target "$target" --concurrency 1 --json "$@" > "$report" ||
-     ! jq -e '.passed and (.suites | length > 0) and all(.suites[];
-         .passed and (.skippedDerivations | length == 0) and (.steps | length > 0) and
-         all(.steps[]; .passed and (.skipped | not) and (.errored | not) and (.driftIssues | length == 0)))' "$report" >/dev/null; then
-    printf 'Failed: %s\n' "$report" >&2
-    jq '.suites[].steps[] | select(.passed != true or .skipped or .errored or (.driftIssues | length > 0)) | {flow,occurrenceId,name,status,failureDetails,driftIssues}' "$report" >&2
-    exit 1
-  fi
-  jq -r '.suites[].steps[].flow' "$report" >> "$run/executed"
-}
-
 rules=()
 while read -r rule; do rules+=(--rule "$rule"); done < <(
   jq -r '[.data.flows[].derivation.rule | select(. and . != "capability.error")] | unique[]' "$plan"
 )
-check stories --tier smoke --tier happy --tier rule_counterexample
-check protocol "${rules[@]}"
+stage stories http stories --tier smoke --tier happy --tier rule_counterexample
+stage protocol http protocol "${rules[@]}"
 for error in ISSUANCE_REJECTED UPSTREAM_BAD_GATEWAY TAX_SERVICE_UNAVAILABLE QUOTE_EXPIRED; do
   echo "$error" > "$RFP_FAILURE_FILE"
-  check "$error" --rule capability.error --filter "*capability-error*$error"
+  stage "$error" http "$error" --rule capability.error --filter "*capability-error*$error"
 done
 : > "$RFP_FAILURE_FILE"
-jq -r '.data.flows[].id' "$plan" | sort > "$run/expected"
-sort -u "$run/executed" > "$run/actual"
-diff -u "$run/expected" "$run/actual"
-printf 'Passed %s flows\n' "$(wc -l < "$run/actual" | tr -d ' ')"
-
-if [[ ${1:-} == --with-ui ]]; then
+if [[ $scope == with-ui ]]; then
   unset E2E_BASE_URL
-  API_TARGET="$target" RFP_UI_PORT="${RFP_UI_PORT:-15173}" npm --prefix frontend run e2e
+  export API_TARGET="$target" RFP_UI_PORT="${RFP_UI_PORT:-15173}" PLAYWRIGHT_JSON_OUTPUT_FILE="$run/browser.json"
+  stage browser npm --prefix frontend run e2e -- --reporter=list,json --output="$run/traces"
 fi
