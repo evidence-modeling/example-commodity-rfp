@@ -19,6 +19,8 @@
 | `#inquire` 商品询价书 | 询价方发出，等报价方回应 | `POST /inquiries`，提交货号 `sku`、件数 `quantity`，可附规格 `sku_id`。需 `Idempotency-Key`。服务端记发起时间，72 小时后截止。 |
 | `#quote` 商品报价单 | 报价方回应，等询价方决定是否接受 | 在询价起止时间内（含两端）沿 `ev:propose-quotation` 调用 `POST /inquiries/{inquiryId}/quotation`，请求体 `{}`。价格计算器提供每件单价 `unit_price_minor`，服务端按询价件数乘单价得 `quoted_total_minor`。报价自发起起有效 48 小时。见 `rule.quotation-window`、`rule.quoted-total`。 |
 
+**核对一份报价要读两张单据。** 在 OpenAPI 的 `components.schemas` 中，货号 `sku` 和件数 `quantity` 属于 `rfp_inquiry`；`proposal_quotation` 提供 `unit_price_minor`、`quoted_total_minor`、`started_at` 和 `expired_at`，不提供货号和件数。从报价沿可见的 `ev:rfp` 读取原询价，不按价格倒推数量。无法取得关联资料与“数量为零”不同。[独立试用及复核](quotation-review.md)记录了为什么要区分这两份输入。
+
 两次签约共用**一张能力卡**和关系名 `ev:sign-commodity-order`，但不是同一个操作。以各实例 `step.route.operationId` 为准：
 
 | 故事与实例 | 经办人、前置及实际调用 | 该实例的验收依据 |
