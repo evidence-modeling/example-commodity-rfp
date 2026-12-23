@@ -1,19 +1,25 @@
 # 商品询价与订单签约
 
-在 Evidence 桌面端打开本仓库根目录。
+所有命令从本仓库根目录运行。准备 JDK 17、Maven 3.9、Docker Compose v2 或更高版本、Node.js 22.22.2 或更高的 22.x 版本、npm 和 jq。不需要 Evidence 框架源码、全局 CLI 或技能包。
 
-本仓库包含 Evidence 发布物和使用它们的采购应用。所有命令从本仓库根目录运行。应用需要 JDK 17、Maven 3.9、Docker Compose v2 或更高版本、Node.js 22.22+、npm 和 jq。
+## 安装与验收
 
-使用 Node.js 22.22.2 或更高的 22.x 版本和 npm。在本仓库根目录运行以下命令。安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 一起装入 `.evidence-cli/`。请核对打印的版本。安装失败时先检查该版本是否已发布，再检查是否允许安装可选依赖。
+安装脚本从 npm 获取 `.evidence-cli-version` 指定的精确版本，连同当前平台的 oasdiff 装入 `.evidence-cli/`。核对打印版本。若 npm 返回 E404 或缺少平台包，先确认公开版本和可选依赖是否可用。不要用旧安装或全局命令代替本次安装。
 
 ```sh
 scripts/install-evidence
 scripts/evidence --version
-```
-
-```sh
+scripts/evidence export --verify
 npm --prefix frontend ci
 (cd frontend && npx playwright install chromium)
+scripts/accept --with-ui
+```
+
+验收自行启动临时数据库和服务。若要手动操作页面，再按下面的步骤启动开发环境。
+
+## 本机体验
+
+```sh
 docker compose up -d --wait
 mvn -f backend/pom.xml spring-boot:run
 # 在另一终端启动页面，打开 http://127.0.0.1:5173
@@ -52,29 +58,33 @@ npm --prefix frontend run dev
 
 从 `.evidence/INDEX.md` 进入 `delivery/implementation/tasks.md` 按批次分派。用 `plan.json` 查看任务前置，按 `interactions.md` 和同一张能力卡区分 `direct-order#sign` 与 `order-from-quotation#sign`。沿能力卡的调用实例查 HTTP 义务，再按 `acceptance/bruno-tool-binding.json` 找到已映射的 Bruno 请求。路径均相对于 `.evidence/`。
 
-## 运行案例
+## 按签约路径定位任务
 
 ```sh
 scripts/evidence story --flow direct-order
 scripts/tasks direct-order 'direct-order#sign'
 scripts/tasks order-from-quotation 'order-from-quotation#sign'
-scripts/accept --with-ui
 ```
+
+在输出中按 `taskId` 找到任务和 `card`。`requires` 指向工程前置任务，`prerequisites` 描述调用所需的业务数据。例如签约开发可以提前开始，但按报价签约的真实请求必须先有有效报价。把 `obligations` 对应的检查和 `gaps` 中的缺口分开记录。
+
+### 自测与失败定位
 
 `scripts/accept --with-ui` 构建前后端，核对已发布的交付物并运行 Java 单元测试。它在独立 MySQL 上启动真实服务，先执行完整 HTTP 验收，再用 Playwright 访问同一服务。页面测试默认占用本机 15173 端口，可用 `RFP_UI_PORT` 调整。省略 `--with-ui` 仅执行服务端检查。退出时自动清理测试进程和临时库，不改开发库。
 
-原始报告和服务日志保存在 `.evidence/reports/run.*/`。`expected` 与 `actual` 分别列出计划与执行的流程。报价和开票故障仅由测试进程通过独立文件注入。失败时按报告中的 `flow` 与 `occurrenceId` 定位能力卡，修复后重跑相同命令。脚本遇到错误即停止，修复由开发者或 `dev-build` 组织的编码助手执行。
-
-### 领取任务
-
-| 技能 | 使用时机 |
+| 要定位的问题 | 检查与证据 |
 | --- | --- |
-| `evidence-understand` | 选择故事和调用实例，核对角色、字段和拒绝条件 |
-| `evidence-plan` | 用 `scripts/tasks` 按实现批次领取任务，区分工程依赖与调用前置 |
-| `evidence-accept` | 在隔离环境验收、定位失败并交回 `dev-build` 复测 |
-| `evidence-impact` | 与已发布基线比较业务任务影响和 OpenAPI 兼容性 |
+| 编译或单元测试失败 | `npm --prefix frontend run build` 查看终端诊断；`mvn -f backend/pom.xml test` 查看 `backend/target/surefire-reports/`。构建或导出失败时可能还没有本次服务报告。 |
+| 服务或 HTTP 失败 | 在本次 `.evidence/reports/run.*/` 查 `service.log`、`stories.json`、`protocol.json` 和故障场景 JSON。按失败步骤的 `flow`、`occurrenceId` 查 `scripts/tasks` 和 `.evidence/delivery/implementation/triage.json`。全部分组跑完后比较 `expected` 和 `actual`。故障注入只用于隔离服务。 |
+| 页面失败 | 保存 `frontend/test-results/` 中的失败跟踪。开发服务运行时可用 `npm --prefix frontend run e2e` 复现；正式复验重跑 `scripts/accept --with-ui`。 |
 
-开发时可以在运行中的服务上单独执行 `npm --prefix frontend run e2e`。用例验证真实页面和 API 交互。开发自测、界面评审与代码评审使用 [AI4SE Harness 0.4.1](https://github.com/InspireChina/ai4se-harness-suite/tree/615a3cbe8479e2be22013fd5849092a7059e57de) 的四个开发技能，已按本例调整路径和检查项。上游技能适用 [Apache-2.0](.agents/harness/LICENSE)。
+脚本遇错即停。保留原始结果，修复后重跑失败命令和受影响的路径。交接时给出提交、CLI 版本、操作前置、期望与实际结果、脱敏后的请求和报告位置。漏跑、跳过、环境异常和契约漂移不能记作通过，Mock 回放也不能替代 HTTP 验收。
+
+### 人工评审
+
+- **页面**：在桌面与窄屏分别完成两种签约。用键盘检查标签与焦点顺序，观察加载、空列表、无有效价格后的恢复、控制台错误和横向溢出。对照提交请求、响应和页面金额；切换角色后不应残留旧动作。附截图和脱敏请求，注明未核对的设计项。
+- **代码**：从签约入口追到凭证写入。核对鉴权、列表与单据的主体范围、未知字段和总价覆盖的处理。检查并发提交、同键不同参数、过期边界、事务回滚和条件读取；核对客户端是否忽略前一角色的迟到响应。记录文件位置、触发条件、影响和复验方法。
+- **变更依据**：若业务预期不明确，交回建模方裁决，不为通过测试而改断言。对比已发布的基线工作区 `BASE` 时，分别运行 `scripts/evidence impact --baseline-workspace "$BASE"` 查看任务变化、`scripts/evidence diff "$BASE" . --format json` 查看接口兼容性。接口兼容不代表业务行为未变。
 
 ### 前端怎样接入签约
 
