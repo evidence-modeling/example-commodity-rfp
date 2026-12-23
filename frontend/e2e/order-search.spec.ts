@@ -251,7 +251,7 @@ test('O1-narrow 窄屏查询、翻页、详情返回保留页址且可清空', a
   await expect(detail.getByRole('heading', { name: sku, exact: true })).toBeVisible()
   await detail.getByRole('button', { name: '返回列表', exact: true }).click()
   await expect(list.getByLabel('货号', { exact: true })).toHaveValue(sku)
-  await expect(firstHit).toHaveText(firstOnSecondPage)
+  await expect(firstHit).toHaveText(firstOnSecondPage, { useInnerText: true })
   await expect(firstHit).toBeFocused()
   await list.getByRole('button', { name: '上一页', exact: true }).click()
   await expect(firstHit).toContainText(newestId)

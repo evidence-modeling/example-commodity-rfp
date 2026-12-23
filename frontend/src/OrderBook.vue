@@ -48,8 +48,8 @@ function turnPage(href?: string) {
 }
 
 function open(href?: string, signed = false) {
-  if (!href) draft.value = activeSku.value
-  returnTo = signed ? undefined : href
+  if (href) returnTo = signed ? undefined : href
+  else draft.value = activeSku.value
   justSigned.value = signed
   selected.value = href
   if (signed) reload()
@@ -92,16 +92,16 @@ onMounted(() => {
     </div>
     <template v-if="!selected">
       <form class="order-search" role="search" aria-label="订单筛选" method="get" :action="apiPath(ordersPath)"
-          @submit.prevent="applySearch(draft)">
-          <div class="order-search-field">
-            <label for="order-sku">货号</label>
-            <input id="order-sku" v-model="draft" name="sku" type="text" autocomplete="off" autocapitalize="none"
-              autocorrect="off" spellcheck="false" enterkeyhint="search" />
-          </div>
-          <div class="order-search-actions">
-            <button type="submit" class="primary">查询</button>
-            <button type="button" class="text-action" @click="applySearch('')">清空</button>
-          </div>
+        @submit.prevent="applySearch(draft)">
+        <div class="order-search-field">
+          <label for="order-sku">货号</label>
+          <input id="order-sku" v-model="draft" name="sku" type="text" autocomplete="off" autocapitalize="none"
+            autocorrect="off" spellcheck="false" enterkeyhint="search" />
+        </div>
+        <div class="order-search-actions">
+          <button type="submit" class="primary">查询</button>
+          <button type="button" class="text-action" @click="applySearch('')">清空</button>
+        </div>
       </form>
       <p class="muted order-count" role="status">{{ collection ? `共 ${collection.total} 笔` : '' }}</p>
     </template>
