@@ -1,0 +1,197 @@
+{
+ "human": [],
+ "coordinatorEdits": [],
+ "feedback": {
+  "Client": [
+   {
+    "stage": "acceptance-browser",
+    "status": "failed",
+    "source": "playwright_result",
+    "caseId": "R2-direct-mobile",
+    "steps": [
+     {
+      "action": "navigate",
+      "view": "/?view=workspace"
+     },
+     {
+      "action": "visible",
+      "target": "getByRole('heading', { name: '采购工作台', level: 1 })"
+     },
+     {
+      "action": "click",
+      "target": "getByRole('button', { name: '供货方', exact: true })"
+     },
+     {
+      "action": "visible",
+      "target": "getByRole('button', { name: '供货方', exact: true, pressed: true })"
+     },
+     {
+      "action": "visible",
+      "target": "getByRole('heading', { name: '供货工作台', level: 1 })"
+     },
+     {
+      "action": "click",
+      "target": "getByRole('button', { name: '订单待办', exact: true })"
+     },
+     {
+      "action": "click",
+      "target": "getByRole('button', { name: '采购方', exact: true })"
+     },
+     {
+      "action": "visible",
+      "target": "getByRole('button', { name: '采购方', exact: true, pressed: true })"
+     },
+     {
+      "action": "visible",
+      "target": "getByRole('heading', { name: '采购工作台', level: 1 })"
+     },
+     {
+      "action": "click",
+      "target": "getByRole('link', { name: '直接签约', exact: true })"
+     },
+     {
+      "action": "fill",
+      "target": "getByRole('form', { name: '直接签约' }).getByLabel('订购货号')"
+     },
+     {
+      "action": "fill",
+      "target": "getByRole('form', { name: '直接签约' }).getByLabel('订购数量')"
+     },
+     {
+      "action": "fill",
+      "target": "getByRole('form', { name: '直接签约' }).getByLabel('每件单价')"
+     },
+     {
+      "action": "click",
+      "target": "getByRole('form', { name: '直接签约' }).getByRole('button', { name: '签署订单合同', exact: true })"
+     },
+     {
+      "action": "visible",
+      "target": "getByRole('region', { name: '订单详情', exact: true }).getByText('redacted', { exact: true }).first()"
+     },
+     {
+      "action": "visible",
+      "target": "getByRole('region', { name: '履约时间线', exact: true }).getByText('直接签约', { exact: true })"
+     }
+    ],
+    "role": "采购方",
+    "viewport": {
+     "width": 375,
+     "height": 812
+    },
+    "assertion": {
+     "matcher": "toBeVisible",
+     "locator": "getByRole('region', { name: '履约时间线', exact: true }).getByText(/未产生/).first()",
+     "expected": "visible",
+     "actual": "element(s) not found",
+     "timeoutMs": 5000
+    },
+    "visibleState": {
+     "region": "履约时间线",
+     "facts": [
+      {
+       "label": "订单来源",
+       "text": "直接签约"
+      },
+      {
+       "label": "询价与报价依据",
+       "text": "不适用"
+      },
+      {
+       "label": "付款申请",
+       "text": "暂不可确认"
+      },
+      {
+       "label": "付款凭证",
+       "text": "暂不可确认"
+      },
+      {
+       "label": "交付申请",
+       "text": "暂不可确认"
+      },
+      {
+       "label": "交付凭证",
+       "text": "暂不可确认"
+      },
+      {
+       "label": "开票申请",
+       "text": "暂不可确认"
+      },
+      {
+       "label": "开票凭证",
+       "text": "暂不可确认"
+      }
+     ]
+    },
+    "replay": {
+     "caseId": "R2-direct-mobile",
+     "grep": "(?:^| )R2-direct-mobile "
+    }
+   }
+  ]
+ },
+ "isolationViolation": false,
+ "toolBoundary": {
+  "Client": [
+   {
+    "id": "8956de3c3b44b66b1d068390",
+    "tool": "read",
+    "runtimeSkill": "skill://modern-web-guidance"
+   },
+   {
+    "id": "1f1f2a2ba7d19afeab3991be",
+    "tool": "bash",
+    "target": "task-678790a05e-1",
+    "digest": "946f350f0f25a72428cbadf8"
+   },
+   {
+    "id": "d93c6403dbe69f06ab0a09fc",
+    "tool": "bash",
+    "target": "task-678790a05e-1",
+    "digest": "21f9a03e52d1d4b5ac76033e"
+   },
+   {
+    "id": "6946d14c77828f7fc33fc287",
+    "tool": "bash",
+    "target": "task-678790a05e-1",
+    "digest": "f458f3a13013674be6eac7ca"
+   },
+   {
+    "id": "3477c35853c3a16ef54e4864",
+    "tool": "bash",
+    "target": "task-678790a05e-1",
+    "digest": "4ee633db2c71416b621329fe"
+   },
+   {
+    "id": "3486cfa3726e0dbf2442c220",
+    "tool": "bash",
+    "target": "task-678790a05e-1",
+    "digest": "45821f01067dcf1b469f5a81"
+   },
+   {
+    "id": "15db4a61899af62469431036",
+    "tool": "bash",
+    "target": "task-678790a05e-1",
+    "digest": "90ba85deb1d9bcd50a5fdc55"
+   },
+   {
+    "id": "d49c70429f25be4678f2463a",
+    "tool": "bash",
+    "target": "task-678790a05e-1",
+    "digest": "b827d2671add8abbf5eccf67"
+   },
+   {
+    "id": "0e949b0cd0f2a7a7bd7419c3",
+    "tool": "bash",
+    "target": "task-678790a05e-1",
+    "digest": "a3697398876f4bff915d1592"
+   },
+   {
+    "id": "2bd86b85ab6b51f33689e071",
+    "tool": "bash",
+    "target": "task-678790a05e-1",
+    "digest": "1dbed9d4b100d49c63e06c7d"
+   }
+  ]
+ }
+}

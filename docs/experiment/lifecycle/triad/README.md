@@ -1,5 +1,7 @@
 # E6 · 同一项采购变更的三组试验
 
+执行后补充：[结论与限制](report.md) · [各岗位及返工用量](tables.md) · [独立复核](replay.md) · [原预登记](https://github.com/evidence-modeling/Evidence/issues/104#issuecomment-8019445498) · [最终发放指纹](https://github.com/evidence-modeling/Evidence/issues/104#issuecomment-8019463322)
+
 [共同规格](../change.md) · [预登记指标字典](../metrics.md) · [计量与限制](../replay.md) · [#104](https://github.com/evidence-modeling/Evidence/issues/104)
 
 ## 只改变可读材料

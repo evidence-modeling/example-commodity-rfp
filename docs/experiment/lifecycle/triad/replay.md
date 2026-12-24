@@ -21,6 +21,10 @@ node scripts/lifecycle-results.mjs --triad | node scripts/lifecycle-tables.mjs |
 
 `verdict.json` 包含判决、独立浏览器步骤与时间，`checks.json`、`legacy.json`、`regression.json` 分别是业务、升级和回归证据。`audit.json` 区分有观察依据的失败与缺失的材料，只有其中 `feedback` 进入下一轮对应岗位。返工发放时从冻结源码补回**该组**原有的 `reference/`、`scoped/`（如有），不发旧评分目录。每次只用新容器与新会话。无返工的组没有 R1 目录。
 
+### 计量补记
+
+C 组首轮验收岗、返工前端岗在正常 `stop` 后各有一次中止的完成探针：四类 Token 均为 0、无持续时间。原发放版本的采集器要求最后一行必须为 `stop`，因此拒绝导出。修订后的 `lifecycle-meter.py` 只把正常结束后这类零用量、无时长的中止探针原样存到 `untimedAbortedProbes`，不伪造起点或时长。网关未配对的 499 仍在 `unmatchedGateway`，不强行关联或填价。没有因此重跑候选、改变计分、调整定价或补出实际账单。其他岗位按相同采集器复核。发放后还修正了 `task-impact.mjs --json` 的原始场景识别，重建的四份岗位说明与三份输入清单均逐字节一致。
+
 ## 重建送评源码
 
 将 `frozenRepo` 设为[实际发放工具](https://github.com/evidence-modeling/example-commodity-rfp/tree/1e203a8913775d33e02ab62c01ec6b7dd214c635)的独立完整检出绝对路径；`repo` 仍指向带结果的版本。

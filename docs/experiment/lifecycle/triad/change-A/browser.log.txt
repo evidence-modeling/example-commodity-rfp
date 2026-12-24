@@ -1,0 +1,2 @@
+11:50:49 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+[ [ 1280, true, undefined ] ]

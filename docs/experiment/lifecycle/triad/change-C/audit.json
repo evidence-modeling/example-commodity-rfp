@@ -1,0 +1,132 @@
+{
+  "feedback": {
+    "Client": [
+      {
+        "stage": "acceptance-browser",
+        "status": "failed",
+        "source": "playwright_result",
+        "caseId": "R2-direct-mobile",
+        "steps": [
+          {
+            "action": "navigate",
+            "view": "/?view=workspace"
+          },
+          {
+            "action": "visible",
+            "target": "getByRole('heading', { name: '采购工作台', level: 1 })"
+          },
+          {
+            "action": "click",
+            "target": "getByRole('button', { name: '供货方', exact: true })"
+          },
+          {
+            "action": "visible",
+            "target": "getByRole('button', { name: '供货方', exact: true, pressed: true })"
+          },
+          {
+            "action": "visible",
+            "target": "getByRole('heading', { name: '供货工作台', level: 1 })"
+          },
+          {
+            "action": "click",
+            "target": "getByRole('button', { name: '订单待办', exact: true })"
+          },
+          {
+            "action": "click",
+            "target": "getByRole('button', { name: '采购方', exact: true })"
+          },
+          {
+            "action": "visible",
+            "target": "getByRole('button', { name: '采购方', exact: true, pressed: true })"
+          },
+          {
+            "action": "visible",
+            "target": "getByRole('heading', { name: '采购工作台', level: 1 })"
+          },
+          {
+            "action": "click",
+            "target": "getByRole('link', { name: '直接签约', exact: true })"
+          },
+          {
+            "action": "fill",
+            "target": "getByRole('form', { name: '直接签约' }).getByLabel('订购货号')"
+          },
+          {
+            "action": "fill",
+            "target": "getByRole('form', { name: '直接签约' }).getByLabel('订购数量')"
+          },
+          {
+            "action": "fill",
+            "target": "getByRole('form', { name: '直接签约' }).getByLabel('每件单价')"
+          },
+          {
+            "action": "click",
+            "target": "getByRole('form', { name: '直接签约' }).getByRole('button', { name: '签署订单合同', exact: true })"
+          },
+          {
+            "action": "visible",
+            "target": "getByRole('region', { name: '订单详情', exact: true }).getByText('redacted', { exact: true }).first()"
+          },
+          {
+            "action": "visible",
+            "target": "getByRole('region', { name: '履约时间线', exact: true }).getByText('直接签约', { exact: true })"
+          }
+        ],
+        "role": "采购方",
+        "viewport": {
+          "width": 375,
+          "height": 812
+        },
+        "assertion": {
+          "matcher": "toBeVisible",
+          "locator": "getByRole('region', { name: '履约时间线', exact: true }).getByText(/未产生/).first()",
+          "expected": "visible",
+          "actual": "element(s) not found",
+          "timeoutMs": 5000
+        },
+        "visibleState": {
+          "region": "履约时间线",
+          "facts": [
+            {
+              "label": "订单来源",
+              "text": "直接签约"
+            },
+            {
+              "label": "询价与报价依据",
+              "text": "不适用"
+            },
+            {
+              "label": "付款申请",
+              "text": "暂不可确认"
+            },
+            {
+              "label": "付款凭证",
+              "text": "暂不可确认"
+            },
+            {
+              "label": "交付申请",
+              "text": "暂不可确认"
+            },
+            {
+              "label": "交付凭证",
+              "text": "暂不可确认"
+            },
+            {
+              "label": "开票申请",
+              "text": "暂不可确认"
+            },
+            {
+              "label": "开票凭证",
+              "text": "暂不可确认"
+            }
+          ]
+        },
+        "replay": {
+          "caseId": "R2-direct-mobile",
+          "grep": "(?:^| )R2-direct-mobile "
+        }
+      }
+    ]
+  },
+  "diagnostics": []
+}

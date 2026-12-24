@@ -51,7 +51,14 @@ async def collect(archive, names, since):
         files={c['file'] for c in calls}
         assert len(files)==1,name
         rows=[dict(r) for r in conn.execute('select timestamp,duration,purpose,model,stop_reason,input_tokens,output_tokens,cache_read_tokens,cache_write_tokens,total_tokens,cost_unpriced from messages where session_file=? order by timestamp',(files.pop(),))]
+        # A cancelled post-delivery probe may have no OMP duration. Preserve it outside
+        # measured intervals; any gateway row remains in unmatchedGateway, not priced as zero.
+        aborted=[]
+        while rows and rows[-1]['purpose']=='task-completion-probe' and rows[-1]['stop_reason']=='aborted' and rows[-1]['duration'] is None:
+            assert rows[-1]['total_tokens']==0 and all(rows[-1][f]==0 for f in fields),name
+            aborted.append(rows.pop())
         assert rows and rows[-1]['stop_reason']=='stop',name
         results[role]=match(rows,calls,gw)
+        if aborted: results[role]['untimedAbortedProbes']=aborted[::-1]
     conn.close()
     return results

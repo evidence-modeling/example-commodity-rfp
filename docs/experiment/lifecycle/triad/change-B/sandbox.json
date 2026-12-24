@@ -1,0 +1,22 @@
+{
+  "Image": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb",
+  "user": "1000:1000",
+  "workdir": "/work",
+  "network": "none",
+  "privileged": false,
+  "readOnly": true,
+  "security": [
+    "no-new-privileges"
+  ],
+  "caps": [
+    "ALL"
+  ],
+  "mounts": [
+    {
+      "Type": "volume",
+      "Destination": "/work"
+    }
+  ],
+  "cpu": 1000000000,
+  "memory": 536870912
+}

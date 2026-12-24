@@ -1,0 +1,333 @@
+{
+ "human": [],
+ "coordinatorEdits": [],
+ "feedback": {},
+ "isolationViolation": false,
+ "toolBoundary": {
+  "Service": [
+   {
+    "id": "1efcfbc3ec7f877f412aa48b",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "7f3b074dcd1b9a11131a4150"
+   },
+   {
+    "id": "cf9892c0a599da28da0cd578",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "284365427af6e010a56bcb3f"
+   },
+   {
+    "id": "167f11afb540e17d72a986bb",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "11cd74486802330c905599c9"
+   },
+   {
+    "id": "0d1d359d81e5bdbe2375af1e",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "ab4d1b397048d70bd1ea50ec"
+   },
+   {
+    "id": "d25a85d74c8819d0b2648655",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "562d85f922134b03762e4955"
+   },
+   {
+    "id": "4cb053519bc430aeb2d7a375",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "365ca2c4ec9dee7ffc3cd8eb"
+   },
+   {
+    "id": "84f14b6ed61a94e4ad8663c7",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "6bf46e4f6eba6ec70624d09a"
+   },
+   {
+    "id": "117267a0067040536682b846",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "3a55e93c25d12f6da993ac67"
+   },
+   {
+    "id": "3b11b8f79373b98548a0de95",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "6530e5906e89e319fcf0ee43"
+   },
+   {
+    "id": "b0d80e1f0ff98bb34b755e7b",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "77eec412727269ef21353ef9"
+   },
+   {
+    "id": "94c24246126f57625cc6480c",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "e3c2938ada3618d71dcc78a0"
+   },
+   {
+    "id": "027d00a75b11bf9df1402032",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "53f6cdca1cafa9ba1073895a"
+   }
+  ],
+  "Client": [
+   {
+    "id": "f87b62882735ce72a2e378e3",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "2e9d7a8e331634d2ad19a820"
+   },
+   {
+    "id": "838b89d366242f537ef4cf2b",
+    "tool": "read",
+    "runtimeSkill": "skill://modern-web-guidance"
+   },
+   {
+    "id": "46ddf3ffa03e47fe11847eb3",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "be1d0a69ef745df61d6ba2e0"
+   },
+   {
+    "id": "32e1cbac80dd23672e02d030",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "7b0b33595aa2293f5698b786"
+   },
+   {
+    "id": "5262e4a2c0e4281b70c140a7",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "3f18dda02205da2c1660ac93"
+   },
+   {
+    "id": "1c97c4e5498859a083df9e80",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "2a45d0ea5c7292c60ad4e9ad"
+   },
+   {
+    "id": "b7bd2800970e947d1c6e0858",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "683d24b568a6d6e0b8590ffc"
+   },
+   {
+    "id": "b1888d2ec6a297fd26f0997c",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "7c21eb0dbacab393e46f96fc"
+   },
+   {
+    "id": "52cbb8a9755d160bc5ba7694",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "96dfcec28226e1ead60a80fe"
+   },
+   {
+    "id": "1791af423cd96a706b941782",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "adce3831f52656ea3eaffe82"
+   },
+   {
+    "id": "c7d2f59965dec5fbdf5ca13e",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "985113466dbe6738df0c123f"
+   },
+   {
+    "id": "d520ce1ff56a8328428da1a5",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "e8e755e31b8394dd19c00331"
+   },
+   {
+    "id": "00302fcdd37f5c2577df2830",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "131441868246a8c34c5a1a79"
+   }
+  ],
+  "Checks": [
+   {
+    "id": "7315f555e3dddf2979f32a92",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "a62eb9bd57fd2b6168f12d91"
+   },
+   {
+    "id": "7cd9e6e061d2383ef4da732e",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "aa032b05aa0acfa7f505c876"
+   },
+   {
+    "id": "6c6297bbee34b5403a485263",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "ffe120f853bb80036e64cf39"
+   },
+   {
+    "id": "b66116369275c6e0051320d7",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "3272d03869c15d3e6329ddb0"
+   },
+   {
+    "id": "468ed8ad91f14cd504adc75a",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "8001d6af79e046ef8acbd99d"
+   },
+   {
+    "id": "3acfdae90d6586b443b238dc",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "c9411c6b2f87ac7e008d827a"
+   },
+   {
+    "id": "6f5ea295978f6ba5fc5d1843",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "4e4410bbe65d26f20ea1f3d8"
+   },
+   {
+    "id": "0cf8178b704945647a82ed0f",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "ab61b147e931d63ab1d853f3"
+   },
+   {
+    "id": "6eee1b271c0b46e5ebd6ef0a",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "7a5966b8c9d4ce35810acd5e"
+   },
+   {
+    "id": "db7f92075fe358605fdd6656",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "e7a4278a76bbbb42adc19e0c"
+   },
+   {
+    "id": "e32d1f9324b4d85f839ad8ec",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "c0d802861767a124e6e5051c"
+   },
+   {
+    "id": "797b645a4b8e4df2c9647a06",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "fd4297499d9a8a454c2bae1a"
+   },
+   {
+    "id": "58c56bd23523c83146174d91",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "c903871c9d194e7f2a0e77d0"
+   },
+   {
+    "id": "d81a4090ef0e8a779bf9a350",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "770f9a038664b43605c5f404"
+   }
+  ],
+  "Product": [
+   {
+    "id": "6955f749167f28e3fd7c1592",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "a62eb9bd57fd2b6168f12d91"
+   },
+   {
+    "id": "3422ba816ee6375fc858bb58",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "d2e7afc910ee34e937317492"
+   },
+   {
+    "id": "e88337cfcdad4b922b7bf6ef",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "e7c3e1a0d73333ad9cabc14f"
+   },
+   {
+    "id": "2a08f58625d28c4c8e5062ba",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "4db35d930265e1b278c84aa4"
+   },
+   {
+    "id": "fa0d4ed47b01ed1bffacac01",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "04d5bad399fd695868eff06e"
+   },
+   {
+    "id": "08355ddd40e4cc73257e9ceb",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "b01b7cb3ecda2b2dcf05a2d2"
+   },
+   {
+    "id": "3f7511f57b18abc0be77dd5a",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "115353849d59e490ea95fd41"
+   },
+   {
+    "id": "38705625d4b69bdef1f77f77",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "eb7e3dabf63c2e7b1a596357"
+   },
+   {
+    "id": "1aebe4acf39083b86c28dece",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "68ace6ffee0f0e680ee09a6f"
+   },
+   {
+    "id": "7e104e39246efbe61ce58c33",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "95f121fbd642182ca35fb6c3"
+   },
+   {
+    "id": "f03248e95efa45e2173d0938",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "bb03623d1c496a83f80db3bf"
+   },
+   {
+    "id": "307b038c5b6c9219c26118bc",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "46c084e30d539f877b86bcdc"
+   },
+   {
+    "id": "02fdbec41995e2931c0f385a",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "8099fa48dea7b259421ecba3"
+   },
+   {
+    "id": "cbec7c916853ff1f2c894c34",
+    "tool": "bash",
+    "target": "task-aa6a28b33f-0",
+    "digest": "5e0550f6a12c3f9a51634d83"
+   }
+  ]
+ }
+}
