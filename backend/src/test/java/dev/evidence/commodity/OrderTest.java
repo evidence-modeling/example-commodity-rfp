@@ -72,6 +72,11 @@ class OrderTest {
                 new Confirmation("receipt", end, new Delivery("note", 7)));
         assertEquals("completed", recorded.state(7));
         assertEquals("open", recorded.state(8));
+        var partiallyDelivered = new Order("contract", SIGNED, new Terms("wool", 8, 19), null,
+                Map.of(Kind.DELIVERY, recorded));
+        Rejection duplicate = assertThrows(Rejection.class,
+                () -> partiallyDelivered.awaitingConfirmation(Kind.DELIVERY, end));
+        assertEquals(409, duplicate.status);
     }
 
     @Test
