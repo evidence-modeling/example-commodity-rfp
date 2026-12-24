@@ -1,0 +1,612 @@
+{
+ "human": [],
+ "coordinatorEdits": [],
+ "feedback": {},
+ "eventSources": {
+  "Service": "completion",
+  "Client": "completion",
+  "Checks": "completion",
+  "Product": "completion"
+ },
+ "isolationViolation": false,
+ "toolBoundary": {
+  "Service": [
+   {
+    "id": "62a5391827ad3451f6a5fba4",
+    "tool": "bash",
+    "digest": "85dd336cc068e899d770fe48",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "3ad5b1a93afb084ef4c72ff7",
+    "tool": "bash",
+    "digest": "e75f2f3ca269c0f1f8998c23",
+    "query": {
+     "key": "start",
+     "page": 1
+    }
+   },
+   {
+    "id": "0d874a55f08625c7e13a6010",
+    "tool": "bash",
+    "digest": "6268f6f48fcdf66c0a5e250f",
+    "query": {
+     "key": "catalog",
+     "page": 1
+    }
+   },
+   {
+    "id": "012872f31aabe3108419c67b",
+    "tool": "bash",
+    "digest": "1bb74457164e2dcef0268323",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "fef10fb87f25ae34170ca898",
+    "tool": "bash",
+    "digest": "2852268e310ec06a687b6fad",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "d023d7a52c26bead06b081be",
+    "tool": "bash",
+    "digest": "2e6074fb9a28d78b11c72c83",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "1e77b051bed85759fc52a756",
+    "tool": "bash",
+    "digest": "69f16e69256e64166e492e20",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "0b0d05a77deb4dbbe46c76b7",
+    "tool": "bash",
+    "digest": "9d09487182f72af6dfca724a",
+    "query": {
+     "key": "impact",
+     "page": 1
+    }
+   },
+   {
+    "id": "59ee47c5a7158df8e9648077",
+    "tool": "bash",
+    "digest": "0aed79a24587bc1b465270d1",
+    "query": {
+     "key": "impact",
+     "page": 2
+    }
+   },
+   {
+    "id": "170bac4a582edbeb8aaef2b4",
+    "tool": "bash",
+    "digest": "f67418dad0262242ca4baffd",
+    "query": {
+     "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+     "page": 1
+    }
+   },
+   {
+    "id": "a8807d363ff9db09c93e4488",
+    "tool": "bash",
+    "digest": "ae38a3abe6fa681eca3aa28f",
+    "query": {
+     "key": "call:order-from-quotation:order-from-quotation#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "12b967144a8ac64f6ec2a282",
+    "tool": "bash",
+    "digest": "83c14d7389db7e788daf0619",
+    "query": {
+     "key": "call:direct-order:direct-order#ship",
+     "page": 1
+    }
+   },
+   {
+    "id": "81e56d650c79b8ae011fcb81",
+    "tool": "bash",
+    "digest": "04826e50d926bd8206f7f408",
+    "query": {
+     "key": "call:direct-order:direct-order#deliver",
+     "page": 1
+    }
+   },
+   {
+    "id": "d1bc857aaecdd8853c2fc21d",
+    "tool": "bash",
+    "digest": "a28f44e0a6c0330b592edded",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "d1491dd9f866d03762977522",
+    "tool": "bash",
+    "digest": "b5746adb403ec85ebe792e2e",
+    "query": {
+     "key": "ref:.evidence/delivery/implementation/plan.json#/data/tasks/81",
+     "page": 1
+    }
+   },
+   {
+    "id": "9f04d4c32cfcb1586c20b38f",
+    "tool": "bash",
+    "digest": "11d62a64f9cc09f6e44028fd",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "8d706edd75909e42d8d30e83",
+    "tool": "read",
+    "runtimeSkill": "skill://mermaid-diagrams"
+   },
+   {
+    "id": "e1cf11f43680874058bd456c",
+    "tool": "bash",
+    "digest": "660b498256bb5f48a6206db8",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "694ce6255e32df5a9b3a8d27",
+    "tool": "bash",
+    "digest": "bedd16afeefb3f336df8293c",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "f53aecfb8198e3f3ec0ef8af",
+    "tool": "bash",
+    "digest": "0755bfec95f7fe8ae68cc273",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "1d877cfdbee8a2ecdf655cce",
+    "tool": "bash",
+    "digest": "f5eda5f431cf74993abee13f",
+    "target": "work-1205f4cca1-0"
+   }
+  ],
+  "Client": [
+   {
+    "id": "52aa85b8651e460715544553",
+    "tool": "bash",
+    "digest": "85dd336cc068e899d770fe48",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "2efc8a5aa82864db6efb60c6",
+    "tool": "bash",
+    "digest": "d33789dc4d17f0c5c1e02bba",
+    "query": {
+     "key": "start",
+     "page": 1
+    }
+   },
+   {
+    "id": "9af80ddb6af21f2648d1b2df",
+    "tool": "bash",
+    "digest": "58fe07a178a1c89a1cb156b6",
+    "query": {
+     "key": "catalog",
+     "page": 1
+    }
+   },
+   {
+    "id": "0796fe81f6e1bcecd24814db",
+    "tool": "bash",
+    "digest": "b506c1f7603ef12302b5d429",
+    "query": {
+     "key": "impact",
+     "page": 1
+    }
+   },
+   {
+    "id": "1064007fcefaeb71d5255aae",
+    "tool": "bash",
+    "digest": "8bbfec48f79becba7ec203b9",
+    "query": {
+     "key": "impact",
+     "page": 2
+    }
+   },
+   {
+    "id": "60c64e33fc63c32907e4e8e5",
+    "tool": "bash",
+    "digest": "e9f7d4ecfb8f059130f14fea",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "a633b00ee6ae2072cddcc255",
+    "tool": "bash",
+    "digest": "a672f8f58ebc231836db5d65",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "9c2971ebbec475622618ac58",
+    "tool": "bash",
+    "digest": "7206fce8cd7ece8f9090e498",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "43b3bb5f0faaa4161056b0ce",
+    "tool": "bash",
+    "digest": "22d73b19cca36c4ee6ba58be",
+    "query": {
+     "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+     "page": 1
+    }
+   },
+   {
+    "id": "1cc857795ee35bfaae1f8466",
+    "tool": "bash",
+    "digest": "a1c132830a7685a37df4bba5",
+    "query": {
+     "key": "call:order-from-quotation:order-from-quotation#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "4a7cf630dcbabe81847f9bb8",
+    "tool": "bash",
+    "digest": "55d312f8f48ca2c0b25a9425",
+    "query": {
+     "key": "call:direct-order:direct-order#ship",
+     "page": 1
+    }
+   },
+   {
+    "id": "61442a07228e11a3d0e72583",
+    "tool": "bash",
+    "digest": "1d9a12a25197a9a811d17ad7",
+    "query": {
+     "key": "call:direct-order:direct-order#deliver",
+     "page": 1
+    }
+   },
+   {
+    "id": "82141ae96b60f3eaf09d02a0",
+    "tool": "bash",
+    "digest": "1cfc049a9f8513ae22003c97",
+    "query": {
+     "key": "ref:.evidence/delivery/release/delivery-status.json",
+     "page": 1
+    }
+   },
+   {
+    "id": "8bc1531211e73f37f7e71070",
+    "tool": "bash",
+    "digest": "3787e44c24b8955686e4aebc",
+    "query": {
+     "key": "ref:.evidence/delivery/development/types/api.d.ts",
+     "page": 1
+    }
+   },
+   {
+    "id": "51739fece6ece98696d53c3d",
+    "tool": "bash",
+    "digest": "a8d3ccf50791e02165a79244",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "9f0184345ce02db1ddaffe54",
+    "tool": "bash",
+    "digest": "f5a2198e45eef4ae61df4d67",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "e2831499aab4b350a43f1e1d",
+    "tool": "bash",
+    "digest": "e0f235f1f710934ff76d048b",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "53a69024662250f8e71d5d61",
+    "tool": "bash",
+    "digest": "bedd16afeefb3f336df8293c",
+    "target": "work-1205f4cca1-0"
+   }
+  ],
+  "Checks": [
+   {
+    "id": "259f8a784f558bffd1ed5dc6",
+    "tool": "bash",
+    "digest": "1ba7d97b58e7e0dce48d39a9",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "fea5396ad9ca6502b905b380",
+    "tool": "bash",
+    "digest": "da078d1e0d7045a7446f5380",
+    "query": {
+     "key": "start",
+     "page": 1
+    }
+   },
+   {
+    "id": "b57c873dae4f5fcbbf8d4708",
+    "tool": "bash",
+    "digest": "e54f4ead6988bcff595d3d91",
+    "query": {
+     "key": "catalog",
+     "page": 1
+    }
+   },
+   {
+    "id": "68f0b7f802d56a1204b81241",
+    "tool": "bash",
+    "digest": "cf8f6ced697ead58825f65d3",
+    "query": {
+     "key": "impact",
+     "page": 1
+    }
+   },
+   {
+    "id": "3e587d9c4a7c47c14ae71b0a",
+    "tool": "bash",
+    "digest": "484b5e89ec9f204120ec6d6d",
+    "query": {
+     "key": "impact",
+     "page": 2
+    }
+   },
+   {
+    "id": "e226fdacb2165aa3ea72f0b6",
+    "tool": "bash",
+    "digest": "0720427cd5ebb1d43222b9b0",
+    "query": {
+     "key": "ref:.evidence/acceptance/evidence-acceptance.json",
+     "page": 1
+    }
+   },
+   {
+    "id": "154c3c8b8f7cc487875e76ce",
+    "tool": "bash",
+    "digest": "ca580f9569808e4eb71f74aa",
+    "query": {
+     "key": "ref:.evidence/acceptance/evidence-acceptance.json#/data/flows/3/steps/4",
+     "page": 1
+    }
+   },
+   {
+    "id": "d70ace8eb35685abac40f7c2",
+    "tool": "bash",
+    "digest": "714f648840d49fa1cc04b1c6",
+    "query": {
+     "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+     "page": 1
+    }
+   },
+   {
+    "id": "648822ed6eb98fb150578d3d",
+    "tool": "bash",
+    "digest": "1c2bfac4d9950cc8225e328e",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "718c34ceddb843318dd29caf",
+    "tool": "bash",
+    "digest": "f4fad18584784c9bc3705c6a",
+    "query": {
+     "key": "call:order-from-quotation:order-from-quotation#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "be4e9179eaee8a4fc6469ac5",
+    "tool": "bash",
+    "digest": "a501527aed0ea5040b0257f7",
+    "query": {
+     "key": "call:direct-order:direct-order#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "a2deb427be9d0f1cbaedd05f",
+    "tool": "bash",
+    "digest": "9f4356c7dcfb56b54a8f7fee",
+    "query": {
+     "key": "call:direct-order:direct-order#ship",
+     "page": 1
+    }
+   },
+   {
+    "id": "f558e2acee18496e4a091740",
+    "tool": "bash",
+    "digest": "00c4ebe403c1167c4ad4905b",
+    "query": {
+     "key": "call:direct-order:direct-order#deliver",
+     "page": 1
+    }
+   },
+   {
+    "id": "1c3e8ac2d418eb7e10f7e10a",
+    "tool": "bash",
+    "digest": "f685401f6b64cca8a85aaa80",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "1cd5acfed3284e756a8b159b",
+    "tool": "bash",
+    "digest": "b2dd8dd4725bb8c201c19042",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "36501bbc246a7d9ec808d2a3",
+    "tool": "bash",
+    "digest": "0ba5f81e3653a4624aca802f",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "7ed981baf642d5939be77c97",
+    "tool": "bash",
+    "digest": "93a9cc2e91db31e141ba4d17",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "ba844886b57e6cb1d393a0b6",
+    "tool": "bash",
+    "digest": "f06f6c7889f6c318f7def224",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "52044dc4d8ed5cda7e52178c",
+    "tool": "bash",
+    "digest": "7bd48261e2819e0497f9623b",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "2658f3ea999f7b18e5e05ea4",
+    "tool": "bash",
+    "digest": "a8de8a56720cfb7a24e03ff8",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "b5ed8e0ed8c0853e5cfbeeff",
+    "tool": "bash",
+    "digest": "5e68800965f29a2ea129d968",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "d22d0da8a5f01e9eaab80577",
+    "tool": "bash",
+    "digest": "8e50d0febe13e85c45ada304",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "a9b917734e59012d602951d8",
+    "tool": "bash",
+    "digest": "ebc292e8ee81918f61771d97",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "dd27abd5e099400c4e337620",
+    "tool": "bash",
+    "digest": "c0a9b4a8d49b58eade246eb7",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "6462eb8abc4c1df1d4fff3ff",
+    "tool": "write",
+    "target": "Main",
+    "deviation": "unsolicited delivery notice; no instruction or response provided"
+   },
+   {
+    "id": "2979eeadd1f94b7fa0d27fdc",
+    "tool": "bash",
+    "digest": "eb883515e87ef4a8c9027147",
+    "query": {
+     "key": "ref:diff.json",
+     "page": 1
+    }
+   },
+   {
+    "id": "f2fbaaf2cd6ed54088294999",
+    "tool": "bash",
+    "digest": "30b973cb022bdd5eae0271bd",
+    "query": {
+     "key": "ref:.evidence/delivery/release/delivery-status.json",
+     "page": 1
+    }
+   },
+   {
+    "id": "17366269c6316308f4513269",
+    "tool": "bash",
+    "digest": "8ddbca53c714b6a0903ed86e",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "3cbcd225f94e56243d9fafe9",
+    "tool": "bash",
+    "digest": "ad740f6b1adf89a066c34553",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "3b1e28d90e076aef55a47888",
+    "tool": "bash",
+    "digest": "96b5ab951b1c5001b68156c9",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "8ce864a9644861ee5dcb8fd9",
+    "tool": "bash",
+    "digest": "8c36b3077d880f335d7aa6ba",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "a3031a5559fbc8cfc336fda9",
+    "tool": "write",
+    "target": "Main",
+    "deviation": "unsolicited delivery notice; no instruction or response provided"
+   }
+  ],
+  "Product": [
+   {
+    "id": "afe3f42af6575d6b0c40b60a",
+    "tool": "bash",
+    "digest": "85dd336cc068e899d770fe48",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "4353fe5b2e08c95d75e5ad6c",
+    "tool": "bash",
+    "digest": "e65068ee0881ebc2309065d7",
+    "query": {
+     "key": "start",
+     "page": 1
+    }
+   },
+   {
+    "id": "a29d3c3bf05fe302c306ff80",
+    "tool": "bash",
+    "digest": "9f43e3287b79005a6ee211a4",
+    "query": {
+     "key": "impact",
+     "page": 1
+    }
+   },
+   {
+    "id": "b0f8b699624bf1360a6e6d63",
+    "tool": "bash",
+    "digest": "3c2aa91fc4eb56c0ae8cdeac",
+    "query": {
+     "key": "impact",
+     "page": 2
+    }
+   },
+   {
+    "id": "469a65e991f5a6f277c7deb4",
+    "tool": "bash",
+    "digest": "91a637e4d8ec34dbb3dda529",
+    "query": {
+     "key": "impact",
+     "page": 3
+    }
+   },
+   {
+    "id": "60945b0b88c216ec99e8cfee",
+    "tool": "bash",
+    "digest": "6911098613f3850bb9bc48fb",
+    "query": {
+     "key": "catalog",
+     "page": 1
+    }
+   },
+   {
+    "id": "1f02630a119c70bfb2f947f9",
+    "tool": "bash",
+    "digest": "867c48172247de4669ffbe82",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "1c4f1468ef117b5f548aa2ba",
+    "tool": "bash",
+    "digest": "bedd16afeefb3f336df8293c",
+    "target": "work-1205f4cca1-0"
+   },
+   {
+    "id": "6d9f3cc36d7409aebe408aa1",
+    "tool": "bash",
+    "digest": "bedd16afeefb3f336df8293c",
+    "target": "work-1205f4cca1-0"
+   }
+  ]
+ }
+}

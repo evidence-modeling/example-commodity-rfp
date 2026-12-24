@@ -7,7 +7,12 @@ policy=068b2b751fc2418cb0e5b1a107145add3e9b4971
 out=$(mktemp -d "${TMPDIR:-/tmp}/pairs.XXXXXXXX")
 echo "$out"
 common=(LICENSE compose.yaml backend/pom.xml frontend/package.json frontend/package-lock.json frontend/vite.config.ts frontend/tsconfig.json frontend/index.html)
-for task in build change; do
+case ${1:-} in
+  '') tasks=(build change); groups=(A B) ;;
+  --demand) base=1606ee3f42f79924d86ef50ac5e9394cd1b8671c; tasks=(change); groups=(A B C) ;;
+  *) echo 'usage: lifecycle-inputs [--demand]' >&2; exit 2 ;;
+esac
+for task in "${tasks[@]}"; do
   if [[ $task == build ]]; then
     source=$base
     paths=(backend/src/main/resources/application.properties backend/src/main/java/dev/evidence/commodity/CommodityApplication.java frontend/public/mark.svg)
@@ -15,7 +20,7 @@ for task in build change; do
     source=$policy
     paths=(backend/src/main frontend/src frontend/public .evidence/delivery/development/types/api.d.ts)
   fi
-  for group in A B; do
+  for group in "${groups[@]}"; do
     root=$out/$task-$group
     mkdir "$root"
     git archive "$base" -- "${common[@]}" "${paths[@]}" | tar xf - -C "$root"
@@ -30,5 +35,6 @@ for task in build change; do
     (cd "$root"; shasum -c -a 256 "$root.sha256" >/dev/null)
   done
   grep -v '  \./reference/' "$out/$task-B.sha256" | cmp - "$out/$task-A.sha256"
+  if [[ ${1:-} == --demand ]]; then cmp "$out/$task-A.sha256" "$out/$task-C.sha256"; fi
 done
 (cd "$out"; shasum -a 256 *.sha256)

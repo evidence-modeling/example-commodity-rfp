@@ -1,0 +1,16 @@
+{
+  "feedback": {
+    "Checks": [
+      {
+        "stage": "self",
+        "status": "failed",
+        "exitCode": 1,
+        "observation": "not_observed",
+        "replay": {
+          "stage": "self"
+        }
+      }
+    ]
+  },
+  "diagnostics": []
+}

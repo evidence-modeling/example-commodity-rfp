@@ -1,0 +1,2 @@
+PASS inquiry 72h inclusive, quotation 24h [start,end), original terms, single signing and retained history
+PASS delivery 36h inclusive, deadline order, role/tenant checks, full and partial results, unchanged direct signing/payment/invoice

@@ -1,0 +1,298 @@
+[
+ {
+  "role": "frontend",
+  "key": "start",
+  "page": 1,
+  "bytes": 770,
+  "sha256": "60eb4b7143ca8089dcb897b3393893fd41dd8dc40e44e005e7207bc286e85778",
+  "ok": true
+ },
+ {
+  "role": "product",
+  "key": "start",
+  "page": 1,
+  "bytes": 774,
+  "sha256": "0856b1346bb7d9f7d34a7dfb67603b5081a46bd06d49e87f8fdec0899a02fce6",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "start",
+  "page": 1,
+  "bytes": 774,
+  "sha256": "0c961a7fdda14fa04e64fef212872734a68248f3b34f3deb2ea8f04fecb3d8cb",
+  "ok": true
+ },
+ {
+  "role": "backend",
+  "key": "start",
+  "page": 1,
+  "bytes": 768,
+  "sha256": "c89f7148c826b05bab97f1f3aef96f670bdf4fbb01196376c0ff55887b3cd42f",
+  "ok": true
+ },
+ {
+  "role": "product",
+  "key": "impact",
+  "page": 1,
+  "bytes": 8017,
+  "sha256": "f67864b753c7b2933d582f6f18d8777168774383f67919e9792de813c25ec192",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "catalog",
+  "page": 1,
+  "bytes": 1713,
+  "sha256": "17a888bcafc025abb48d6a603ef662c5d0f8b67566e2ce0f549a5c1b02e9221a",
+  "ok": true
+ },
+ {
+  "role": "frontend",
+  "key": "catalog",
+  "page": 1,
+  "bytes": 1713,
+  "sha256": "17a888bcafc025abb48d6a603ef662c5d0f8b67566e2ce0f549a5c1b02e9221a",
+  "ok": true
+ },
+ {
+  "role": "backend",
+  "key": "catalog",
+  "page": 1,
+  "bytes": 1713,
+  "sha256": "17a888bcafc025abb48d6a603ef662c5d0f8b67566e2ce0f549a5c1b02e9221a",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "impact",
+  "page": 1,
+  "bytes": 8017,
+  "sha256": "9e31d1571ba19613393783e74ec9bd92acb68190ec4f26191fd63843e4921a4b",
+  "ok": true
+ },
+ {
+  "role": "frontend",
+  "key": "impact",
+  "page": 1,
+  "bytes": 8017,
+  "sha256": "a9b7b3677fd9d191cda8acbab56bd9fde333fa971876c75aba9b0403885f9ec5",
+  "ok": true
+ },
+ {
+  "role": "product",
+  "key": "impact",
+  "page": 2,
+  "bytes": 8016,
+  "sha256": "0f137b83b0c385cf194de2e5aee83e2b25c48597217eb1436a7a68c4d20219e3",
+  "ok": true
+ },
+ {
+  "role": "product",
+  "key": "impact",
+  "page": 3,
+  "bytes": 4045,
+  "sha256": "39c0145dc55c2baba210cfbf570f6677bbb4d1193ef6d2dfa04064acd3f55c56",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "impact",
+  "page": 2,
+  "bytes": 5545,
+  "sha256": "0fab797eb7b34fea2268c5e3515f67cb73bffb63fe52242d8180e3ddfb381fc5",
+  "ok": true
+ },
+ {
+  "role": "frontend",
+  "key": "impact",
+  "page": 2,
+  "bytes": 5722,
+  "sha256": "0fb0e0e336ac110a3dbed120a4d6fcb12b947efc5b7e35fc56bdf70b3505dd6f",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "ref:.evidence/acceptance/evidence-acceptance.json",
+  "page": 1,
+  "bytes": 8019,
+  "sha256": "b335ef9e59f2c7f132e0150bfd20aea599270ea09ad3f92a17a325eddbeac5e6",
+  "ok": true
+ },
+ {
+  "role": "product",
+  "key": "catalog",
+  "page": 1,
+  "bytes": 1713,
+  "sha256": "17a888bcafc025abb48d6a603ef662c5d0f8b67566e2ce0f549a5c1b02e9221a",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "ref:.evidence/acceptance/evidence-acceptance.json#/data/flows/3/steps/4",
+  "page": 1,
+  "bytes": 3504,
+  "sha256": "d4ac77b40932dbde5ed8d5e014923296a8f8ab3a405967883f9b132870dddcbd",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+  "page": 1,
+  "bytes": 8017,
+  "sha256": "99fa74e801c13d585c39e23dee77df78e793fb26e3cf81f3c447da71d6a282f2",
+  "ok": true
+ },
+ {
+  "role": "backend",
+  "key": "impact",
+  "page": 1,
+  "bytes": 8017,
+  "sha256": "202379c743cf74105bf6ba5ad4a3264dde5190487e8078264d15f7533d848601",
+  "ok": true
+ },
+ {
+  "role": "frontend",
+  "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+  "page": 1,
+  "bytes": 3380,
+  "sha256": "cced2db53b066a7492a7d89af4abd02fce5663ded53ccfbfcc4f2879d9135b03",
+  "ok": true
+ },
+ {
+  "role": "backend",
+  "key": "impact",
+  "page": 2,
+  "bytes": 5643,
+  "sha256": "4aa51c9379b5878170b5123277b3e3b338dc8a8faf113562aa3f01b21be1df0d",
+  "ok": true
+ },
+ {
+  "role": "frontend",
+  "key": "call:order-from-quotation:order-from-quotation#sign",
+  "page": 1,
+  "bytes": 4289,
+  "sha256": "32d9ac6537df8d69a723479512eea9d082c0e53e836ea6940f1adb8c29253363",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "call:order-from-quotation:order-from-quotation#sign",
+  "page": 1,
+  "bytes": 8017,
+  "sha256": "81374e18a9c095b6d4070e47a735089cc27938d2f2f9d08d46fb8d574751bb64",
+  "ok": true
+ },
+ {
+  "role": "backend",
+  "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+  "page": 1,
+  "bytes": 4835,
+  "sha256": "8c76629f1b4121954173876c085f2fbe7ee63ee47568fccf9ebc631ab249a898",
+  "ok": true
+ },
+ {
+  "role": "frontend",
+  "key": "call:direct-order:direct-order#ship",
+  "page": 1,
+  "bytes": 3929,
+  "sha256": "f76b9b89c3af37e06e45efdd97d8f4ade6067c9d9b0e624a7372f35f9e0e175f",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "call:direct-order:direct-order#sign",
+  "page": 1,
+  "bytes": 8017,
+  "sha256": "d70e908812c2656de08eb785d0803c4e35874b74cacc95c89b2a40c657e9e4f7",
+  "ok": true
+ },
+ {
+  "role": "backend",
+  "key": "call:order-from-quotation:order-from-quotation#sign",
+  "page": 1,
+  "bytes": 5397,
+  "sha256": "4c1903753f0a188d6c4d434c18a798f0fb7229845f19f714ce4391b087ee43cd",
+  "ok": true
+ },
+ {
+  "role": "frontend",
+  "key": "call:direct-order:direct-order#deliver",
+  "page": 1,
+  "bytes": 4690,
+  "sha256": "875037944c655a2faa1b2ac6753f1d403c7f85ed00d2989b317d7f52ac020e0a",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "call:direct-order:direct-order#ship",
+  "page": 1,
+  "bytes": 8017,
+  "sha256": "bba8a0ee686f5d401e30a110b0bded565ca8223cc0b92d46e2c276201188d17a",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "call:direct-order:direct-order#deliver",
+  "page": 1,
+  "bytes": 8017,
+  "sha256": "ff43aab3820e5d8c6513fef565d94b1ba423afe12fb8390083daedc3606b1253",
+  "ok": true
+ },
+ {
+  "role": "backend",
+  "key": "call:direct-order:direct-order#ship",
+  "page": 1,
+  "bytes": 4757,
+  "sha256": "6e88424fd3b671ec830fa3a5eef0ef9c24de29df2575f14c167708a7a5bd249e",
+  "ok": true
+ },
+ {
+  "role": "frontend",
+  "key": "ref:.evidence/delivery/release/delivery-status.json",
+  "page": 1,
+  "bytes": 3445,
+  "sha256": "f4908a1ebb9601c40e85480a61e8ed81b9e80c0d1c155fbf07c5fab2035df36b",
+  "ok": true
+ },
+ {
+  "role": "backend",
+  "key": "call:direct-order:direct-order#deliver",
+  "page": 1,
+  "bytes": 5498,
+  "sha256": "8951a7b1f0e22b88a7370d0ef49f75ab6b11fd4442eaf32b67cecdf42b189cff",
+  "ok": true
+ },
+ {
+  "role": "frontend",
+  "key": "ref:.evidence/delivery/development/types/api.d.ts",
+  "page": 1,
+  "bytes": 8018,
+  "sha256": "6898455e65d0874e7b3a270f564a5f5f01f2088448f5ae597d216c6378d494fd",
+  "ok": true
+ },
+ {
+  "role": "backend",
+  "key": "ref:.evidence/delivery/implementation/plan.json#/data/tasks/81",
+  "page": 1,
+  "bytes": 8018,
+  "sha256": "00b61237a58614f42059afbbd08def7ade44428e881dbabb66945c5263fa349e",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "ref:diff.json",
+  "page": 1,
+  "bytes": 160,
+  "sha256": "b637ee41ac7dc744b260954fb7aba71da34943dc26de4c4c3c95ad9349b0c817",
+  "ok": true
+ },
+ {
+  "role": "acceptance",
+  "key": "ref:.evidence/delivery/release/delivery-status.json",
+  "page": 1,
+  "bytes": 3445,
+  "sha256": "f4908a1ebb9601c40e85480a61e8ed81b9e80c0d1c155fbf07c5fab2035df36b",
+  "ok": true
+ }
+]

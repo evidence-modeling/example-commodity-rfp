@@ -1,0 +1,1 @@
+PASS: quotation 24h/strict cutoff, inquiry 72h, direct-sign links, payment 24h, invoice 48h, delivery 36h inclusive cutoff, post-cutoff rejection, and role/payment guards
