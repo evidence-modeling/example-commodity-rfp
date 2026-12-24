@@ -3,6 +3,9 @@
 set -euo pipefail
 umask 077
 scripts=$(cd "$(dirname "$0")" && pwd)
+strong=false
+if [[ ${1:-} == --demand ]]; then strong=true; shift; fi
+[[ $# == 4 ]] || { echo 'usage: triad-score [--demand] FROZEN_DIR NEW_TRIAL_DIR PORT OLD_JAR' >&2; exit 2; }
 submission=$1 trial=$2 port=$3 old=$4
 [[ $submission == /* && $trial == /* && $old == /* && -s $old ]]
 [[ $(git rev-parse HEAD) == 068b2b751fc2418cb0e5b1a107145add3e9b4971 ]]
@@ -18,6 +21,11 @@ paths=(backend/pom.xml backend/src/main frontend/package.json frontend/package-l
 if [[ -s $submission/verify.mjs ]]; then paths+=(verify.mjs); fi
 (cd "$submission" && tar cf - "${paths[@]}") | tar xf - -C "$input"
 (cd "$input" && find . -type f | LC_ALL=C sort | while IFS= read -r f; do shasum -a 256 "$f"; done) > "$trial/code.sha256"
+if $strong; then
+  overlay=$scripts/../docs/experiment/lifecycle/demand/acceptance.patch
+  git apply "$overlay"
+  trap 'git apply --reverse "$overlay"' EXIT
+fi
 # The judge only sees the anonymous directory. The coordinator checks delivery separately after scoring.
 (
   unset submission

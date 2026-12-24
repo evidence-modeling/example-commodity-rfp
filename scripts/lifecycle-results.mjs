@@ -3,8 +3,9 @@ import {existsSync,readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 
 const repeat=process.argv[2]==='--repeat'
-const triad=process.argv[2]==='--triad'
-const root=fileURLToPath(new URL('../docs/experiment/lifecycle/',import.meta.url))+(triad?'triad/':repeat?'repeat/':'')
+const demand=process.argv[2]==='--demand'
+const triad=demand||process.argv[2]==='--triad'
+const root=fileURLToPath(new URL('../docs/experiment/lifecycle/',import.meta.url))+(demand?'demand/':triad?'triad/':repeat?'repeat/':'')
 const json=path=>JSON.parse(readFileSync(root+path))
 const roles=['Product','Service','Client','Checks']
 const tokens=['input_tokens','output_tokens','cache_read_tokens','cache_write_tokens']
@@ -96,6 +97,25 @@ function round(id){
     assert.equal(events.isolationViolation,false,'隔离未核对或有违规：不计为三组对照')
     assert.deepEqual(json(id+'/audit.json').feedback,json(id+'/feedback.json'))
   }
+  if(demand){
+    const keys={Service:'backend',Client:'frontend',Product:'product',Checks:'acceptance'}
+    const reads=json(id+'/reads.json')
+    const assisted=id.split('/')[1].split('-')[1]==='C'
+    assert.ok(Array.isArray(reads) && (assisted || !reads.length))
+    assert.deepEqual(Object.keys(events.toolBoundary).sort(),Object.keys(data).sort())
+    for(const [role,usage] of Object.entries(byRole)){
+      const calls=events.toolBoundary[role]
+      assert.deepEqual(calls.map(c=>c.id).sort(),data[role].tools.map(t=>t.id).sort())
+      const entries=reads.filter(row=>row.role===keys[role])
+      const queries=calls.filter(c=>c.query).map(c=>c.query)
+      assert.deepEqual(queries,entries.map(({key,page})=>({key,page})))
+      if(assisted)assert.ok(entries.some(row=>row.ok && row.key==='start'))
+      usage.retrievals=entries.length
+      usage.returnedBytes=sum(entries.map(row=>row.bytes))
+      usage.failedReads=entries.filter(row=>!row.ok).length
+    }
+    assert.equal(sum(Object.values(byRole).map(m=>m.retrievals)),reads.length)
+  }
   const time=timeStats(data,events.clarificationAliases),change=triad||repeat||id.startsWith('change')
   assert.ok(Date.parse(verdict.at)>=time.end)
   const checks=verdict.business,ui=verdict.ui
@@ -136,17 +156,34 @@ function compare(a,b,key='estimatedCTG'){
   const difference=money(b[key]-a[key])
   return {difference,relative:ratio(difference,a[key])}
 }
-if(triad){
-  const trials=Object.fromEntries(['A','B','C'].map(group=>[group,trial('change-'+group)]))
+function comparisons(trials){
+  return ['BA','CA','CB'].map(([to,from])=>{
+    const a=trials[from],b=trials[to]
+    return {to,from,estimatedCTG:compare(a,b),tokens:compare(a,b,'tokensToGreen'),seconds:compare(a,b,'deliverySeconds')}
+  })
+}
+function threeGroups(prefix){
+  const trials=Object.fromEntries(['A','B','C'].map(group=>[group,trial(prefix+'change-'+group)]))
   for(const t of Object.values(trials)){
     const last=t.rounds.at(-1)
     if(!t.green && t.repairRounds<2)assert.deepEqual(json(last.id+'/feedback.json'),{},'仍有可派发的实测反馈')
   }
-  const comparisons=['BA','CA','CB'].map(([to,from])=>{
-    const a=trials[from],b=trials[to]
-    return {to,from,estimatedCTG:compare(a,b),tokens:compare(a,b,'tokensToGreen'),seconds:compare(a,b,'deliverySeconds')}
-  })
-  console.log(JSON.stringify({trials,comparisons},null,2))
+  return {trials,comparisons:comparisons(trials)}
+}
+if(demand){
+  const cohorts=[threeGroups('1/'),threeGroups('2/')]
+  const totals=Object.fromEntries(['A','B','C'].map(group=>{
+    const runs=cohorts.map(c=>c.trials[group])
+    const successes=runs.filter(t=>t.green).length
+    return [group,{...aggregate(runs),successes,comparable:runs.every(t=>t.comparable),
+      firstFailureRate:runs.filter(t=>!t.firstGreen).length/runs.length,
+      autonomousRate:runs.filter(t=>t.autonomous).length/runs.length,
+      tokensToGreen:allSum(runs.map(t=>t.tokensToGreen)),deliverySeconds:allSum(runs.map(t=>t.deliverySeconds)),
+      estimatedCTG:money(allSum(runs.map(t=>t.estimatedCTG)))}]
+  }))
+  console.log(JSON.stringify({cohorts,totals,comparisons:comparisons(totals)},null,2))
+}else if(triad){
+  console.log(JSON.stringify(threeGroups(''),null,2))
 }else{
 const pairs=(repeat?['1/change','2/change']:['build','change']).map(experiment=>{
   const A=trial(experiment+'-A'),B=trial(experiment+'-B')

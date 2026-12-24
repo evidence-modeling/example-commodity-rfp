@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Coordinator only. Pass each worker just its absolute launcher path, not the workspace root.
+set -euo pipefail
+umask 077
+[[ $# == 2 && $1 == /* && $2 == /* && -d $1/reference && ! -e $2 ]] || {
+  echo 'usage: demand-access RELEASE_PACK NEW_PRIVATE_DIRECTORY' >&2; exit 2;
+}
+scripts=$(cd "$(dirname "$0")" && pwd -P)
+mkdir "$2"
+(cd "$1" && tar cf - reference) | tar xf - -C "$2"
+for role in product backend frontend acceptance; do
+  {
+    printf '#!/usr/bin/env bash\nset -eu\n'
+    printf 'exec node %q %q %q "$@"\n' "$scripts/demand-read.mjs" "$2" "$role"
+  } > "$2/$role"
+  chmod 700 "$2/$role"
+done
