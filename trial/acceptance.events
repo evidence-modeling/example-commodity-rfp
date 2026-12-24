@@ -1,0 +1,8 @@
+2026-12-24T00:52:14Z start
+2026-12-24T00:53:37Z handoff 收到 product.md：确定入口、页面恢复与窄屏判据
+2026-12-24T00:53:57Z handoff 收到 service.md：按 HAL 来源和同源游标复验
+2026-12-24T00:57:37Z handoff 交付 acceptance.md 和可执行 verify.mjs；Node 22 语法检查通过，真实 HTTP 与页面留统一集成
+2026-12-24T00:57:37Z end
+2026-12-24T00:57:48Z clarification Q1 收到协调答复：沿用既有金额类型、详情、渲染与输入范围；超出 JS 安全整数的精度风险不纳入本轮
+2026-12-24T00:58:04Z handoff acceptance.md 已补记 Q1 范围与未验证精度风险；脚本不变
+2026-12-24T00:58:04Z end

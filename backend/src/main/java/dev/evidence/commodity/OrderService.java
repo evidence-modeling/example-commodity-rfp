@@ -27,9 +27,9 @@ class OrderService {
         return store.sign(caller, key, terms);
     }
 
-    public List<Order> page(Caller caller, String cursor, int limit) {
+    public List<Order> page(Caller caller, OrderSource source, String cursor, int limit) {
         caller.requireTradingParty();
-        return store.page(caller.tenant(), cursor, limit + 1);
+        return store.page(caller.tenant(), source, source.anchor(cursor), limit + 1);
     }
 
     public Order read(Caller caller, String id) {

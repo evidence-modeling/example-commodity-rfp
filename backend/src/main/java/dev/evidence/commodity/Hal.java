@@ -61,17 +61,22 @@ final class Hal {
                 limit = Integer.parseInt(size);
             }
             String self = path;
-            if (cursor != null) self += "?cursor=" + cursor;
-            if (size != null) self += (cursor == null ? "?" : "&") + "limit=" + limit;
+            if (cursor != null) self += separator(path) + "cursor=" + cursor;
+            if (size != null) self += (cursor == null ? separator(path) : "&") + "limit=" + limit;
             return new Page(path, self, cursor, limit);
+        }
+
+        private static String separator(String path) {
+            return path.contains("?") ? "&" : "?";
         }
 
         <T> Map<String, ?> render(String rel, List<T> rows, Function<T, String> id, Function<T, Map<String, ?>> summary) {
             String next = rows.size() > limit ? id.apply(rows.get(limit - 1)) : null;
             Map<String, Object> links = links(self);
-            links.put("first", link(path + "?limit=" + limit));
-            links.put("search", Map.of("href", path + "{?cursor,limit}", "templated", true));
-            if (next != null) links.put("next", link(path + "?cursor=" + next + "&limit=" + limit));
+            String separator = separator(path);
+            links.put("first", link(path + separator + "limit=" + limit));
+            links.put("search", Map.of("href", path + "{" + separator + "cursor,limit}", "templated", true));
+            if (next != null) links.put("next", link(path + separator + "cursor=" + next + "&limit=" + limit));
             Map<String, Object> body = new LinkedHashMap<>();
             body.put("_links", links);
             body.put("_embedded", Map.of(rel, rows.stream().limit(limit).map(summary).toList()));
@@ -80,8 +85,9 @@ final class Hal {
         }
     }
 
-    static Map<String, ?> page(List<Order> orders, Page page) {
-        return page.render(COLLECTION, orders, Order::id, order -> terms(order, links(contract(order.id()))));
+    static Map<String, ?> page(List<Order> orders, Page page, OrderSource source) {
+        return page.render(COLLECTION, orders, order -> source.cursor(order.id()),
+                order -> terms(order, links(contract(order.id()))));
     }
 
     static Map<String, ?> order(Caller caller, Order order) {

@@ -120,6 +120,36 @@ input:user-invalid, input[aria-invalid=true] { border-color: #bd3729; background
 }
 .primary:hover:enabled { background: #a93611; }
 .book { container-type: inline-size; overflow-wrap: anywhere; }
+.order-source { min-inline-size: 0; padding: 0; margin: 1rem 0 0; border: 0; }
+.order-source legend { padding: 0; font-size: .9rem; font-weight: 650; }
+.order-source-options { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .45rem; }
+.order-source label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-block-size: 2.75rem;
+  padding-inline: .65rem;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.order-source input {
+  inline-size: 1rem;
+  block-size: 1rem;
+  min-block-size: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.order-list-status:not(.feedback) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .feedback { display: grid; place-content: center; justify-items: center; gap: .5rem; min-block-size: 13rem; text-align: center; }
 .empty { min-block-size: 19.5rem; }
 .empty img { margin-block-end: 1rem; }

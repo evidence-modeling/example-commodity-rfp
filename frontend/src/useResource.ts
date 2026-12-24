@@ -22,7 +22,7 @@ export function useResource<T>(role: () => Role, href: () => string) {
     } catch (cause) {
       if (!controller.signal.aborted) error.value = message(cause)
     }
-  }, { immediate: true })
+  }, { immediate: true, flush: 'sync' })
 
   return { data, error, reload }
 }
