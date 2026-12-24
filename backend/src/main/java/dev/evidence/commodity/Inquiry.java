@@ -13,7 +13,7 @@ record Inquiry(String id, Request request, Instant startedAt, Instant expiredAt,
     }
 
     boolean acceptsQuoteAt(Instant now) {
-        return quotation == null && !now.isBefore(startedAt) && !now.isAfter(expiredAt);
+        return quotation == null && ActionWindow.includes(now, startedAt, expiredAt);
     }
 
     void requireOpen(Instant now) {
@@ -35,7 +35,7 @@ record Inquiry(String id, Request request, Instant startedAt, Instant expiredAt,
         }
 
         boolean acceptsSignatureAt(Instant now) {
-            return contractId == null && !now.isBefore(startedAt) && !now.isAfter(expiredAt);
+            return contractId == null && ActionWindow.includes(now, startedAt, expiredAt);
         }
 
         long totalMinor(long quantity) {
