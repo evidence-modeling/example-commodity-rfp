@@ -11,7 +11,34 @@ node scripts/lifecycle-results.mjs > /tmp/lifecycle.json
 node scripts/lifecycle-tables.mjs < /tmp/lifecycle.json | diff -u docs/experiment/lifecycle/tables.md -
 ~~~
 
-### 在本机重放某轮提交
+## 下一次试跑如何交接失败
+
+历史成绩与当时实际收到的反馈以 [复跑目录](repeat/) 中的原件为准。若要还原当时的转发行为，使用[当时的工具版本](https://github.com/evidence-modeling/example-commodity-rfp/tree/39f3666c9acd7fa015a1f0a161d1266c4d11d30d/scripts)。下列命令展示新工具对旧证据的解读，不改写原件，也不等于重新跑过验收。
+
+在案例仓库根目录，使用[冻结输入](README.md#固定起点与隔离)的变更版验收计划。不要用另一个版本的同名计划。
+
+~~~sh
+plan="$pack/change-B/reference/.evidence/acceptance/evidence-acceptance.json"
+repeat=docs/experiment/lifecycle/repeat
+node scripts/lifecycle-feedback.mjs "$repeat/1/change-A" "$plan"
+node scripts/lifecycle-feedback.mjs "$repeat/1/change-A-R1" "$plan"
+node scripts/lifecycle-feedback.mjs --audit "$repeat/2/change-B" "$plan"
+~~~
+
+- 直签的 HTTP 状态即使是 201，也要看失败的链接断言；不要把直签的要求套到按报价签约。
+- 窄屏失败应看到实际断言及留存的时间线文字。没有证据的身份、动作、视口等不得由用例标题补齐。未执行、阻断或缺材料只交评分方排查，不让岗位修复未经观察的失败。
+- 不加 `--audit` 时只按岗位转发对应条目；空对象只表示没有可转交的失败，不表示交付通过。评分方用 `--audit` 查看 `feedback` 和 `diagnostics`，以原判决确定是否达标。不要分发整个审计输出、测试源码或浏览器跟踪。
+
+新一轮变更题由 `scripts/lifecycle-judge` 在真实回归结束后自动留存 `regression-observations.json`。若已有原始报告，以下命令可在**新的**评分目录重建观察记录。`run` 是该次 `scripts/accept --with-ui` 打印的 `summary.json` 所在目录，必须连同同次浏览器原件一起保存；`score` 指同一次评分的工作副本，含 `stages.txt` 和 `regression.json` 等文件。
+
+~~~sh
+node scripts/lifecycle-feedback.mjs --capture-regression "$run" "$plan" > "$score/regression-observations.json"
+node scripts/lifecycle-feedback.mjs --audit "$score" "$plan"
+~~~
+
+评分方在同版隔离检出和同一测试身份、时间及故障设置下，用 HTTP 条目的 `replay.filter` 和 `replay.tier` 选择 `scripts/evidence test` 的 `--filter` 和 `--tier`，有 `rule` 时保留 `--rule`。浏览器条目取 `replay.grep`，在指向当前测试服务的环境中执行 `npm --prefix frontend run e2e -- --grep "$grep"`。局部复现不代替整轮独立验收。
+
+## 在本机重放某轮提交
 
 准备全历史、两个固定提交、Java 17、Maven、Docker、jq、Node 22、Python 3 和 Chromium。评分会在本地执行候选代码，仅使用隔离的临时副本，先检查补丁。例：
 

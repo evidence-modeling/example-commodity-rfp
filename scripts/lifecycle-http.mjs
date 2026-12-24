@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 
 const [, , target, mode, directory] = process.argv
@@ -11,15 +11,24 @@ const orders = '/commodity-orders', signRel = 'ev:sign-commodity-order'
 const note = {dispatch_note_id:'dispatch-'+randomUUID(), delivered_quantity:7}
 const proof = {payment_proof_id:'payment-'+randomUUID()}
 const expiry = (r,h) => assert.equal(Date.parse(r.expired_at)-Date.parse(r.started_at),h*hour)
-let tenant, trace
+let tenant, trace, requestInterrupted
 async function call(role,path,body,offset=0,status=body?201:200,key=randomUUID()) {
-  const headers = {'x-evidence-role':role,'x-evidence-actor':tenant+':'+role,
-    'x-evidence-asof':new Date(start+offset).toISOString()}
+  const asOf = new Date(start+offset).toISOString()
+  const headers = {'x-evidence-role':role,'x-evidence-actor':tenant+':'+role,'x-evidence-asof':asOf}
   if (body) headers['content-type']='application/json'
   if ([orders,'/inquiries'].includes(path) && body) headers['idempotency-key']=key
-  const res = await fetch(target+path,{method:body?'POST':'GET',headers,body:JSON.stringify(body),signal:AbortSignal.timeout(5000)})
-  const text = await res.text()
-  trace.push({role,path,offset,body,status:res.status,expected:status})
+  const method = body ? 'POST' : 'GET'
+  const observation = { role, path, offset, asOf, method, body, expected: status }
+  trace.push(observation)
+  let res, text
+  try {
+    res = await fetch(target+path,{method,headers,body:JSON.stringify(body),signal:AbortSignal.timeout(5000)})
+    observation.status = res.status
+    text = await res.text()
+  } catch (error) {
+    requestInterrupted = true
+    throw error
+  }
   assert.equal(res.status,status,path+' '+res.status+' '+text.slice(0,250))
   const result = JSON.parse(text)
   if (status===201) assert.ok(result.id,path+' needs an id')
@@ -114,11 +123,20 @@ const change={
     await call(S,old.url+'/confirmation',note,72*hour)
   },
 }
-const results=[]
+const results=[], observations=[]
 for(const [name,check] of Object.entries(mode==='build'?build:change)) {
-  tenant=mode==='build'?'fixture-a':randomUUID();trace=[]
+  tenant=mode==='build'?'fixture-a':randomUUID();trace=[];requestInterrupted=false
   try {await check();results.push({name,pass:true,trace})}
-  catch(e){results.push({name,pass:false,error:e.message,trace});process.exitCode=1}
+  catch(e){
+    const failure = requestInterrupted ? { kind: 'request_error' } : e.code === 'ERR_ASSERTION'
+      ? { kind: 'assertion', expected: e.expected, actual: e.actual } : { kind: 'unexpected_error' }
+    observations.push({caseId:name,...failure})
+    results.push({name,pass:false,error:e.message,trace});process.exitCode=1
+  }
 }
-writeFileSync(directory+'/checks.json',JSON.stringify(results))
+const report = JSON.stringify(results)
+writeFileSync(directory+'/checks.json',report)
+writeFileSync(directory+'/checks-observations.json',JSON.stringify({
+  checksDigest: createHash('sha256').update(report).digest('hex'), cases: observations,
+}))
 console.log(results.map(r=>r.pass?r.name:r.name+': '+r.error).join(' | '))
