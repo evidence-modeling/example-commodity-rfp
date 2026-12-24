@@ -4,6 +4,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, CircleCheck, ClipboardList, Packa
 import { apiPath, type Order, type Orders, type Role } from './api'
 import { dateTime, money } from './format'
 import { useResource } from './useResource'
+import { useDocumentLink } from './useDocumentLink'
 import OrderReceipt from './OrderReceipt.vue'
 
 const props = defineProps<{ role: Role; signed?: Order }>()
@@ -14,11 +15,12 @@ let returnTo: string | undefined
 const draft = ref('')
 const activeSku = ref('')
 const pages = ref([ordersPath])
-const selected = ref(props.signed?._links.self.href)
+const selected = useDocumentLink('/commodity-orders')
+if (props.signed) selected.value = props.signed._links.self.href
 const justSigned = ref(!!props.signed)
 const { data, error, reload } = useResource<Orders | Order>(
   () => props.role,
-  () => selected.value ?? pages.value[pages.value.length - 1],
+  () => selected.value || pages.value[pages.value.length - 1],
 )
 const collection = computed(() => data.value && '_embedded' in data.value ? data.value : undefined)
 const order = computed(() => data.value && 'id' in data.value ? data.value : undefined)
@@ -51,7 +53,7 @@ function open(href?: string, signed = false) {
   if (href) returnTo = signed ? undefined : href
   else draft.value = activeSku.value
   justSigned.value = signed
-  selected.value = href
+  selected.value = href ?? ''
   if (signed) reload()
   void focusHeading()
 }
@@ -73,7 +75,7 @@ watch(() => props.signed, signed => {
   if (signed) open(signed._links.self.href, true)
 })
 onMounted(() => {
-  if (justSigned.value) heading.value?.focus()
+  if (selected.value) heading.value?.focus()
 })
 </script>
 

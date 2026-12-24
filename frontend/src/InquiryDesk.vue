@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
+import { useDocumentLink } from './useDocumentLink'
 import { ArrowLeft, ChevronLeft, ChevronRight, ClipboardList, Package, RefreshCw } from '@lucide/vue'
 import { links, message, post, type Inquiries, type Inquiry, type Quotation, type Role, type Root } from './api'
 import { dateTime } from './format'
@@ -13,7 +14,10 @@ const openLink = props.root._links['ev:open-inquiry']
 const listLink = props.root._links['ev:inquiries']
 const heading = ref<HTMLElement>()
 const pages = ref<string[]>([])
-const selected = ref(sessionStorage.getItem('inquiry-href') ?? '')
+const selected = useDocumentLink('/inquiries')
+onMounted(() => {
+  if (selected.value) heading.value?.focus()
+})
 const notice = ref('')
 const failure = ref('')
 const { data, error, reload } = useResource<Inquiries | Inquiry>(
@@ -33,8 +37,6 @@ function refresh() {
 
 async function select(href: string, created = false) {
   selected.value = href
-  if (href) sessionStorage.setItem('inquiry-href', href)
-  else sessionStorage.removeItem('inquiry-href')
   if (created) pages.value = []
   notice.value = created ? '询价书已提交' : ''
   failure.value = ''
