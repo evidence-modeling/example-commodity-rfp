@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Usage from the frozen, disposable grading checkout: triad-score FROZEN_DIR NEW_TRIAL_DIR PORT OLD_JAR
+set -euo pipefail
+umask 077
+scripts=$(cd "$(dirname "$0")" && pwd)
+submission=$1 trial=$2 port=$3 old=$4
+[[ $submission == /* && $trial == /* && $old == /* && -s $old ]]
+[[ $(git rev-parse HEAD) == 068b2b751fc2418cb0e5b1a107145add3e9b4971 ]]
+[[ -z $(git status --porcelain) ]] || { echo 'Expected a clean grader checkout' >&2; exit 1; }
+[[ $(git hash-object "$submission/spec.md") == $(git hash-object "$scripts/../docs/experiment/lifecycle/change.md") ]] || { echo 'Unexpected specification' >&2; exit 1; }
+mkdir "$trial"
+input=$trial/input
+out=$trial/score
+mkdir "$input"
+# Only compiled inputs, common spec and candidate self-check. No role notes, mapping, usage or release aids.
+paths=(backend/pom.xml backend/src/main frontend/package.json frontend/package-lock.json frontend/index.html
+  frontend/vite.config.ts frontend/tsconfig.json frontend/src frontend/public .evidence/delivery/development/types/api.d.ts spec.md)
+if [[ -s $submission/verify.mjs ]]; then paths+=(verify.mjs); fi
+(cd "$submission" && tar cf - "${paths[@]}") | tar xf - -C "$input"
+(cd "$input" && find . -type f | LC_ALL=C sort | while IFS= read -r f; do shasum -a 256 "$f"; done) > "$trial/code.sha256"
+# The judge only sees the anonymous directory. The coordinator checks delivery separately after scoring.
+(
+  unset submission
+  bash "$scripts/lifecycle-judge" change "$input" "$out" "$port" "$old"
+) || [[ -s $out/end && -s $out/stages.txt ]] || exit 1
+plan=.evidence/acceptance/evidence-acceptance.json
+node "$scripts/lifecycle-feedback.mjs" --audit "$out" "$plan" > "$out/audit.json"
+node -e 'const {feedback}=require(process.argv[1]); console.log(JSON.stringify(feedback,null,2))' "$out/audit.json" > "$out/feedback.json"
+python3 "$scripts/lifecycle-verdict.py" "$out" change "$submission" > "$out/verdict.json"
+node --input-type=module - "$out" <<'NODE'
+import {readFileSync} from 'node:fs'
+const read=name=>JSON.parse(readFileSync(`${process.argv[2]}/${name}.json`))
+const v=read('verdict')
+const grade={business:v.business.filter(c=>c.pass).length,upgrade:v.legacy,ui:v.ui.map(c=>c.pass),http:v.protocolPassed,regression:v.regression,deliverables:v.deliverables,feedback:Object.keys(read('feedback'))}
+console.log(JSON.stringify(grade))
+if(v.stages.db || v.stages.seed || (v.java && v.stages.independent===undefined))throw Error('Environment interrupted before independent verification')
+if(v.stages.regression!==undefined && (!read('regression').layers || read('audit').diagnostics.some(d=>d.status==='blocked')))throw Error('Incomplete regression; inspect private logs')
+NODE

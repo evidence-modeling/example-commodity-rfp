@@ -3,7 +3,8 @@ import {existsSync,readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 
 const repeat=process.argv[2]==='--repeat'
-const root=fileURLToPath(new URL('../docs/experiment/lifecycle/',import.meta.url))+(repeat?'repeat/':'')
+const triad=process.argv[2]==='--triad'
+const root=fileURLToPath(new URL('../docs/experiment/lifecycle/',import.meta.url))+(triad?'triad/':repeat?'repeat/':'')
 const json=path=>JSON.parse(readFileSync(root+path))
 const roles=['Product','Service','Client','Checks']
 const tokens=['input_tokens','output_tokens','cache_read_tokens','cache_write_tokens']
@@ -89,7 +90,13 @@ function round(id){
   const data=json(id+'/meter.json'),events=json(id+'/coordination.json'),verdict=json(id+'/verdict.json')
   const byRole=Object.fromEntries(Object.entries(data).map(([k,d])=>[k,roleUsage(d)]))
   if(!id.includes('-R'))assert.deepEqual(Object.keys(data).sort(),roles.slice().sort())
-  const time=timeStats(data,events.clarificationAliases),change=repeat||id.startsWith('change')
+  if(triad){
+    assert.ok(Object.keys(data).length && Object.keys(data).every(role=>roles.includes(role)))
+    if(id.includes('-R'))assert.deepEqual(Object.keys(events.feedback).sort(),Object.keys(data).sort())
+    assert.equal(events.isolationViolation,false,'隔离未核对或有违规：不计为三组对照')
+    assert.deepEqual(json(id+'/audit.json').feedback,json(id+'/feedback.json'))
+  }
+  const time=timeStats(data,events.clarificationAliases),change=triad||repeat||id.startsWith('change')
   assert.ok(Date.parse(verdict.at)>=time.end)
   const checks=verdict.business,ui=verdict.ui
   assert.equal(checks.length,12);assert.equal(new Set(checks.map(c=>c.name)).size,12)
@@ -110,7 +117,9 @@ function trial(base){
     const id=base+'-R'+n
     if(!existsSync(root+id))continue
     assert.equal(rounds.length,n);assert.ok(!rounds.at(-1).green)
-    const next=round(id);assert.ok(next.start>=Date.parse(rounds.at(-1).at));rounds.push(next)
+    const previous=rounds.at(-1)
+    if(triad)assert.deepEqual(json(id+'/coordination.json').feedback,json(previous.id+'/feedback.json'))
+    const next=round(id);assert.ok(next.start>=Date.parse(previous.at));rounds.push(next)
   }
   const first=rounds[0],last=rounds.at(-1),green=Boolean(last.green),totals=aggregate(rounds)
   const elapsedSeconds=(Date.parse(last.at)-first.start)/1000
@@ -127,6 +136,18 @@ function compare(a,b,key='estimatedCTG'){
   const difference=money(b[key]-a[key])
   return {difference,relative:ratio(difference,a[key])}
 }
+if(triad){
+  const trials=Object.fromEntries(['A','B','C'].map(group=>[group,trial('change-'+group)]))
+  for(const t of Object.values(trials)){
+    const last=t.rounds.at(-1)
+    if(!t.green && t.repairRounds<2)assert.deepEqual(json(last.id+'/feedback.json'),{},'仍有可派发的实测反馈')
+  }
+  const comparisons=['BA','CA','CB'].map(([to,from])=>{
+    const a=trials[from],b=trials[to]
+    return {to,from,estimatedCTG:compare(a,b),tokens:compare(a,b,'tokensToGreen'),seconds:compare(a,b,'deliverySeconds')}
+  })
+  console.log(JSON.stringify({trials,comparisons},null,2))
+}else{
 const pairs=(repeat?['1/change','2/change']:['build','change']).map(experiment=>{
   const A=trial(experiment+'-A'),B=trial(experiment+'-B')
   return {experiment,A,B,estimatedComparison:compare(A,B),tokenComparison:compare(A,B,'tokensToGreen')}
@@ -139,3 +160,4 @@ function combined(group){
 }
 const A=combined('A'),B=combined('B')
 console.log(JSON.stringify({A,B,estimatedComparison:compare(A,B),tokenComparison:compare(A,B,'tokensToGreen'),pairs},null,2))
+}

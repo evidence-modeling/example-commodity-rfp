@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Run on the coordinator, never in a participant environment.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export LC_ALL=C
+umask 077
+record=$(scripts/lifecycle-inputs)
+root=${record%%$'\n'*}
+cd "$root"
+repo=$OLDPWD
+printf '%s\n' \
+  'eb54ffd00710bd54baa8039577e3dbec1e1b66201687e9647bceff6dbb1c2c57  change-A.sha256' \
+  '4b034c20cebf1642bde27cac10e903d29f956355fb346be9bb584204ceeea658  change-B.sha256' | shasum -a 256 -c - >&2
+mkdir change-C
+(cd change-B && tar cf - .) | tar xf - -C change-C
+cd change-C
+for role in product backend frontend acceptance; do
+  dir=scoped/$role
+  mkdir -p "$dir"
+  node "$repo/scripts/task-impact.mjs" "$role" --root reference > "$dir/impact.md"
+  for call in order-from-quotation-procurement-negotiation:quote order-from-quotation:sign direct-order:sign direct-order:ship direct-order:deliver; do
+    flow=${call%:*}
+    step=${call#*:}
+    node "$repo/scripts/task-context.mjs" "$flow" "$flow#$step" "$role" --root reference > "$dir/$flow-$step.md"
+  done
+done
+find . -type f | sort | while IFS= read -r f; do shasum -a 256 "$f"; done > ../change-C.sha256
+grep -v '  \./scoped/' ../change-C.sha256 | cmp - ../change-B.sha256
+cd ..
+printf '%s\n' "$root"
+shasum -a 256 change-*.sha256
