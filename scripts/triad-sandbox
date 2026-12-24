@@ -1,0 +1,359 @@
+#!/usr/bin/env node
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join, parse, resolve, sep } from 'node:path'
+
+const imageTag = 'node:22-bookworm-slim'
+const owner = 'org.evidence.triad-sandbox'
+const binding = `${owner}.input`
+const changedTrees = ['backend/src/main', 'frontend/src']
+const handoff = ['service.md', 'product.md', 'client.md', 'acceptance.md', 'verify.mjs']
+const roles = ['product', 'backend', 'frontend', 'acceptance']
+const briefs = ['impact', 'direct-order-sign', 'order-from-quotation-procurement-negotiation-quote',
+  'order-from-quotation-sign', 'direct-order-ship', 'direct-order-deliver']
+const common = ['spec.md', 'LICENSE', 'compose.yaml', 'backend/pom.xml', 'frontend/package.json',
+  'frontend/package-lock.json', 'frontend/vite.config.ts', 'frontend/tsconfig.json', 'frontend/index.html',
+  '.evidence/delivery/development/types/api.d.ts', ...handoff]
+const reference = ['impact.json', 'diff.json', '.evidence/INDEX.md', '.evidence/stories/journeys.md',
+  '.evidence/stories/stories.json', '.evidence/stories/story.md', '.evidence/acceptance/evidence-acceptance.json',
+  ...['domain-resources.json', 'interactions.md', 'manifest.json', 'plan.json', 'protocol.json', 'tasks.md', 'triage.json']
+    .map(file => `.evidence/delivery/implementation/${file}`),
+  ...['delivery-status.json', 'interaction-map.json', 'openapi.json', 'topology.json']
+    .map(file => `.evidence/delivery/release/${file}`),
+  ...['manifest.json', 'mock/msw/handlers.ts', 'mock/scenarios.json', 'types/api.d.ts']
+    .map(file => `.evidence/delivery/development/${file}`), 'scripts/tasks'].map(file => `reference/${file}`)
+const files = [...common, ...reference, ...roles.flatMap(role => briefs.map(brief => `scoped/${role}/${brief}.md`))]
+const slices = 'reference/.evidence/delivery/implementation/slices'
+const trees = [...changedTrees, 'frontend/public', slices]
+const dirs = new Set([...files, ...trees].flatMap(path => {
+  const parts = path.split('/')
+  return parts.slice(1).map((_, i) => parts.slice(0, i + 1).join('/'))
+}))
+const exactFiles = new Set(files)
+const block = 512
+const maxFile = 16 * 1024 * 1024
+const maxData = 32 * 1024 * 1024
+const maxEntries = 4096
+const maxArchive = 48 * 1024 * 1024
+const isUnder = (path, parent) => path.startsWith(`${parent}/`)
+const mutable = path => handoff.includes(path) || changedTrees.some(parent => path === parent || isUnder(path, parent))
+const stripped = path => ['reference', 'scoped'].some(parent => path === parent || isUnder(path, parent))
+const fail = message => { throw Error(message) }
+
+function checkPath(path) {
+  const parts = path.split('/')
+  if (Buffer.byteLength(path) > 1024 || parts.some(part => !/^[\p{L}\p{M}\p{N}._-]+$/u.test(part) ||
+      part.endsWith('.') || Buffer.byteLength(part) > 255 ||
+      (part.startsWith('.') && part !== '.evidence') || /^git(?:modules|ignore|attributes)$/i.test(part))) {
+    fail(`unsafe path: ${JSON.stringify(path)}`)
+  }
+}
+
+function allowed(path, directory) {
+  if (directory ? dirs.has(path) || trees.includes(path) : exactFiles.has(path)) return true
+  if (!directory && dirname(path) === slices) return path.endsWith('.json')
+  return [...changedTrees, 'frontend/public'].some(tree => isUnder(path, tree)) &&
+    !path.split('/').some(part => part.startsWith('.') ||
+      /(?:^|[._-])(?:scor(?:e|er|ing)|grad(?:e|er|ing)|judge|verdict|submission|private|secrets?|credentials?|regression-witness)(?:[._-]|$)/i.test(part) ||
+      /^(?:node_modules|target|dist|__pycache__)$/i.test(part)) && !/\.(?:patch|diff|pem|key|p12)$/i.test(path)
+}
+
+function record(map, canonical, path, entry) {
+  checkPath(path)
+  if (!allowed(path, entry.directory)) fail(`path outside blind-pack allowlist: ${path}`)
+  const key = path.normalize('NFC').toLowerCase()
+  if (canonical.has(key)) fail(`duplicate or case-colliding path: ${path}`)
+  if (map.size >= maxEntries) fail('too many workspace entries')
+  canonical.add(key)
+  map.set(path, entry)
+}
+
+function checkTree(map, complete) {
+  for (const [path] of map) {
+    const parent = dirname(path)
+    if (parent !== '.' && !map.get(parent)?.directory) fail(`workspace parent is not a directory: ${parent}`)
+  }
+  for (const path of ['spec.md', '.evidence/delivery/development/types/api.d.ts', ...(complete ? handoff : [])]) {
+    if (!map.has(path) || map.get(path).directory) fail(`missing required file: ${path}`)
+  }
+  for (const path of changedTrees) if (!map.get(path)?.directory) fail(`missing required directory: ${path}`)
+}
+
+function physicalDirectory(path, forbidden) {
+  const { root } = parse(path)
+  let here = root
+  let entry = lstatSync(here)
+  for (const part of path.slice(root.length).split(sep).filter(Boolean)) {
+    here = join(here, part)
+    entry = lstatSync(here)
+    if (!entry.isDirectory()) fail(`not a physical directory (links are forbidden): ${here}`)
+    if (forbidden && entry.dev === forbidden.dev && entry.ino === forbidden.ino) fail('output must be outside the input directory')
+  }
+  return entry
+}
+
+function snapshot(root) {
+  const rootStat = physicalDirectory(root)
+  const map = new Map()
+  const canonical = new Set()
+  const hash = createHash('sha256').update(JSON.stringify([root, rootStat.dev, rootStat.ino]))
+  let total = 0
+  function walk(parent) {
+    for (const name of readdirSync(join(root, parent)).sort()) {
+      const path = parent ? `${parent}/${name}` : name
+      const absolute = join(root, path)
+      const entry = lstatSync(absolute)
+      const directory = entry.isDirectory()
+      if (entry.dev !== rootStat.dev || (!directory && (!entry.isFile() || entry.nlink !== 1))) {
+        fail(`link, special file or mount is forbidden: ${path}`)
+      }
+      const mode = entry.mode & 0o777
+      const item = { directory, mode }
+      record(map, canonical, path, item)
+      hash.update(JSON.stringify([path, directory, mode, directory ? 0 : entry.size]))
+      if (directory) walk(path)
+      else {
+        total += entry.size
+        if (entry.size > maxFile || total > maxData) fail(`blind pack exceeds size limit: ${path}`)
+        const fd = openSync(absolute, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
+        try {
+          const opened = fstatSync(fd)
+          if (!opened.isFile() || opened.nlink !== 1 || opened.ino !== entry.ino || opened.dev !== entry.dev ||
+              opened.size !== entry.size || opened.ctimeMs !== entry.ctimeMs) fail(`input changed while opening: ${path}`)
+          item.data = Buffer.allocUnsafe(opened.size)
+          let read = 0
+          while (read < opened.size) {
+            const bytes = readSync(fd, item.data, read, opened.size - read, null)
+            if (bytes === 0) fail(`input changed while reading: ${path}`)
+            read += bytes
+          }
+          if (fstatSync(fd).ctimeMs !== opened.ctimeMs) fail(`input changed while reading: ${path}`)
+          hash.update(item.data)
+        } finally { closeSync(fd) }
+      }
+    }
+  }
+  walk('')
+  checkTree(map, false)
+  return { map, digest: hash.digest('hex') }
+}
+
+const padding = size => (block - size % block) % block
+const readonlyMode = entry => (entry.directory ? 0o555 : 0o444) | (entry.mode & 0o111)
+
+// The daemon rewrites docker cp ownership. Provision as each UID instead, before opening any role shell.
+// Metadata is one JSON line; raw file bytes follow in the same order without base64 or archive extraction.
+const initialize = `
+const fs = require('node:fs');
+(async () => {
+  const chunks = [];
+  for await (const chunk of process.stdin) chunks.push(chunk);
+  const data = Buffer.concat(chunks);
+  let offset = data.indexOf(10) + 1;
+  const entries = JSON.parse(data.toString('utf8', 0, offset));
+  const dirs = [];
+  for (const [path, mode, size] of entries) {
+    if (size === -1) {
+      fs.mkdirSync(path, { mode: 0o755 });
+      dirs.push([path, mode]);
+    } else {
+      fs.writeFileSync(path, data.subarray(offset, offset + size), { flag: 'wx', mode });
+      fs.chmodSync(path, mode);
+      offset += size;
+    }
+  }
+  if (offset !== data.length) throw Error('incomplete input transfer');
+  for (const [path, mode] of dirs.reverse()) fs.chmodSync(path, mode);
+  if (process.getuid() === 0) fs.chmodSync('.', 0o1777);
+})();`
+
+function provision(id, map, rootUser) {
+  const entries = []
+  const contents = []
+  for (const [path, entry] of map) {
+    const workRoot = changedTrees.includes(path)
+    if (rootUser !== (workRoot || !mutable(path))) continue
+    const mode = workRoot ? 0o777 : readonlyMode(entry) | (rootUser ? 0 : 0o200)
+    entries.push([path, mode, entry.data?.length ?? -1])
+    if (entry.data?.length) contents.push(entry.data)
+  }
+  docker(['exec', '-i', '--user', rootUser ? '0:0' : '1000:1000', id,
+    '/usr/local/bin/node', '-e', initialize], Buffer.concat([Buffer.from(`${JSON.stringify(entries)}\n`), ...contents]))
+}
+
+const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
+const field = value => decoder.decode(value.subarray(0, value.includes(0) ? value.indexOf(0) : value.length))
+function tarNumber(value) {
+  const raw = field(value).trim()
+  if (!/^[0-7]+$/.test(raw)) fail('invalid archive number')
+  return Number.parseInt(raw, 8)
+}
+
+function paxPath(data) {
+  const attributes = new Set()
+  let path
+  for (let offset = 0; offset < data.length;) {
+    const space = data.indexOf(0x20, offset)
+    if (space === -1) fail('invalid PAX metadata')
+    const length = decoder.decode(data.subarray(offset, space))
+    const end = offset + Number(length)
+    if (!/^[1-9][0-9]*$/.test(length) || end <= space + 2 || end > data.length || data[end - 1] !== 0x0a) {
+      fail('invalid PAX metadata length')
+    }
+    const line = decoder.decode(data.subarray(space + 1, end - 1))
+    const equals = line.indexOf('=')
+    const key = line.slice(0, equals)
+    if (equals <= 0 || attributes.has(key) || !['path', 'mtime', 'atime', 'ctime'].includes(key)) fail('unsupported PAX metadata')
+    attributes.add(key)
+    if (key === 'path') path = line.slice(equals + 1)
+    offset = end
+  }
+  return path
+}
+
+function unpack(archive) {
+  const map = new Map()
+  const canonical = new Set()
+  let pax, root = false, total = 0
+  for (let offset = 0; offset + block <= archive.length;) {
+    const header = archive.subarray(offset, offset + block)
+    if (header.every(byte => byte === 0)) {
+      if (!root || pax || archive.length - offset < 2 * block || archive.length % block || archive.subarray(offset).some(Boolean)) {
+        fail('invalid archive end')
+      }
+      return map
+    }
+    if (field(header.subarray(257, 263)) !== 'ustar' || tarNumber(header.subarray(148, 156)) !==
+        header.reduce((sum, byte, i) => sum + (i >= 148 && i < 156 ? 0x20 : byte), 0)) fail('invalid archive header')
+    const size = tarNumber(header.subarray(124, 136))
+    const type = header[156]
+    const next = offset + block + size + padding(size)
+    if (size > maxFile || next > archive.length) fail('invalid or oversized archive entry')
+    const data = archive.subarray(offset + block, offset + block + size)
+    offset = next
+    if (type === 0x78) {
+      if (pax || size > 4096) fail('invalid PAX metadata entry')
+      pax = { path: paxPath(data) }
+      continue
+    }
+    const prefix = field(header.subarray(345, 500))
+    const raw = pax?.path ?? `${prefix ? `${prefix}/` : ''}${field(header.subarray(0, 100))}`
+    pax = undefined
+    if (![0, 0x30, 0x35].includes(type) || header.subarray(157, 257).some(Boolean)) {
+      fail(`link or special file in frozen workspace: ${JSON.stringify(raw)}`)
+    }
+    const directory = type === 0x35
+    if (directory && size) fail('directory contains archive data')
+    const mode = tarNumber(header.subarray(100, 108))
+    const uid = tarNumber(header.subarray(108, 116))
+    const gid = tarNumber(header.subarray(116, 124))
+    if (raw === './' || raw === '.') {
+      if (root || !directory || mode !== 0o1777 || uid !== 0 || gid !== 0) fail('unexpected /work root metadata')
+      root = true
+      continue
+    }
+    let path = raw.replace(/^\.\//, '')
+    if (directory && path.endsWith('/')) path = path.slice(0, -1)
+    total += size
+    if (total > maxData) fail('frozen workspace exceeds size limit')
+    record(map, canonical, path, { directory, mode, uid, gid, data })
+  }
+  fail('truncated archive')
+}
+
+function docker(args, input) {
+  const result = spawnSync('docker', args, { input, maxBuffer: maxArchive })
+  if (result.error) fail(`docker ${args[0]}: ${result.error.message}`)
+  if (result.status !== 0) fail(`docker ${args[0]}: ${result.stderr.toString().trim() || `exit ${result.status ?? result.signal}`}`)
+  return result.stdout
+}
+
+function container(name) {
+  const [info] = JSON.parse(docker(['container', 'inspect', name]))
+  if (info.Name !== `/${name}` || info.Config.Labels?.[owner] !== '1' ||
+      !/^[a-f0-9]{64}$/.test(info.Id) || !/^[a-f0-9]{64}$/.test(info.Config.Labels?.[binding] ?? '')) {
+    fail(`refusing to operate on a container not created by triad-sandbox: ${name}`)
+  }
+  return info
+}
+
+function start(name, root) {
+  const input = snapshot(root)
+  const [image] = JSON.parse(docker(['image', 'inspect', imageTag]))
+  if (!/^sha256:[a-f0-9]{64}$/.test(image.Id) || image.Os !== 'linux' || Object.keys(image.Config.Volumes ?? {}).length) {
+    fail(`unexpected local image configuration for ${imageTag}`)
+  }
+  const id = docker(['create', '--name', name, '--hostname', 'triad', '--pull', 'never', '--network', 'none',
+    '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--read-only', '--volume', '/work',
+    '--tmpfs', '/tmp:rw,noexec,nosuid,nodev,mode=1777,size=32m', '--pids-limit', '128',
+    '--memory', '512m', '--cpus', '1', '--log-driver', 'none', '--restart', 'no',
+    '--env', 'HOME=/nonexistent', '--env', 'HISTFILE=/dev/null', '--env', 'ENV=/dev/null',
+    '--user', '1000:1000', '--workdir', '/work', '--label', `${owner}=1`,
+    '--label', `${binding}=${input.digest}`, '--entrypoint', '/bin/sleep', image.Id, 'infinity']).toString().trim()
+  if (!/^[a-f0-9]{64}$/.test(id)) fail('unexpected Docker container ID')
+  try {
+    docker(['start', id])
+    provision(id, input.map, true)
+    provision(id, input.map, false)
+  } catch (error) {
+    try { docker(['rm', '--force', '--volumes', id]) }
+    catch (cleanup) { fail(`${error.message}; cleanup failed: ${cleanup.message}`) }
+    throw error
+  }
+  console.log(`docker exec -i ${name} sh -eu`)
+}
+
+function freshOutput(output, root) {
+  if (output === root || isUnder(output, root)) fail('output must be outside the input directory')
+  physicalDirectory(dirname(output), physicalDirectory(root))
+  if (lstatSync(output, { throwIfNoEntry: false })) fail(`output already exists: ${output}`)
+}
+
+function freeze(name, root, output) {
+  const info = container(name)
+  freshOutput(output, root)
+  if (info.State.Running) docker(['stop', '--time', '0', info.Id])
+  const input = snapshot(root)
+  if (input.digest !== info.Config.Labels[binding]) fail('input directory or contents differ from start')
+  const frozen = unpack(docker(['cp', `${info.Id}:/work/.`, '-']))
+  for (const [path, entry] of input.map) {
+    if (mutable(path)) continue
+    const current = frozen.get(path)
+    if (!current || current.directory !== entry.directory || current.mode !== readonlyMode(entry) ||
+        current.uid !== 0 || current.gid !== 0 || (!entry.directory && !current.data.equals(entry.data))) {
+      fail(`immutable input changed in /work: ${path}`)
+    }
+  }
+  for (const path of frozen.keys()) if (!mutable(path) && !input.map.has(path)) fail(`change outside delivery allowlist: ${path}`)
+  checkTree(frozen, true)
+  // mkdir is exclusive; it must not replace a directory created after freshOutput.
+  mkdirSync(output, { mode: 0o700 })
+  try {
+    for (const [path, entry] of [...frozen].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)) {
+      if (stripped(path)) continue
+      const target = join(output, path)
+      if (entry.directory) mkdirSync(target, { mode: 0o755 })
+      else writeFileSync(target, entry.data, { flag: 'wx', mode: 0o644 | (entry.mode & 0o111) })
+    }
+  } catch (error) {
+    rmSync(output, { recursive: true, force: true })
+    throw error
+  }
+  console.log(output)
+}
+
+try {
+  const [command, name, input, output, ...rest] = process.argv.slice(2)
+  if (rest.length || !/^[A-Za-z0-9][A-Za-z0-9_.-]{0,62}$/.test(name ?? '') || !(
+    (command === 'start' && input && output === undefined) || (command === 'freeze' && input && output) ||
+    (command === 'stop' && input === undefined))) {
+    fail('usage: triad-sandbox start NAME INPUT_DIR | freeze NAME INPUT_DIR OUTPUT_DIR | stop NAME')
+  }
+  if (command === 'start') start(name, resolve(input))
+  if (command === 'freeze') freeze(name, resolve(input), resolve(output))
+  if (command === 'stop') docker(['rm', '--force', '--volumes', container(name).Id])
+} catch (error) {
+  console.error(`triad-sandbox: ${error.message}`)
+  process.exitCode = 1
+}

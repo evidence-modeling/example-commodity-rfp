@@ -1,0 +1,3 @@
+PASS: inquiry, quotation, and signature boundaries and regressions
+PASS: direct signing, payment/invoice, delivery boundaries, workspace and fulfillment regressions
+NOT RUN: pre-upgrade records; use --legacy with a pre-upgrade capture

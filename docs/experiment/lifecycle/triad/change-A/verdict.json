@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-24T03:51:51Z",
+  "stages": {
+    "java": 0,
+    "frontend": 0,
+    "db": 0,
+    "seed": 0,
+    "independent": 0,
+    "browser": 0,
+    "self": 0,
+    "regression": 0
+  },
+  "java": true,
+  "frontend": true,
+  "deliverables": true,
+  "business": [
+    {
+      "name": "quotation",
+      "pass": true
+    },
+    {
+      "name": "start",
+      "pass": true
+    },
+    {
+      "name": "before",
+      "pass": true
+    },
+    {
+      "name": "boundary",
+      "pass": true
+    },
+    {
+      "name": "after",
+      "pass": true
+    },
+    {
+      "name": "workspace",
+      "pass": true
+    },
+    {
+      "name": "originalTerms",
+      "pass": true
+    },
+    {
+      "name": "shipping",
+      "pass": true
+    },
+    {
+      "name": "inclusive",
+      "pass": true
+    },
+    {
+      "name": "late",
+      "pass": true
+    },
+    {
+      "name": "windows",
+      "pass": true
+    },
+    {
+      "name": "directPartial",
+      "pass": true
+    }
+  ],
+  "ui": [
+    {
+      "width": 1280,
+      "pass": true,
+      "events": [
+        "提交询价书",
+        {
+          "id": "633d94c6-91d3-453b-8210-e2f13872db05",
+          "path": "/api/inquiries"
+        },
+        "供货方",
+        "提交报价",
+        {
+          "id": "327462dc-c8c8-4229-8a85-16ff42a333b0",
+          "path": "/api/inquiries/633d94c6-91d3-453b-8210-e2f13872db05/quotation"
+        },
+        "采购方",
+        "按报价签署订单",
+        {
+          "id": "975f5333-3d1e-4b00-bade-9f00bdef247a",
+          "path": "/api/inquiries/633d94c6-91d3-453b-8210-e2f13872db05/quotation/commodity-orders"
+        },
+        "供货方",
+        "申请付款",
+        {
+          "id": "9f479c03-a1fd-46e4-9e6c-83635d2a743d",
+          "path": "/api/commodity-orders/975f5333-3d1e-4b00-bade-9f00bdef247a/payment"
+        },
+        "采购方",
+        "确认付款",
+        {
+          "id": "8bf19c0e-861c-4541-95e1-b5d173a79725",
+          "path": "/api/commodity-orders/975f5333-3d1e-4b00-bade-9f00bdef247a/payment/confirmation"
+        },
+        "申请交付",
+        {
+          "id": "05c75458-3f03-4b98-b031-878e4e3d8f6e",
+          "path": "/api/commodity-orders/975f5333-3d1e-4b00-bade-9f00bdef247a/delivery"
+        },
+        "供货方"
+      ]
+    }
+  ],
+  "legacy": true,
+  "protocolPassed": 117,
+  "regression": true,
+  "self": true
+}
