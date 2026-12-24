@@ -49,11 +49,19 @@ record Order(String id, Instant signedAt, Terms terms, String quotationId, Map<K
     }
 
     Fulfillment open(Kind kind, Instant now) {
-        Fulfillment payment = requests.get(Kind.PAYMENT);
-        Instant paidAt = payment == null || payment.result() == null ? null : payment.result().confirmedAt();
-        String blocked = requestBlock(kind, now, signedAt, requests.containsKey(kind), paidAt);
+        String blocked = requestBlock(kind, now);
         if (blocked != null) throw Rejection.conflict(blocked);
         return new Fulfillment(UUID.randomUUID().toString(), now, now.plus(kind.window), null);
+    }
+
+    boolean canOpen(Caller caller, Kind kind) {
+        return kind.canRequest(caller) && requestBlock(kind, caller.now()) == null;
+    }
+
+    private String requestBlock(Kind kind, Instant now) {
+        Fulfillment payment = requests.get(Kind.PAYMENT);
+        Instant paidAt = payment == null || payment.result() == null ? null : payment.result().confirmedAt();
+        return requestBlock(kind, now, signedAt, requests.containsKey(kind), paidAt);
     }
 
     static String requestBlock(Kind kind, Instant now, Instant signedAt, boolean requestExists, Instant paidAt) {

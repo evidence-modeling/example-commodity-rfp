@@ -102,7 +102,7 @@ async function propose() {
             {{ failure }} <button type="button" class="text-action" @click="refresh">重新读取询价</button>
           </div>
         </template>
-        <p v-else-if="!proposals.length" class="muted">尚未收到报价，可稍后刷新查看。</p>
+        <p v-else-if="!proposals.length" class="muted">当前未见报价，可稍后刷新查看。</p>
       </div>
       <template v-else-if="collection">
         <ul v-if="collection._embedded['ev:inquiries'].length" aria-label="询价书">

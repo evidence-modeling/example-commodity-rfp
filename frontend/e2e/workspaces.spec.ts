@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { APIRequestContext, Locator, Page } from '@playwright/test'
-import { expect, test } from './page-test'
+import { expect, expectReadNotFound, test } from './page-test'
 
 const role = {
   buyer: '7e478f09-9208-5ddf-92c7-d48551a25827',
@@ -182,40 +182,66 @@ test('R2-api-quotations 已获报价保留已签和到期事实，待办不保�
 })
 
 test('R2-api-fulfillment 履约待办对应当前可办理的合同或申请', async ({ request }) => {
-  const actor = fixture(request)
-  const sku = unique()
-  const contract = await actor.sign(sku)
-  const href = link(contract, 'self')
-  const requestPayment = { id: contract.id, sku, rel: 'ev:request-payment', href, at: contract.signed_at, deadline: null }
-  expectRows(await actor.workspace(role.supplier), requestPayment)
-  expectRows(await actor.workspace(role.buyer))
-  const payment = await actor.post<Timed>(href + '/payment', role.supplier)
-  expectRows(await actor.workspace(role.supplier))
-  expectRows(await actor.workspace(role.buyer, time(2)), timedRow(payment, contract, sku, 'ev:confirm-payment'))
-  expectRows(await actor.workspace(role.buyer, time(25)))
+  for (const source of ['direct', 'quotation'] as const) await test.step(source, async () => {
+    const actor = fixture(request)
+    const sku = source === 'direct' ? unique() : catalogSku
+    const contract = source === 'direct' ? await actor.sign(sku) : await actor.signOffer(await actor.quote(await actor.open(sku)))
+    const href = link(contract, 'self')
+    const factsHref = `/app/orders/${contract.id}/fulfillment`
+    const requestPayment = { id: contract.id, sku, rel: 'ev:request-payment', href, at: contract.signed_at, deadline: null }
+    const unpaidDetail = await actor.get<Order>(href, role.buyer)
+    expect(contract._links['ev:request-payment']).toBeUndefined()
+    for (const kind of ['delivery', 'invoice'] as const) {
+      const rel = `ev:request-${kind}`
+      const endpoint = `${href}/${kind}`
+      if (source === 'direct') expect(link(contract, rel)).toBe(endpoint)
+      else expect(contract._links[rel]).toBeUndefined()
+      expect(unpaidDetail._links[rel]).toBeUndefined()
+      const rejected = await request.post(api(endpoint), { headers: headers(actor.subject, role.buyer, time()), data: {} })
+      expect(rejected.status()).toBe(409)
+      expect(await rejected.json()).toMatchObject({ code: 'state.conflict', detail: '请先完成本订单的货款支付。' })
+    }
+    expect(await actor.projection(factsHref, role.buyer)).toEqual({
+      stages: { payment: 'not-requested', delivery: 'not-requested', invoice: 'not-requested' },
+    })
+    expectRows(await actor.workspace(role.supplier), requestPayment)
+    expectRows(await actor.workspace(role.buyer))
+    const payment = await actor.post<Timed>(href + '/payment', role.supplier)
+    expectRows(await actor.workspace(role.supplier))
+    expectRows(await actor.workspace(role.buyer, time(2)), timedRow(payment, contract, sku, 'ev:confirm-payment'))
+    expectRows(await actor.workspace(role.buyer, time(25)))
+    for (const side of [role.buyer, role.supplier]) expect(await actor.projection(factsHref, side, time(25))).toEqual({
+      stages: { payment: 'awaiting-receipt', delivery: 'not-requested', invoice: 'not-requested' },
+    })
 
-  const proof = unique()
-  const paid = await actor.post<Resource & { payment_proof_id: string; paid_minor: number }>(href + '/payment/confirmation',
-    role.buyer, { payment_proof_id: proof }, time(2))
-  expect(paid).toMatchObject({ payment_proof_id: proof, paid_minor: 3702 })
-  const afterPayment = await actor.workspace(role.buyer, time(3))
-  expect(afterPayment.total).toBe(2)
-  expect(afterPayment.items.map(({ id, rel, deadline }) => ({ id, rel, deadline }))).toEqual([
-    { id: contract.id, rel: 'ev:request-delivery', deadline: null },
-    { id: contract.id, rel: 'ev:request-invoice', deadline: null },
-  ])
-  const delivery = await actor.post<Timed>(link(paid, 'ev:request-delivery'), role.buyer, {}, time(3))
-  const invoice = await actor.post<Timed>(link(paid, 'ev:request-invoice'), role.buyer, {}, time(3))
-  expectRows(await actor.workspace(role.buyer, time(3)))
-  expectRows(await actor.workspace(role.supplier, time(3)),
-    timedRow(invoice, contract, sku, 'ev:confirm-invoice'), timedRow(delivery, contract, sku, 'ev:confirm-delivery'))
-  const invoiceDetail = await actor.get<Resource>(link(invoice, 'self'), role.supplier, time(4))
-  await actor.post<Resource>(link(invoiceDetail, 'ev:confirm-invoice'), role.supplier, {}, time(4))
-  expectRows(await actor.workspace(role.supplier, time(4)), timedRow(delivery, contract, sku, 'ev:confirm-delivery'))
-  const deliveryDetail = await actor.get<Resource>(link(delivery, 'self'), role.supplier, time(4))
-  await actor.post<Resource>(link(deliveryDetail, 'ev:confirm-delivery'), role.supplier,
-    { dispatch_note_id: unique(), delivered_quantity: 2 }, time(4))
-  expectRows(await actor.workspace(role.supplier, time(4)))
+    const proof = unique()
+    const paid = await actor.post<Resource & { payment_proof_id: string; paid_minor: number }>(href + '/payment/confirmation',
+      role.buyer, { payment_proof_id: proof }, time(2))
+    expect(paid).toMatchObject({ payment_proof_id: proof, paid_minor: source === 'direct' ? 3702 : 3750 })
+    const afterPayment = await actor.workspace(role.buyer, time(3))
+    expect(afterPayment.total).toBe(2)
+    expect(afterPayment.items.map(({ id, rel, deadline }) => ({ id, rel, deadline }))).toEqual([
+      { id: contract.id, rel: 'ev:request-delivery', deadline: null },
+      { id: contract.id, rel: 'ev:request-invoice', deadline: null },
+    ])
+    const paidDetail = await actor.get<Order>(href, role.buyer, time(3))
+    for (const rel of ['ev:request-delivery', 'ev:request-invoice']) expect(link(paidDetail, rel)).toBe(link(paid, rel))
+    const delivery = await actor.post<Timed>(link(paidDetail, 'ev:request-delivery'), role.buyer, {}, time(3))
+    const invoice = await actor.post<Timed>(link(paid, 'ev:request-invoice'), role.buyer, {}, time(3))
+    expectRows(await actor.workspace(role.buyer, time(3)))
+    expectRows(await actor.workspace(role.supplier, time(3)),
+      timedRow(invoice, contract, sku, 'ev:confirm-invoice'), timedRow(delivery, contract, sku, 'ev:confirm-delivery'))
+    const invoiceDetail = await actor.get<Resource>(link(invoice, 'self'), role.supplier, time(4))
+    await actor.post<Resource>(link(invoiceDetail, 'ev:confirm-invoice'), role.supplier, {}, time(4))
+    expectRows(await actor.workspace(role.supplier, time(4)), timedRow(delivery, contract, sku, 'ev:confirm-delivery'))
+    const deliveryDetail = await actor.get<Resource>(link(delivery, 'self'), role.supplier, time(4))
+    await actor.post<Resource>(link(deliveryDetail, 'ev:confirm-delivery'), role.supplier,
+      { dispatch_note_id: unique(), delivered_quantity: 2 }, time(4))
+    expectRows(await actor.workspace(role.supplier, time(4)))
+    for (const side of [role.buyer, role.supplier]) expect(await actor.projection(factsHref, side, time(4))).toEqual({
+      stages: { payment: 'recorded', delivery: 'recorded', invoice: 'recorded' },
+    })
+  })
 })
 
 test('R2-api-source 订单双方读持久来源，磋商身份和其他主体不可代读', async ({ request }) => {
@@ -228,19 +254,24 @@ test('R2-api-source 订单双方读持久来源，磋商身份和其他主体不
   for (const [order, origin] of [
     [direct, { source: 'direct' }], [quoted, { source: 'quotation', quotationId: quote.id }],
   ] as const) {
-    const sourceHref = `/app/orders/${order.id}/source`
-    for (const roleRef of [role.buyer, role.supplier]) {
-      expect(await actor.projection(sourceHref, roleRef, time(80))).toEqual(origin)
-      expect((await request.get(api(sourceHref), { headers: headers(stranger, roleRef, time()) })).status()).toBe(404)
-      expect((await request.get(api(`/app/orders/${randomUUID()}/source`), {
-        headers: headers(stranger, roleRef, time()),
-      })).status()).toBe(404)
-    }
-    for (const roleRef of [role.inquirer, role.quoter]) {
-      expect((await request.get(api(sourceHref), { headers: headers(actor.subject, roleRef, time()) })).status()).toBe(403)
+    for (const projection of ['source', 'fulfillment']) {
+      const href = `/app/orders/${order.id}/${projection}`
+      for (const roleRef of [role.buyer, role.supplier]) {
+        const expected = projection === 'source' ? origin : {
+          stages: { payment: 'not-requested', delivery: 'not-requested', invoice: 'not-requested' },
+        }
+        expect(await actor.projection(href, roleRef, time(80))).toEqual(expected)
+        expect((await request.get(api(href), { headers: headers(stranger, roleRef, time()) })).status()).toBe(404)
+        expect((await request.get(api(`/app/orders/${randomUUID()}/${projection}`), {
+          headers: headers(stranger, roleRef, time()),
+        })).status()).toBe(404)
+      }
+      for (const roleRef of [role.inquirer, role.quoter]) {
+        expect((await request.get(api(href), { headers: headers(actor.subject, roleRef, time()) })).status()).toBe(403)
+      }
+      expect((await request.get(api(href))).status()).toBe(401)
     }
   }
-  expect((await request.get(api(`/app/orders/${quoted.id}/source`))).status()).toBe(401)
   expect((await request.get(api(link(quote, 'self')), {
     headers: headers(actor.subject, role.buyer, time()),
   })).status()).toBe(403)
@@ -263,6 +294,18 @@ async function useFixtureDay(page: Page, month: number) {
   const at = new Date(Date.UTC(2000, month, 1)).toISOString()
   await page.setExtraHTTPHeaders({ 'x-evidence-asof': at })
   return at
+}
+
+async function readAsOtherSubject(page: Page, href: string) {
+  const path = api(href)
+  expectReadNotFound(page, path)
+  const match = (url: URL) => url.pathname === path
+  const stranger = randomUUID()
+  await page.route(match, route => {
+    const headers = route.request().headers()
+    return route.continue({ headers: { ...headers, 'x-evidence-actor': `${stranger}:${headers['x-evidence-role']}` } })
+  })
+  return () => page.unroute(match)
 }
 
 async function roleView(page: Page, side: '采购方' | '供货方') {
@@ -302,7 +345,19 @@ async function orderFromList(page: Page, sku: string, id: string) {
   const list = region(page, '订单列表')
   await list.getByLabel('货号', { exact: true }).fill(sku)
   await button(list, '查询').click()
-  await list.getByRole('button').filter({ hasText: sku }).filter({ hasText: id }).click()
+  // Historical fixture orders can sort behind several pages of the same catalogue SKU.
+  const target = list.getByRole('button').filter({ hasText: sku }).filter({ hasText: id })
+  const rows = list.getByRole('listitem')
+  await expect(rows.first()).toBeVisible()
+  while (!await target.isVisible()) {
+    const previous = await rows.first().innerText()
+    const next = button(list, '下一页')
+    await expect(next, `Order ${id} missing from results for ${sku}`).toBeEnabled()
+    await next.click()
+    await expect(rows.first()).not.toHaveText(previous, { useInnerText: true })
+    await expect(rows.first()).toBeVisible()
+  }
+  await target.click()
   await expect(region(page, '订单详情').getByText(id, { exact: true })).toBeVisible()
 }
 
@@ -351,12 +406,34 @@ test('R2-rfq 供货工作台报价、采购工作台签约，旧待办进详情�
   await openRow(page, catalogSku, quoteId, href)
   await expect(offer.getByText(quoteId, { exact: true })).toBeVisible()
   const order = await created<Order>(page, href + '/quotation/commodity-orders', button(offer, '按报价签署订单'))
-  await expect(page.getByText('订单合同签署成功', { exact: true })).toBeVisible()
-  await button(page, '查看已签订单').click()
+  const success = page.getByText('订单合同签署成功', { exact: true })
+  await expect(success).toBeVisible()
+  const restoreOrderRead = await readAsOtherSubject(page, link(order, 'self'))
+  const openContract = button(page, '查看已签订单')
+  await openContract.click()
+  await expect(offer.getByRole('alert')).toHaveText('订单读取失败：当前无法访问。')
+  await expect(success).toBeVisible()
+  await expect(region(page, '履约时间线')).toHaveCount(0)
+  await expect(button(offer, '按报价签署订单')).toHaveCount(0)
+  await restoreOrderRead()
+  await openContract.click()
   const contract = region(page, '订单详情')
   await expect(contract.getByText(order.id, { exact: true }).first()).toBeVisible()
   await expect(contract.getByText('¥87.50', { exact: true }).first()).toBeVisible()
-  await expect(region(page, '履约时间线').getByText('按报价签约', { exact: true })).toBeVisible()
+  const timeline = region(page, '履约时间线')
+  await expect(timeline.getByText('按报价签约', { exact: true })).toBeVisible()
+  await expect(timeline.getByText('收到报价', { exact: true })).toBeVisible()
+  await expect(timeline.getByText('交付凭证：尚未产生', { exact: true })).toBeVisible()
+  await expect(button(timeline, '申请交付')).toHaveCount(0)
+  await expect(button(timeline, '申请开票')).toHaveCount(0)
+  await roleView(page, '供货方')
+  await expect(success).toHaveCount(0)
+  await expect(contract).toHaveCount(0)
+  await orderFromList(page, catalogSku, order.id)
+  await expect(timeline.getByText('按报价签约', { exact: true })).toBeVisible()
+  await expect(timeline.getByText('当前未见可读的报价依据。', { exact: true })).toBeVisible()
+  await expect(timeline.getByText('收到报价', { exact: true })).toHaveCount(0)
+  await expect(button(timeline, '申请付款')).toBeVisible()
 
   await workspace(page, '采购方')
   await button(page, '已获报价').click()
@@ -382,9 +459,10 @@ test('R2-fulfillment 双工作台办理并回读真实付款、交付和开票�
   await page.goto('/?view=workspace')
   await roleView(page, '供货方')
   await orderFromList(page, sku, order.id)
-  await expect(timeline.getByText(/未产生/).first()).toBeVisible()
+  await expect(timeline.getByText('付款凭证：尚未产生', { exact: true })).toBeVisible()
   const payment = await created<Timed>(page, href + '/payment', button(timeline, '申请付款'))
   await expect(timeline.getByText(payment.id, { exact: true })).toBeVisible()
+  await expect(timeline.getByText('付款凭证：尚未产生', { exact: true })).toBeVisible()
   await expect(button(timeline, '确认付款')).toHaveCount(0)
 
   await workspace(page, '采购方', true)
@@ -431,6 +509,16 @@ test('R2-fulfillment 双工作台办理并回读真实付款、交付和开票�
   await expect(invoiceReceipt.getByText(billed.invoice_number, { exact: true })).toBeVisible()
   await expect(invoiceReceipt.getByText('¥37.02', { exact: true })).toBeVisible()
   await expect(timeline.getByText(/未产生/)).toHaveCount(0)
+  const reload = button(timeline, '重新读取履约')
+  const restoreReceiptRead = await readAsOtherSubject(page, link(paid, 'self'))
+  await reload.click()
+  await expect(timeline.getByText('付款凭证：读取失败：当前无法访问。', { exact: true })).toBeVisible()
+  await expect(timeline.getByText('付款凭证：尚未产生', { exact: true })).toHaveCount(0)
+  await expect(paymentReceipt).toHaveCount(0)
+  await expect(deliveryReceipt.getByText(dispatch, { exact: true })).toBeVisible()
+  await restoreReceiptRead()
+  await reload.click()
+  await expect(paymentReceipt.getByText(proof, { exact: true })).toBeVisible()
 })
 
 test('R2-direct-mobile 窄屏从工作台直签，双方重读同一合同且不补造凭证', async ({ page }) => {
@@ -456,9 +544,21 @@ test('R2-direct-mobile 窄屏从工作台直签，双方重读同一合同且不
   const timeline = region(page, '履约时间线')
   await expect(details.getByText(order.id, { exact: true }).first()).toBeVisible()
   await expect(timeline.getByText('直接签约', { exact: true })).toBeVisible()
-  await expect(timeline.getByText(/未产生/).first()).toBeVisible()
+  await expect(timeline.getByText('询价与报价依据：不适用', { exact: true })).toBeVisible()
+  for (const kind of ['付款', '交付', '开票']) {
+    await expect(timeline.getByText(`${kind}申请：尚未产生`, { exact: true })).toBeVisible()
+    await expect(timeline.getByText(`${kind}凭证：尚未产生`, { exact: true })).toBeVisible()
+    await expect(button(timeline, `申请${kind}`)).toHaveCount(0)
+  }
   await expect(timeline.getByRole('link', { name: /询价|报价/ })).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+  const restoreFacts = await readAsOtherSubject(page, `/app/orders/${order.id}/fulfillment`)
+  await button(timeline, '重新读取履约').click()
+  await expect(timeline.getByRole('alert')).toHaveText('履约事实读取失败：当前无法访问。')
+  await expect(timeline.getByText('交付凭证：暂不可确认', { exact: true })).toBeVisible()
+  await expect(timeline.getByText(/尚未产生/)).toHaveCount(0)
+  await expect(button(timeline, '申请交付')).toHaveCount(0)
+  await restoreFacts()
 
   await workspace(page, '供货方')
   await orderFromList(page, sku, order.id)

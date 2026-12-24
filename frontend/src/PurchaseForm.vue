@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, nextTick, reactive, ref } from 'vue'
 import { ArrowRight, FilePenLine } from '@lucide/vue'
-import { apiPath, message, post, RequestProblem, signOrder, type Inquiry, type InquiryInput, type Order, type Role, type SignInput } from './api'
+import { apiPath, message, post, RequestProblem, signOrder, type Inquiry, type InquiryInput, type Role, type SignInput } from './api'
 import { money } from './format'
 
 const props = defineProps<{ role: Role; href: string; inquiry?: boolean }>()
-const emit = defineEmits<{ signed: [order: Order]; opened: [inquiry: Inquiry] }>()
+const emit = defineEmits<{ signed: [location: string | null]; opened: [inquiry: Inquiry] }>()
 const busy = defineModel<boolean>('busy', { required: true })
 const form = ref<HTMLFormElement>()
 const fields = [

@@ -45,7 +45,9 @@ npm --prefix frontend run dev
 
 `GET /app/workspace` 只返回当前主体、当前身份下的 `total` 和前 20 项 `items`。按截止时间升序、无截止时间在后，再按单据编号和动作关系排序。每项包含 `id`、`sku`、`rel`、原询价或合同的 `href`、关联时间 `at` 和可空的 `deadline`。更多记录从询价或订单列表查阅。询价方可用 `?filter=quoted` 查已获报价；该结果不是待办数。询价和订单身份分别取数，不求和。读取失败时不显示旧计数或零待办。
 
-`GET /app/orders/{id}/source` 仅供当前订单身份查询可见合同的已存来源：`source` 为 `direct` 或 `quotation`，后者带 `quotationId`。知道报价编号不会获得报价读取权。履约申请、确认和凭证继续使用原业务资源，不向查询接口提交。
+`GET /app/orders/{id}/source` 仅供当前订单身份查询可见合同的已存来源：`source` 为 `direct` 或 `quotation`，后者带 `quotationId`。知道报价编号不会获得报价读取权。
+
+`GET /app/orders/{id}/fulfillment` 在相同的订单可见范围内返回实际已存的 `stages`，各含 `payment`、`delivery`、`invoice`：`not-requested` 为尚无申请，`awaiting-receipt` 为有申请但尚无确认凭证，`recorded` 为已存凭证。仅在读取成功时使用该事实区分尚未产生与暂不可确认；即使已存，也要从业务资源读到凭证才能在时间线上展示。该查询不提供办理入口；履约申请和确认继续使用当前业务资源。
 
 [独立登记的八项检查](https://github.com/evidence-modeling/Evidence/issues/93#issuecomment-8014477034)在 `scripts/accept --with-ui` 的 `browser` 报告中以 `R2-` 开头。`R2-api-*` 通过真实 HTTP 核对隔离、排序、报价、履约与来源；`R2-rfq`、`R2-fulfillment`、`R2-direct-mobile` 分别检查工作台签约、履约和窄屏直签。产品人工评审另计。
 

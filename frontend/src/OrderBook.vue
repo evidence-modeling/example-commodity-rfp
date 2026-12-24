@@ -8,7 +8,7 @@ import { useDocumentLink } from './useDocumentLink'
 import OrderReceipt from './OrderReceipt.vue'
 import FulfillmentTimeline from './FulfillmentTimeline.vue'
 
-const props = defineProps<{ role: Role; signed?: Order }>()
+const props = defineProps<{ role: Role; signed?: string | null }>()
 const busy = defineModel<boolean>('busy', { required: true })
 const ordersPath = '/app/orders'
 const heading = ref<HTMLElement>()
@@ -18,8 +18,8 @@ const draft = ref('')
 const activeSku = ref('')
 const pages = ref([ordersPath])
 const selected = useDocumentLink('/commodity-orders')
-if (props.signed) selected.value = props.signed._links.self.href
-const justSigned = ref(!!props.signed)
+if (props.signed) selected.value = props.signed
+const justSigned = ref(props.signed !== undefined)
 const { data, error, reload } = useResource<Orders | Order>(
   () => props.role,
   () => selected.value || pages.value[pages.value.length - 1],
@@ -74,7 +74,7 @@ function retry() {
 }
 
 watch(() => props.signed, signed => {
-  if (signed) open(signed._links.self.href, true)
+  if (signed !== undefined) open(signed ?? undefined, true)
 })
 onMounted(() => {
   if (selected.value) heading.value?.focus()

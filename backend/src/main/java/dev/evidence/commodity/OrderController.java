@@ -51,7 +51,7 @@ class OrderController {
                            @RequestBody JsonNode body) {
         caller.requireTradingParty();
         Order order = service.sign(caller, key, Inputs.terms(body));
-        return responses.created(Hal.contract(order.id()), Hal.order(caller, order));
+        return responses.created(Hal.contract(order.id()), Hal.signingReceipt(caller, order));
     }
 
     @GetMapping(ORDERS + "/{contractId}")

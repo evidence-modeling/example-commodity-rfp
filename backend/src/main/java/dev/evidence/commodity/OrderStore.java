@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -99,6 +100,24 @@ class OrderStore {
                 """, rs -> {
             if (!rs.next()) throw Rejection.missing();
             return rs.getString(1);
+        }, tenant, id);
+    }
+
+    Map<String, String> fulfillmentStages(String tenant, String id) {
+        return db.query("""
+                SELECT r.kind, r.confirmation_id IS NOT NULL AS recorded
+                FROM commodity_orders o LEFT JOIN fulfillment_requests r
+                  ON r.tenant = o.tenant AND r.contract_id = o.id
+                WHERE o.tenant = ? AND o.id = ?
+                """, rs -> {
+            if (!rs.next()) throw Rejection.missing();
+            Map<String, String> stages = new LinkedHashMap<>();
+            for (Kind kind : Kind.values()) stages.put(kind.slug(), "not-requested");
+            do {
+                String kind = rs.getString("kind");
+                if (kind != null) stages.put(Kind.valueOf(kind).slug(), rs.getBoolean("recorded") ? "recorded" : "awaiting-receipt");
+            } while (rs.next());
+            return stages;
         }, tenant, id);
     }
 

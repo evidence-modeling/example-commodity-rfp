@@ -14,6 +14,8 @@ const heading = ref<HTMLElement>()
 const current = shallowRef<Order>()
 const source = shallowRef<Read<Source>>()
 const stages = shallowRef<Stage[]>()
+type Fulfillment = { stages: Record<Kind, 'not-requested' | 'awaiting-receipt' | 'recorded'> }
+const fulfillment = shallowRef<Read<Fulfillment>>()
 const orderError = ref('')
 const loading = ref(false)
 const feedback = ref('')
@@ -41,6 +43,7 @@ async function load(order?: Order) {
   orderError.value = ''
   current.value = order
   stages.value = undefined
+  fulfillment.value = undefined
   const orderRead = order ? { data: order } : await read<Order>(role, previous._links.self.href, signal)
   if (signal.aborted) return
   if (!orderRead.data) {
@@ -54,8 +57,12 @@ async function load(order?: Order) {
     source.value = undefined
     void sourceRead.then(result => { if (!signal.aborted) source.value = result })
   }
-  const data = await Promise.all(kinds.map(kind => readStage(role, orderRead.data, kind, signal)))
+  const [facts, data] = await Promise.all([
+    read<Fulfillment>(role, `/app/orders/${encodeURIComponent(orderRead.data.id)}/fulfillment`, signal),
+    Promise.all(kinds.map(kind => readStage(role, orderRead.data, kind, signal))),
+  ])
   if (!signal.aborted) {
+    fulfillment.value = facts
     stages.value = data
     loading.value = false
   }
@@ -97,14 +104,12 @@ const history = computed(() => {
   return { quote, inquiry: readsInquiry ? inquiry : undefined }
 })
 
-const stageViews = computed(() => {
-  const payment = stages.value?.find(stage => stage.kind === 'payment')?.receipt?.data
-  return stages.value?.map(stage => ({
-    ...stage,
-    apply: stage.application ? undefined : href(payment, `ev:request-${stage.kind}`) ?? href(current.value, `ev:request-${stage.kind}`),
-    confirm: href(stage.application?.data, `ev:confirm-${stage.kind}`),
-  }))
-})
+const stageViews = computed(() => stages.value?.map(stage => ({
+  ...stage,
+  fact: fulfillment.value?.data?.stages[stage.kind],
+  apply: stage.application ? undefined : href(current.value, `ev:request-${stage.kind}`),
+  confirm: href(stage.application?.data, `ev:confirm-${stage.kind}`),
+})))
 type StageView = NonNullable<typeof stageViews.value>[number]
 type Event = { id: string; at: string; phase: number; title: string; stage?: StageView }
 
@@ -127,13 +132,14 @@ const events = computed(() => {
 
 function applicationState(stage: StageView) {
   if (stage.application?.error) return `读取失败：${stage.application.error}`
-  return stage.apply ? '尚未产生' : '暂不可确认'
+  return stage.fact === 'not-requested' ? '尚未产生' : '暂不可确认'
 }
 
 function receiptState(stage: StageView) {
   if (stage.receipt?.error) return `读取失败：${stage.receipt.error}`
   if (stage.application?.error) return '暂不可确认（申请读取失败）'
-  return stage.confirm || stage.apply ? '尚未产生' : '暂不可确认'
+  const absent = stage.fact === 'awaiting-receipt' || (!stage.application?.data && stage.fact === 'not-requested')
+  return absent ? '尚未产生' : '暂不可确认'
 }
 
 async function submit(stage: StageView, confirm: boolean, form?: HTMLFormElement) {
@@ -204,6 +210,7 @@ async function submit(stage: StageView, confirm: boolean, form?: HTMLFormElement
     <div class="error" role="alert">
       <p v-if="failure">{{ failure }}</p>
       <p v-if="orderError">订单读取失败：{{ orderError }}</p>
+      <p v-if="fulfillment?.error">履约事实读取失败：{{ fulfillment.error }}</p>
     </div>
     <template v-if="current">
       <p class="source">

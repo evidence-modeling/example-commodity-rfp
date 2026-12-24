@@ -45,6 +45,12 @@ class AppQueryController {
         return responses.read(headers, body);
     }
 
+    @GetMapping(Hal.APP_ORDERS + "/{id}/fulfillment")
+    ResponseEntity<?> fulfillment(Caller caller, @RequestHeader HttpHeaders headers, @PathVariable String id) {
+        var stages = orders.fulfillmentStages(caller, id);
+        return responses.read(headers, Map.of("_links", Hal.links(Hal.APP_ORDERS + "/" + id + "/fulfillment"), "stages", stages));
+    }
+
     private static Map<String, Object> item(WorkspaceQuery.Item item) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("id", item.id());

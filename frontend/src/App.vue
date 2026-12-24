@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, watchEffect } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { RefreshCw, ShoppingBag, Store } from '@lucide/vue'
-import { inquiryRoles, roles, type Order, type Root } from './api'
+import { inquiryRoles, roles, type Root } from './api'
 import InquiryDesk from './InquiryDesk.vue'
 import { useResource } from './useResource'
 import PurchaseForm from './PurchaseForm.vue'
@@ -16,7 +16,7 @@ const title = computed(() => workspace ? (actor.value ? '供货工作台' : '采
 watchEffect(() => { document.title = title.value + ' · 采供台' })
 const role = computed(() => (inquiries ? inquiryRoles : roles)[actor.value])
 const busy = ref(false)
-const signed = shallowRef<Order>()
+const signed = ref<string | null>()
 const { data: root, error, reload } = useResource<Root>(() => role.value, () => workspace ? '' : '/')
 
 function changeRole(index: number) {

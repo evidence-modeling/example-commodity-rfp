@@ -51,11 +51,19 @@ class OrderTest {
     @Test
     void paymentReceiptUnlocksDeliveryAndInvoiceOnlyAfterItWasRecorded() {
         Instant paidAt = SIGNED.plusSeconds(90);
-        Fulfillment bill = new Fulfillment("request", SIGNED, SIGNED.plus(Kind.PAYMENT.window),
+        var unpaid = new Fulfillment("request", SIGNED, SIGNED.plus(Kind.PAYMENT.window), null);
+        var paid = new Fulfillment(unpaid.id(), unpaid.startedAt(), unpaid.expiredAt(),
                 new Confirmation("receipt", paidAt, new Payment("proof", TERMS.totalMinor())));
-        Order order = new Order("contract", SIGNED, TERMS, null, Map.of(Kind.PAYMENT, bill));
-        assertThrows(Rejection.class, () -> order.open(Kind.INVOICE, SIGNED));
-        assertThrows(Rejection.class, () -> order.open(Kind.DELIVERY, SIGNED));
+        var awaitingPayment = new Order("contract", SIGNED, TERMS, null, Map.of(Kind.PAYMENT, unpaid));
+        var order = new Order("contract", SIGNED, TERMS, null, Map.of(Kind.PAYMENT, paid));
+        for (Kind kind : new Kind[]{Kind.INVOICE, Kind.DELIVERY}) {
+            var buyer = new Caller("tenant", Caller.BUYER, paidAt);
+            assertFalse(awaitingPayment.canOpen(buyer, kind));
+            assertEquals(409, assertThrows(Rejection.class, () -> awaitingPayment.open(kind, paidAt)).status);
+            assertFalse(order.canOpen(new Caller("tenant", Caller.BUYER, paidAt.minusNanos(1)), kind));
+            assertFalse(order.canOpen(new Caller("tenant", Caller.SUPPLIER, paidAt), kind));
+            assertTrue(order.canOpen(buyer, kind));
+        }
         assertThrows(Rejection.class, () -> order.open(Kind.PAYMENT, paidAt));
         assertEquals(paidAt.plusSeconds(48 * 3600), order.open(Kind.INVOICE, paidAt).expiredAt());
         assertEquals(paidAt.plusSeconds(72 * 3600), order.open(Kind.DELIVERY, paidAt).expiredAt());
