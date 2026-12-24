@@ -22,7 +22,6 @@ record(){
   local name=$1 status=0;shift
   "$@" > "$out/$name.log" 2>&1 || status=$?
   printf '%s %s\n' "$name" "$status" | tee -a "$out/stages.txt"
-  if ((status)); then tail -18 "$out/$name.log"; fi
   return "$status"
 }
 export COMPOSE_PROJECT_NAME=judge-$(basename "$out" | tr '[:upper:]' '[:lower:]')-$port RFP_DB_PORT=0 RFP_UI_PORT=$port
@@ -45,7 +44,8 @@ launch(){
     kill -0 "$pid" 2>/dev/null || break
     sleep .2
   done
-  tail -30 "$out/$2.log"; exit 1
+  printf '%s\n' 'Service did not start; see private service logs' >&2
+  exit 1
 }
 if [[ $mode == change ]]; then
   launch "$5" original
@@ -64,8 +64,18 @@ if [[ $mode == change ]]; then
   mv "$app/backend/src/main" backend/src/main; mv "$app/frontend/src" frontend/src
   mv backend/target "$out/old-target" || :
   record regression scripts/accept --with-ui || :
-  summary=$(sed -n 's/^Summary: //p' "$out/regression.log" | head -1)
-  cp "$summary" "$out/regression.json"
+  summary=$(sed -n '/^Summary: /{s/^Summary: //;p;q;}' "$out/regression.log")
+  if [[ -n $summary && -f $summary ]]; then
+    cp "$summary" "$out/regression.json"
+    # Read artifacts where the frozen accept command writes them. Feedback collection is not a grading stage.
+    if node "$scripts/lifecycle-feedback.mjs" --capture-regression "$(dirname "$summary")" \
+      .evidence/acceptance/evidence-acceptance.json > "$out/regression-observations.tmp" 2> "$out/observations.log"; then
+      mv "$out/regression-observations.tmp" "$out/regression-observations.json"
+    else
+      rm -f "$out/regression-observations.tmp"
+      printf '%s\n' 'Regression observation capture unavailable; see private observations.log' >&2
+    fi
+  fi
   mv backend/src/main "$app/backend/src/main"; mv frontend/src "$app/frontend/src"
   mv "$out/original-main" backend/src/main; mv "$out/original-client" frontend/src
 else
