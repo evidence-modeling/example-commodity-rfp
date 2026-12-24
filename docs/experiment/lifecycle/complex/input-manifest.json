@@ -1,0 +1,34 @@
+{
+  "experiment": "E12-complex",
+  "schema": 1,
+  "frozenCommits": {
+    "e8Base": "a2ee1398cdcb00e3dfbc5dac941164faeb122d29",
+    "e8Release": "068b2b751fc2418cb0e5b1a107145add3e9b4971",
+    "e9Application": "1606ee3f42f79924d86ef50ac5e9394cd1b8671c"
+  },
+  "sourceFiles": [
+    {"path": "docs/experiment/lifecycle/change.md", "sha256": "2bc13b480fc4f1dd8b787aa1faf06906eedb43223a2fbb28adb40abc65858e90"},
+    {"path": "docs/experiment/lifecycle/metrics.md", "sha256": "22e0b12d2250fbc85b22bfd20862e3b8163b44b8fbd3da7b9e6d1ca4fc7d11db"},
+    {"path": "docs/experiment/lifecycle/triad/README.md", "sha256": "022f22c49697a4bf75b1983527f51f4406eb61659953f4646cba444df6566aa5"},
+    {"path": "docs/experiment/lifecycle/demand/README.md", "sha256": "61cdec1e269e75dd32919c7b354e2b35e5a702e899f88e7c412616725b50bc7c"},
+    {"path": "docs/experiment/lifecycle/demand/replay.md", "sha256": "0f2c67fcc3413c7378d88fd215a0107eac523df6599bf3828bb95b0ef3e4c46a"},
+    {"path": "docs/experiment/lifecycle/demand/inputs.sha256", "sha256": "68250c828d54ba1fd2332cdc57911eb871fce223bb00d2bd1a19c5bebd2f7732"},
+    {"path": "docs/experiment/lifecycle/demand/tools.sha256", "sha256": "2cf054321e2284cd06aebf8ce4c7d90fd63a3fcce92a23276fdcdb0a720472cb"},
+    {"path": "docs/experiment/lifecycle/demand/assignment.json", "sha256": "1fa88a8823d6141aef7f7e9bafe0b7090f336a70ff7b03a3f141ccbdbb9d2394"},
+    {"path": "docs/experiment/lifecycle/triad/assignment.json", "sha256": "fd3c3ce687677ada62f3d20bceacd8041424c2626cff5a25967e85319cd6af05"},
+    {"path": ".evidence/INDEX.md", "sha256": "fa74b62947d6b9931d1dc276afca5e8cfb823c1284ae8455de0dacc5ced5b7cc"},
+    {"path": ".evidence/stories/story.md", "sha256": "2189259c98b63454f21a2960036f18ac4829c9a788acdae95bf2c16a4cff8cfd"},
+    {"path": ".evidence/stories/stories.json", "sha256": "db62c18026aa2e39a46cd42397aadb65f553a88817e2db210bd906aaf5957529"},
+    {"path": ".evidence/delivery/release/openapi.json", "sha256": "ff78f4f7ec36538d78867542e432e3a35205ab983f96edc45ac3e31bca8b56d3"}
+  ],
+  "forbiddenGlobs": [
+    "**/submission.patch",
+    "**/feedback.json",
+    "**/verdict.json",
+    "**/meter.json",
+    "**/self.log.txt",
+    "**/target/**",
+    "**/node_modules/**",
+    "**/.git/**"
+  ]
+}
