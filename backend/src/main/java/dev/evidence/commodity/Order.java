@@ -18,7 +18,7 @@ record Order(String id, Instant signedAt, Terms terms, String quotationId, Map<K
 
     record Fulfillment(String id, Instant startedAt, Instant expiredAt, Confirmation result) {
         boolean includes(Instant instant) {
-            return !instant.isBefore(startedAt) && !instant.isAfter(expiredAt);
+            return ActionWindow.includes(instant, startedAt, expiredAt);
         }
 
         String state(long orderedQuantity) {
@@ -49,15 +49,20 @@ record Order(String id, Instant signedAt, Terms terms, String quotationId, Map<K
     }
 
     Fulfillment open(Kind kind, Instant now) {
-        if (requests.containsKey(kind)) throw Rejection.conflict("该申请已存在。");
-        if (now.isBefore(signedAt)) throw Rejection.conflict("合同尚未生效。");
-        if (kind != Kind.PAYMENT) {
-            Fulfillment payment = requests.get(Kind.PAYMENT);
-            if (payment == null || payment.result() == null || now.isBefore(payment.result().confirmedAt())) {
-                throw Rejection.conflict("请先完成本订单的货款支付。");
-            }
-        }
+        Fulfillment payment = requests.get(Kind.PAYMENT);
+        Instant paidAt = payment == null || payment.result() == null ? null : payment.result().confirmedAt();
+        String blocked = requestBlock(kind, now, signedAt, requests.containsKey(kind), paidAt);
+        if (blocked != null) throw Rejection.conflict(blocked);
         return new Fulfillment(UUID.randomUUID().toString(), now, now.plus(kind.window), null);
+    }
+
+    static String requestBlock(Kind kind, Instant now, Instant signedAt, boolean requestExists, Instant paidAt) {
+        if (requestExists) return "该申请已存在。";
+        if (now.isBefore(signedAt)) return "合同尚未生效。";
+        if (kind.requiresPayment() && (paidAt == null || now.isBefore(paidAt))) {
+            return "请先完成本订单的货款支付。";
+        }
+        return null;
     }
 
     Fulfillment awaitingConfirmation(Kind kind, Instant now) {

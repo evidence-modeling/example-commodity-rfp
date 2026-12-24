@@ -57,6 +57,11 @@ class OrderService {
         return store.load(caller.tenant(), id, false);
     }
 
+    public String sourceQuotationId(Caller caller, String id) {
+        caller.requireTradingParty();
+        return store.sourceQuotationId(caller.tenant(), id);
+    }
+
     public Order readChild(Caller caller, Kind kind, String id, boolean confirmation) {
         caller.requireTradingParty();
         String contractId = store.contractId(caller.tenant(), kind, id, confirmation);

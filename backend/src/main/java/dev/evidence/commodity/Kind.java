@@ -24,6 +24,10 @@ enum Kind {
         return name().toLowerCase(Locale.ROOT);
     }
 
+    boolean requiresPayment() {
+        return this != PAYMENT;
+    }
+
     boolean canRequest(Caller caller) {
         return requester.equals(caller.role());
     }

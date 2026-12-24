@@ -90,6 +90,18 @@ class OrderStore {
                 .stream().findFirst().orElseThrow(Rejection::missing);
     }
 
+    String sourceQuotationId(String tenant, String id) {
+        // Project the persisted association, not a quotation representation or its terms.
+        return db.query("""
+                SELECT q.id
+                FROM commodity_orders o LEFT JOIN quotations q ON q.tenant = o.tenant AND q.contract_id = o.id
+                WHERE o.tenant = ? AND o.id = ?
+                """, rs -> {
+            if (!rs.next()) throw Rejection.missing();
+            return rs.getString(1);
+        }, tenant, id);
+    }
+
     Order load(String tenant, String id, boolean forUpdate) {
         // Writers lock the contract before reading any of its singleton children.
         String query = forUpdate ? """
