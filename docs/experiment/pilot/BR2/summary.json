@@ -1,0 +1,288 @@
+{
+  "started": "2026-12-24T01:11:28.064Z",
+  "scope": "with-ui",
+  "status": "assertion_failed",
+  "command": "scripts/accept --with-ui",
+  "handoff": "docs/signing-handoff.md",
+  "features": "docs/product.md",
+  "baseline": {
+    "commit": "3e81741363238271f3c9b399e647ee98a5882329",
+    "dirty": false,
+    "node": "v22.23.4",
+    "cli": "0.1.0-rc.1",
+    "model": {
+      "kind": "workspace",
+      "modelDigest": "sha256:5414bf30685eff43d390f0844b2ee4733988359d055093323aed11384cb0dea7",
+      "modelId": "commodity-rfp",
+      "policyDigest": "sha256:b16da6312ae6bd977c2fc69bf5253c34fc52182708727b831200917e68d779d5"
+    },
+    "suiteDigest": "7eb1e54e53e07b808a63aac31775f71fa590f81494089535ab9c56371912bc7b"
+  },
+  "layers": {
+    "model": {
+      "checks": [
+        {
+          "name": "model",
+          "expected": 1,
+          "passed": 1,
+          "status": "passed",
+          "log": "model.log",
+          "exit": 0
+        },
+        {
+          "name": "stories-model",
+          "expected": 3,
+          "passed": 3,
+          "status": "passed",
+          "log": "stories-model.log",
+          "exit": 0
+        },
+        {
+          "name": "export",
+          "expected": 1,
+          "passed": 1,
+          "status": "passed",
+          "log": "export.log",
+          "exit": 0
+        }
+      ],
+      "expected": 5,
+      "passed": 5,
+      "status": "passed"
+    },
+    "engineering": {
+      "checks": [
+        {
+          "name": "setup",
+          "expected": 1,
+          "passed": 1,
+          "status": "passed",
+          "log": "setup.log",
+          "exit": 0
+        },
+        {
+          "name": "java",
+          "expected": 10,
+          "passed": 10,
+          "status": "passed",
+          "log": "java.log",
+          "exit": 0,
+          "tests": {
+            "InquiryTest": {
+              "count": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "file": "java/dev.evidence.commodity.InquiryTest.txt"
+            },
+            "OrderTest": {
+              "count": 4,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "file": "java/dev.evidence.commodity.OrderTest.txt"
+            },
+            "RepresentationTest": {
+              "count": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "file": "java/dev.evidence.commodity.RepresentationTest.txt"
+            }
+          }
+        },
+        {
+          "name": "frontend",
+          "expected": 1,
+          "passed": 1,
+          "status": "passed",
+          "log": "frontend.log",
+          "exit": 0
+        },
+        {
+          "name": "database",
+          "expected": 1,
+          "passed": 1,
+          "status": "passed",
+          "log": "database.log",
+          "exit": 0
+        },
+        {
+          "name": "isolation",
+          "expected": 2,
+          "passed": 2,
+          "status": "passed",
+          "log": "isolation.log",
+          "exit": 0
+        }
+      ],
+      "expected": 15,
+      "passed": 15,
+      "status": "passed"
+    },
+    "business": {
+      "checks": [
+        {
+          "name": "stories",
+          "expected": 6,
+          "passed": 6,
+          "status": "passed",
+          "log": "stories.log",
+          "exit": 0,
+          "verifiedObligations": 710
+        },
+        {
+          "name": "protocol",
+          "expected": 107,
+          "passed": 107,
+          "status": "passed",
+          "log": "protocol.log",
+          "exit": 0,
+          "verifiedObligations": 7770
+        },
+        {
+          "name": "ISSUANCE_REJECTED",
+          "expected": 1,
+          "passed": 1,
+          "status": "passed",
+          "log": "ISSUANCE_REJECTED.log",
+          "exit": 0,
+          "verifiedObligations": 120
+        },
+        {
+          "name": "UPSTREAM_BAD_GATEWAY",
+          "expected": 1,
+          "passed": 1,
+          "status": "passed",
+          "log": "UPSTREAM_BAD_GATEWAY.log",
+          "exit": 0,
+          "verifiedObligations": 120
+        },
+        {
+          "name": "TAX_SERVICE_UNAVAILABLE",
+          "expected": 1,
+          "passed": 1,
+          "status": "passed",
+          "log": "TAX_SERVICE_UNAVAILABLE.log",
+          "exit": 0,
+          "verifiedObligations": 120
+        },
+        {
+          "name": "QUOTE_EXPIRED",
+          "expected": 1,
+          "passed": 1,
+          "status": "passed",
+          "log": "QUOTE_EXPIRED.log",
+          "exit": 0,
+          "verifiedObligations": 33
+        }
+      ],
+      "obligations": 8873,
+      "expected": 117,
+      "passed": 117,
+      "status": "passed"
+    },
+    "product": {
+      "checks": [
+        {
+          "name": "browser",
+          "expected": 6,
+          "passed": 5,
+          "status": "assertion_failed",
+          "log": "browser.log",
+          "exit": 1,
+          "cases": [
+            {
+              "id": "D1-O1",
+              "title": "D1-O1 采购方直接签署后，供货方可从列表读取同一份合同",
+              "file": "direct-order.spec.ts",
+              "type": "page",
+              "passed": false,
+              "work": {
+                "flow": "direct-order",
+                "occurrenceId": "direct-order#sign",
+                "operationId": "signContractCommodityOrder",
+                "feature": "D1",
+                "sliceKey": "cap-write-sign-58bdffd7-04fb-5037-9f60-d1ae6-282753dee90865e7e95f8cb05200797fe0962e41131cedc71e5cbeecf94ad88d",
+                "taskIds": [
+                  "implementation-task-22479d540b49dc140934e82034c469f50176489772baeba41efc2db3e320d6c5",
+                  "implementation-task-b89a82d06543c6a96d01afc7c86a08ab75254b45937c04e4d2fb0d747796ba8e",
+                  "implementation-task-f433ea4b47b5225fdd47d698fa1aa59e9a4cfcda706fe4e4d938cec3b201c5ab"
+                ],
+                "card": ".evidence/delivery/implementation/slices/cap-write-sign-58bdffd7-04fb-5037-9f60-d1ae6-282753dee90865e7e95f8cb05200797fe0962e41131cedc71e5cbeecf94ad88d.json",
+                "lookup": "scripts/tasks 'direct-order' 'direct-order#sign'"
+              },
+              "reason": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '订单详情' }).getByRole('status')\nExpected: \u001b[32m\"订单合同签署成功\"\u001b[39m\nError: strict mode violation: getByRole('region', { name: '订单详情' }).getByRole('status') resolved to 2 elements:\n    1) <div role=\"status\" class=\"success\">…</div> aka getByText('订单合同签署成功')\n    2) <p role=\"status\" class=\"feedback\">正在读取订单详情…</p> aka getByText('正在读取订单详情…')\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" getByRole('region', { name: '订单详情' }).getByRole('status') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '订单详情' }).getByRole('status')\u001b[22m\n"
+            },
+            {
+              "id": "D1-mobile",
+              "title": "D1-mobile 移动端更正单价后可重新核对预计总价",
+              "file": "direct-order.spec.ts",
+              "type": "page",
+              "passed": true
+            },
+            {
+              "id": "I1-Q1-O1",
+              "title": "I1-Q1-O1 供货方按目录报价，采购方核价签署后可从历史询价重新打开同一订单",
+              "file": "inquiry.spec.ts",
+              "type": "page",
+              "passed": true
+            },
+            {
+              "id": "Q1-mobile",
+              "title": "Q1-mobile 目录中没有商品时，供货方可返回询价列表",
+              "file": "inquiry.spec.ts",
+              "type": "page",
+              "passed": true
+            },
+            {
+              "id": "Q1-expiry",
+              "title": "Q1-expiry 未定价或过期的询价不能产生报价凭证",
+              "file": "quotation-guards.spec.ts",
+              "type": "api",
+              "passed": true
+            },
+            {
+              "id": "Q1-terms",
+              "title": "Q1-terms 签约校验角色、报价时限与完整条款，拒绝后仍可按原价签约",
+              "file": "quotation-guards.spec.ts",
+              "type": "api",
+              "passed": true
+            }
+          ],
+          "missing": [],
+          "reason": "See browser.log and raw output for browser"
+        },
+        {
+          "name": "review",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "review.log",
+          "blockedBy": "browser"
+        }
+      ],
+      "expected": 7,
+      "passed": 5,
+      "status": "assertion_failed"
+    }
+  },
+  "tools": [
+    "v22.23.4",
+    "openjdk version \"17.0.21\" 2026-10-20",
+    "OpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)",
+    "OpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)",
+    "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+    "Java version: 17.0.21, vendor: Eclipse Adoptium",
+    "Default locale: zh_CN_#Hans, platform encoding: UTF-8",
+    "OS name: \"mac os x\", version: \"27.3\", arch: \"aarch64\", family: \"mac\"",
+    "Docker Compose version v5.6.1",
+    "jq-1.7.1-apple",
+    "evidence/0.1.0-rc.1",
+    "evidence/0.1.0-rc.1",
+    "10.9.9",
+    "Version 1.66.1"
+  ],
+  "failed": "browser",
+  "finished": "2026-12-24T01:12:08.449Z"
+}

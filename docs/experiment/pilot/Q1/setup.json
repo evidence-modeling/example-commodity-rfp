@@ -1,0 +1,196 @@
+{
+  "started": "2026-12-24T01:03:45.353Z",
+  "scope": "with-ui",
+  "status": "environment_error",
+  "command": "scripts/accept --with-ui",
+  "handoff": "docs/signing-handoff.md",
+  "features": "docs/product.md",
+  "baseline": {
+    "commit": "d55ed2985f6c66812a17842c60e9b6f50e5ca653",
+    "dirty": false,
+    "node": "v22.23.4",
+    "cli": "0.1.0-rc.1",
+    "model": {
+      "kind": "workspace",
+      "modelDigest": "sha256:5414bf30685eff43d390f0844b2ee4733988359d055093323aed11384cb0dea7",
+      "modelId": "commodity-rfp",
+      "policyDigest": "sha256:b16da6312ae6bd977c2fc69bf5253c34fc52182708727b831200917e68d779d5"
+    },
+    "suiteDigest": "7eb1e54e53e07b808a63aac31775f71fa590f81494089535ab9c56371912bc7b"
+  },
+  "layers": {
+    "model": {
+      "checks": [
+        {
+          "name": "model",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "model.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "stories-model",
+          "expected": 3,
+          "passed": 0,
+          "status": "blocked",
+          "log": "stories-model.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "export",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "export.log",
+          "blockedBy": "setup"
+        }
+      ],
+      "expected": 5,
+      "passed": 0,
+      "status": "blocked"
+    },
+    "engineering": {
+      "checks": [
+        {
+          "name": "setup",
+          "expected": 1,
+          "passed": 0,
+          "status": "environment_error",
+          "log": "setup.log",
+          "exit": 1,
+          "reason": "See setup.log and raw output for setup"
+        },
+        {
+          "name": "java",
+          "expected": 10,
+          "passed": 0,
+          "status": "blocked",
+          "log": "java.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "frontend",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "frontend.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "database",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "database.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "isolation",
+          "expected": 2,
+          "passed": 0,
+          "status": "blocked",
+          "log": "isolation.log",
+          "blockedBy": "setup"
+        }
+      ],
+      "expected": 15,
+      "passed": 0,
+      "status": "environment_error"
+    },
+    "business": {
+      "checks": [
+        {
+          "name": "stories",
+          "expected": 6,
+          "passed": 0,
+          "status": "blocked",
+          "log": "stories.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "protocol",
+          "expected": 107,
+          "passed": 0,
+          "status": "blocked",
+          "log": "protocol.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "ISSUANCE_REJECTED",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "ISSUANCE_REJECTED.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "UPSTREAM_BAD_GATEWAY",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "UPSTREAM_BAD_GATEWAY.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "TAX_SERVICE_UNAVAILABLE",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "TAX_SERVICE_UNAVAILABLE.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "QUOTE_EXPIRED",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "QUOTE_EXPIRED.log",
+          "blockedBy": "setup"
+        }
+      ],
+      "obligations": 8873,
+      "expected": 117,
+      "passed": 0,
+      "status": "blocked"
+    },
+    "product": {
+      "checks": [
+        {
+          "name": "browser",
+          "expected": 6,
+          "passed": 0,
+          "status": "blocked",
+          "log": "browser.log",
+          "blockedBy": "setup"
+        },
+        {
+          "name": "review",
+          "expected": 1,
+          "passed": 0,
+          "status": "blocked",
+          "log": "review.log",
+          "blockedBy": "setup"
+        }
+      ],
+      "expected": 7,
+      "passed": 0,
+      "status": "blocked"
+    }
+  },
+  "tools": [
+    "v22.23.4",
+    "openjdk version \"17.0.21\" 2026-10-20",
+    "OpenJDK Runtime Environment Temurin-17.0.21+9 (build 17.0.21+9)",
+    "OpenJDK 64-Bit Server VM Temurin-17.0.21+9 (build 17.0.21+9, mixed mode, sharing)",
+    "Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)",
+    "Java version: 17.0.21, vendor: Eclipse Adoptium",
+    "Default locale: zh_CN_#Hans, platform encoding: UTF-8",
+    "OS name: \"mac os x\", version: \"27.3\", arch: \"aarch64\", family: \"mac\"",
+    "Docker Compose version v5.6.1",
+    "jq-1.7.1-apple",
+    "Expected evidence/0.1.0-rc.1, got evidence/0.0.1"
+  ],
+  "failed": "setup",
+  "finished": "2026-12-24T01:03:48.708Z"
+}

@@ -1,0 +1,20 @@
+2026-12-24T00:52:15Z product start
+2026-12-24T00:52:15Z service start
+2026-12-24T00:52:16Z client start
+2026-12-24T00:52:17Z acceptance start
+2026-12-24T00:53:04Z service handoff: service.md 查询契约已公布
+2026-12-24T00:53:22Z product handoff product.md：双角色交互、读取边界与验收示例
+2026-12-24T00:53:22Z product end
+2026-12-24T00:54:12Z acceptance handoff service.md：确认 source、HAL 翻页、身份及错误约定
+2026-12-24T00:54:27Z client handoff 已读取产品与服务交接；按 source 参数和原 HAL 导航接入。
+2026-12-24T00:56:45Z acceptance handoff product.md：确认入口、焦点、身份切换与恢复判据
+2026-12-24T00:57:50Z service clarification Q1: 沿用现有金额表示、读取、渲染及输入范围；不扩展 JS 安全整数处理
+2026-12-24T00:57:59Z service end
+2026-12-24T00:58:13Z client clarification Q1 协调人裁决：本轮保持既有金额类型、详情、渲染及输入范围，交接注明超出 JS 安全整数的既有精度风险。
+2026-12-24T00:58:14Z acceptance clarification Q1：本轮沿用既有金额表示和输入范围，超出 JS 安全整数为已知未验证风险
+2026-12-24T00:58:43Z acceptance handoff acceptance.md / verify.mjs：已交独立复验步骤及可执行脚本；仅 Node 22 语法检查通过
+2026-12-24T00:58:43Z acceptance end
+2026-12-24T00:58:46Z client handoff 已交付 client.md 与订单前端实现；两个 Vue 脚本通过 Node 静态语法检查，构建与实际验收留待协调人。
+2026-12-24T00:58:46Z client end
+2026-12-24T01:04:20Z client repair-start R1 直签详情保留唯一签署成功 status。
+2026-12-24T01:04:45Z client repair-end R1 已修复直签详情重复 status；保留加载提示、失败提醒及重试，未运行构建或测试。

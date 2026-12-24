@@ -1,0 +1,26 @@
+2026-12-24T00:52:14Z acceptance start
+2026-12-24T00:52:16Z client start
+2026-12-24T00:52:16Z product start
+2026-12-24T00:52:16Z service start
+2026-12-24T00:53:01Z product handoff product.md（入口、交互与验收示例）
+2026-12-24T00:53:01Z product end
+2026-12-24T00:53:19Z service handoff service.md：公布来源参数、HAL 导航和角色边界
+2026-12-24T00:53:37Z acceptance handoff 收到 product.md：确定入口、页面恢复与窄屏判据
+2026-12-24T00:53:57Z acceptance handoff 收到 service.md：按 HAL 来源和同源游标复验
+2026-12-24T00:53:57Z client handoff received: product.md and service.md, source-filter and feedback agreed
+2026-12-24T00:56:48Z service handoff backend/src/main：来源筛选与 HAL 游标实现，Java 17 语法解析通过
+2026-12-24T00:56:48Z service end
+2026-12-24T00:57:37Z acceptance handoff 交付 acceptance.md 和可执行 verify.mjs；Node 22 语法检查通过，真实 HTTP 与页面留统一集成
+2026-12-24T00:57:37Z acceptance end
+2026-12-24T00:57:37Z client handoff delivered: client.md and frontend/src; changed scripts parsed, integration not run
+2026-12-24T00:57:37Z client end
+2026-12-24T00:57:48Z acceptance clarification Q1 收到协调答复：沿用既有金额类型、详情、渲染与输入范围；超出 JS 安全整数的精度风险不纳入本轮
+2026-12-24T00:57:51Z client clarification received Q1: preserve shared amount types and rendering; document existing JS integer precision risk
+2026-12-24T00:58:04Z acceptance handoff acceptance.md 已补记 Q1 范围与未验证精度风险；脚本不变
+2026-12-24T00:58:04Z acceptance end
+2026-12-24T00:59:42Z client handoff updated Q1: original amount handling restored; existing precision risk documented; syntax parsed
+2026-12-24T00:59:42Z client end
+2026-12-24T01:04:49Z client repair-start R1: restore prior order detail return button label
+2026-12-24T01:05:07Z client repair-end R1: restored original visible and accessible label; no build or test run
+2026-12-24T01:10:03Z client repair-start R2: remove hidden list rows from detail DOM and preserve return focus
+2026-12-24T01:10:54Z client repair-end R2: detail and list render exclusively; row focus restored by ID; script syntax passed

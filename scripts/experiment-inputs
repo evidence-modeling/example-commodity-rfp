@@ -15,6 +15,8 @@ for arm in A B; do
   mkdir "$out/$arm"
   git archive "$base" -- "${common[@]}" | tar -xf - -C "$out/$arm"
   cp docs/experiment/brief.md "$out/$arm/brief.md"
+  mkdir "$out/$arm/sdd"
+  cp docs/experiment/sdd/{spec,plan,tasks}.md "$out/$arm/sdd/"
 done
 
 # Preserve the shared build dependency, not the contract examples in its JSDoc.
@@ -32,12 +34,13 @@ reference="$out/B/reference"
 mkdir "$reference"
 git archive "$base" -- .evidence/INDEX.md .evidence/stories .evidence/delivery/{implementation,release,development} \
   .evidence/acceptance/evidence-acceptance.json scripts/tasks | tar -xf - -C "$reference"
-cp docs/signing-handoff.md "$reference/hand-off.md"
+git show ea7c940d2033b59eac69c733e9116dc21dfbbb49:docs/signing-handoff.md > "$reference/hand-off.md"
 
 # Inventories stay with the coordinator. Do not expose either sibling root.
 cd "$out"
 for arm in A B; do
-  (cd "$arm"; find . -type f | sort | while IFS= read -r file; do shasum -a 256 "$file"; done) > "$arm.sha256"
+  (cd "$arm"; test -z "$(find . \( -name .git -o -type l \) -print -quit)"; find . -type f | sort | while IFS= read -r file; do shasum -a 256 "$file"; done) > "$arm.sha256"
+  (cd "$arm"; shasum -a 256 -c "../$arm.sha256" >/dev/null)
 done
 grep -v '  \./reference/' B.sha256 | cmp A.sha256 -
 shasum -a 256 A.sha256 B.sha256

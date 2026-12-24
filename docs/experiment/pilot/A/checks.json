@@ -1,0 +1,82 @@
+[
+  {
+    "id": "HTTP/采购方/all",
+    "passed": true
+  },
+  {
+    "id": "HTTP/采购方/direct",
+    "passed": true
+  },
+  {
+    "id": "HTTP/采购方/quote",
+    "passed": true
+  },
+  {
+    "id": "HTTP/供货方/all",
+    "passed": true
+  },
+  {
+    "id": "HTTP/供货方/direct",
+    "passed": true
+  },
+  {
+    "id": "HTTP/供货方/quote",
+    "passed": true
+  },
+  {
+    "id": "HTTP/isolation",
+    "passed": true
+  },
+  {
+    "id": "HTTP/boundary",
+    "passed": true
+  },
+  {
+    "id": "UI/采购方-1440-filter",
+    "passed": true
+  },
+  {
+    "id": "UI/采购方-1440-return",
+    "passed": true
+  },
+  {
+    "id": "UI/采购方-1440-recover",
+    "passed": true
+  },
+  {
+    "id": "UI/采购方-390-filter",
+    "passed": true
+  },
+  {
+    "id": "UI/采购方-390-return",
+    "passed": true
+  },
+  {
+    "id": "UI/采购方-390-recover",
+    "passed": true
+  },
+  {
+    "id": "UI/供货方-1440-filter",
+    "passed": true
+  },
+  {
+    "id": "UI/供货方-1440-return",
+    "passed": true
+  },
+  {
+    "id": "UI/供货方-1440-recover",
+    "passed": true
+  },
+  {
+    "id": "UI/供货方-390-filter",
+    "passed": true
+  },
+  {
+    "id": "UI/供货方-390-return",
+    "passed": true
+  },
+  {
+    "id": "UI/供货方-390-recover",
+    "passed": true
+  }
+]
