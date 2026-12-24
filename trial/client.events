@@ -1,0 +1,7 @@
+2026-12-24T00:52:16Z start
+2026-12-24T00:53:57Z handoff received: product.md and service.md, source-filter and feedback agreed
+2026-12-24T00:57:37Z handoff delivered: client.md and frontend/src; changed scripts parsed, integration not run
+2026-12-24T00:57:37Z end
+2026-12-24T00:57:51Z clarification received Q1: preserve shared amount types and rendering; document existing JS integer precision risk
+2026-12-24T00:59:42Z handoff updated Q1: original amount handling restored; existing precision risk documented; syntax parsed
+2026-12-24T00:59:42Z end

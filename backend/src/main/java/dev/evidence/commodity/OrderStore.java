@@ -15,6 +15,9 @@ import static dev.evidence.commodity.Order.*;
 
 @Repository
 class OrderStore {
+    private static final String LINKED_QUOTATION = """
+            EXISTS (SELECT 1 FROM quotations q WHERE q.tenant = o.tenant AND q.contract_id = o.id)
+            """;
     private final JdbcTemplate db;
 
     OrderStore(JdbcTemplate db) {
@@ -41,17 +44,23 @@ class OrderStore {
         return order;
     }
 
-    List<Order> page(String tenant, String cursor, int limit) {
+    List<Order> page(String tenant, OrderSource source, String anchor, int limit) {
+        String sourceFilter = switch (source) {
+            case LEGACY, ALL -> "";
+            case DIRECT -> " AND NOT " + LINKED_QUOTATION;
+            case QUOTATION -> " AND " + LINKED_QUOTATION;
+        };
         long before = Long.MAX_VALUE;
-        if (cursor != null) {
-            before = db.query("SELECT sequence_no FROM commodity_orders WHERE tenant = ? AND id = ?",
-                    (rs, row) -> rs.getLong(1), tenant, cursor).stream().findFirst()
+        if (anchor != null) {
+            before = db.query("SELECT o.sequence_no FROM commodity_orders o WHERE o.tenant = ? AND o.id = ?"
+                            + sourceFilter,
+                    (rs, row) -> rs.getLong(1), tenant, anchor).stream().findFirst()
                     .orElseThrow(() -> Rejection.malformed("分页游标无效。"));
         }
         return db.query("""
-                SELECT id, signed_at, sku, quantity, unit_price_minor, NULL AS quotation_id FROM commodity_orders
-                WHERE tenant = ? AND sequence_no < ? ORDER BY sequence_no DESC LIMIT ?
-                """, OrderStore::order, tenant, before, limit);
+                SELECT o.id, o.signed_at, o.sku, o.quantity, o.unit_price_minor, NULL AS quotation_id
+                FROM commodity_orders o WHERE o.tenant = ? AND o.sequence_no < ?
+                """ + sourceFilter + " ORDER BY o.sequence_no DESC LIMIT ?", OrderStore::order, tenant, before, limit);
     }
 
     String contractId(String tenant, Kind kind, String id, boolean confirmation) {

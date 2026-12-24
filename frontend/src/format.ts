@@ -4,8 +4,10 @@ const timestamp = new Intl.DateTimeFormat('zh-CN', {
   hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
 })
 
-export function money(minor: number) {
-  return '¥' + whole.format(Math.floor(minor / 100)) + '.' + String(minor % 100).padStart(2, '0')
+export function money(minor: number | bigint) {
+  const yuan = typeof minor === 'bigint' ? minor / 100n : Math.floor(minor / 100)
+  const cents = typeof minor === 'bigint' ? minor % 100n : minor % 100
+  return '¥' + whole.format(yuan) + '.' + String(cents).padStart(2, '0')
 }
 
 export function dateTime(value: string) {

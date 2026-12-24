@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, shallowRef } from 'vue'
 import { ArrowRight, FileCheck } from '@lucide/vue'
-import { links, message, request, signOrder, type ContractEntry, type Inquiry, type Order, type Quotation, type Role } from './api'
+import { links, message, request, requestOrderResource, signOrder, type ContractEntry, type Inquiry, type Order, type Quotation, type Role } from './api'
 import { dateTime, money } from './format'
 import { useResource } from './useResource'
 import OrderReceipt from './OrderReceipt.vue'
@@ -38,7 +38,7 @@ async function openOrder(href: string) {
   try {
     // The contextual entry and its canonical order belong to different roles.
     const entry = await request<ContractEntry>(props.role, href, { signal: AbortSignal.timeout(15000) })
-    receipt.value = await request<Order>(props.orderRole, entry._links.self.href, { signal: AbortSignal.timeout(15000) })
+    receipt.value = await requestOrderResource<Order>(props.orderRole, entry._links.self.href, { signal: AbortSignal.timeout(15000) })
     await nextTick()
     receiptHeading.value?.focus()
   } catch (cause) {

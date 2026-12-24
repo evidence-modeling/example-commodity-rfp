@@ -1,8 +1,14 @@
 import type { components, operations } from '../../.evidence/delivery/development/types/api'
 
 export type Root = components['schemas']['ApiRoot']
-export type Orders = components['schemas']['contract_commodity-orderCollection']
-export type Order = components['schemas']['contract_commodity-order']
+type ExactOrderNumbers<T> = {
+  [K in keyof T]: K extends 'quantity' | 'unit_price_minor' | 'total_amount_minor' ? T[K] | bigint : T[K]
+}
+type OrderSummary = ExactOrderNumbers<components['schemas']['contract_commodity-orderSummary']>
+export type Orders = Omit<components['schemas']['contract_commodity-orderCollection'], '_embedded'> & {
+  _embedded: { 'ev:commodity-orders': OrderSummary[] }
+}
+export type Order = ExactOrderNumbers<components['schemas']['contract_commodity-order']>
 export type SignInput = operations['signContractCommodityOrder']['requestBody']['content']['application/json']
 type Problem = components['schemas']['ProblemDetails']
 
@@ -44,7 +50,9 @@ export function apiPath(href: string) {
   return '/api' + url.pathname + url.search
 }
 
-export async function request<T>(role: Role, href: string, init: RequestInit = {}): Promise<T> {
+export async function request<T>(role: Role, href: string, init: RequestInit = {},
+  read: (response: Response) => Promise<T> = response => response.json(),
+): Promise<T> {
   const response = await fetch(apiPath(href), {
     cache: 'no-store',
     ...init,
@@ -61,7 +69,21 @@ export async function request<T>(role: Role, href: string, init: RequestInit = {
     }
     throw new Error(response.statusText)
   }
-  return response.json()
+  return read(response)
+}
+
+export function requestOrderResource<T extends Order | Orders>(role: Role, href: string, init?: RequestInit) {
+  return request<T>(role, href, init, async response => {
+    // Match complete JSON strings to skip escaped text in SKUs. Protect long integer
+    // fields before JSON.parse can round them, without depending on reviver context.source.
+    const exact = (await response.text()).replace(
+      /("(?:quantity|unit_price_minor|total_amount_minor)"\s*:\s*)(-?\d{16,})(?=\s*[,}])|"(?:[^"\\]|\\.)*"/g,
+      (token, key?: string, integer?: string) => key && integer ? `${key}"${integer}"` : token,
+    )
+    return JSON.parse(exact, (key, value) =>
+      typeof value === 'string' && (key === 'quantity' || key === 'unit_price_minor' || key === 'total_amount_minor')
+        ? BigInt(value) : value)
+  })
 }
 
 export function post<T>(role: Role, href: string, input: object, key?: string) {
