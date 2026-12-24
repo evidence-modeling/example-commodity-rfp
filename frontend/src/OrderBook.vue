@@ -98,7 +98,7 @@ onMounted(() => {
         <ClipboardList aria-hidden="true" />{{ selected ? '订单详情' : '订单列表' }}
       </h2>
       <button v-if="selected" type="button" class="text-action" @click="backToList">
-        <ArrowLeft aria-hidden="true" />返回订单列表
+        <ArrowLeft aria-hidden="true" />返回列表
       </button>
       <button v-else type="button" class="text-action" @click="refreshList">
         <RefreshCw aria-hidden="true" />刷新

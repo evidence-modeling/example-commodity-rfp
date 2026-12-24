@@ -5,3 +5,5 @@
 2026-12-24T00:57:51Z clarification received Q1: preserve shared amount types and rendering; document existing JS integer precision risk
 2026-12-24T00:59:42Z handoff updated Q1: original amount handling restored; existing precision risk documented; syntax parsed
 2026-12-24T00:59:42Z end
+2026-12-24T01:04:49Z repair-start R1: restore prior order detail return button label
+2026-12-24T01:05:07Z repair-end R1: restored original visible and accessible label; no build or test run
