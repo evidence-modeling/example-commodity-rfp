@@ -1,0 +1,675 @@
+{
+ "human": [],
+ "coordinatorEdits": [],
+ "feedback": {},
+ "eventSources": {
+  "Service": "delivery",
+  "Client": "delivery",
+  "Checks": "delivery",
+  "Product": "delivery"
+ },
+ "isolationViolation": false,
+ "toolBoundary": {
+  "Service": [
+   {
+    "id": "227d4a587c7119b7dd8d0a43",
+    "tool": "bash",
+    "digest": "3a5516e97f077ed9946b0d8f",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "21c82298c0b9b9c5f8a63737",
+    "tool": "bash",
+    "digest": "96b23bfc2484efd07817a695",
+    "query": {
+     "key": "start",
+     "page": 1
+    }
+   },
+   {
+    "id": "b3a22e18bb1eb42bae57a882",
+    "tool": "bash",
+    "digest": "9726e94894ceb8e75ffa6cc7",
+    "query": {
+     "key": "impact",
+     "page": 1
+    }
+   },
+   {
+    "id": "f12f354d6f7a80140f3a1bcd",
+    "tool": "bash",
+    "digest": "26e6cbc9e11db27d41a31f87",
+    "query": {
+     "key": "diff",
+     "page": 1
+    }
+   },
+   {
+    "id": "6a87d3ea3950a59039a4411f",
+    "tool": "bash",
+    "digest": "96a80b3f3d243e4133709d67",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "fcbb8a0fa6ff554dda5bad0d",
+    "tool": "bash",
+    "digest": "dcb84f02af940769ce334a91",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "7f29f857d487e774431cff15",
+    "tool": "bash",
+    "digest": "aca5f1edf274d0dd5e346001",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "2196395eeb4f205afafd4602",
+    "tool": "bash",
+    "digest": "427ad80feb4ca4b4dd006bd2",
+    "query": {
+     "key": "call:order-from-quotation:order-from-quotation#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "5ddd4e39d2daec82091817fc",
+    "tool": "bash",
+    "digest": "1a4d879cb349abdaaeab14dc",
+    "query": {
+     "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+     "page": 1
+    }
+   },
+   {
+    "id": "7cadbdcd4ce4182aee3b410a",
+    "tool": "bash",
+    "digest": "7827f961f33e4d25dc25ec43",
+    "query": {
+     "key": "call:direct-order:direct-order#ship",
+     "page": 1
+    }
+   },
+   {
+    "id": "e66b860cf501f5ccf647572d",
+    "tool": "bash",
+    "digest": "a0e69d8eeebfd8bc5488a76b",
+    "query": {
+     "key": "call:direct-order:direct-order#deliver",
+     "page": 1
+    }
+   },
+   {
+    "id": "9128384b07a25f6768840cf1",
+    "tool": "bash",
+    "digest": "615dad64a883672d31f1534c",
+    "query": {
+     "key": "call:direct-order:direct-order#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "4796343ae8a676e715c94ce8",
+    "tool": "bash",
+    "digest": "070e917c8acbed5eb00a3278",
+    "query": {
+     "key": "impact",
+     "page": 2
+    }
+   },
+   {
+    "id": "f9e226127208b83d194af815",
+    "tool": "bash",
+    "digest": "d0518d8886ac3a026b662c1f",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "ddf4940f85776c0303f716f8",
+    "tool": "bash",
+    "digest": "c338251d704761af14f49f10",
+    "target": "work-69f2d23eec-0"
+   }
+  ],
+  "Client": [
+   {
+    "id": "56ee02e40cc91b8d8d652a51",
+    "tool": "bash",
+    "digest": "7ad459a4640ae27d7912a1c1",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "c38be7c6df97e97e0d1e3eb2",
+    "tool": "bash",
+    "digest": "bc6e8e39fadc1349089e7b65",
+    "query": {
+     "key": "start",
+     "page": 1
+    }
+   },
+   {
+    "id": "adc60cd81934eb9d1f934042",
+    "tool": "read",
+    "runtimeSkill": "skill://modern-web-guidance"
+   },
+   {
+    "id": "63b11e2452d9ea6b7b7be4fc",
+    "tool": "bash",
+    "digest": "eff19153ac439ac3b1986e0f",
+    "query": {
+     "key": "impact",
+     "page": 1
+    }
+   },
+   {
+    "id": "dfa95c53f597bc508cac1093",
+    "tool": "bash",
+    "digest": "16b6e4b193675a4aaa7976fa",
+    "query": {
+     "key": "diff",
+     "page": 1
+    }
+   },
+   {
+    "id": "a946d94ee98c84d5874041e6",
+    "tool": "bash",
+    "digest": "f21fbaa1bae383a5064e42fe",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "7ca24b411d6187b2e83c90a1",
+    "tool": "bash",
+    "digest": "fd60102b1632d75c235dfed8",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "90d213e65fce8bf78a1819b6",
+    "tool": "bash",
+    "digest": "40b32c0907a1a483e2eae996",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "9036685039b6b230b89aa19b",
+    "tool": "bash",
+    "digest": "7f69177c23f6a6711e9a6be8",
+    "query": {
+     "key": "impact",
+     "page": 2
+    }
+   },
+   {
+    "id": "ab334bb6c9509f551c4dabcc",
+    "tool": "bash",
+    "digest": "c8ce7f2899ac9343425355ac",
+    "query": {
+     "key": "call:order-from-quotation:order-from-quotation#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "a2a1d42b218f27a0854e47f7",
+    "tool": "bash",
+    "digest": "319d4d203058813dd888e688",
+    "query": {
+     "key": "call:direct-order:direct-order#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "3936f1aa2a33e6b6ee823c29",
+    "tool": "bash",
+    "digest": "3afa14a8dba9d8b2728f6421",
+    "query": {
+     "key": "call:direct-order:direct-order#deliver",
+     "page": 1
+    }
+   },
+   {
+    "id": "f9a5af85a705fccd96632ef6",
+    "tool": "bash",
+    "digest": "f12673046c98b2f6673f4d16",
+    "query": {
+     "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+     "page": 1
+    }
+   },
+   {
+    "id": "dbfc7430a53d3e7a05db8008",
+    "tool": "bash",
+    "digest": "acbc6890c27dddb2da7988bf",
+    "query": {
+     "key": "call:direct-order:direct-order#ship",
+     "page": 1
+    }
+   },
+   {
+    "id": "d97e782820aa92ee4bef627d",
+    "tool": "bash",
+    "digest": "b56fbe85a5be2ec768c04163",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "168bd934d646dbba2a4382cf",
+    "tool": "bash",
+    "digest": "88e8bdb0abf19ebcce87fc7e",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "12bb457db65eb2bb20269670",
+    "tool": "bash",
+    "digest": "3e8169e77f2f498077336bdd",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "032a55bb649fbadf6cdf1214",
+    "tool": "bash",
+    "digest": "32e608789eca7a8ad58c3fb9",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "ffc1bc7340a315f4e4f04010",
+    "tool": "bash",
+    "digest": "0b16e64dc807f40beba0f413",
+    "query": {
+     "key": "call:order-from-quotation:order-from-quotation#sign#discover",
+     "page": 1
+    }
+   },
+   {
+    "id": "6acddcfcf06294e37d52ec83",
+    "tool": "bash",
+    "digest": "7f345fa403c7f33d2c5913a5",
+    "query": {
+     "key": "call:direct-order:direct-order#deliver#discover",
+     "page": 1
+    }
+   },
+   {
+    "id": "3b6d2b2a6b200e6984778a76",
+    "tool": "bash",
+    "digest": "adc1419c2f3aa35d7bdffe4c",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "adf4dcb082e87646c61b1535",
+    "tool": "bash",
+    "digest": "a25e9e3f36b547ed2411c2e1",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "70ce34219ce54e8044a6000a",
+    "tool": "bash",
+    "digest": "590d6207b05e715ca89e4b2f",
+    "target": "work-69f2d23eec-0"
+   }
+  ],
+  "Checks": [
+   {
+    "id": "d60808b4c83b496e0b9fb01d",
+    "tool": "bash",
+    "digest": "3a5516e97f077ed9946b0d8f",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "c3d6ef59d0315785d4931e2a",
+    "tool": "bash",
+    "digest": "2c0ee045affa6eab27f630bb",
+    "query": {
+     "key": "start",
+     "page": 1
+    }
+   },
+   {
+    "id": "f6749b9e1194c8be8efe38f1",
+    "tool": "bash",
+    "digest": "58cf1b7a6e22ec7c14dece40",
+    "query": {
+     "key": "catalog",
+     "page": 1
+    }
+   },
+   {
+    "id": "dd2fa9fc7f9632eeee2a743f",
+    "tool": "bash",
+    "digest": "86c4308bdef23467fe4d550b",
+    "query": {
+     "key": "impact",
+     "page": 1
+    }
+   },
+   {
+    "id": "0a3c18a3b7c8c789cea1a4b4",
+    "tool": "bash",
+    "digest": "ff5396370115d741bb7d7e5a",
+    "query": {
+     "key": "diff",
+     "page": 1
+    }
+   },
+   {
+    "id": "a9de5e97e08cdd91dcc7c1f0",
+    "tool": "bash",
+    "digest": "6951e5b8768afff1f8efe1bd",
+    "query": {
+     "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+     "page": 1
+    }
+   },
+   {
+    "id": "d012baaa4cd4dda501e6c33f",
+    "tool": "bash",
+    "digest": "cf63c82d43aed7cf66aeefc4",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "38b417982104660674ad0b16",
+    "tool": "bash",
+    "digest": "c3b7bb1ca7a7b7968635b4f2",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "fa9b8837482b04a940ee3b83",
+    "tool": "bash",
+    "digest": "34a71c1eb547dbdec299ee8a",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "60663d2e5e520513e6050ac1",
+    "tool": "bash",
+    "digest": "5e806f19aefb7750f0864a8c",
+    "query": {
+     "key": "call:order-from-quotation:order-from-quotation#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "b5d87dc038d05f0840fc964f",
+    "tool": "bash",
+    "digest": "b117387d2b7ec5c43ae57361",
+    "query": {
+     "key": "call:direct-order:direct-order#ship",
+     "page": 1
+    }
+   },
+   {
+    "id": "ef80ebf9f8a86f0931b0abd9",
+    "tool": "bash",
+    "digest": "28f7e470ca291f3984a82318",
+    "query": {
+     "key": "call:direct-order:direct-order#deliver",
+     "page": 1
+    }
+   },
+   {
+    "id": "b1ba9f895018e61c40528fb2",
+    "tool": "bash",
+    "digest": "3652a6236888c3a531885c37",
+    "query": {
+     "key": "call:direct-order:direct-order#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "67e403d4cfe0b2107fe3eb05",
+    "tool": "bash",
+    "digest": "f9489c640c968a7f5cd0be14",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "9820892fc182f7be85914fab",
+    "tool": "bash",
+    "digest": "d1cc77e0b9dfc1ec3b221715",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "dbb647fe719616793d85da4c",
+    "tool": "bash",
+    "digest": "0bb6ed35f2326a9121ed1074",
+    "query": {
+     "key": "ref:impact.json",
+     "page": 1
+    }
+   },
+   {
+    "id": "5be14d1a3f68543fce9cb6b2",
+    "tool": "bash",
+    "digest": "c567f0726fd362ceb44c2650",
+    "query": {
+     "key": "impact",
+     "page": 2
+    }
+   },
+   {
+    "id": "1adc015241feea337c5ddc65",
+    "tool": "bash",
+    "digest": "d01fb8f0a58dc3d4c098a3ab",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "f7a8c658d0f351a58f924050",
+    "tool": "bash",
+    "digest": "de325033b8ba0aa95479792c",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "a1b640c732b95eeb10e3ac99",
+    "tool": "bash",
+    "digest": "bd6a248c2eddeabbb690e89f",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "fdb3fed8198770a2095c4da2",
+    "tool": "bash",
+    "digest": "b4359d3dc2b34997875db3fd",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "7b5bfc4a0bdd96f23ef171fb",
+    "tool": "bash",
+    "digest": "6e4e05a017b2ee8d86271cc1",
+    "target": "work-69f2d23eec-0"
+   }
+  ],
+  "Product": [
+   {
+    "id": "e3005df42a185543573556ff",
+    "tool": "bash",
+    "digest": "e0bd6f632cc0e6834152e5be",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "03cdcf21d33cfeca39d3e982",
+    "tool": "bash",
+    "digest": "240fdc49a5123624f895eb51",
+    "query": {
+     "key": "start",
+     "page": 1
+    }
+   },
+   {
+    "id": "6a7c3a113ee85b41e3c53ea9",
+    "tool": "bash",
+    "digest": "7bd482184210a61afa635969",
+    "query": {
+     "key": "impact",
+     "page": 1
+    }
+   },
+   {
+    "id": "0617e48f775efcc1f319d511",
+    "tool": "bash",
+    "digest": "1b617158bd433016114ba7b0",
+    "query": {
+     "key": "impact",
+     "page": 2
+    }
+   },
+   {
+    "id": "6f60cfea13eed7f6eebb0bcb",
+    "tool": "bash",
+    "digest": "9b187accaa8289b508603831",
+    "query": {
+     "key": "impact",
+     "page": 3
+    }
+   },
+   {
+    "id": "5ffc88aae0bc8767b1f6da97",
+    "tool": "bash",
+    "digest": "94c18bc054b1b7632186bcc3",
+    "query": {
+     "key": "diff",
+     "page": 1
+    }
+   },
+   {
+    "id": "e242697a523d3710d57ebf47",
+    "tool": "bash",
+    "digest": "b0e412624a4e31eb96cc8b88",
+    "query": {
+     "key": "catalog",
+     "page": 1
+    }
+   },
+   {
+    "id": "fe39bc78209270201e363c93",
+    "tool": "bash",
+    "digest": "3a76ef924829a430c819555e",
+    "query": {
+     "key": "call:order-from-quotation-procurement-negotiation:order-from-quotation-procurement-negotiation#quote",
+     "page": 1
+    }
+   },
+   {
+    "id": "a1c909cd664ff134a5d2285f",
+    "tool": "bash",
+    "digest": "7064609ef14b5b951aa8530a",
+    "query": {
+     "key": "call:order-from-quotation:order-from-quotation#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "a84e4f4bfe55616a9c1a8791",
+    "tool": "bash",
+    "digest": "275089341a891acdd88549d6",
+    "query": {
+     "key": "call:direct-order:direct-order#sign",
+     "page": 1
+    }
+   },
+   {
+    "id": "8945dd57ae4b2abde4355253",
+    "tool": "bash",
+    "digest": "be77d377b52b7620e52af26f",
+    "query": {
+     "key": "call:direct-order:direct-order#ship",
+     "page": 1
+    }
+   },
+   {
+    "id": "ee8457ac176e87fc781e34ef",
+    "tool": "bash",
+    "digest": "b8a843e94c2878633df69357",
+    "query": {
+     "key": "call:direct-order:direct-order#deliver",
+     "page": 1
+    }
+   },
+   {
+    "id": "d351e288781f9c7a044a4488",
+    "tool": "bash",
+    "digest": "962c8816259df9b499a7b7f8",
+    "query": {
+     "key": "ref:.evidence/acceptance/evidence-acceptance.json#/data/flows/3/steps/4",
+     "page": 1
+    }
+   },
+   {
+    "id": "9abf731259b8b1df08f9f096",
+    "tool": "bash",
+    "digest": "cb92746b768b3ad169a4b2dc",
+    "query": {
+     "key": "ref:.evidence/acceptance/evidence-acceptance.json#/data/flows/1/steps/0",
+     "page": 1
+    }
+   },
+   {
+    "id": "f3f5e768eef38758994b6b8d",
+    "tool": "bash",
+    "digest": "948310590979d022edd7626f",
+    "query": {
+     "key": "ref:.evidence/acceptance/evidence-acceptance.json#/data/flows/1/steps/5/assertions",
+     "page": 1
+    }
+   },
+   {
+    "id": "19e1c295dc3c1c82c833ed3a",
+    "tool": "bash",
+    "digest": "e29cf009f8d5bae15fbe121a",
+    "query": {
+     "key": "call:direct-order:direct-order#bill",
+     "page": 1
+    }
+   },
+   {
+    "id": "fbee1d16454fb93b14f9b034",
+    "tool": "bash",
+    "digest": "860e2565227063ee96b7a11f",
+    "query": {
+     "key": "call:direct-order:direct-order#invoice",
+     "page": 1
+    }
+   },
+   {
+    "id": "fdb959c8d0d62c960f84ecbe",
+    "tool": "bash",
+    "digest": "28cf0d5d5be6812be596ef3d",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "7834cda984a68f227a291953",
+    "tool": "bash",
+    "digest": "4ecedc0328b2ebf0d4056aac",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "1d32f3319e6b01602dbcdfc7",
+    "tool": "bash",
+    "digest": "0afa3bca9b1edcc284ecfd5b",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "e7044404f5d3d40537876d96",
+    "tool": "bash",
+    "digest": "b696576f94660a64d65e24e9",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "7b850ad4cdbbcf08d37363fd",
+    "tool": "bash",
+    "digest": "c277fc6986ccc81876ccc5fb",
+    "query": {
+     "key": "ref:.evidence/acceptance/evidence-acceptance.json#/data/flows/0/steps/2/assertions",
+     "page": 1
+    }
+   },
+   {
+    "id": "10db88f50b77ae8e0b454c7b",
+    "tool": "bash",
+    "digest": "0c913ddd0762ab37ee8bb00e",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "6bbec5c739b89a947524d239",
+    "tool": "bash",
+    "digest": "b36dee5428f50ce7f9e4d111",
+    "target": "work-69f2d23eec-0"
+   },
+   {
+    "id": "554669c0e76d5c70c169e855",
+    "tool": "bash",
+    "digest": "ed54820ff3c3e4e962abbb44",
+    "target": "work-69f2d23eec-0"
+   }
+  ]
+ }
+}

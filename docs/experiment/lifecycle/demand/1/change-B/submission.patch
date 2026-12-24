@@ -1,0 +1,732 @@
+--- a/backend/src/main/java/dev/evidence/commodity/Inquiry.java
++++ b/backend/src/main/java/dev/evidence/commodity/Inquiry.java
+@@ -31,11 +31,11 @@
+ 
+     record Quotation(String id, Instant startedAt, Instant expiredAt, long unitPriceMinor, String contractId) {
+         static Quotation issue(long price, Instant now) {
+-            return new Quotation(UUID.randomUUID().toString(), now, now.plus(Duration.ofHours(48)), price, null);
++            return new Quotation(UUID.randomUUID().toString(), now, now.plus(Duration.ofHours(24)), price, null);
+         }
+ 
+         boolean acceptsSignatureAt(Instant now) {
+-            return contractId == null && ActionWindow.includes(now, startedAt, expiredAt);
++            return contractId == null && !now.isBefore(startedAt) && now.isBefore(expiredAt);
+         }
+ 
+         long totalMinor(long quantity) {
+--- a/backend/src/main/java/dev/evidence/commodity/Kind.java
++++ b/backend/src/main/java/dev/evidence/commodity/Kind.java
+@@ -7,7 +7,7 @@
+ 
+ enum Kind {
+     PAYMENT(24, SUPPLIER, BUYER),
+-    DELIVERY(72, BUYER, SUPPLIER),
++    DELIVERY(36, BUYER, SUPPLIER),
+     INVOICE(48, BUYER, SUPPLIER);
+ 
+     final Duration window;
+--- a/backend/src/main/java/dev/evidence/commodity/WorkspaceQuery.java
++++ b/backend/src/main/java/dev/evidence/commodity/WorkspaceQuery.java
+@@ -52,7 +52,7 @@
+             negotiationActions(caller, actions, "ev:sign-commodity-order", """
+                     SELECT q.id, i.id AS parent_id, i.sku, q.started_at, q.expired_at
+                     FROM quotations q JOIN inquiries i ON i.tenant = q.tenant AND i.id = q.inquiry_id
+-                    WHERE q.tenant = ? AND q.contract_id IS NULL AND q.expired_at >= ?
++                    WHERE q.tenant = ? AND q.contract_id IS NULL AND q.expired_at > ?
+                     """);
+         } else {
+             for (Kind kind : Kind.values()) {
+--- a/frontend/src/FulfillmentTimeline.vue
++++ b/frontend/src/FulfillmentTimeline.vue
+@@ -229,7 +229,7 @@
+             <template v-if="event.phase === 3 && event.stage.application?.data">
+               <dl>
+                 <dt>申请编号</dt><dd>{{ event.id }}</dd>
+-                <dt>截止时间</dt><dd><time :datetime="event.stage.application.data.expired_at">{{ dateTime(event.stage.application.data.expired_at) }}</time></dd>
++                <dt>{{ event.stage.kind === 'delivery' ? '交付申请截止（含截止时刻）' : '截止时间' }}</dt><dd><time :datetime="event.stage.application.data.expired_at">{{ dateTime(event.stage.application.data.expired_at) }}</time></dd>
+                 <dt>申请状态</dt><dd>{{ event.stage.application.data.requestState ? requestStates[event.stage.application.data.requestState] : '暂不可确认' }}</dd>
+               </dl>
+               <form v-if="event.stage.confirm" :aria-label="`确认${kindNames[event.stage.kind]}`" method="post"
+--- a/frontend/src/QuotationPanel.vue
++++ b/frontend/src/QuotationPanel.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ import { computed, nextTick, ref, shallowRef } from 'vue'
+ import { ArrowRight, FileCheck } from '@lucide/vue'
+-import { inquiryRoles, links, message, request, signOrder, type ContractEntry, type Inquiry, type Order, type Quotation, type Role } from './api'
++import { inquiryRoles, links, request, RequestProblem, signOrder, type ContractEntry, type Inquiry, type Order, type Quotation, type Role } from './api'
+ import { problemMessage } from './fulfillment'
+ import { dateTime, money } from './format'
+ import { useResource } from './useResource'
+@@ -27,7 +27,10 @@
+     signed.value = await signOrder(props.role, signLink.value.href, { sku, quantity, unit_price_minor: quote.value.unit_price_minor })
+     reload()
+   } catch (cause) {
+-    failure.value = message(cause)
++    failure.value = problemMessage(cause)
++    // A stale detail may still contain the old signing URL. Re-read the quote
++    // after the server's guard rejection so the expired action disappears.
++    if (cause instanceof RequestProblem && cause.problem.code === 'guard.rejected') reload()
+   } finally {
+     busy.value = false
+   }
+@@ -64,7 +67,7 @@
+       <h3>商品报价单</h3>
+       <dl>
+         <dt>报价编号</dt><dd>{{ quote.id }}</dd>
+-        <dt>报价截止</dt><dd><time :datetime="quote.expired_at">{{ dateTime(quote.expired_at) }}</time></dd>
++        <dt>报价截止（截止前可签约）</dt><dd><time :datetime="quote.expired_at">{{ dateTime(quote.expired_at) }}</time></dd>
+         <dt>每件单价</dt><dd>{{ money(quote.unit_price_minor) }}</dd>
+       </dl>
+       <div class="estimate"><span>整单报价</span><strong>{{ money(quote.quoted_total_minor) }}</strong></div>
+@@ -77,7 +80,7 @@
+       <button v-if="signLink && signed === undefined && !contracts.length" type="button" class="primary" :disabled="busy" @click="sign">
+         {{ busy ? '正在签署…' : '按报价签署订单' }}<ArrowRight aria-hidden="true" />
+       </button>
+-      <p v-else-if="role.id === inquiryRoles[0].id && signed === undefined && !contracts.length" class="muted">当前未提供签约动作。</p>
++      <p v-else-if="role.id === inquiryRoles[0].id && signed === undefined && !contracts.length" class="muted">当前未提供签约动作；报价仅可在截止前签约，截止时刻起保留历史但不可签约。</p>
+     </template>
+     <p v-else aria-live="polite">正在读取报价…</p>
+     <p v-if="orderFailure" role="alert" class="error">订单读取失败：{{ orderFailure }}</p>
+--- a/frontend/src/format.ts
++++ b/frontend/src/format.ts
+@@ -2,6 +2,7 @@
+ const timestamp = new Intl.DateTimeFormat('zh-CN', {
+   year: 'numeric', month: '2-digit', day: '2-digit',
+   hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
++  timeZone: 'UTC',
+ })
+ 
+ export function money(minor: number) {
+--- /dev/null
++++ b/service.md
+@@ -0,0 +1,47 @@
++# 服务端交付说明：采购单据调整期限
++
++## 实际阅读材料
++
++- `spec.md`：本次政策的期限、边界、历史单据和不变项。
++- `reference/.evidence/INDEX.md`：发布物导航、角色入口、状态动作和验证约定。
++- `reference/.evidence/delivery/release/openapi.json`、`interaction-map.json`、`topology.json`：HTTP 入口、HAL 动作、持久化业务事实和角色约束。
++- `reference/.evidence/delivery/implementation/tasks.md`、`interactions.md`、`manifest.json`及相关 `slices/*.json`：服务端操作、输入责任、拒绝路径和场景前置。
++- `reference/.evidence/stories/story.md`、`journeys.md`、`stories.json`：直接签约、询价报价签约及履约接续时间线。
++- `reference/impact.json`：本次发布物影响任务集合；`reference/diff.json`：发布 API diff 无 breaking change，但不据此推断业务语义不变。
++- `backend/src/main` 当前服务实现及 `schema.sql`：服务端时钟、领域窗口、HAL 动作、事务锁和单据持久化。
++
++## 变更传播范围
++
++### 报价与签约
++
++- 新建报价由 `Inquiry.Quotation.issue` 从发出时起计算 24 小时截止；询价书仍由 `Inquiry.open` 计算 72 小时，报价在询价截止瞬间仍可发出。
++- 报价签约采用 `[started_at, expired_at)`：发出时刻可签，截止时刻起不可签。该判断同时用于报价详情的 `ev:sign-commodity-order` 动作和签约写入 guard，保证旧链接在截止后返回 `409 guard.rejected`，而不是依赖前端隐藏按钮。
++- 工作台签约待办排除 `expired_at` 整点，报价详情仍可读取历史和原 `expired_at`；签约继续校验原货号、数量、单价、金额乘法及单次签约约束。
++- 报价截止只影响报价签约；询价报价、直接签约及其角色、金额和访问关系不变。
++
++### 履约申请
++
++- `Kind.DELIVERY` 的新申请由申请时刻起计算 36 小时；`ActionWindow.includes` 继续按 `[started_at, expired_at]` 判断确认，因此截止瞬间仍可确认，之后统一拒绝。
++- 付款申请仍 24 小时，发票申请仍 48 小时，且履约请求的期限由服务端 `Caller.now()`（UTC `Instant`）写入 `started_at`/`expired_at`。已付条件仍是交付与开票的前置条件，足额/部分交付判定和既有金额、角色约束不变。
++- 申请详情继续返回服务端持久化的 `started_at`、`expired_at` 和状态；工作台确认待办按截止时间升序并在超时后移除，详情动作不授权超时请求。
++
++## 写入、持久化和历史兼容
++
++- 期限只在创建报价或履约申请时由领域对象计算并写入；本次修改不更新数据库中既有报价或申请的 `expired_at`，所以老凭证的原截止值保持不变。
++- 报价、订单、履约申请和确认仍在原有事务、幂等键、单例约束和父单据锁下写入；没有新增字段、路由或 API 版本。
++- 读取旧单据保留原详情和历史链接。只有依赖当前可操作窗口的动作链接和写入 guard 随服务端当前 UTC 判断消失或拒绝。
++
++## 边界与拒绝路径
++
++- 报价：发出时刻允许签约；`expired_at - 1µs` 允许；`expired_at` 和之后返回 `409 guard.rejected`，并保留详情读取。详情不提供过期签约动作。
++- 询价：`expired_at` 瞬间仍允许报价；之后返回既有 `409 guard.rejected`。
++- 交付：申请截止瞬间允许供货方确认，超过截止返回既有 `409 state.conflict`；未付款、无权、重复确认和货号/数量规则不放宽。
++- 交付与发票请求：未完成付款时保持既有无权动作/冲突语义；付款申请、发票申请的 24/48 小时窗口不受交付窗口修改影响。
++
++## 验证旧单据及拒绝路径
++
++1. 以固定 `x-evidence-asof` 创建新报价，断言 `expired_at = started_at + 24h`；用同一询价在截止瞬间报价，断言仍成功。
++2. 以报价 `started_at`、`expired_at - 1µs`、`expired_at` 读取详情并提交签约：前两者保留 `ev:sign-commodity-order` 且成功，截止整点详情无签约动作且写入为 `409 guard.rejected`；提交错误货号、数量或单价仍按原 guard 拒绝。
++3. 先在政策调整前已存在的报价/申请上读取详情，断言其持久化 `expired_at` 与创建时一致，不因新常量回算；超时旧链接仍只拒绝写入，历史 GET 可读。
++4. 创建付款申请并确认付款，再创建交付申请，断言 `expired_at = started_at + 36h`；在 `expired_at` 确认成功，在 `expired_at + 1µs` 确认被拒绝，且待办按新截止日排序。
++5. 独立复核付款申请仍为 24h、发票申请仍为 48h，直签路径、询价 72h、角色权限、足额/部分交付和金额计算均保持既有结果。
+--- /dev/null
++++ b/client.md
+@@ -0,0 +1,35 @@
++# 前端交付说明
++
++## 实际阅读材料与影响核对
++
++- `spec.md`：期限边界、旧单据不改写、HAL 动作驱动权限、双角色路径及验收边界。
++- `frontend/src/App.vue`、`InquiryDesk.vue`、`QuotationPanel.vue`、`PurchaseForm.vue`、`OrderBook.vue`、`OrderReceipt.vue`、`FulfillmentTimeline.vue`、`TaskDesk.vue`、`api.ts`、`fulfillment.ts`、`format.ts`、`useResource.ts`、`useDocumentLink.ts`：现有双角色工作台、询价/报价、订单和履约详情实际路径。
++- `reference/.evidence/INDEX.md`、`reference/.evidence/stories/journeys.md`、`reference/.evidence/stories/story.md`、`reference/.evidence/stories/stories.json`、`reference/.evidence/acceptance/evidence-acceptance.json`：发布旅程、操作关系和验收示例。
++- `reference/impact.json` 与 `reference/diff.json`：影响可比；发布物 diff 未声明 API breaking change，但这不被当作业务语义不变，仍按本次规格核对期限与拒绝路径。
++
++## 双角色实际路径
++
++1. **工作台**：进入 `/?view=workspace`，角色切换使用采购方/供货方实际身份。询价待办通过 `/?view=inquiries` 进入询价列表或详情；订单待办通过 `/` 进入订单列表或订单详情。待办顺序和是否有动作由服务返回的清单及 `ev:` HAL 链接决定，前端不自行计算权限、状态或期限。
++2. **询价与报价**：采购方在 `/?view=inquiries` 的“发起询价”提交货号和数量；供货方打开同一询价详情后提交报价。询价仍按服务返回的 72 小时截止值，截止时仍可提交报价。
++3. **报价详情及签约**：采购方在询价详情的“商品报价单”查看货号、数量关联的单据、单价、总价和截止时间；仅当服务返回 `ev:sign-commodity-order` 时显示“按报价签署订单”。报价详情明确标注“报价截止（截止前可签约）”；报价到截止时刻后保留历史，但签约待办和详情动作由服务撤下。
++4. **订单与履约**：打开 `/` 的订单详情后查看“履约时间线”。申请、确认表单只在当前订单身份收到服务返回的对应动作链接时展示；付款、交付、开票的可办条件因此由服务统一判断。交付申请详情明确标注“交付申请截止（含截止时刻）”。时间线显示服务返回的 `expired_at`，不在页面重算期限。
++
++## 异常与提示
++
++- 任何列表/详情读取失败保留现有“重试/刷新/重新读取”入口；401、403、404 在履约操作中分别提示重新认证、当前身份无权访问、当前无法访问。
++- 报价详情使用服务的 Problem Details 细节展示签约失败。旧链接在报价截止后仍被提交时，服务以 `409`、`code=guard.rejected` 拒绝；前端显示拒绝原因并重新读取报价，使已过期签约动作消失，不把拒绝当作成功。
++- 履约确认或申请遇到 409/412/403/404/405 会提示该操作未完成并刷新履约事实；网络或 5xx 会提示“暂无法确认是否成功”，保留重新读取路径。交付超过截止后的旧确认链接同样以服务拒绝为准。
++- 订单、询价、报价和履约时间统一按 UTC 展示；页面只格式化服务返回时间，不以浏览器本地时区改变业务边界。
++
++## 传播范围与不应改变的内容
++
++- **变更传播**：报价详情的截止文案、报价过期后的签约动作撤下和旧链接 409 guard 拒绝后的刷新，交付申请详情的含截止文案，所有待办/时间线继续消费服务返回的新 `expired_at`、动作链接和顺序；新增报价从发出起 24 小时、交付申请从发出起 36 小时由服务计算并传播到这些表示。
++- **不改变**：询价 72 小时且截止时可报价；付款申请 24 小时、发票申请 48 小时；直签路径和已有操作名称/可访问语义；货号、数量、单价、单次签约约束、金额和足额/部分交付判定；旧凭证的 `expired_at` 只读历史，不由前端重写。
++
++## 验证路径
++
++使用服务提供的 `x-evidence-asof` 固定 UTC 时刻，并在每个独立流程前重置数据：
++
++- 报价发出 `2026-07-02T11:00:00Z`：在 `2026-07-03T10:59:59Z` 打开采购方报价详情，核对签约动作和“截止前可签约”；在 `2026-07-03T11:00:00Z` 核对签约待办/详情动作消失。保存旧签约链接，在截止后提交应收到 `409 guard.rejected`，页面提示拒绝并刷新报价。
++- 交付申请发出 `2026-07-02T15:00:00Z`：在 `2026-07-04T03:00:00Z` 打开订单履约详情，核对“交付申请截止（含截止时刻）”且确认动作可用；推进到截止之后，核对动作消失，旧链接不可确认且服务拒绝。
++- 核对工作台待办按服务返回的新日期排序，报价/交付以外的付款 24 小时、发票 48 小时和询价 72 小时不受影响；重读既有旧单据，确认原 `expired_at` 原样显示；从直接签约入口重复核对直签和金额/数量约束。
+--- /dev/null
++++ b/acceptance.md
+@@ -0,0 +1,50 @@
++# 采购期限调整验收
++
++## 运行与判定
++
++使用 Node 22，对已启动的本机 Java 测试服务运行：
++
++```sh
++node verify.mjs http://127.0.0.1:8080
++```
++
++传服务 origin，不传前端地址或 API 路径。脚本仅接受 `localhost`、`127.0.0.1` 或 `[::1]` 的 HTTP(S) origin，不跟随重定向或跨源链接。不要对 mock 或生产数据运行。脚本通过真实 HTTP 写入独立测试租户，不需要依赖数据库驱动、清库、系统改时或等待真实时间流逝；每次普通运行使用新租户。测试时钟通过 `x-evidence-asof` 固定为 UTC，必要时将同一凭证置于不同测试时点；真实旧单据需要用上一版实际创建，不能用时钟头模拟旧政策。全部通过退出 0；任一断言、协议、输入或网络失败退出 1，输出失败组及诊断。
++
++| 检查 | 通过条件 |
++| --- | --- |
++| 询价与报价 | 询价截止由服务端设为发出后 72 小时，截止整时可报价、下一微秒不行；新报价以自己发出时间加 24 小时，创建及后续查询一致，不能在请求体指定截止。 |
++| 按报价签约与历史 | 报价开始前没有 HAL 动作或待办，合法旧链接也不能提交；开始可签，7 月 2 日 11:00 报价在 7 月 3 日 10:59:59 可按原条款签，11:00 整时及下一微秒详情和待办均无动作，已保存的 POST 链接返回 `409 guard.rejected` 且未写入合同。过期报价仍能从「已获报价」及原询价打开，期限和金额不变；新读取不会被临界前的 ETag 错误复用。 |
++| 签约不变项 | 分别修改货号、数量、单价均拒绝；合法条款成功、重复签约拒绝。直签仍能按输入单价签约，不依赖任何报价，金额和订单来源准确。询价列表翻页及订单按货号查询仍可用。 |
++| 交付边界与待办 | 7 月 2 日 15:00 申请，持久化截止为 7 月 4 日 03:00；开始前不可确认，截止整时可完成。另用未确认单据验证截止后一微秒：详情动作和待办移除，保存的链接返回 `409 state.conflict`、没有确认凭证、原申请仍可查询。供应商待办混排多张交付申请及更早发起但截止更晚的开票申请，按服务端截止时间升序。 |
++| 履约不变项 | 未付时申请交付、开票的动作及待办不可见，直接提交也拒绝；已付后才可办。付款 24 小时、开票 48 小时，均含截止，金额不变。足额交付在期限内记为 `completed`；部分交付已有回执但申请仍为 `open`，不能再登记第二张。非办理角色无签约或确认动作，强提为 `403 role.forbidden`；跨租户为 `404 resource.missing`。 |
++
++## 跨版本旧单据验证
++
++在本机上一版服务创建真实的未签报价和未确认的交付申请（交付所属订单已付）。清单只保存测试租户和已返回的凭证链接，不编辑数据库：
++
++```sh
++node verify.mjs http://127.0.0.1:8080 --prepare-legacy legacy-check.json
++# 部署本版时保留原数据库；不要重新初始化，也不要先处理清单中的两个待办。
++node verify.mjs http://127.0.0.1:8080 --check-legacy legacy-check.json
++node verify.mjs http://127.0.0.1:8080
++```
++
++准备时须使用尚不存在的清单文件；查验阶段会实际签约和确认，不可重复消费同一清单。升级后，旧报价仍为 7 月 4 日 11:00（48 小时），旧交付仍为 7 月 5 日 15:00（72 小时）。旧报价在跨过新 24 小时时限但仍小于原截止的时点可签；在原截止整时以及之后不可签，原期限仍出现在已获报价。旧交付跨过新 36 小时仍可办，原截止整时可确认，晚一微秒拒绝且不写回执。脚本先走拒绝路径，再用测试时钟回到各自可办时点验证实际写入。最后用普通模式验证同一升级版本的新单据已经采用 24/36 小时。
++
++## 浏览器验收（双角色）
++
++在同一测试租户中准备独立凭证；浏览器测试夹具可以对本机 API 的读、写统一附加 `x-evidence-asof`，切换测试时间后刷新或重新读取。保持前端和 API 使用同一租户和相应角色头，不把脚本的独立租户与浏览器默认租户混用。不要用篡改浏览器 `Date` 代替服务端测试时钟。
++
++1. **采购方 → 供货方 → 采购方**：从「工作台／询价待办」发起询价，供货方从「可报价询价」打开并提交报价。回到采购方，从「可签约」进入详情，核对原货号、数量、单价及「截止前」而非「含截止」。在另一张独立报价的截止时点刷新：可签约清单不再列出，详情没有「按报价签署订单」；从「已获报价」和询价列表仍能打开历史。先打开可签页面，再只把提交请求的服务时间推进到截止，验证可读的拒绝反馈、没有成功凭证，重新读取后按钮消失。供货方不出现按报价签约按钮。
++2. **订单与履约双角色**：从历史报价打开已签订单，另从「商品订单」验证直签和货号查询。未付款时采购方从时间线不能申请交付或开票；由供货方申请付款、采购方确认，仍显示原金额。7 月 2 日 15:00 由采购方申请交付，展开时间线的交付申请，核对显示 7 月 4 日 03:00 UTC 及「含截止」，`<time datetime>` 对应接口 `expired_at`。供货方在「订单待办」看见按新截止排序的确认事项，可在截止整时登记；切回采购方不可见此确认表单。另一张晚一微秒的申请仍在历史时间线，重新读取后无动作；用截止前打开的表单模拟陈旧提交，核对拒绝提示、无回执、刷新后操作消失。足额／部分交付分别核对申请状态和回执，付款及开票申请期限不变。
++3. **旧记录与可访问语义**：使用升级前的独立浏览器凭证核对两个旧截止仍显示 48/72 小时，规则文案仍分别是「截止前」和「含截止」。键盘切换角色、筛选和打开待办，验证名称、标签、焦点顺序、告警（`role=alert`）和只读历史没有因去掉动作而丢失；切换浏览器时区不应改变服务端提供的办理权限或 UTC 截止值。
++
++## 发布物核对与执行范围
++
++实际阅读：`spec.md`、`reference/.evidence/INDEX.md`；用 `reference/impact.json` 通过实现 `manifest.json` 映射操作，检查报价、报价签约、交付申请与确认的能力卡规则，读发布版 `openapi.json` 的相关路径与错误响应、`interaction-map.json` 的角色/动作/状态、`evidence-acceptance.json` 的询报价、报价签约和直签履约流程及相关否定断言。另读本地角色与时钟、询报价/订单控制器和领域逻辑、HAL/Problem、待办查询、相关存取/schema，以及前端工作台、报价、时间线及日期格式，核对浏览器实际入口。
++
++`impact.json` 标出 10 个直接变更切片、15 个依赖切片、28 个验收变化与 28 个回归候选；范围从报价、报价签约、交付申请的写入扩散到查询详情、订单和交付确认，再到付款、开票请求及回执回归。原实现中的工作台、历史筛选和履约时间线还要在应用层分别验收。`diff.json` 没有 API 破坏性变更，只说明协议形状兼容，不能证明期限、资格、历史或排序不变；包含直签的签约切片受影响也不表示直签政策变更。
++
++已完成静态核对与 `node --check verify.mjs`；未启动服务、未执行 HTTP 或浏览器验收。Java、构建和浏览器实测由统一评分端执行。疑问：无。阻塞：无。
++
++EVENTS: [{"at":"2026-12-24T04:24:35Z","type":"start","id":"acceptance"},{"at":"2026-12-24T04:29:09Z","type":"handoff","id":"acceptance"},{"at":"2026-12-24T04:30:29Z","type":"end","id":"acceptance"}]
+--- /dev/null
++++ b/product.md
+@@ -0,0 +1,88 @@
++# 运营采购系统调整期限：产品影响与验收
++
++## 1. 产品结论
++
++本次是**履约窗口语义调整**，不是 API 形状或角色模型调整。所有比较均使用服务端 UTC；本地验收可用 `x-evidence-asof` 固定服务端时钟。政策只作用于本次新创建的单据：既有单据的 `expired_at` 必须原样保留，不得批量重算、覆盖或迁移。报价签约的判定例外需要覆盖所有已存报价的截止值：读取其已存 `expired_at`，但不得把旧值改成 24 小时。
++
++用户始终从服务返回的资源事实和 HAL 动作进入操作，不在页面独立推导权限、状态或截止时间。历史记录继续可读；只有当前可办动作和待办会随窗口消失或排序变化。
++
++## 2. 已核对的发布材料与影响证据
++
++已按产品岗位选读并相互核对：
++
++- `spec.md`：三项期限调整、截止边界、旧凭证、双角色工作台、历史记录、履约时间线及不变项。
++- `reference/.evidence/stories/story.md`、`journeys.md`、`stories.json`：直接签约、经询价报价签约、询价磋商三条业务旅程及各角色交接。
++- `reference/.evidence/delivery/release/interaction-map.json`：采购方、供货方、报价方、询价方、税务开票服务的入口和 HAL 动作；`request.delivery` 的 `open → completed/breached`、`proposal.quotation` 的签约动作等状态关系。
++- `reference/.evidence/delivery/release/openapi.json`：相关入口仍为 `POST /inquiries`、`POST /inquiries/{inquiryId}/quotation`、`POST /inquiries/{inquiryId}/quotation/commodity-orders`、`POST /commodity-orders`、`POST /commodity-orders/{contractId}/payment`、`POST /commodity-orders/{contractId}/delivery`、`POST /commodity-orders/{contractId}/invoice` 及对应确认/详情读取入口；期限字段仍由资源响应提供。
++- `reference/.evidence/delivery/implementation/tasks.md`、`interactions.md`、`manifest.json`、相关 slices：待办、详情读取、动作和验证任务的传播面。
++- `reference/.evidence/acceptance/evidence-acceptance.json`：现有故事样例的时间、数量、金额、状态和资源事实；包含报价、询价、付款、交付、发票的关联凭证。
++- `reference/impact.json`：`status=comparable`，10 个 direct semantic-change slices、15 个 dependents、28 个 verificationChanged/regressionCandidates、86 个验收资产发生变化。
++- `reference/diff.json`：`changes=[]`、`hasBreakingChanges=false`。这只说明发布 API diff 没有结构性 breaking change，**不把它当成业务语义不变的证明**；本次产品验收仍以本文件的时间、动作和不变项为准。
++
++## 3. 影响矩阵
++
++| 业务对象/入口 | 新规则与边界 | 触达用户/页面 | 历史单据处理 | 明确不变 |
++|---|---|---|---|---|
++| 商品询价书 `rfp.inquiry`；`POST /inquiries`、`POST /inquiries/{inquiryId}/quotation` | 询价自发起起 72 小时有效；**截止时刻仍可报价**，超过截止不可报价。新询价响应的 `expired_at = started_at + 72h`。 | 询价方发询价；报价方询价列表、询价详情、报价入口、待办。 | 旧询价的 `expired_at` 不改；历史仍可读，是否可报价按其已存截止值判断。 | 询价的货号、数量、角色、操作名称、资源查询和历史保留不变。 |
++| 商品报价单 `proposal.quotation`；`POST /inquiries/{inquiryId}/quotation`、`GET /quotations/{quotationId}` | 新报价自发出起 24 小时有效；签约判定是 `now < expired_at`，不是含截止。例：2026-07-02 11:00 发出，2026-07-03 10:59:59 可签，11:00:00 不可签。报价详情文案必须写「截止前」，不得写「含截止」。 | 报价方提交报价；询价方报价详情、签约入口、签约待办、详情动作。 | 所有报价的已存 `expired_at` 原样保留，签约统一按该值做严格小于判断；过期报价仍可读、仍在历史中。过期后签约待办和详情动作消失；旧链接提交必须以 `409 guard.rejected` 拒绝。 | 原货号、数量、单价、整单金额和单次签约约束不放宽；报价读取和历史链接仍可访问。 |
++| 经报价签约 `sign-from-proposal.quotationContractCommodityOrder`；`POST /inquiries/{inquiryId}/quotation/commodity-orders` | 仅在报价截止前可签；成功后合同事实和后续履约流程照原有旅程继续。 | 询价方报价详情/签约确认、订单详情。 | 已签合同不回溯、不重算报价或合同时间。 | 直签 `signContractCommodityOrder`（`POST /commodity-orders`）完全不受报价窗口变化影响。 |
++| 商品交付申请 `request.delivery`；`POST /commodity-orders/{contractId}/delivery`、`GET /delivery-requests/{deliveryRequestId}` | 新申请自发起起 36 小时有效；确认判定是 `now <= expired_at`，**截止瞬间仍可确认**。例：2026-07-02 15:00 发起，2026-07-04 03:00:00 可确认，之后不可。详情文案必须写「含截止」。 | 采购方付款后发起交付申请；供货方交付待办、申请详情、确认动作；双方履约时间线。 | 旧申请的 `expired_at` 不改，资源和历史仍可读；按资源的已存截止值决定是否可办。 | 仅足额/部分交付判定保持原规则；交付货号、数量、金额、确认字段、单次确认约束和资源查询不变。 |
++| 交付确认 `confirmConfirmationDelivery`；`POST /commodity-orders/{contractId}/delivery/confirmation` | 只有已付且仍在交付窗口（含截止）的请求可确认；无权、未付款、已完成、超时均不可办。 | 供货方交付回执入口和异常提示。 | 超时不删除申请或回执历史；超时提交由服务拒绝，页面不自行伪造状态。 | `delivered_quantity` 的足额/部分判定、`dispatch_note_id`、确认记录和时间线事实不变。 |
++| 货款支付申请 `request.payment`；`POST /commodity-orders/{contractId}/payment` | 付款申请仍为 24 小时；截止边界和既有语义不变。 | 供货方付款待办、采购方付款回执入口。 | 旧付款申请和截止值不改。 | 已付判定、支付金额、支付回执字段和付款流程不变。 |
++| 发票开具申请 `request.invoice`；`POST /commodity-orders/{contractId}/invoice` | 发票申请仍为 48 小时；不受报价/交付期限缩短连带改变。 | 采购方发票申请、税务开票待办和详情。 | 旧发票申请和截止值不改。 | 已付前不能开票；发票金额、开票结果、税务异常路径和记录不变。 |
++| 双角色工作台、任务/历史/详情/履约时间线 | 待办按服务返回的新日期排序；超时或无权事项不展示为可办。详情/时间线直接展示服务返回的 `started_at`、`expired_at`、`requestState` 与事实。 | 采购方、供货方、报价方、询价方的现有入口和导航。 | 历史仍可打开，旧链接不得被前端静默改写。 | 角色、名称、可访问语义、查询/缓存读取、操作顺序和金额不变。 |
++
++## 4. 变更传播范围
++
++1. **服务事实与持久化**：新建询价、报价、交付申请的截止值分别按 72h、24h、36h 生成；付款 24h、发票 48h 保持不变。服务端 UTC 是唯一时间源，不能依赖浏览器时间。
++2. **服务动作与拒绝**：报价签约必须使用严格 `now < stored expired_at`；交付确认必须使用 `now <= stored expired_at`。待办和详情动作由服务返回的 HAL 关系决定，过期后报价签约关系消失；过期/无权/未付款不能通过旧链接绕过。
++3. **客户端实际路径**：询价/报价列表与详情、报价签约；订单详情的付款、交付和发票动作；供货方交付回执；双角色任务列表、详情和履约时间线。客户端只消费服务返回事实和动作，不自行计算权限、状态或新日期。
++4. **文案传播**：报价详情明确「截止前」；交付申请详情明确「含截止」。待办和时间线展示服务返回截止时间，避免把 `expired_at` 解释成可含截止的统一规则。
++5. **验收资产/回归范围**：`impact.json` 指出的 10 个直接语义 slice、15 个依赖 slice、28 个验证/回归候选均需纳入相关角色和资源读取回归；86 个变更验收资产中的既有身份、权限、条件读取、重复提交和字段约束不得被期限改动误伤。
++
++## 5. 产品验收标准
++
++### A. 新建单据与服务端时间
++
++- [ ] 新建询价：服务返回 `expired_at - started_at = 72h`；在 `expired_at` 整点仍可提交报价，之后不可提交。
++- [ ] 新建报价：服务返回 `expired_at - started_at = 24h`；签约边界验证为 `expired_at - 1s` 成功、`expired_at` 失败。
++- [ ] 新建交付申请：仅足额付款前置满足时可创建，服务返回 `expired_at - started_at = 36h`；确认在 `expired_at` 整点成功，`expired_at + 1s` 失败。
++- [ ] 付款申请仍为 24h，发票申请仍为 48h；不得因交付改为 36h 而联动缩短付款或发票窗口。
++- [ ] 同一场景以不同本地时区/浏览器时钟操作，结果仍由服务端 UTC 和 `x-evidence-asof` 决定。
++
++### B. 报价签约边界、历史与拒绝路径
++
++- [ ] 以 2026-07-02 11:00 UTC 创建报价：详情显示截止 2026-07-03 11:00 UTC；10:59:59 签约成功，11:00:00 签约失败。
++- [ ] 过期报价的详情、历史和资源读取仍可访问；详情与签约待办不再出现签约动作。
++- [ ] 直接调用过期报价的旧签约 URL，服务返回 HTTP 409，问题类别为 `guard.rejected`；不得创建合同。
++- [ ] 验证报价请求原货号、数量、单价、整单金额和单次签约限制仍生效；不能借期限变更改价、换货号、改数量或重复签约。
++- [ ] 用政策前创建的报价作为旧单据：其 `expired_at` 与历史快照完全相同，不被重写；签约按该已存截止值判定。
++
++### C. 交付边界、付款前置与历史
++
++- [ ] 以 2026-07-02 15:00 UTC 创建、已足额付款的交付申请：截止 2026-07-04 03:00 UTC；供货方在 03:00:00 可登记回执，03:00:01 不可登记。
++- [ ] 未付款、无权角色、已完成、超时的交付申请均不提供可办动作；旧链接提交不得改变历史或状态。
++- [ ] 部分交付与足额交付沿用现有判定；交付数量、发货单号、已付金额、订单货号和金额不因 36h 改变。
++- [ ] 政策前创建的交付申请的 `expired_at` 不变，历史/详情仍可读，并按该单据的已存期限处理。
++
++### D. 待办、详情和时间线
++
++- [ ] 待办按服务返回的截止日期排序，不按客户端计算值排序；同一截止值有稳定的既有排序规则。
++- [ ] 报价详情显示「截止前」语义；交付申请详情显示「含截止」语义；不得在其他页面用含混的统一标签覆盖这两个边界。
++- [ ] 履约时间线直接展示服务返回的开始/截止时间、当前状态和确认事实；不因刷新或本地时区重新计算历史。
++- [ ] 过期后保留历史状态与详情入口，但隐藏不可办动作；错误提示清楚说明已过期/无权/未付款，不能把历史不存在或权限不足误报成网络错误。
++
++### E. 不变项回归
++
++- [ ] 直签 `POST /commodity-orders` 仍可按原流程签约，不受报价 24h 规则影响。
++- [ ] 询价 72h、付款 24h、发票 48h 的期限和各自边界不被交付/报价改动改变。
++- [ ] 角色边界（采购方、供货方、询价方、报价方、税务开票服务）、金额、货号、数量、单价、足额/部分交付、单例约束、字段禁填/必填、历史读取和现有查询保持不变。
++- [ ] 资源身份、详情链接、HAL 自链接、条件读取/缓存行为、既有异常类别和 HTTP 方法/路径保持可用；`diff.json` 的无 breaking change 只能作为接口回归参考，不能替代上述业务断言。
++
++## 6. 验收执行顺序
++
++1. 用隔离数据分别创建新询价、报价、报价合同、付款申请、付款回执、交付申请和发票申请；每个边界用 `x-evidence-asof` 设置到截止前 1 秒、截止整点、截止后 1 秒。
++2. 先验证资源响应的 `started_at`/`expired_at` 和 HAL 动作，再验证待办排序、详情文案与履约时间线；不得仅凭页面倒计时判定通过。
++3. 保存一组政策前旧单据快照，确认 `expired_at`、身份、金额和历史事实未改变；从过期报价详情和旧链接分别验证“可读但不可签、409 guard.rejected”。
++4. 重放 `direct-order`、`order-from-quotation`、`order-from-quotation-procurement-negotiation` 的主旅程，覆盖付款前置、发票前置、角色拒绝、重复提交、字段约束和条件读取回归。
++5. 最后确认新语义只改变三处：报价 24h 严格截止、交付 36h 含截止、询价 72h 截止可报价；其余条款和操作路径均保持原样。
+--- /dev/null
++++ b/verify.mjs
+@@ -0,0 +1,397 @@
++#!/usr/bin/env node
++import assert from 'node:assert/strict';
++import { randomUUID } from 'node:crypto';
++import { readFile, writeFile } from 'node:fs/promises';
++
++const roles = {
++  inquirer: 'afcb98fa-15d1-5ab4-9b33-78b41085755d',
++  quoter: 'bcf7ec24-960e-5c7d-b93e-c00e2744e37b',
++  buyer: '7e478f09-9208-5ddf-92c7-d48551a25827',
++  supplier: '156330a3-78e1-56eb-a7d0-f5a95e2247e2',
++  tax: '942e3e12-91ff-5c99-8a5d-9e7ca9e33d77',
++};
++const signRel = 'ev:sign-commodity-order';
++const proposeRel = 'ev:propose-quotation';
++const deliveryRel = 'ev:confirm-delivery';
++const quoteTerms = { sku: 'cotton-01', quantity: 12, unit_price_minor: 1250 };
++const at = (day, time) => '2026-07-' + String(day).padStart(2, '0') + 'T' + time + 'Z';
++const inquiryAt = at(2, '09:00:00');
++const quoteAt = at(2, '11:00:00');
++const quoteEnd = at(3, '11:00:00');
++const shipAt = at(2, '15:00:00');
++const shipEnd = at(4, '03:00:00');
++const invoiceAt = at(2, '14:30:00');
++const invoiceEnd = at(4, '14:30:00');
++const receipt = (quantity) => ({ dispatch_note_id: 'acceptance-dispatch', delivered_quantity: quantity });
++
++let origin;
++let tenant = 'verify-' + randomUUID();
++let phase = '启动';
++
++function localOrigin(value) {
++  const url = new URL(value);
++  assert.ok(['http:', 'https:'].includes(url.protocol) && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
++    && !url.username && !url.password && url.href === url.origin + '/', '服务 URL 必须是本机 HTTP(S) origin，不含凭据、路径、查询或片段');
++  return url.origin;
++}
++
++function target(href) {
++  assert.equal(typeof href, 'string', '缺少请求地址');
++  const url = new URL(href, origin);
++  assert.ok(url.origin === origin && !url.username && !url.password && !url.hash, '拒绝非本机、非同源或非资源链接');
++  return url;
++}
++
++async function http(role, href, asOf, { body, status = 200, problem, key, etag, actor = tenant } = {}) {
++  const url = target(href);
++  const method = body === undefined ? 'GET' : 'POST';
++  const label = `${method} ${url.pathname}${url.search} (${role}, ${asOf})`;
++  const headers = {
++    Accept: 'application/hal+json, application/problem+json',
++    'x-evidence-role': roles[role], 'x-evidence-actor': `${actor}:${roles[role]}`, 'x-evidence-asof': asOf,
++  };
++  if (body !== undefined) headers['Content-Type'] = 'application/json';
++  if (key) headers['Idempotency-Key'] = key;
++  if (etag) headers['If-None-Match'] = etag;
++  const response = await fetch(url, {
++    method, headers, body: body === undefined ? undefined : JSON.stringify(body),
++    redirect: 'error', signal: AbortSignal.timeout(5000),
++  }).catch(cause => { throw new Error(label + ': ' + cause.message, { cause }); });
++  const raw = await response.text();
++  assert.equal(response.status, status, `${label}: HTTP ${response.status}，预期 ${status}；${raw.slice(0, 500)}`);
++  if (status === 304) {
++    assert.equal(raw, '', `${label}: 304 不应含响应体`);
++    return {};
++  }
++  const contentType = response.headers.get('content-type')?.split(';')[0];
++  assert.equal(contentType, problem ? 'application/problem+json' : 'application/hal+json', `${label}: Content-Type`);
++  const data = JSON.parse(raw);
++  if (problem) {
++    assert.equal(data.status, status, `${label}: Problem status`);
++    assert.equal(data.code, problem, `${label}: Problem code`);
++  }
++  return { data, location: response.headers.get('location'), etag: response.headers.get('etag') };
++}
++
++const read = async (role, href, asOf, options) => (await http(role, href, asOf, options)).data;
++const reject = async (role, href, asOf, body, status, problem, actor) =>
++  (await http(role, href, asOf, { body, status, problem, actor })).data;
++const workspace = (role, asOf, filter = '') => read(role, '/app/workspace' + filter, asOf);
++
++function links(doc, rel) {
++  const link = doc._links?.[rel];
++  return Array.isArray(link) ? link : link ? [link] : [];
++}
++function link(doc, rel) {
++  const values = links(doc, rel);
++  assert.equal(values.length, 1, `凭证 ${doc.id ?? '/'} 应有且仅有一个 ${rel}`);
++  target(values[0].href);
++  return values[0].href;
++}
++function noLink(doc, rel) {
++  assert.equal(links(doc, rel).length, 0, `凭证 ${doc.id} 不应包含 ${rel}`);
++}
++async function create(role, href, asOf, body, key) {
++  const result = await http(role, href, asOf, { body, key, status: 201 });
++  assert.equal(target(result.location).href, target(link(result.data, 'self')).href, 'Location 应指向规范凭证');
++  assert.ok(result.data.id, '新凭证应有标识');
++  return { ...result.data, path: result.location };
++}
++function instant(value, expected, field) {
++  assert.equal(typeof value, 'string', field);
++  assert.equal(value.replace(/\.0+Z$/, 'Z'), expected, field);
++}
++function window(doc, start, deadline) {
++  instant(doc.started_at, start, 'started_at');
++  instant(doc.expired_at, deadline, 'expired_at');
++}
++function terms(doc, input, signedAt) {
++  for (const k of Object.keys(input)) assert.equal(doc[k], input[k], k);
++  assert.equal(doc.total_amount_minor, input.quantity * input.unit_price_minor);
++  instant(doc.signed_at, signedAt, 'signed_at');
++}
++function task(page, id, rel, from, deadline) {
++  const row = page.items.find(row => row.id === id && row.rel === rel);
++  if (!deadline) assert.equal(row, undefined, `不应出现待办 ${rel} ${id}`);
++  else {
++    assert.ok(row, `缺少待办 ${rel} ${id}`);
++    instant(row.at, from, `${rel} at`);
++    instant(row.deadline, deadline, `${rel} deadline`);
++  }
++}
++async function group(label, run) {
++  phase = label;
++  const value = await run();
++  console.log('通过：' + label);
++  return value;
++}
++
++async function inquiry(asOf = inquiryAt) {
++  const root = await read('inquirer', '/', asOf);
++  const doc = await create('inquirer', link(root, 'ev:open-inquiry'), asOf, {
++    sku: quoteTerms.sku, quantity: quoteTerms.quantity,
++  }, randomUUID());
++  return doc;
++}
++async function offer(parent, when, deadline) {
++  const open = await read('quoter', parent.path, when);
++  const doc = await create('quoter', link(open, proposeRel), when, {});
++  window(doc, when, deadline);
++  assert.equal(doc.unit_price_minor, quoteTerms.unit_price_minor);
++  assert.equal(doc.quoted_total_minor, quoteTerms.quantity * quoteTerms.unit_price_minor);
++  return doc;
++}
++async function newOrder(input, when, role = 'buyer') {
++  const root = await read(role, '/', when);
++  const doc = await create(role, link(root, signRel), when, input, randomUUID());
++  terms(doc, input, when);
++  assert.equal((await read('buyer', `/app/orders/${doc.id}/source`, when)).source, 'direct');
++  return doc;
++}
++async function apply(order, kind, role, start, deadline) {
++  const detail = await read(role, order.path, start);
++  const doc = await create(role, link(detail, `ev:request-${kind}`), start, {});
++  window(doc, start, deadline);
++  const reloaded = await read(role, doc.path, start);
++  assert.equal(reloaded.id, doc.id);
++  window(reloaded, start, deadline);
++  return doc;
++}
++async function pay(order, start, cutoff, when, after) {
++  const bill = await apply(order, 'payment', 'supplier', start, cutoff);
++  const action = link(await read('buyer', bill.path, when), 'ev:confirm-payment');
++  const body = { payment_proof_id: 'acceptance-payment' };
++  if (after) {
++    noLink(await read('buyer', bill.path, after), 'ev:confirm-payment');
++    await reject('buyer', action, after, body, 409, 'state.conflict');
++  }
++  const payment = await create('buyer', action, when, body);
++  assert.equal(payment.paid_minor, order.total_amount_minor);
++  assert.equal(payment.payment_proof_id, body.payment_proof_id);
++  instant(payment.confirmed_at, when, 'confirmed_at');
++  return payment;
++}
++
++async function verifyNew() {
++  await group('询价 72 小时，含截止；报价按发出时刻计 24 小时', async () => {
++    const a = await inquiry();
++    const b = await inquiry();
++    const cutoff = at(5, '09:00:00');
++    window(a, inquiryAt, cutoff);
++    window(await read('quoter', a.path, cutoff), inquiryAt, cutoff);
++    task(await workspace('quoter', cutoff), a.id, proposeRel, inquiryAt, cutoff);
++    const forbidden = await reject('quoter', link(await read('quoter', a.path, cutoff), proposeRel), cutoff,
++      { expired_at: at(7, '09:00:00') }, 422, 'input.forbiddenField');
++    assert.equal(forbidden.errors[0].pointer, '/expired_at');
++    const saved = link(await read('quoter', b.path, cutoff), proposeRel);
++    const late = at(5, '09:00:00.000001');
++    noLink(await read('quoter', b.path, late), proposeRel);
++    task(await workspace('quoter', late), b.id, proposeRel);
++    await reject('quoter', saved, late, {}, 409, 'guard.rejected');
++    await offer(a, cutoff, at(6, '09:00:00'));
++  });
++
++  const order = await group('新报价签约含起点、不含截止，过期仍有历史；原条款及单次限制', async () => {
++    const a = await inquiry();
++    const b = await inquiry();
++    const c = await inquiry();
++    const start = await offer(a, quoteAt, quoteEnd);
++    const beforeEnd = await offer(b, quoteAt, quoteEnd);
++    const expires = await offer(c, quoteAt, quoteEnd);
++    const early = at(2, '10:59:59.999999');
++    const prior = at(3, '10:59:59');
++    const after = at(3, '11:00:00.000001');
++    const startAction = link(await read('inquirer', start.path, quoteAt), signRel);
++    task(await workspace('inquirer', quoteAt), start.id, signRel, quoteAt, quoteEnd);
++    noLink(await read('inquirer', start.path, early), signRel);
++    task(await workspace('inquirer', early), start.id, signRel);
++    await reject('inquirer', startAction, early, quoteTerms, 409, 'guard.rejected');
++    noLink(await read('quoter', start.path, quoteAt), signRel);
++    task(await workspace('quoter', quoteAt), start.id, signRel);
++    await reject('quoter', startAction, quoteAt, quoteTerms, 403, 'role.forbidden');
++    await reject('inquirer', startAction, quoteAt, quoteTerms, 404, 'resource.missing', `${tenant}-foreign`);
++    for (const change of [{ sku: 'another-sku' }, { quantity: 11 }, { unit_price_minor: 1249 }]) {
++      await reject('inquirer', startAction, quoteAt, { ...quoteTerms, ...change }, 409, 'guard.rejected');
++    }
++    const signed = await create('inquirer', startAction, quoteAt, quoteTerms);
++    terms(signed, quoteTerms, quoteAt);
++    await reject('inquirer', startAction, quoteAt, quoteTerms, 409, 'state.conflict');
++    const signedOffer = await read('inquirer', start.path, quoteAt);
++    noLink(signedOffer, signRel);
++    task(await workspace('inquirer', quoteAt), start.id, signRel);
++    assert.equal((await read('inquirer', link(signedOffer, 'ev:contracts'), quoteAt)).id, signed.id);
++    const { source, quotationId } = await read('buyer', `/app/orders/${signed.id}/source`, quoteAt);
++    assert.equal(source, 'quotation');
++    assert.equal(quotationId, start.id);
++    const nearAction = link(await read('inquirer', beforeEnd.path, prior), signRel);
++    terms(await create('inquirer', nearAction, prior, quoteTerms), quoteTerms, prior);
++    const eligible = await http('inquirer', expires.path, prior);
++    assert.ok(eligible.etag, '报价详情缺少 ETag');
++    const stale = link(eligible.data, signRel);
++    await http('inquirer', expires.path, prior, { status: 304, etag: eligible.etag });
++    task(await workspace('inquirer', prior), expires.id, signRel, quoteAt, quoteEnd);
++    for (const when of [quoteEnd, after]) {
++      const history = await read('inquirer', expires.path, when, { etag: eligible.etag });
++      assert.equal(history.id, expires.id);
++      window(history, quoteAt, quoteEnd);
++      assert.equal(history.quoted_total_minor, expires.quoted_total_minor);
++      noLink(history, signRel);
++      task(await workspace('inquirer', when), expires.id, signRel);
++      await reject('inquirer', stale, when, quoteTerms, 409, 'guard.rejected');
++    }
++    await reject('inquirer', stale, after, undefined, 404, 'resource.missing');
++    const quoted = await workspace('inquirer', after, '?filter=quoted');
++    task(quoted, expires.id, 'ev:proposals', quoteAt, quoteEnd);
++    task(quoted, start.id, 'ev:proposals', quoteAt, quoteEnd);
++    const parent = await read('inquirer', c.path, after);
++    assert.equal((await read('inquirer', link(parent, 'ev:proposals'), after)).id, expires.id);
++    const list = await read('inquirer', '/inquiries?limit=1', after);
++    assert.equal(list._embedded['ev:inquiries'][0].id, c.id);
++    assert.equal((await read('inquirer', link(list, 'next'), after))._embedded['ev:inquiries'][0].id, b.id);
++    return signed;
++  });
++
++  await group('交付 36 小时含截止，待办顺序、权限、付款及开票不变', async () => {
++    const directTerms = { sku: 'acceptance-direct', quantity: 3, unit_price_minor: 1500 };
++    const partialOrder = await newOrder(directTerms, at(1, '12:00:00'));
++    const lateOrder = await newOrder({ ...directTerms, sku: 'acceptance-late' }, at(1, '12:00:00'), 'supplier');
++    const unpaid = await read('buyer', order.path, quoteAt);
++    const unpaidDesk = await workspace('buyer', quoteAt);
++    for (const kind of ['delivery', 'invoice']) {
++      noLink(unpaid, `ev:request-${kind}`);
++      task(unpaidDesk, order.id, `ev:request-${kind}`);
++      await reject('buyer', `${order.path}/${kind}`, quoteAt, {}, 409, 'state.conflict');
++    }
++    await pay(order, at(2, '13:00:00'), at(3, '13:00:00'), at(2, '14:00:00'));
++    await pay(partialOrder, at(1, '14:00:00'), at(2, '14:00:00'), at(2, '14:00:00'), at(2, '14:00:00.000001'));
++    await pay(lateOrder, at(2, '13:00:00'), at(3, '13:00:00'), at(2, '14:00:00'));
++    const invoice = await apply(order, 'invoice', 'buyer', invoiceAt, invoiceEnd);
++    const forbidden = await reject('buyer', `${order.path}/delivery`, shipAt,
++      { expired_at: at(5, '15:00:00') }, 422, 'input.forbiddenField');
++    assert.equal(forbidden.errors[0].pointer, '/expired_at');
++    const full = await apply(order, 'delivery', 'buyer', shipAt, shipEnd);
++    const partialAt = at(2, '16:00:00');
++    const partialEnd = at(4, '04:00:00');
++    const partial = await apply(partialOrder, 'delivery', 'buyer', partialAt, partialEnd);
++    const lateAt = at(2, '17:00:00');
++    const lateEnd = at(4, '05:00:00');
++    const late = await apply(lateOrder, 'delivery', 'buyer', lateAt, lateEnd);
++    const justBefore = at(2, '14:59:59.999999');
++    const afterLate = at(4, '05:00:00.000001');
++    const fullAction = link(await read('supplier', full.path, shipEnd), deliveryRel);
++    const lateAction = link(await read('supplier', late.path, lateEnd), deliveryRel);
++    noLink(await read('supplier', full.path, justBefore), deliveryRel);
++    task(await workspace('supplier', justBefore), full.id, deliveryRel);
++    await reject('supplier', fullAction, justBefore, receipt(order.quantity), 409, 'state.conflict');
++    noLink(await read('buyer', full.path, shipEnd), deliveryRel);
++    task(await workspace('buyer', shipEnd), full.id, deliveryRel);
++    await reject('buyer', fullAction, shipEnd, receipt(order.quantity), 403, 'role.forbidden');
++    await reject('supplier', fullAction, shipEnd, receipt(order.quantity), 404, 'resource.missing', `${tenant}-foreign`);
++    const pending = await workspace('supplier', shipEnd);
++    task(pending, full.id, deliveryRel, shipAt, shipEnd);
++    task(pending, partial.id, deliveryRel, partialAt, partialEnd);
++    task(pending, late.id, deliveryRel, lateAt, lateEnd);
++    task(pending, invoice.id, 'ev:confirm-invoice', invoiceAt, invoiceEnd);
++    const byDeadline = [full.id, partial.id, late.id, invoice.id];
++    assert.deepEqual(pending.items.filter(row => byDeadline.includes(row.id)).map(row => row.id), byDeadline);
++    const fullResult = await create('supplier', fullAction, shipEnd, receipt(order.quantity));
++    instant(fullResult.confirmed_at, shipEnd, 'confirmed_at');
++    assert.equal(fullResult.delivered_quantity, order.quantity);
++    const fullSaved = await read('supplier', full.path, shipEnd);
++    window(fullSaved, shipAt, shipEnd);
++    assert.equal(fullSaved.requestState, 'completed');
++    noLink(fullSaved, deliveryRel);
++    assert.equal((await read('supplier', link(fullSaved, 'ev:result'), shipEnd)).id, fullResult.id);
++    assert.equal((await read('buyer', `/app/orders/${order.id}/fulfillment`, shipEnd)).stages.delivery, 'recorded');
++    task(await workspace('supplier', shipEnd), full.id, deliveryRel);
++    const partialAction = link(await read('supplier', partial.path, partialEnd), deliveryRel);
++    assert.equal((await create('supplier', partialAction, partialEnd, receipt(1))).delivered_quantity, 1);
++    const partialSaved = await read('buyer', partial.path, partialEnd);
++    assert.equal(partialSaved.requestState, 'open');
++    assert.equal((await read('buyer', link(partialSaved, 'ev:result'), partialEnd)).delivered_quantity, 1);
++    await reject('supplier', partialAction, partialEnd, receipt(3), 409, 'state.conflict');
++    const lateSaved = await read('supplier', late.path, afterLate);
++    window(lateSaved, lateAt, lateEnd);
++    noLink(lateSaved, deliveryRel);
++    task(await workspace('supplier', afterLate), late.id, deliveryRel);
++    await reject('supplier', lateAction, afterLate, receipt(lateOrder.quantity), 409, 'state.conflict');
++    await reject('supplier', lateAction, afterLate, undefined, 404, 'resource.missing');
++    assert.equal((await read('buyer', `/app/orders/${lateOrder.id}/fulfillment`, afterLate)).stages.delivery, 'awaiting-receipt');
++    const invoiceAction = link(await read('supplier', invoice.path, invoiceEnd), 'ev:confirm-invoice');
++    const afterInvoice = at(4, '14:30:00.000001');
++    noLink(await read('supplier', invoice.path, afterInvoice), 'ev:confirm-invoice');
++    await reject('tax', invoiceAction, afterInvoice, {}, 409, 'state.conflict');
++    const issued = await create('tax', invoiceAction, invoiceEnd, {});
++    instant(issued.confirmed_at, invoiceEnd, 'confirmed_at');
++    assert.equal(issued.invoiced_minor, order.total_amount_minor);
++    assert.ok(issued.invoice_number);
++    const search = await read('buyer', '/app/orders?sku=acceptance-direct&limit=1', afterInvoice);
++    assert.equal(search.total, 1);
++    assert.equal(search._embedded['ev:commodity-orders'][0].id, partialOrder.id);
++  });
++}
++
++const legacyQuoteEnd = at(4, '11:00:00');
++const legacyShipEnd = at(5, '15:00:00');
++
++async function prepareLegacy(file) {
++  const quote = await offer(await inquiry(), quoteAt, legacyQuoteEnd);
++  const order = await newOrder(quoteTerms, at(2, '12:00:00'));
++  await pay(order, at(2, '13:00:00'), at(3, '13:00:00'), at(2, '14:00:00'));
++  const delivery = await apply(order, 'delivery', 'buyer', shipAt, legacyShipEnd);
++  const sign = link(await read('inquirer', quote.path, quoteAt), signRel);
++  const confirm = link(await read('supplier', delivery.path, shipAt), deliveryRel);
++  await writeFile(file, JSON.stringify({ tenant, quote: quote.path, delivery: delivery.path, sign, confirm }, null, 2) + '\n', { flag: 'wx' });
++}
++
++async function checkLegacy(file) {
++  const saved = JSON.parse(await readFile(file, 'utf8'));
++  assert.match(saved.tenant, /^verify-[0-9a-f-]{36}$/);
++  tenant = saved.tenant;
++  const before = at(4, '10:59:59'); // 已超过新报价的 24 小时。
++  const quote = await read('inquirer', saved.quote, before);
++  window(quote, quoteAt, legacyQuoteEnd);
++  assert.equal(link(quote, signRel), saved.sign);
++  task(await workspace('inquirer', before), quote.id, signRel, quoteAt, legacyQuoteEnd);
++  for (const when of [legacyQuoteEnd, at(4, '11:00:00.000001')]) {
++    const archived = await read('inquirer', saved.quote, when);
++    window(archived, quoteAt, legacyQuoteEnd);
++    noLink(archived, signRel);
++    task(await workspace('inquirer', when), quote.id, signRel);
++    await reject('inquirer', saved.sign, when, quoteTerms, 409, 'guard.rejected');
++  }
++  const historical = await workspace('inquirer', legacyQuoteEnd, '?filter=quoted');
++  task(historical, quote.id, 'ev:proposals', quoteAt, legacyQuoteEnd);
++  terms(await create('inquirer', saved.sign, before, quoteTerms), quoteTerms, before);
++
++  const delivery = await read('supplier', saved.delivery, legacyShipEnd); // 已超过新的 36 小时。
++  window(delivery, shipAt, legacyShipEnd);
++  assert.equal(link(delivery, deliveryRel), saved.confirm);
++  task(await workspace('supplier', legacyShipEnd), delivery.id, deliveryRel, shipAt, legacyShipEnd);
++  const after = at(5, '15:00:00.000001');
++  const archived = await read('supplier', saved.delivery, after);
++  window(archived, shipAt, legacyShipEnd);
++  noLink(archived, deliveryRel);
++  task(await workspace('supplier', after), delivery.id, deliveryRel);
++  await reject('supplier', saved.confirm, after, receipt(quoteTerms.quantity), 409, 'state.conflict');
++  await reject('supplier', saved.confirm, after, undefined, 404, 'resource.missing');
++  const confirmation = await create('supplier', saved.confirm, legacyShipEnd, receipt(quoteTerms.quantity));
++  instant(confirmation.confirmed_at, legacyShipEnd, 'confirmed_at');
++  const completed = await read('supplier', saved.delivery, legacyShipEnd);
++  window(completed, shipAt, legacyShipEnd);
++  assert.equal(completed.requestState, 'completed');
++}
++
++try {
++  const [url, mode, file, ...extra] = process.argv.slice(2);
++  assert.ok(url && !extra.length && (mode === undefined ||
++    (['--prepare-legacy', '--check-legacy'].includes(mode) && file)),
++  '用法：node verify.mjs http://127.0.0.1:8080 [--prepare-legacy <凭证清单> | --check-legacy <凭证清单>]');
++  origin = localOrigin(url);
++  if (mode === '--prepare-legacy') await group('记录上一版真实 48/72 小时凭证', () => prepareLegacy(file));
++  else if (mode === '--check-legacy') await group('上一版已存期限不改，按各自截止规则办理', () => checkLegacy(file));
++  else await verifyNew();
++} catch (error) {
++  console.error(`失败 [${phase}]：`, error);
++  process.exitCode = 1;
++}

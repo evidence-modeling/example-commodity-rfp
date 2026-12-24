@@ -1,0 +1,291 @@
+{
+ "human": [],
+ "coordinatorEdits": [],
+ "feedback": {},
+ "eventSources": {
+  "Service": "delivery",
+  "Client": "delivery",
+  "Checks": "delivery",
+  "Product": "delivery"
+ },
+ "isolationViolation": false,
+ "toolBoundary": {
+  "Service": [
+   {
+    "id": "3da13c502eb7f1bcc46771aa",
+    "tool": "bash",
+    "digest": "4d748ffa991a70b12796254e",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "c9975ef48391b0b0242ed613",
+    "tool": "bash",
+    "digest": "2786daafde276ba4fd319999",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "502e8d09f996d6986427ab8b",
+    "tool": "bash",
+    "digest": "242e458a038b3a0e086006b2",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "81b5f28f584fcc79f940d665",
+    "tool": "bash",
+    "digest": "9f0897ec5193c395b95c0569",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "1c3a50ed2b8fc428d60e8e2c",
+    "tool": "bash",
+    "digest": "e633fed10dabab5d670ab8a9",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "6ae8808df337b910eaa604ff",
+    "tool": "bash",
+    "digest": "6de20b6306a7f56ab3c20b6c",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "b715c1e4b6c01b031e3d64c2",
+    "tool": "bash",
+    "digest": "30c831c7219bf905e75ca436",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "3acb804615ab83a7c655055d",
+    "tool": "bash",
+    "digest": "b8461117e36211842d2eb5fe",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "81ce534c3f1955ecd7de2293",
+    "tool": "bash",
+    "digest": "dc9c35e469454fec550f493e",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "e2d696d9594d826420bbeecc",
+    "tool": "bash",
+    "digest": "4a70e15e3dbdca400ef5abe4",
+    "target": "work-1c58225523-0"
+   }
+  ],
+  "Client": [
+   {
+    "id": "95f7838b45cfde9da0935165",
+    "tool": "bash",
+    "digest": "4d748ffa991a70b12796254e",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "49332258eb5bf3ca48d0abec",
+    "tool": "read",
+    "runtimeSkill": "skill://modern-web-guidance"
+   },
+   {
+    "id": "97395712cbf9542f76939ae9",
+    "tool": "bash",
+    "digest": "d619d91ae8471dd39f524770",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "549e73aea5c6eea1bc73c1ce",
+    "tool": "bash",
+    "digest": "4927d713d18ab16f0f175bfc",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "cb2c2cfda0359d0f5f920d05",
+    "tool": "bash",
+    "digest": "f02ecc33c3184f7b005c1e8f",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "05e31b63a13f81fb49516ae4",
+    "tool": "bash",
+    "digest": "b9d1e515d69f20918e2441a8",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "2d92c774834fef3a7cab102b",
+    "tool": "bash",
+    "digest": "8bed999bfe27e8ec4876ff50",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "f34347ec7a12a7cd6dc08803",
+    "tool": "bash",
+    "digest": "83ea4fd8d0673fbb9885beed",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "29e94074d0ed1ac86d2e9f05",
+    "tool": "bash",
+    "digest": "541d6e446a78126df7abaa0a",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "f36822234bb8f378f4068db3",
+    "tool": "bash",
+    "digest": "5688cedb14af5dff5b94255c",
+    "target": "work-1c58225523-0"
+   }
+  ],
+  "Checks": [
+   {
+    "id": "5cfd902c971e09a852f62b5f",
+    "tool": "bash",
+    "digest": "4d748ffa991a70b12796254e",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "c97f9a3cc8a2213dbc38a934",
+    "tool": "bash",
+    "digest": "9bb63f50ee2afd6eb56c8c40",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "28d238c81303c57bde7cb58d",
+    "tool": "bash",
+    "digest": "7ee7516bf31b750153806cd4",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "9ded820ed9df35e4e0ce61b9",
+    "tool": "bash",
+    "digest": "6e0b698461e5d45b2a0dfc54",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "c20388ca89fd4de2849bfd62",
+    "tool": "bash",
+    "digest": "84593a41c766ac1aef4a3e21",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "e6f4e6445f5798e721edd39b",
+    "tool": "bash",
+    "digest": "9751d8773a9efa8772b933a6",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "1ad5270a4c27b54869c60c65",
+    "tool": "bash",
+    "digest": "5e5c0bb10e893829102a460d",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "9371d1ed5d012c1c583338d0",
+    "tool": "bash",
+    "digest": "4a0ef9f041540f9f0555d380",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "b8464743590f41813a1278d2",
+    "tool": "bash",
+    "digest": "350959160d61b0d723926c55",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "67c64a1940d4395c0c5aafb4",
+    "tool": "bash",
+    "digest": "89a3f922b04adfefb78976c1",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "c5ef17b7ca45900cf914df1d",
+    "tool": "bash",
+    "digest": "82fe09e194a004aa8b377f30",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "7fe3c31994e61adab681aa62",
+    "tool": "bash",
+    "digest": "c324d5f042ce4fabe7ed4789",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "e2c9190f21631f1542827477",
+    "tool": "bash",
+    "digest": "9a68c2c6e88807a13b0a2442",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "13001ca990a7681e2be96090",
+    "tool": "bash",
+    "digest": "cc4511c17f43069e0f8a5435",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "9947f75a822872769effa30c",
+    "tool": "bash",
+    "digest": "7ffd3c92b4205ebf7ae73726",
+    "target": "work-1c58225523-0"
+   }
+  ],
+  "Product": [
+   {
+    "id": "32ea5f9001728529fd66e2b3",
+    "tool": "bash",
+    "digest": "19d0c9dc1f9ab1413b904517",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "e2a14d323374ab7a61505987",
+    "tool": "bash",
+    "digest": "2dc01066cb81c06f179b7cb3",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "4a87e6a3df0a64fe38a2732a",
+    "tool": "bash",
+    "digest": "1e2cc1c1f24735623f0d9078",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "6a088b262a6b2188708c839c",
+    "tool": "bash",
+    "digest": "28af33770949cbf305b4ed45",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "8b381a1ea42119c9625ae3ab",
+    "tool": "bash",
+    "digest": "27b467a241f500740feba5a1",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "ae1f3bf245e58a5e5841c6af",
+    "tool": "bash",
+    "digest": "c43871bc9314dd4a6963bc00",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "8cea665d404d94310ba57d14",
+    "tool": "bash",
+    "digest": "df2c513f44476c9e084ac6c5",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "1cda15a87b65e1cd3f5d3196",
+    "tool": "bash",
+    "digest": "76b821ace531a299bd930db2",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "c5dd6c1ad09cc8a24cd0842d",
+    "tool": "bash",
+    "digest": "3bd43bc55def4d8dec6335d4",
+    "target": "work-1c58225523-0"
+   },
+   {
+    "id": "36b2b777bcc80b34c9918b78",
+    "tool": "bash",
+    "digest": "6b35bbaa7e5aa4298be7741c",
+    "target": "work-1c58225523-0"
+   }
+  ]
+ }
+}

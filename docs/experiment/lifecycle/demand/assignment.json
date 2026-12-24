@@ -1,0 +1,32 @@
+{
+  "1A": {
+    "code": "work-baf8a28f6d",
+    "prefix": "Coral",
+    "slot": 0
+  },
+  "1B": {
+    "code": "work-22275b8dfe",
+    "prefix": "Iris",
+    "slot": 1
+  },
+  "1C": {
+    "code": "work-1205f4cca1",
+    "prefix": "Juniper",
+    "slot": 2
+  },
+  "2C": {
+    "code": "work-69f2d23eec",
+    "prefix": "Raven",
+    "slot": 0
+  },
+  "2B": {
+    "code": "work-ad9f2f1508",
+    "prefix": "Flint",
+    "slot": 1
+  },
+  "2A": {
+    "code": "work-1c58225523",
+    "prefix": "Moss",
+    "slot": 2
+  }
+}

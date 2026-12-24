@@ -1,0 +1,11 @@
+file:///private<local-path>
+  if (!condition) throw new Error(`FAIL: ${message}`);
+                        ^
+
+Error: FAIL: new inquiry starts at server UTC time (2042-07-01T00:00:00Z !== 2042-07-01T00:00:00.000Z)
+    at check (file:///private<local-path>
+    at same (file:///private<local-path>
+    at file:///private<local-path>
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+
+Node.js v22.23.4
