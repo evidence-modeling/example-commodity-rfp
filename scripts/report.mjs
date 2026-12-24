@@ -18,6 +18,8 @@ const requiredUi = [
   'D1-O1', 'D1-mobile', 'I1-Q1-O1', 'Q1-mobile', 'Q1-expiry', 'Q1-terms',
   'O1-api-scope', 'O1-api-pages', 'O1-api-cursor', 'O1-api-filter', 'O1-api-guards',
   'O1-buyer', 'O1-supplier', 'O1-narrow',
+  'R2-api-isolation', 'R2-api-ranking', 'R2-api-quotations', 'R2-api-fulfillment', 'R2-api-source',
+  'R2-rfq', 'R2-fulfillment', 'R2-direct-mobile',
 ]
 const check = (name, expected = 1, selected = true) => ({ name, expected, passed: 0,
   status: selected ? 'blocked' : 'not_selected', log: `${name}.log` })
@@ -96,15 +98,21 @@ function browserResults(item, code) {
     const id = s.title.split(' ')[0]
     const result = s.tests[0]?.results.at(-1)
     const passed = s.tests.length === 1 && s.tests[0].status === 'expected' && result?.status === 'passed'
-    const api = s.file.includes('guards') || id.startsWith('O1-api-')
+    const api = s.file.includes('guards') || id.includes('-api-')
     const entry = { id, title: s.title, file: s.file, type: api ? 'api' : 'page', passed }
     if (!passed) {
       const quote = id === 'Q1-expiry' || id === 'Q1-mobile'
       const flow = quote ? 'order-from-quotation-procurement-negotiation' :
         id.startsWith('D1') ? 'direct-order' : 'order-from-quotation'
-      entry.work = id.startsWith('O1-')
-        ? { feature: 'O1', lookup: 'docs/order-search.md', issue: 'https://github.com/evidence-modeling/Evidence/issues/88' }
-        : work(flow, flow + (quote ? '#quote' : '#sign'))
+      if (id.startsWith('R2-')) {
+        const timeline = /fulfillment|source|direct-mobile/.test(id)
+        entry.work = { feature: timeline ? 'T1' : 'B1/S1', lookup: 'docs/product.md#读取需求',
+          issues: (timeline ? [94] : [93, 95]).map(n => `https://github.com/evidence-modeling/Evidence/issues/${n}`) }
+      } else if (id.startsWith('O1-')) {
+        entry.work = { feature: 'O1', lookup: 'docs/order-search.md', issue: 'https://github.com/evidence-modeling/Evidence/issues/88' }
+      } else {
+        entry.work = work(flow, flow + (quote ? '#quote' : '#sign'))
+      }
       entry.reason = result?.error?.message ?? result?.status ?? 'missing result'
     }
     return entry

@@ -5,6 +5,7 @@ import { links, message, request, signOrder, type ContractEntry, type Inquiry, t
 import { dateTime, money } from './format'
 import { useResource } from './useResource'
 import OrderReceipt from './OrderReceipt.vue'
+import FulfillmentTimeline from './FulfillmentTimeline.vue'
 
 const props = defineProps<{ role: Role; orderRole: Role; inquiry: Inquiry; href: string }>()
 const busy = defineModel<boolean>('busy', { required: true })
@@ -68,6 +69,7 @@ async function openOrder(href: string) {
         <section v-if="receipt" aria-label="订单详情" class="linked-order">
           <h3 ref="receiptHeading" tabindex="-1">订单详情</h3>
           <OrderReceipt :order="receipt" />
+          <FulfillmentTimeline v-model:busy="busy" :order="receipt" :role="orderRole" :inquiry="inquiry" :quote="quote" />
         </section>
         <button v-for="entry in contracts" v-else :key="entry.href" type="button" class="primary"
           :disabled="busy" @click="openOrder(entry.href)">

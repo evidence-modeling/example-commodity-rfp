@@ -2,7 +2,7 @@
 
 [设计任务 #48][48] · [离线原型](prototype.html) · [交给 #49 的读取需求](#读取需求) · [双向追踪表](#双向追踪表) · [验收记录][results]
 
-**先交付 O1：按货号找订单。** [#49][49] 可先做当前订单身份下的列表与详情，不等跨身份切换、报价条款或开票时机的裁决。原型只供评审导航、用词和操作反馈；演示数据、身份切换和模拟动作都不是正式应用、授权依据或实测证据。本规格不新增竞价、审批、支付或授权规则，不修改发布物或 [#52 封存输入][52]。
+[按货号找订单（O1）](order-search.md)和[双工作台、履约时间线（B1/S1/T1）](../README.md#本机体验)使用真实服务。询价与订单各按当前身份查询，不合并两者的权限。原型只供评审导航、用词和操作反馈；演示数据、身份切换和模拟动作都不是授权依据或实测证据。本规格不新增竞价、审批、支付或授权规则，不修改发布物或 [#52 封存输入][52]。
 
 依据是[案例发布基线 `48bd63d`][baseline]、[#53 双角色材料][context]及其 [Q1 独立试用][trial]。从 [INDEX][index] 到[业务故事][story]，再用[签约工作条目][handoff]核对模型 `commodity-rfp`、模型与策略摘要及 CLI `0.1.0-rc.1`；OpenAPI `0.0.0` 不能单独识别版本。已发布事实和业务条件到原件查，本页只确认产品选择、应用读取需求和体验验收标准。
 
@@ -89,6 +89,13 @@
 **怎样反查：** 从 Q1 报价详情先找 `Q-R` 读当次动作，再找 `SIGN-Q` 的 `order-from-quotation#sign`；从共用签约卡、任一签约 `operationId` 或任务 `implementation-task-f433ea4b…` 查 `SIGN-Q`、`SIGN-D`，分别回 Q1 与 D1，沿表回 B1、O1、T1。报价有效期变动从报价卡查 `N-Q`、`Q-R`，再看 B1/S1 待办与 `SIGN-Q` 的失效恢复，核对 O1/T1 来源展示，保留 `SIGN-D` 共卡回归但不加报价前置。报告从 `flow + occurrenceId` 或功能 ID 定位相同行；同一能力多调用、同一功能多卡、同一真实页面覆盖两种签约均保留，不以任一路径替代另一条。
 
 ## 演示与正式验收
+
+上表的[历史结果][results]只覆盖对应提交。当前版本在 `scripts/accept --with-ui` 的 `layers.product.checks` 中按以下编号查执行证据，未运行的检查不计通过。详见[工作台查询与复验](../README.md#工作台查询与复验)。
+
+| 从功能查验收 | 真实服务检查 | 页面检查 |
+| --- | --- | --- |
+| [B1 采购工作台](https://github.com/evidence-modeling/Evidence/issues/93) / [S1 供货工作台](https://github.com/evidence-modeling/Evidence/issues/95) → P-BS、N-L、N-Q、Q-R、SIGN-Q | `R2-api-isolation`、`R2-api-ranking`、`R2-api-quotations` | `R2-rfq`：按当前身份进入询报价，签约后回看报价与动作 |
+| [T1 履约时间线](https://github.com/evidence-modeling/Evidence/issues/94) → O-L、O-R、T-P、T-D、T-I | `R2-api-source`、`R2-api-fulfillment` | `R2-fulfillment`：从工作台打开原合同，办理并核对凭证；`R2-direct-mobile`：窄屏直签与缺失凭证 |
 
 下列是**评审脚本和验收标准，不是已跑结果**。打开[离线原型](prototype.html)，只用标注的演示数据与角色切换；可从空态跑两次路径，再看边界状态。#49 在真实工作台复验并补录结果，不回写原型来证明授权或服务行为。
 
