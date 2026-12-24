@@ -1,0 +1,7 @@
+    - region "履约时间线":
+      - paragraph: 付款申请：暂不可确认
+      - paragraph: 付款凭证：暂不可确认
+      - paragraph: 交付申请：暂不可确认
+      - paragraph: 交付凭证：暂不可确认
+      - paragraph: 开票申请：暂不可确认
+      - paragraph: 开票凭证：暂不可确认

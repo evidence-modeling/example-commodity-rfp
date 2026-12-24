@@ -1,0 +1,13 @@
+{
+  "human": [],
+  "coordinatorEdits": [],
+  "feedback": {
+    "Client": [
+      {
+        "id": "R2-direct-mobile",
+        "title": "R2-direct-mobile 窄屏从工作台直签，双方重读同一合同且不补造凭证",
+        "passed": false
+      }
+    ]
+  }
+}

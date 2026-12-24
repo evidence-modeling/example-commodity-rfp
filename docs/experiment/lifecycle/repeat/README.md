@@ -1,5 +1,7 @@
 # 实验三复跑 · 两个新配对
 
+执行后补充：[结果与结论](report.md) · [逐轮、逐岗明细](tables.md) · [独立复算](replay.md) · [开工前原文](https://github.com/evidence-modeling/example-commodity-rfp/blob/9c20bfb28058576c8b6398ecf914f8b98375f6b8/docs/experiment/lifecycle/repeat/README.md)。
+
 [上次问题及限制](../report.md) · [原始指标字典](../metrics.md) · [共同规格](../change.md) · [重放方法](../replay.md)。本次仅重做实验三，不复用任何旧候选、旧返工或旧分数。沿用已有盲发包和评分器版本 c5b22a24a1815ea2ab24f639e7b1d1be80fea4f5。A = SDD，B = 同版 SDD + Evidence 发布物、impact、diff。两次重新打包均与上次登记的摘要一致：
 
 ~~~

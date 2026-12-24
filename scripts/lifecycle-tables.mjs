@@ -7,14 +7,17 @@ function table(cols){show(...cols);show(...cols.map(()=> '---'))}
 const roleNames={Product:'产品',Service:'后端',Client:'前端',Checks:'验收'}
 const costs=t=>[t.input_tokens,t.output_tokens,t.cache_read_tokens,t.cache_write_tokens,t.processed,num(t.knownEstimateUSD,6),num(t.estimatedUSD,6),num(t.actualUSD,6)]
 const costCols=['非缓存输入','输出','缓存读','缓存写','总处理量','已知估算小计','完整估算 USD','实付 USD']
-console.log('# 同门槛交付成本与过程记录\n\nA：SDD；B：SDD + Evidence。— 表示不可用或不适用；停止消耗包含未通过题，不是 Cost-to-Green。金额来自 Magpie 网关估算而非结算。每组每题只做一次，不能据此推断总体收益。\n')
+const repeat=data.pairs[0].experiment==='1/change'
+const unit=repeat?'两对':'两题'
+console.log('# 同门槛交付成本与过程记录\n\nA：SDD；B：SDD + Evidence。— 表示不可用或不适用；停止消耗包含未通过题，不是 Cost-to-Green。金额来自 Magpie 网关估算而非结算。'+(repeat?'两对均来自同一题，原试跑不参加本次合计。':'每组每题只做一次，不能据此推断总体收益。')+'\n')
 table(['方式','成功','首轮非绿率','自主率',...costCols,'估算 CTG'])
 for(const group of ['A','B']){
   const t=data[group];show(group,t.green+'/2',pct(t.firstFailureRate),pct(t.autonomousRate),...costs(t),num(t.estimatedCTG,6))
 }
-console.log(data.estimatedComparison?'\n两题合计估算 CTG（B−A）：'+num(data.estimatedComparison.difference,6)+' USD，'+pct(data.estimatedComparison.relative):'\n合计 CTG 不具备配对比较条件。')
+console.log(data.estimatedComparison?'\n'+unit+'合计估算 CTG（B−A）：'+num(data.estimatedComparison.difference,6)+' USD，'+pct(data.estimatedComparison.relative):'\n合计 CTG 不具备配对比较条件。')
 for(const pair of data.pairs){
-  console.log('\n## '+(pair.experiment==='build'?'二 · 从零交付':'三 · 存量变更')+'\n')
+  const title=repeat?'实验三 · 第 '+pair.experiment.split('/')[0]+' 对':pair.experiment==='build'?'二 · 从零交付':'三 · 存量变更'
+  console.log('\n## '+title+'\n')
   table(['组','终局','首轮交付 s','至绿 s','观察至停止 s','首次失败/12','首轮未通过率','修复 s','返工轮数','返工提交率','返工 Token 占比','自主','估算 CTG USD'])
   for(const t of [pair.A,pair.B])show(t.base,t.green?'绿':'未通过',num(t.rounds[0].spanSeconds),num(t.deliverySeconds),num(t.elapsedSeconds),pct(t.rounds[0].failedFraction),pct(t.rounds[0].nonPassFraction),num(t.repairSeconds),t.repairRounds,pct(t.reworkRate),pct(t.reworkTokenShare),t.autonomous?'是':'否',num(t.estimatedCTG,6))
   if(!pair.A.comparable||!pair.B.comparable)console.log('\n**反馈偏差：** 本题有返工反馈超出实际失败证据，终局不作方法归因。详见[报告](report.md)。')

@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 
-const root=fileURLToPath(new URL('../docs/experiment/lifecycle/',import.meta.url))
+const repeat=process.argv[2]==='--repeat'
+const root=fileURLToPath(new URL('../docs/experiment/lifecycle/',import.meta.url))+(repeat?'repeat/':'')
 const json=path=>JSON.parse(readFileSync(root+path))
 const roles=['Product','Service','Client','Checks']
 const tokens=['input_tokens','output_tokens','cache_read_tokens','cache_write_tokens']
@@ -88,7 +89,7 @@ function round(id){
   const data=json(id+'/meter.json'),events=json(id+'/coordination.json'),verdict=json(id+'/verdict.json')
   const byRole=Object.fromEntries(Object.entries(data).map(([k,d])=>[k,roleUsage(d)]))
   if(!id.includes('-R'))assert.deepEqual(Object.keys(data).sort(),roles.slice().sort())
-  const time=timeStats(data,events.clarificationAliases),change=id.startsWith('change')
+  const time=timeStats(data,events.clarificationAliases),change=repeat||id.startsWith('change')
   assert.ok(Date.parse(verdict.at)>=time.end)
   const checks=verdict.business,ui=verdict.ui
   assert.equal(checks.length,12);assert.equal(new Set(checks.map(c=>c.name)).size,12)
@@ -126,7 +127,7 @@ function compare(a,b,key='estimatedCTG'){
   const difference=money(b[key]-a[key])
   return {difference,relative:ratio(difference,a[key])}
 }
-const pairs=['build','change'].map(experiment=>{
+const pairs=(repeat?['1/change','2/change']:['build','change']).map(experiment=>{
   const A=trial(experiment+'-A'),B=trial(experiment+'-B')
   return {experiment,A,B,estimatedComparison:compare(A,B),tokenComparison:compare(A,B,'tokensToGreen')}
 })
