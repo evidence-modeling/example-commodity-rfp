@@ -114,7 +114,7 @@ onMounted(() => {
     <div v-if="justSigned" class="success" role="status">
       <CircleCheck aria-hidden="true" />订单合同签署成功
     </div>
-    <div role="status">
+    <div :role="justSigned ? undefined : 'status'">
       <p v-if="!error && !(selected ? order : collection)" class="feedback">正在读取订单…</p>
       <div v-else-if="!selected && rows?.length === 0" class="feedback empty">
         <img src="/orders.svg" alt="" width="156" height="116" />
@@ -122,7 +122,7 @@ onMounted(() => {
         <p v-if="source === 'all'" class="muted">签署后，可在这里查看合同金额和签订时间。</p>
         <p v-else class="muted">可更改签约来源继续查找。</p>
       </div>
-      <span v-else-if="selected && order" class="visually-hidden">订单详情已加载</span>
+      <span v-else-if="selected && order && !justSigned" class="visually-hidden">订单详情已加载</span>
       <span v-else-if="!selected && rows?.length" class="visually-hidden">
         第 {{ pages.length }} 页，本页 {{ rows.length }} 笔订单
       </span>
