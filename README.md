@@ -70,6 +70,8 @@ scripts/tasks order-from-quotation 'order-from-quotation#sign'
 
 在输出中按 `taskId` 找到任务和 `card`。`requires` 指向工程前置任务，`prerequisites` 描述调用所需的业务数据。例如签约开发可以提前开始，但按报价签约的真实请求必须先有有效报价。把 `obligations` 对应的检查和 `gaps` 中的缺口分开记录。
 
+[按岗位选取调用上下文](docs/experiment/lifecycle/README.md#按岗位读取一个调用)可先读一份 Markdown，再按需展开上述任务。它只读取本地发布物，不会判断当前用户是否获准办理。
+
 ### 自测与失败定位
 
 `scripts/accept` 先打印本次 `.evidence/reports/run.*/summary.json`，检查模型、故事和发布物，构建后端并运行 Java 测试。在独立 MySQL 上启动真实服务，核对询价和订单的主体隔离，再逐条执行 HTTP 验收。加 `--with-ui` 还会构建前端并在 HTTP 通过后用 Playwright 访问同一服务。页面默认占用本机 15173 端口，可用 `RFP_UI_PORT` 调整。退出时清理进程和临时库，不改开发库。

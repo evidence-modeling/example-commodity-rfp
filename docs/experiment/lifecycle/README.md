@@ -10,6 +10,51 @@
 
 每题两组各四个新会话，产品、服务、前端、验收并行，task/high；输入包分目录，只能读本包与组内交接，禁外部答案、测试、历史及跨组会话。开发阶段只做静态分析与语法检查，统一评分方构建和运行。每岗写 UTC start、交接、问题、end。窗口为最早 start 至最后一个岗位的首次 end，不等于净工时。墙钟上限 75 分钟或四岗首次交齐即冻结。每个失败候选最多两次统一反馈后的修复送评，只给现象，不提供评分代码；首轮和复验分列，超时、未执行和环境失败不当作通过。业务裁决改变判据则停止该对。沿用单机非盲试跑限制，不代替独立 VM 与私有评分。
 
+## 按岗位读取一个调用
+
+先用同一发布版本的 `flow + occurrenceId` 定位调用，再选岗位。下列两个签约入口共用能力卡，但只有后者先要有报价。产品和验收同样可以在服务交付前开始准备。
+
+~~~sh
+node scripts/task-context.mjs direct-order 'direct-order#sign' product
+node scripts/task-context.mjs order-from-quotation 'order-from-quotation#sign' backend
+node scripts/task-context.mjs order-from-quotation 'order-from-quotation#sign' frontend
+node scripts/task-context.mjs direct-order 'direct-order#sign' acceptance
+~~~
+
+岗位摘录给出这一次调用的阅读起点，不是整张能力卡、全量回归清单或实时授权。业务前置不等于工程阻塞。旧单据、待办排序、跨主体读取等应用要求仍要核对 [共同规格](change.md)；规则变化还须查同次导出的 [impact](impact.json) 和 [diff](diff.json)。出现冲突时回到源文件，不把摘录未列的行为判为不存在。
+
+### 在隔离输入上测量
+
+按上面的方式生成冻结包，下面的命令在评分侧执行。将 `pack` 设为打包器输出的第一行。只交给参与者所需的标准输出与约定的输入，不把评分仓库发给参与者。旧 A/B 输入不改，新实验应在开工前冻结实际分发内容。
+
+~~~sh
+set -eo pipefail
+ref="$pack/change-B/reference"
+for flow in direct-order order-from-quotation; do
+  echo "$flow"
+  (cd "$ref" && bash scripts/tasks "$flow" "$flow#sign") | wc -c
+  for role in product backend frontend acceptance; do
+    printf '%s ' "$role"
+    node scripts/task-context.mjs "$flow" "$flow#sign" "$role" --root "$ref" | wc -c
+  done
+done
+~~~
+
+首行计同一调用所有岗位的任务 JSON，随后分别计各岗位 Markdown 的 UTF-8 字节。计的是交给读者的内容，不是解析时读入的文件字节或模型计费 Token。两种输出用途不同，不设缩减比例门槛。摘要过短可能漏掉跨流程约束，按任务引用回查完整依据。
+
+### 旧试跑的阅读范围
+
+下表仅统计[两对复跑](repeat/report.md)首轮，A 为 SDD，B 在同一 SDD 上增加完整发布物。B 岗位阅读线索来自两份首轮 `submission.patch` 中各自的交付说明（[第一对](repeat/1/change-B/submission.patch)、[第二对](repeat/2/change-B/submission.patch)）。这些自报材料不能确定每个文件实际消耗的 Token。
+
+| 岗位 | A 两对首交合计 Token | B 两对首交合计 Token | B 侧阅读线索举例 |
+| --- | ---: | ---: | --- |
+| 产品 | 869,061 | 2,078,672 | 故事、角色与交互映射、切片清单、影响分析 |
+| 后端 | 1,465,095 | 2,373,688 | 领域规则、动作窗口、能力卡、计划与路由 |
+| 前端 | 1,600,050 | 2,807,862 | 详情与工作台源码、动作、错误响应、切片和影响 |
+| 验收 | 1,968,385 | 1,966,021 | 请求与拒绝路径、历史单据、OpenAPI、计划和回归范围 |
+
+按[计量口径](metrics.md)在 `node scripts/lifecycle-results.mjs --repeat` 输出中，对各组的 `pairs[].A.rounds[0].byRole` 或 `pairs[].B.rounds[0].byRole` 按岗位加总 `processed`。包含缓存读写；返工和费用见[分轮表](repeat/tables.md)。以上是改进前的基线，不是本工具的节省结果。
+
 ## 统一评分（不给参与者）
 
 - 两题均独立跑 Java 17 / Maven、Vue 类型检查及生产构建。在每份候选上用真实 MySQL 8.4 新卷和 Spring Boot。另跑各自 verify.mjs，不给本组计分。所有角色为案例测试身份。
