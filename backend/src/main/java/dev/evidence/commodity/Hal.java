@@ -53,25 +53,35 @@ final class Hal {
         return "/" + kind.slug() + "-confirmations/" + id;
     }
 
-    record Page(String path, String self, String cursor, int limit) {
+    record Page(String path, String cursor, String size, int limit, String fixedQuery) {
         static Page parse(String path, String cursor, String size) {
+            return parse(path, cursor, size, null);
+        }
+
+        static Page parse(String path, String cursor, String size, String fixedQuery) {
             int limit = 20;
             if (size != null) {
                 if (!size.matches("[1-9][0-9]?|100")) throw Rejection.malformed("limit 必须是 1 至 100 的整数。");
                 limit = Integer.parseInt(size);
             }
-            String self = path;
-            if (cursor != null) self += "?cursor=" + cursor;
-            if (size != null) self += (cursor == null ? "?" : "&") + "limit=" + limit;
-            return new Page(path, self, cursor, limit);
+            return new Page(path, cursor, size, limit, fixedQuery);
         }
 
-        <T> Map<String, ?> render(String rel, List<T> rows, Function<T, String> id, Function<T, Map<String, ?>> summary) {
-            String next = rows.size() > limit ? id.apply(rows.get(limit - 1)) : null;
-            Map<String, Object> links = links(self);
-            links.put("first", link(path + "?limit=" + limit));
-            links.put("search", Map.of("href", path + "{?cursor,limit}", "templated", true));
-            if (next != null) links.put("next", link(path + "?cursor=" + next + "&limit=" + limit));
+        private String href(String query) {
+            if (fixedQuery != null) query = query.isEmpty() ? fixedQuery : query + "&" + fixedQuery;
+            return query.isEmpty() ? path : path + "?" + query;
+        }
+
+        <T> Map<String, ?> render(String rel, List<T> rows, Function<T, String> token,
+                                  Function<T, Map<String, ?>> summary) {
+            String query = cursor == null ? "" : "cursor=" + cursor;
+            if (size != null) query += (query.isEmpty() ? "" : "&") + "limit=" + limit;
+            String next = rows.size() > limit ? token.apply(rows.get(limit - 1)) : null;
+            Map<String, Object> links = links(href(query));
+            links.put("first", link(href("limit=" + limit)));
+            String search = fixedQuery == null ? path + "{?cursor,limit}" : href("") + "{&cursor,limit}";
+            links.put("search", Map.of("href", search, "templated", true));
+            if (next != null) links.put("next", link(href("cursor=" + next + "&limit=" + limit)));
             Map<String, Object> body = new LinkedHashMap<>();
             body.put("_links", links);
             body.put("_embedded", Map.of(rel, rows.stream().limit(limit).map(summary).toList()));
@@ -80,8 +90,9 @@ final class Hal {
         }
     }
 
-    static Map<String, ?> page(List<Order> orders, Page page) {
-        return page.render(COLLECTION, orders, Order::id, order -> terms(order, links(contract(order.id()))));
+    static Map<String, ?> page(List<Order> orders, Page page, OrderSource source) {
+        Function<Order, String> token = source == null ? Order::id : order -> source.cursor(order.id());
+        return page.render(COLLECTION, orders, token, order -> terms(order, links(contract(order.id()))));
     }
 
     static Map<String, ?> order(Caller caller, Order order) {

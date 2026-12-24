@@ -1,0 +1,6 @@
+2026-12-24T00:52:17Z start
+2026-12-24T00:54:12Z handoff service.md：确认 source、HAL 翻页、身份及错误约定
+2026-12-24T00:56:45Z handoff product.md：确认入口、焦点、身份切换与恢复判据
+2026-12-24T00:58:14Z clarification Q1：本轮沿用既有金额表示和输入范围，超出 JS 安全整数为已知未验证风险
+2026-12-24T00:58:43Z handoff acceptance.md / verify.mjs：已交独立复验步骤及可执行脚本；仅 Node 22 语法检查通过
+2026-12-24T00:58:43Z end

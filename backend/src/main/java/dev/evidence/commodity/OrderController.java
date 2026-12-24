@@ -33,9 +33,11 @@ class OrderController {
     @GetMapping(ORDERS)
     ResponseEntity<?> list(Caller caller, @RequestHeader HttpHeaders headers,
                            @RequestParam(required = false) String cursor,
-                           @RequestParam(name = "limit", required = false) String size) {
-        Hal.Page page = Hal.Page.parse(ORDERS, cursor, size);
-        return responses.read(headers, Hal.page(service.page(caller, page.cursor(), page.limit()), page));
+                           @RequestParam(name = "limit", required = false) String size,
+                           @RequestParam(name = "source", required = false) String requestedSource) {
+        OrderSource source = requestedSource == null ? null : OrderSource.parse(requestedSource);
+        Hal.Page page = Hal.Page.parse(ORDERS, cursor, size, source == null ? null : source.query());
+        return responses.read(headers, Hal.page(service.page(caller, page.cursor(), page.limit(), source), page, source));
     }
 
     @PostMapping(path = ORDERS, consumes = MediaType.APPLICATION_JSON_VALUE)
