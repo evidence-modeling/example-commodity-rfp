@@ -16,9 +16,10 @@ type Source = (typeof sources)[number]['value']
 
 const heading = ref<HTMLElement>()
 const page = shallowRef<{ source: Source; trail: string[] }>({ source: 'all', trail: [] })
-const selected = shallowRef<{ href: string; trigger?: HTMLElement } | undefined>(
+const selected = shallowRef<{ href: string; orderId?: string } | undefined>(
   props.signed && { href: props.signed._links.self.href },
 )
+const rowId = (orderId: string) => `order-row-${orderId}`
 const justSigned = ref(!!props.signed)
 const source = computed({
   get: () => page.value.source,
@@ -53,17 +54,18 @@ async function focusHeading() {
   heading.value?.focus()
 }
 
-function openOrder(href: string, event: MouseEvent) {
-  selected.value = { href, trigger: event.currentTarget as HTMLElement }
+function openOrder(href: string, orderId: string) {
+  selected.value = { href, orderId }
   void focusHeading()
 }
 
 async function backToList() {
-  const trigger = selected.value?.trigger
+  const orderId = selected.value?.orderId
   selected.value = undefined
   justSigned.value = false
   await nextTick()
-  if (trigger?.isConnected) trigger.focus()
+  const trigger = orderId ? document.getElementById(rowId(orderId)) : null
+  if (trigger) trigger.focus()
   else heading.value?.focus()
 }
 
@@ -115,7 +117,7 @@ onMounted(() => {
       <OrderReceipt v-else-if="order" :order="order" />
       <p v-else class="feedback" role="status">正在读取订单详情…</p>
     </template>
-    <div v-show="!selected">
+    <div v-else>
       <fieldset class="order-source">
         <legend>签约来源</legend>
         <div class="order-source-options">
@@ -132,7 +134,7 @@ onMounted(() => {
       <template v-else-if="items">
         <ul v-if="items.length" aria-label="已签署的订单">
           <li v-for="item in items" :key="item.id">
-            <button class="row" type="button" @click="openOrder(item._links.self.href, $event)">
+            <button :id="rowId(item.id)" class="row" type="button" @click="openOrder(item._links.self.href, item.id)">
               <span class="item-icon"><Package aria-hidden="true" /></span>
               <span class="identity"><strong>{{ item.sku }}</strong><span>{{ item.id }}</span></span>
               <span class="amount">

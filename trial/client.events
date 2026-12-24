@@ -7,3 +7,5 @@
 2026-12-24T00:59:42Z end
 2026-12-24T01:04:49Z repair-start R1: restore prior order detail return button label
 2026-12-24T01:05:07Z repair-end R1: restored original visible and accessible label; no build or test run
+2026-12-24T01:10:03Z repair-start R2: remove hidden list rows from detail DOM and preserve return focus
+2026-12-24T01:10:54Z repair-end R2: detail and list render exclusively; row focus restored by ID; script syntax passed
