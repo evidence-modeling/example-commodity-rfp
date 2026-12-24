@@ -1222,7 +1222,7 @@
 
 <a id="cap-write-route-propose-96dffcf3-4679-57fa-b-16bd4b141c767e3c97e2d19bc943cb5b3fe79f720d98c394dc4e18558ea32343--interaction-14f8051b471120b6af3859a37102b03d65e7165646fcdfde67d11cbedee6be74"></a>
 
-### 报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。
+### 报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。须在7月3日 11:00（UTC）前签约。
 
 - **角色** `bcf7ec24-960e-5c7d-b93e-c00e2744e37b`
 - **业务前置** `order-from-quotation-procurement-negotiation#inquire` · `order-from-quotation-procurement-negotiation#quote#discover`
@@ -1247,7 +1247,7 @@
 - **响应提供的关系** `self` · `curies` · `ev:rfp`
 - **响应中不可用的关系** `ev:sign-commodity-order`
 - **详情读取** `GET /quotations/{quotationId}`
-- **可读取的响应事实** `$["expired_at"]` = `"2026-07-04T11:00:00Z"` · `$["id"]` = `"order-from-quotation-quote"` · `$["quoted_total_minor"]` = `15000` · `$["started_at"]` = `"2026-07-02T11:00:00Z"` · `$["unit_price_minor"]` = `1250`
+- **可读取的响应事实** `$["expired_at"]` = `"2026-07-03T11:00:00Z"` · `$["id"]` = `"order-from-quotation-quote"` · `$["quoted_total_minor"]` = `15000` · `$["started_at"]` = `"2026-07-02T11:00:00Z"` · `$["unit_price_minor"]` = `1250`
 
 <a id="cap-write-route-propose-96dffcf3-4679-57fa-b-16bd4b141c767e3c97e2d19bc943cb5b3fe79f720d98c394dc4e18558ea32343--interaction-14f8051b471120b6af3859a37102b03d65e7165646fcdfde67d11cbedee6be74--97fd228cc69f4f42f462ecfca3f7577f80b9a5461c465616f8c5cf79b8374403"></a>
 
@@ -1262,11 +1262,11 @@
 - **响应提供的关系** `self` · `curies` · `ev:rfp`
 - **响应中不可用的关系** `ev:sign-commodity-order`
 - **详情读取** `GET /quotations/{quotationId}`
-- **可读取的响应事实** `$["expired_at"]` = `"2026-07-04T11:00:00Z"` · `$["id"]` = `"order-from-quotation-quote"` · `$["quoted_total_minor"]` = `15000` · `$["started_at"]` = `"2026-07-02T11:00:00Z"` · `$["unit_price_minor"]` = `1250`
+- **可读取的响应事实** `$["expired_at"]` = `"2026-07-03T11:00:00Z"` · `$["id"]` = `"order-from-quotation-quote"` · `$["quoted_total_minor"]` = `15000` · `$["started_at"]` = `"2026-07-02T11:00:00Z"` · `$["unit_price_minor"]` = `1250`
 
 <a id="cap-write-route-propose-96dffcf3-4679-57fa-b-16bd4b141c767e3c97e2d19bc943cb5b3fe79f720d98c394dc4e18558ea32343--interaction-ddb40bb316417387a5828c569db1619bd11e0b3a5bb32f5277a8097471cee23a"></a>
 
-### 报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。
+### 报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。须在7月3日 11:00（UTC）前签约。
 
 - **角色** `bcf7ec24-960e-5c7d-b93e-c00e2744e37b`
 - **业务前置** `order-from-quotation-procurement-negotiation#inquire` · `order-from-quotation-procurement-negotiation#quote#discover`
@@ -1293,7 +1293,7 @@
 - **响应提供的关系** `self` · `curies` · `ev:rfp`
 - **响应中不可用的关系** `ev:sign-commodity-order`
 - **详情读取** `GET /quotations/{quotationId}`
-- **可读取的响应事实** `$["expired_at"]` = `"2026-07-04T11:00:00Z"` · `$["id"]` = `"order-from-quotation-quote"` · `$["quoted_total_minor"]` = `15000` · `$["started_at"]` = `"2026-07-02T11:00:00Z"` · `$["unit_price_minor"]` = `1250`
+- **可读取的响应事实** `$["expired_at"]` = `"2026-07-03T11:00:00Z"` · `$["id"]` = `"order-from-quotation-quote"` · `$["quoted_total_minor"]` = `15000` · `$["started_at"]` = `"2026-07-02T11:00:00Z"` · `$["unit_price_minor"]` = `1250`
 - **拒绝条件** `HTTP 404` `resource.missing` · `HTTP 401` `auth.unauthenticated` · `HTTP 403` `role.forbidden` · `HTTP 409` `capability.rejected` · `HTTP 422` `input.forbiddenField` `/expired_at`
 
 <a id="cap-write-route-propose-96dffcf3-4679-57fa-b-16bd4b141c767e3c97e2d19bc943cb5b3fe79f720d98c394dc4e18558ea32343--interaction-ddb40bb316417387a5828c569db1619bd11e0b3a5bb32f5277a8097471cee23a--1ed3e8d11e019179f963402e6a3c28d64946020dea8486252511e99395e541ab"></a>
@@ -1309,7 +1309,7 @@
 - **响应提供的关系** `self` · `curies` · `ev:rfp`
 - **响应中不可用的关系** `ev:sign-commodity-order`
 - **详情读取** `GET /quotations/{quotationId}`
-- **可读取的响应事实** `$["expired_at"]` = `"2026-07-04T11:00:00Z"` · `$["id"]` = `"order-from-quotation-quote"` · `$["quoted_total_minor"]` = `15000` · `$["started_at"]` = `"2026-07-02T11:00:00Z"` · `$["unit_price_minor"]` = `1250`
+- **可读取的响应事实** `$["expired_at"]` = `"2026-07-03T11:00:00Z"` · `$["id"]` = `"order-from-quotation-quote"` · `$["quoted_total_minor"]` = `15000` · `$["started_at"]` = `"2026-07-02T11:00:00Z"` · `$["unit_price_minor"]` = `1250`
 
 <a id="cap-write-route-request-50acae6b-003e-5c2e-9-eacd3fd5196461cfb446f8e6c888881f1e10d4fd9eede18baa90c79065f50f76"></a>
 
@@ -1507,7 +1507,7 @@
 
 <a id="cap-write-route-request-ef856da5-0362-5997-b-327922970a862565acfd5a36921846547643fb7e6423bca1b005ebf24819f13c--interaction-4d77b804c5d27153af0e3389321bc322fc5270d61e99ca1c10afe4c2656d22b7"></a>
 
-### 采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。
+### 采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月4日 03:00（UTC）。
 
 - **角色** `7e478f09-9208-5ddf-92c7-d48551a25827`
 - **业务前置** `order-from-quotation#pay`
@@ -1532,7 +1532,7 @@
 - **详情读取** `GET /delivery-requests/{deliveryRequestId}`
 - **初始及终止状态** `requestState` · `open` · `completed` · `breached`
 - **状态变化** `open` → `completed` · `on_emit` · `rule.delivery-completed`
-- **可读取的响应事实** `$["expired_at"]` = `"2026-07-05T15:00:00Z"` · `$["id"]` = `"order-from-quotation-ship"` · `$["started_at"]` = `"2026-07-02T15:00:00Z"`
+- **可读取的响应事实** `$["expired_at"]` = `"2026-07-04T03:00:00Z"` · `$["id"]` = `"order-from-quotation-ship"` · `$["started_at"]` = `"2026-07-02T15:00:00Z"`
 
 <a id="cap-write-route-request-ef856da5-0362-5997-b-327922970a862565acfd5a36921846547643fb7e6423bca1b005ebf24819f13c--interaction-4d77b804c5d27153af0e3389321bc322fc5270d61e99ca1c10afe4c2656d22b7--86d859f1ffc076f5410e2452560c97ffffd0b4f8be64fa4594429022bf666250"></a>
 
@@ -1549,11 +1549,11 @@
 - **详情读取** `GET /delivery-requests/{deliveryRequestId}`
 - **初始及终止状态** `requestState` · `open` · `completed` · `breached`
 - **状态变化** `open` → `completed` · `on_emit` · `rule.delivery-completed`
-- **可读取的响应事实** `$["expired_at"]` = `"2026-07-05T15:00:00Z"` · `$["id"]` = `"order-from-quotation-ship"` · `$["started_at"]` = `"2026-07-02T15:00:00Z"`
+- **可读取的响应事实** `$["expired_at"]` = `"2026-07-04T03:00:00Z"` · `$["id"]` = `"order-from-quotation-ship"` · `$["started_at"]` = `"2026-07-02T15:00:00Z"`
 
 <a id="cap-write-route-request-ef856da5-0362-5997-b-327922970a862565acfd5a36921846547643fb7e6423bca1b005ebf24819f13c--interaction-9638e56fd3af1c67e069048ec63f58d8171ac32e723118b5561d4403edc06d98"></a>
 
-### 采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。
+### 采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月7日 03:00（UTC）。
 
 - **角色** `7e478f09-9208-5ddf-92c7-d48551a25827`
 - **业务前置** `direct-order#pay`
@@ -1580,7 +1580,7 @@
 - **详情读取** `GET /delivery-requests/{deliveryRequestId}`
 - **初始及终止状态** `requestState` · `open` · `completed` · `breached`
 - **状态变化** `open` → `completed` · `on_emit` · `rule.delivery-completed`
-- **可读取的响应事实** `$["expired_at"]` = `"2026-07-08T15:00:00Z"` · `$["id"]` = `"direct-order-ship"` · `$["started_at"]` = `"2026-07-05T15:00:00Z"`
+- **可读取的响应事实** `$["expired_at"]` = `"2026-07-07T03:00:00Z"` · `$["id"]` = `"direct-order-ship"` · `$["started_at"]` = `"2026-07-05T15:00:00Z"`
 - **拒绝条件** `HTTP 404` `resource.missing` · `HTTP 401` `auth.unauthenticated` · `HTTP 403` `role.forbidden` · `HTTP 422` `input.forbiddenField` `/expired_at` · `HTTP 409` `state.conflict`
 
 <a id="cap-write-route-request-ef856da5-0362-5997-b-327922970a862565acfd5a36921846547643fb7e6423bca1b005ebf24819f13c--interaction-9638e56fd3af1c67e069048ec63f58d8171ac32e723118b5561d4403edc06d98--69c441fd58bc1e529570367491ae1caf366cfba728c46122098a0fe50ae754b9"></a>
@@ -1598,7 +1598,7 @@
 - **详情读取** `GET /delivery-requests/{deliveryRequestId}`
 - **初始及终止状态** `requestState` · `open` · `completed` · `breached`
 - **状态变化** `open` → `completed` · `on_emit` · `rule.delivery-completed`
-- **可读取的响应事实** `$["expired_at"]` = `"2026-07-08T15:00:00Z"` · `$["id"]` = `"direct-order-ship"` · `$["started_at"]` = `"2026-07-05T15:00:00Z"`
+- **可读取的响应事实** `$["expired_at"]` = `"2026-07-07T03:00:00Z"` · `$["id"]` = `"direct-order-ship"` · `$["started_at"]` = `"2026-07-05T15:00:00Z"`
 
 <a id="cap-write-sign-58bdffd7-04fb-5037-9f60-d1ae6-282753dee90865e7e95f8cb05200797fe0962e41131cedc71e5cbeecf94ad88d"></a>
 

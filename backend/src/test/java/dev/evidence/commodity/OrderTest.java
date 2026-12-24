@@ -58,7 +58,7 @@ class OrderTest {
         assertThrows(Rejection.class, () -> order.open(Kind.DELIVERY, SIGNED));
         assertThrows(Rejection.class, () -> order.open(Kind.PAYMENT, paidAt));
         assertEquals(paidAt.plusSeconds(48 * 3600), order.open(Kind.INVOICE, paidAt).expiredAt());
-        assertEquals(paidAt.plusSeconds(72 * 3600), order.open(Kind.DELIVERY, paidAt).expiredAt());
+        assertEquals(paidAt.plusSeconds(36 * 3600), order.open(Kind.DELIVERY, paidAt).expiredAt());
     }
 
     @Test

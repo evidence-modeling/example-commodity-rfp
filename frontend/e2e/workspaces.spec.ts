@@ -172,8 +172,9 @@ test('R2-api-quotations 已获报价保留已签和到期事实，待办不保�
     timedRow(liveQuote, liveInquiry, catalogSku, 'ev:sign-commodity-order'))
   await actor.signOffer(signedQuote, time(2))
   expectRows(await actor.workspace(role.inquirer, time(2)), timedRow(liveQuote, liveInquiry, catalogSku, 'ev:sign-commodity-order'))
-  expectRows(await actor.workspace(role.inquirer, liveQuote.expired_at),
+  expectRows(await actor.workspace(role.inquirer, time(24)),
     timedRow(liveQuote, liveInquiry, catalogSku, 'ev:sign-commodity-order'))
+  expectRows(await actor.workspace(role.inquirer, liveQuote.expired_at))
   expectRows(await actor.workspace(role.inquirer, time(50)))
   expectRows(await actor.workspace(role.quoter, time(73)))
   expectRows(await actor.workspace(role.inquirer, time(73), true),
@@ -208,7 +209,7 @@ test('R2-api-fulfillment 履约待办对应当前可办理的合同或申请', a
   const invoice = await actor.post<Timed>(link(paid, 'ev:request-invoice'), role.buyer, {}, time(3))
   expectRows(await actor.workspace(role.buyer, time(3)))
   expectRows(await actor.workspace(role.supplier, time(3)),
-    timedRow(invoice, contract, sku, 'ev:confirm-invoice'), timedRow(delivery, contract, sku, 'ev:confirm-delivery'))
+    timedRow(delivery, contract, sku, 'ev:confirm-delivery'), timedRow(invoice, contract, sku, 'ev:confirm-invoice'))
   const invoiceDetail = await actor.get<Resource>(link(invoice, 'self'), role.supplier, time(4))
   await actor.post<Resource>(link(invoiceDetail, 'ev:confirm-invoice'), role.supplier, {}, time(4))
   expectRows(await actor.workspace(role.supplier, time(4)), timedRow(delivery, contract, sku, 'ev:confirm-delivery'))

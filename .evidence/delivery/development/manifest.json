@@ -117,10 +117,10 @@
       "digest": "8b874ea1796a2eab364cae66b5c3f9ec755a68b9df184dc94b83f9fd8d0a748e",
       "path": "mock/msw/handlers.ts"
     },
-    "openapi": "ff78f4f7ec36538d78867542e432e3a35205ab983f96edc45ac3e31bca8b56d3",
-    "plan": "7eb1e54e53e07b808a63aac31775f71fa590f81494089535ab9c56371912bc7b",
+    "openapi": "a1f35b97f02626b49719c5a7ce7d461c694e38c61948e6c31fc225e75b7dd5b6",
+    "plan": "ffef3f641dd7b19f31dcab869a2ea161a7bf307e78daca86b763a37bd61f0bb8",
     "scenarios": {
-      "digest": "230496d5cc84fbb290fbb06bfa2ca104a134fc1f34ca7980b7bc4254b23dd80a",
+      "digest": "2952e8ae1df49c02ac1c7ce9811c21c41c512314bab196380c48055151df77a9",
       "path": "mock/scenarios.json"
     },
     "stale": false,
@@ -174,13 +174,13 @@
   "modelId": "commodity-rfp",
   "types": {
     "generator": "openapi-typescript@7.13.0 / typescript@6.0.3",
-    "openapi": "ff78f4f7ec36538d78867542e432e3a35205ab983f96edc45ac3e31bca8b56d3",
+    "openapi": "a1f35b97f02626b49719c5a7ce7d461c694e38c61948e6c31fc225e75b7dd5b6",
     "options": {
       "defaultNonNullable": false,
       "silent": true
     },
     "output": {
-      "digest": "769337e7960d8a3902fc5e6afd6473a9093eb38e6eae5933c6a4faa3ba8efb75",
+      "digest": "0aa11114d8d2fc69b85cdf16ae31719035632aa940f76b3efae9ac7c58c9dbb2",
       "path": "types/api.d.ts"
     },
     "target": "typescript"

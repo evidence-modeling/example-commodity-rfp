@@ -121,9 +121,9 @@
   "kind": "ImplementationProtocol",
   "source": {
     "kind": "publication",
-    "modelDigest": "sha256:5414bf30685eff43d390f0844b2ee4733988359d055093323aed11384cb0dea7",
+    "modelDigest": "sha256:f50e841d5641c1587c30c4756cb0e591eb890d48b40b5b66233670688c3641c1",
     "modelId": "commodity-rfp",
-    "planDigest": "sha256:7eb1e54e53e07b808a63aac31775f71fa590f81494089535ab9c56371912bc7b",
+    "planDigest": "sha256:ffef3f641dd7b19f31dcab869a2ea161a7bf307e78daca86b763a37bd61f0bb8",
     "policyDigest": "sha256:b16da6312ae6bd977c2fc69bf5253c34fc52182708727b831200917e68d779d5"
   }
 }

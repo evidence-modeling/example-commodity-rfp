@@ -214,7 +214,7 @@
         }
       },
       "route_read_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1": {
-        "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+        "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。须在7月3日 11:00（UTC）前签约。",
         "summary": "order-from-quotation-procurement-negotiation#quote",
         "value": {
           "_links": {
@@ -233,7 +233,7 @@
               "href": "/"
             }
           },
-          "expired_at": "2026-07-04T11:00:00Z",
+          "expired_at": "2026-07-03T11:00:00Z",
           "id": "order-from-quotation-quote",
           "quoted_total_minor": 15000,
           "started_at": "2026-07-02T11:00:00Z",
@@ -241,7 +241,7 @@
         }
       },
       "route_read_request_delivery_direct-order_ship_1": {
-        "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
+        "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月7日 03:00（UTC）。",
         "summary": "direct-order#ship",
         "value": {
           "_links": {
@@ -260,13 +260,13 @@
               "href": "/"
             }
           },
-          "expired_at": "2026-07-08T15:00:00Z",
+          "expired_at": "2026-07-07T03:00:00Z",
           "id": "direct-order-ship",
           "started_at": "2026-07-05T15:00:00Z"
         }
       },
       "route_read_request_delivery_order-from-quotation_ship_2": {
-        "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
+        "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月4日 03:00（UTC）。",
         "summary": "order-from-quotation#ship",
         "value": {
           "_links": {
@@ -285,7 +285,7 @@
               "href": "/"
             }
           },
-          "expired_at": "2026-07-05T15:00:00Z",
+          "expired_at": "2026-07-04T03:00:00Z",
           "id": "order-from-quotation-ship",
           "started_at": "2026-07-02T15:00:00Z"
         }
@@ -1407,7 +1407,7 @@
                 "href": "/"
               }
             },
-            "expired_at": "2026-07-04T11:00:00Z",
+            "expired_at": "2026-07-03T11:00:00Z",
             "id": "order-from-quotation-quote",
             "quoted_total_minor": 15000,
             "started_at": "2026-07-02T11:00:00Z",
@@ -1482,7 +1482,7 @@
                 "href": "/"
               }
             },
-            "expired_at": "2026-07-08T15:00:00Z",
+            "expired_at": "2026-07-07T03:00:00Z",
             "id": "direct-order-ship",
             "started_at": "2026-07-05T15:00:00Z"
           },
@@ -1503,7 +1503,7 @@
                 "href": "/"
               }
             },
-            "expired_at": "2026-07-05T15:00:00Z",
+            "expired_at": "2026-07-04T03:00:00Z",
             "id": "order-from-quotation-ship",
             "started_at": "2026-07-02T15:00:00Z"
           }
@@ -3254,7 +3254,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read-from-contract_commodity-order_request_delivery_direct-order_ship_1": {
-                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
+                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月7日 03:00（UTC）。",
                     "summary": "direct-order#ship",
                     "value": {
                       "_links": {
@@ -3293,13 +3293,13 @@
                           "href": "/"
                         }
                       },
-                      "expired_at": "2026-07-08T15:00:00Z",
+                      "expired_at": "2026-07-07T03:00:00Z",
                       "id": "direct-order-ship",
                       "started_at": "2026-07-05T15:00:00Z"
                     }
                   },
                   "route_read-from-contract_commodity-order_request_delivery_order-from-quotation_ship_2": {
-                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
+                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月4日 03:00（UTC）。",
                     "summary": "order-from-quotation#ship",
                     "value": {
                       "_links": {
@@ -3338,7 +3338,7 @@
                           "href": "/"
                         }
                       },
-                      "expired_at": "2026-07-05T15:00:00Z",
+                      "expired_at": "2026-07-04T03:00:00Z",
                       "id": "order-from-quotation-ship",
                       "started_at": "2026-07-02T15:00:00Z"
                     }
@@ -3567,12 +3567,12 @@
             "application/json": {
               "examples": {
                 "route_request_request_delivery_direct-order_ship_1": {
-                  "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
+                  "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月7日 03:00（UTC）。",
                   "summary": "direct-order#ship",
                   "value": {}
                 },
                 "route_request_request_delivery_order-from-quotation_ship_2": {
-                  "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
+                  "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月4日 03:00（UTC）。",
                   "summary": "order-from-quotation#ship",
                   "value": {}
                 }
@@ -3592,7 +3592,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_request_request_delivery_direct-order_ship_1": {
-                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
+                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月7日 03:00（UTC）。",
                     "summary": "direct-order#ship",
                     "value": {
                       "_links": {
@@ -3631,13 +3631,13 @@
                           "href": "/"
                         }
                       },
-                      "expired_at": "2026-07-08T15:00:00Z",
+                      "expired_at": "2026-07-07T03:00:00Z",
                       "id": "direct-order-ship",
                       "started_at": "2026-07-05T15:00:00Z"
                     }
                   },
                   "route_request_request_delivery_order-from-quotation_ship_2": {
-                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
+                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月4日 03:00（UTC）。",
                     "summary": "order-from-quotation#ship",
                     "value": {
                       "_links": {
@@ -3676,7 +3676,7 @@
                           "href": "/"
                         }
                       },
-                      "expired_at": "2026-07-05T15:00:00Z",
+                      "expired_at": "2026-07-04T03:00:00Z",
                       "id": "order-from-quotation-ship",
                       "started_at": "2026-07-02T15:00:00Z"
                     }
@@ -7490,7 +7490,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_request_delivery_direct-order_ship_1": {
-                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月8日 15:00（UTC）。",
+                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月7日 03:00（UTC）。",
                     "summary": "direct-order#ship",
                     "value": {
                       "_links": {
@@ -7529,13 +7529,13 @@
                           "href": "/"
                         }
                       },
-                      "expired_at": "2026-07-08T15:00:00Z",
+                      "expired_at": "2026-07-07T03:00:00Z",
                       "id": "direct-order-ship",
                       "started_at": "2026-07-05T15:00:00Z"
                     }
                   },
                   "route_read_request_delivery_order-from-quotation_ship_2": {
-                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月5日 15:00（UTC）。",
+                    "description": "采购方凭《货款支付回执》向供货方提交《商品交付申请》，请求交付已付款的商品。申请截止时间为7月4日 03:00（UTC）。",
                     "summary": "order-from-quotation#ship",
                     "value": {
                       "_links": {
@@ -7574,7 +7574,7 @@
                           "href": "/"
                         }
                       },
-                      "expired_at": "2026-07-05T15:00:00Z",
+                      "expired_at": "2026-07-04T03:00:00Z",
                       "id": "order-from-quotation-ship",
                       "started_at": "2026-07-02T15:00:00Z"
                     }
@@ -8699,7 +8699,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read-from-rfp_inquiry_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1": {
-                    "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+                    "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。须在7月3日 11:00（UTC）前签约。",
                     "summary": "order-from-quotation-procurement-negotiation#quote",
                     "value": {
                       "_links": {
@@ -8733,7 +8733,7 @@
                           "href": "/"
                         }
                       },
-                      "expired_at": "2026-07-04T11:00:00Z",
+                      "expired_at": "2026-07-03T11:00:00Z",
                       "id": "order-from-quotation-quote",
                       "quoted_total_minor": 15000,
                       "started_at": "2026-07-02T11:00:00Z",
@@ -8964,7 +8964,7 @@
             "application/json": {
               "examples": {
                 "route_propose_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1": {
-                  "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+                  "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。须在7月3日 11:00（UTC）前签约。",
                   "summary": "order-from-quotation-procurement-negotiation#quote",
                   "value": {}
                 }
@@ -8984,7 +8984,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_propose_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1": {
-                    "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+                    "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。须在7月3日 11:00（UTC）前签约。",
                     "summary": "order-from-quotation-procurement-negotiation#quote",
                     "value": {
                       "_links": {
@@ -9018,7 +9018,7 @@
                           "href": "/"
                         }
                       },
-                      "expired_at": "2026-07-04T11:00:00Z",
+                      "expired_at": "2026-07-03T11:00:00Z",
                       "id": "order-from-quotation-quote",
                       "quoted_total_minor": 15000,
                       "started_at": "2026-07-02T11:00:00Z",
@@ -11234,7 +11234,7 @@
               "application/hal+json": {
                 "examples": {
                   "route_read_proposal_quotation_order-from-quotation-procurement-negotiation_quote_1": {
-                    "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。",
+                    "description": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。须在7月3日 11:00（UTC）前签约。",
                     "summary": "order-from-quotation-procurement-negotiation#quote",
                     "value": {
                       "_links": {
@@ -11268,7 +11268,7 @@
                           "href": "/"
                         }
                       },
-                      "expired_at": "2026-07-04T11:00:00Z",
+                      "expired_at": "2026-07-03T11:00:00Z",
                       "id": "order-from-quotation-quote",
                       "quoted_total_minor": 15000,
                       "started_at": "2026-07-02T11:00:00Z",

@@ -854,7 +854,7 @@ export interface components {
          *           "href": "/"
          *         }
          *       },
-         *       "expired_at": "2026-07-04T11:00:00Z",
+         *       "expired_at": "2026-07-03T11:00:00Z",
          *       "id": "order-from-quotation-quote",
          *       "quoted_total_minor": 15000,
          *       "started_at": "2026-07-02T11:00:00Z",
@@ -910,7 +910,7 @@ export interface components {
          *           "href": "/"
          *         }
          *       },
-         *       "expired_at": "2026-07-08T15:00:00Z",
+         *       "expired_at": "2026-07-07T03:00:00Z",
          *       "id": "direct-order-ship",
          *       "started_at": "2026-07-05T15:00:00Z"
          *     }
@@ -931,7 +931,7 @@ export interface components {
          *           "href": "/"
          *         }
          *       },
-         *       "expired_at": "2026-07-05T15:00:00Z",
+         *       "expired_at": "2026-07-04T03:00:00Z",
          *       "id": "order-from-quotation-ship",
          *       "started_at": "2026-07-02T15:00:00Z"
          *     }

@@ -2,15 +2,15 @@
   "type": "rule",
   "id": "rule.proposal.quotation-deadline",
   "kind": "derivation",
-  "label": "商品报价单自发起起 48 小时有效",
-  "description": "商品报价单自发起起 48 小时有效",
+  "label": "商品报价单自发起起 24 小时有效",
+  "description": "商品报价单自发起起 24 小时有效",
   "contextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789",
   "bindings": {
     "self": {
       "ref": "96dffcf3-4679-57fa-b68e-fb7b80619f3d"
     }
   },
-  "expression": "self.started_at + duration(\"48h\")",
+  "expression": "self.started_at + duration(\"24h\")",
   "resultType": "timestamp",
   "target": {
     "entityRef": "96dffcf3-4679-57fa-b68e-fb7b80619f3d",

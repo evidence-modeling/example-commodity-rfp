@@ -33,7 +33,7 @@
         "id": "order-from-quotation-quote",
         "unit_price_minor": 1250
       },
-      "narration": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。报价有效至7月4日 11:00（UTC）。"
+      "narration": "报价方就《商品询价书》向询价方提交《商品报价单》，每件12.50元，12件共150元。须在7月3日 11:00（UTC）前签约。"
     }
   ],
   "primaryContextRef": "ea3e7c8c-c206-54ff-9e24-23a1437d3789"

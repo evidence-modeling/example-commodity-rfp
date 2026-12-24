@@ -27,7 +27,7 @@ class InquiryTest {
     }
 
     @Test
-    void deadlineIsInclusiveAndEachWindowUsesItsOwnStartTime() {
+    void inquiryDeadlineIsInclusiveButSigningStopsAtQuoteExpiry() {
         Inquiry inquiry = Inquiry.open(REQUEST, START);
         Instant deadline = START.plus(Duration.ofHours(72));
         assertTrue(inquiry.acceptsQuoteAt(deadline));
@@ -37,8 +37,11 @@ class InquiryTest {
         assertEquals("rule.quotation-window", expired.extensions.get("failedRuleRef"));
         assertFalse(inquiry.acceptsQuoteAt(START.minusSeconds(1)));
         Quotation quote = Quotation.issue(1250, deadline);
-        assertTrue(quote.acceptsSignatureAt(deadline.plus(Duration.ofHours(48))));
-        assertFalse(quote.acceptsSignatureAt(deadline.plus(Duration.ofHours(49))));
+        Instant expiry = deadline.plus(Duration.ofHours(24));
+        assertEquals(expiry, quote.expiredAt());
+        assertTrue(quote.acceptsSignatureAt(expiry.minusNanos(1000)));
+        assertFalse(quote.acceptsSignatureAt(expiry));
+        assertFalse(quote.acceptsSignatureAt(expiry.plusSeconds(1)));
         assertFalse(quote.acceptsSignatureAt(START));
     }
 
