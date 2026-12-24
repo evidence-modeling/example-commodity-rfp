@@ -1,0 +1,12 @@
+1) e2e/workspaces.spec.ts:437:1 › R2-direct-mobile 窄屏从工作台直签，双方重读同一合同且不补造凭证 ───────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: '履约时间线', exact: true }).getByText(/未产生/).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: '履约时间线', exact: true }).getByText(/未产生/).first() with timeout 5000ms
+      - waiting for getByRole('region', { name: '履约时间线', exact: true }).getByText(/未产生/).first()

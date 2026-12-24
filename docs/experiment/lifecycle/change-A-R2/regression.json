@@ -1,0 +1,419 @@
+{
+ "started": "2026-12-24T02:06:44.796Z",
+ "finished": "2026-12-24T02:07:10.707Z",
+ "status": "assertion_failed",
+ "layers": {
+  "model": {
+   "checks": [
+    {
+     "name": "model",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "model.log",
+     "exit": 0
+    },
+    {
+     "name": "stories-model",
+     "expected": 3,
+     "passed": 3,
+     "status": "passed",
+     "log": "stories-model.log",
+     "exit": 0
+    },
+    {
+     "name": "export",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "export.log",
+     "exit": 0
+    }
+   ],
+   "expected": 5,
+   "passed": 5,
+   "status": "passed"
+  },
+  "engineering": {
+   "checks": [
+    {
+     "name": "setup",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "setup.log",
+     "exit": 0
+    },
+    {
+     "name": "java",
+     "expected": 12,
+     "passed": 12,
+     "status": "passed",
+     "log": "java.log",
+     "exit": 0,
+     "tests": {
+      "InquiryTest": {
+       "count": 4,
+       "failures": 0,
+       "errors": 0,
+       "skipped": 0,
+       "file": "java/dev.evidence.commodity.InquiryTest.txt"
+      },
+      "OrderTest": {
+       "count": 5,
+       "failures": 0,
+       "errors": 0,
+       "skipped": 0,
+       "file": "java/dev.evidence.commodity.OrderTest.txt"
+      },
+      "RepresentationTest": {
+       "count": 3,
+       "failures": 0,
+       "errors": 0,
+       "skipped": 0,
+       "file": "java/dev.evidence.commodity.RepresentationTest.txt"
+      }
+     }
+    },
+    {
+     "name": "frontend",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "frontend.log",
+     "exit": 0
+    },
+    {
+     "name": "database",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "database.log",
+     "exit": 0
+    },
+    {
+     "name": "isolation",
+     "expected": 2,
+     "passed": 2,
+     "status": "passed",
+     "log": "isolation.log",
+     "exit": 0
+    }
+   ],
+   "expected": 17,
+   "passed": 17,
+   "status": "passed"
+  },
+  "business": {
+   "checks": [
+    {
+     "name": "stories",
+     "expected": 6,
+     "passed": 4,
+     "status": "assertion_failed",
+     "log": "stories.log",
+     "exit": 1,
+     "verifiedObligations": 496,
+     "first": {
+      "flow": "order-from-quotation",
+      "occurrenceId": "order-from-quotation#sign",
+      "operationId": "sign-from-proposal.quotationContractCommodityOrder",
+      "feature": "Q1",
+      "sliceKey": "cap-write-sign-58bdffd7-04fb-5037-9f60-d1ae6-282753dee90865e7e95f8cb05200797fe0962e41131cedc71e5cbeecf94ad88d",
+      "taskIds": [
+       "implementation-task-22479d540b49dc140934e82034c469f50176489772baeba41efc2db3e320d6c5",
+       "implementation-task-b89a82d06543c6a96d01afc7c86a08ab75254b45937c04e4d2fb0d747796ba8e",
+       "implementation-task-f433ea4b47b5225fdd47d698fa1aa59e9a4cfcda706fe4e4d938cec3b201c5ab"
+      ],
+      "card": ".evidence/delivery/implementation/slices/cap-write-sign-58bdffd7-04fb-5037-9f60-d1ae6-282753dee90865e7e95f8cb05200797fe0962e41131cedc71e5cbeecf94ad88d.json",
+      "lookup": "scripts/tasks 'order-from-quotation' 'order-from-quotation#sign'",
+      "expected": 201,
+      "actual": 201,
+      "unmet": [
+       "order-from-quotation/order-from-quotation%23sign/link/ev%3Arequest-delivery",
+       "order-from-quotation/order-from-quotation%23sign/link/ev%3Arequest-invoice"
+      ],
+      "failed": [
+       {
+        "path": "_links.ev:request-delivery.absent",
+        "obligationId": "order-from-quotation/order-from-quotation%23sign/link/ev%3Arequest-delivery",
+        "passed": false,
+        "actual": {
+         "href": "/commodity-orders/527e82fc-7409-4fc4-8e4b-d80f1597e31e/delivery"
+        }
+       },
+       {
+        "path": "_links.ev:request-invoice.absent",
+        "obligationId": "order-from-quotation/order-from-quotation%23sign/link/ev%3Arequest-invoice",
+        "passed": false,
+        "actual": {
+         "href": "/commodity-orders/527e82fc-7409-4fc4-8e4b-d80f1597e31e/invoice"
+        }
+       }
+      ]
+     },
+     "defects": [
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#sign",
+       "expected": 201,
+       "actual": 201,
+       "unmet": [
+        "order-from-quotation/order-from-quotation%23sign/link/ev%3Arequest-delivery",
+        "order-from-quotation/order-from-quotation%23sign/link/ev%3Arequest-invoice"
+       ],
+       "failed": [
+        {
+         "path": "_links.ev:request-delivery.absent",
+         "obligationId": "order-from-quotation/order-from-quotation%23sign/link/ev%3Arequest-delivery",
+         "passed": false,
+         "actual": {
+          "href": "/commodity-orders/527e82fc-7409-4fc4-8e4b-d80f1597e31e/delivery"
+         }
+        },
+        {
+         "path": "_links.ev:request-invoice.absent",
+         "obligationId": "order-from-quotation/order-from-quotation%23sign/link/ev%3Arequest-invoice",
+         "passed": false,
+         "actual": {
+          "href": "/commodity-orders/527e82fc-7409-4fc4-8e4b-d80f1597e31e/invoice"
+         }
+        }
+       ]
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#bill#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#bill",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#pay#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#pay",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#deliver#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#deliver",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#deliver#completed-order-from-quotation#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#invoice",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#issued",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#sign",
+       "expected": 201,
+       "actual": 201,
+       "unmet": [
+        "read.context-procurement-negotiation-459f1e9bae1c/order-from-quotation%23sign/link/ev%3Arequest-delivery",
+        "read.context-procurement-negotiation-459f1e9bae1c/order-from-quotation%23sign/link/ev%3Arequest-invoice"
+       ],
+       "failed": [
+        {
+         "path": "_links.ev:request-delivery.absent",
+         "obligationId": "read.context-procurement-negotiation-459f1e9bae1c/order-from-quotation%23sign/link/ev%3Arequest-delivery",
+         "passed": false,
+         "actual": {
+          "href": "/commodity-orders/7a576244-c454-4091-b808-09940f0a2455/delivery"
+         }
+        },
+        {
+         "path": "_links.ev:request-invoice.absent",
+         "obligationId": "read.context-procurement-negotiation-459f1e9bae1c/order-from-quotation%23sign/link/ev%3Arequest-invoice",
+         "passed": false,
+         "actual": {
+          "href": "/commodity-orders/7a576244-c454-4091-b808-09940f0a2455/invoice"
+         }
+        }
+       ]
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#bill#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#bill",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#pay#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#pay",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#deliver#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#deliver",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#deliver#completed-order-from-quotation#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#invoice",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#issued",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "read.context-procurement-negotiation-459f1e9bae1c#get-1",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "read.context-procurement-negotiation-459f1e9bae1c#get-2",
+       "reason": "missing, out of order or skipped"
+      }
+     ],
+     "reason": "See stories.log and raw output for stories"
+    },
+    {
+     "name": "protocol",
+     "expected": 107,
+     "passed": 0,
+     "status": "blocked",
+     "log": "protocol.log",
+     "blockedBy": "stories"
+    },
+    {
+     "name": "ISSUANCE_REJECTED",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "ISSUANCE_REJECTED.log",
+     "blockedBy": "stories"
+    },
+    {
+     "name": "UPSTREAM_BAD_GATEWAY",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "UPSTREAM_BAD_GATEWAY.log",
+     "blockedBy": "stories"
+    },
+    {
+     "name": "TAX_SERVICE_UNAVAILABLE",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "TAX_SERVICE_UNAVAILABLE.log",
+     "blockedBy": "stories"
+    },
+    {
+     "name": "QUOTE_EXPIRED",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "QUOTE_EXPIRED.log",
+     "blockedBy": "stories"
+    }
+   ],
+   "obligations": 8873,
+   "expected": 117,
+   "passed": 4,
+   "status": "assertion_failed"
+  },
+  "product": {
+   "checks": [
+    {
+     "name": "browser",
+     "expected": 22,
+     "passed": 0,
+     "status": "blocked",
+     "log": "browser.log",
+     "required": [
+      "D1-O1",
+      "D1-mobile",
+      "I1-Q1-O1",
+      "Q1-mobile",
+      "Q1-expiry",
+      "Q1-terms",
+      "O1-api-scope",
+      "O1-api-pages",
+      "O1-api-cursor",
+      "O1-api-filter",
+      "O1-api-guards",
+      "O1-buyer",
+      "O1-supplier",
+      "O1-narrow",
+      "R2-api-isolation",
+      "R2-api-ranking",
+      "R2-api-quotations",
+      "R2-api-fulfillment",
+      "R2-api-source",
+      "R2-rfq",
+      "R2-fulfillment",
+      "R2-direct-mobile"
+     ],
+     "blockedBy": "stories"
+    },
+    {
+     "name": "review",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "review.log",
+     "blockedBy": "stories"
+    }
+   ],
+   "expected": 23,
+   "passed": 0,
+   "status": "blocked"
+  }
+ }
+}

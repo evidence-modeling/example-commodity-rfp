@@ -1,0 +1,3 @@
+PASS: 72h inquiry, 24h quotation, signature boundaries, terms, roles, and history
+PASS: 36h delivery, deadline ordering, payment and invoice gates, delivery states, direct orders and search
+Legacy fixtures not exercised; use --legacy with a pre-upgrade snapshot.

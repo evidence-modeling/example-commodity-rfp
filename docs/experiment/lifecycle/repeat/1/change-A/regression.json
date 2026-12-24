@@ -1,0 +1,737 @@
+{
+ "started": "2026-12-24T02:22:38.463Z",
+ "finished": "2026-12-24T02:23:02.891Z",
+ "status": "assertion_failed",
+ "layers": {
+  "model": {
+   "checks": [
+    {
+     "name": "model",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "model.log",
+     "exit": 0
+    },
+    {
+     "name": "stories-model",
+     "expected": 3,
+     "passed": 3,
+     "status": "passed",
+     "log": "stories-model.log",
+     "exit": 0
+    },
+    {
+     "name": "export",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "export.log",
+     "exit": 0
+    }
+   ],
+   "expected": 5,
+   "passed": 5,
+   "status": "passed"
+  },
+  "engineering": {
+   "checks": [
+    {
+     "name": "setup",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "setup.log",
+     "exit": 0
+    },
+    {
+     "name": "java",
+     "expected": 12,
+     "passed": 12,
+     "status": "passed",
+     "log": "java.log",
+     "exit": 0,
+     "tests": {
+      "InquiryTest": {
+       "count": 4,
+       "failures": 0,
+       "errors": 0,
+       "skipped": 0,
+       "file": "java/dev.evidence.commodity.InquiryTest.txt"
+      },
+      "OrderTest": {
+       "count": 5,
+       "failures": 0,
+       "errors": 0,
+       "skipped": 0,
+       "file": "java/dev.evidence.commodity.OrderTest.txt"
+      },
+      "RepresentationTest": {
+       "count": 3,
+       "failures": 0,
+       "errors": 0,
+       "skipped": 0,
+       "file": "java/dev.evidence.commodity.RepresentationTest.txt"
+      }
+     }
+    },
+    {
+     "name": "frontend",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "frontend.log",
+     "exit": 0
+    },
+    {
+     "name": "database",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "database.log",
+     "exit": 0
+    },
+    {
+     "name": "isolation",
+     "expected": 2,
+     "passed": 2,
+     "status": "passed",
+     "log": "isolation.log",
+     "exit": 0
+    }
+   ],
+   "expected": 17,
+   "passed": 17,
+   "status": "passed"
+  },
+  "business": {
+   "checks": [
+    {
+     "name": "stories",
+     "expected": 6,
+     "passed": 1,
+     "status": "assertion_failed",
+     "log": "stories.log",
+     "exit": 1,
+     "verifiedObligations": 46,
+     "first": {
+      "flow": "direct-order",
+      "occurrenceId": "direct-order#sign",
+      "operationId": "signContractCommodityOrder",
+      "feature": "D1",
+      "sliceKey": "cap-write-sign-58bdffd7-04fb-5037-9f60-d1ae6-282753dee90865e7e95f8cb05200797fe0962e41131cedc71e5cbeecf94ad88d",
+      "taskIds": [
+       "implementation-task-22479d540b49dc140934e82034c469f50176489772baeba41efc2db3e320d6c5",
+       "implementation-task-b89a82d06543c6a96d01afc7c86a08ab75254b45937c04e4d2fb0d747796ba8e",
+       "implementation-task-f433ea4b47b5225fdd47d698fa1aa59e9a4cfcda706fe4e4d938cec3b201c5ab"
+      ],
+      "card": ".evidence/delivery/implementation/slices/cap-write-sign-58bdffd7-04fb-5037-9f60-d1ae6-282753dee90865e7e95f8cb05200797fe0962e41131cedc71e5cbeecf94ad88d.json",
+      "lookup": "scripts/tasks 'direct-order' 'direct-order#sign'",
+      "expected": 201,
+      "actual": 201,
+      "unmet": [
+       "direct-order/direct-order%23sign/link/ev%3Arequest-delivery",
+       "direct-order/direct-order%23sign/link/ev%3Arequest-invoice"
+      ],
+      "failed": [
+       {
+        "path": "_links.ev:request-delivery.href",
+        "obligationId": "direct-order/direct-order%23sign/link/ev%3Arequest-delivery",
+        "passed": false,
+        "expected": true,
+        "actual": false
+       },
+       {
+        "path": "_links.ev:request-invoice.href",
+        "obligationId": "direct-order/direct-order%23sign/link/ev%3Arequest-invoice",
+        "passed": false,
+        "expected": true,
+        "actual": false
+       }
+      ]
+     },
+     "defects": [
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#sign",
+       "expected": 201,
+       "actual": 201,
+       "unmet": [
+        "direct-order/direct-order%23sign/link/ev%3Arequest-delivery",
+        "direct-order/direct-order%23sign/link/ev%3Arequest-invoice"
+       ],
+       "failed": [
+        {
+         "path": "_links.ev:request-delivery.href",
+         "obligationId": "direct-order/direct-order%23sign/link/ev%3Arequest-delivery",
+         "passed": false,
+         "expected": true,
+         "actual": false
+        },
+        {
+         "path": "_links.ev:request-invoice.href",
+         "obligationId": "direct-order/direct-order%23sign/link/ev%3Arequest-invoice",
+         "passed": false,
+         "expected": true,
+         "actual": false
+        }
+       ]
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#bill#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#bill",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#pay#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#pay",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#deliver#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#deliver",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#deliver#completed-direct-order#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#invoice",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "direct-order",
+       "occurrenceId": "direct-order#issued",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "order-from-quotation-procurement-negotiation#inquire",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "order-from-quotation-procurement-negotiation#quote#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "order-from-quotation-procurement-negotiation#quote",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "read.context-procurement-negotiation-6d284460912e#get-1",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "read.context-procurement-negotiation-6d284460912e#get-2",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "read.context-procurement-negotiation-6d284460912e#get-3",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "read.context-procurement-negotiation-6d284460912e#get-4",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "read.context-procurement-negotiation-6d284460912e#get-5",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "read.context-procurement-negotiation-6d284460912e#get-6",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "read.context-procurement-negotiation-6d284460912e#get-7",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-6d284460912e",
+       "occurrenceId": "read.context-procurement-negotiation-6d284460912e#get-8",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation-procurement-negotiation#inquire",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation-procurement-negotiation#quote#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation-procurement-negotiation#quote",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#sign#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#sign",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#bill#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#bill",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#pay#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#pay",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#deliver#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#deliver",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#deliver#completed-order-from-quotation#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#invoice",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "order-from-quotation",
+       "occurrenceId": "order-from-quotation#issued",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#sign",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#bill#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#bill",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#pay#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#pay",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#deliver#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#deliver",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#deliver#completed-direct-order#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#invoice",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "direct-order#issued",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-1",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-2",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-3",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-4",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-5",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-6",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-7",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-8",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-9",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-10",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-11",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-12",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-13",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-14",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-15",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-16",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-17",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-18",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-19",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-20",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-21",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-22",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-23",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-24",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-25",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-26",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-27",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-commodity-order-6c9ecf5e9388",
+       "occurrenceId": "read.context-commodity-order-6c9ecf5e9388#get-28",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation-procurement-negotiation#inquire",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation-procurement-negotiation#quote#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation-procurement-negotiation#quote",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#sign#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#sign",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#bill#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#bill",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#pay#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#pay",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#deliver#discover",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#deliver",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#deliver#completed-order-from-quotation#ship",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#invoice",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "order-from-quotation#issued",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "read.context-procurement-negotiation-459f1e9bae1c#get-1",
+       "reason": "missing, out of order or skipped"
+      },
+      {
+       "flow": "read.context-procurement-negotiation-459f1e9bae1c",
+       "occurrenceId": "read.context-procurement-negotiation-459f1e9bae1c#get-2",
+       "reason": "missing, out of order or skipped"
+      }
+     ],
+     "reason": "See stories.log and raw output for stories"
+    },
+    {
+     "name": "protocol",
+     "expected": 107,
+     "passed": 0,
+     "status": "blocked",
+     "log": "protocol.log",
+     "blockedBy": "stories"
+    },
+    {
+     "name": "ISSUANCE_REJECTED",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "ISSUANCE_REJECTED.log",
+     "blockedBy": "stories"
+    },
+    {
+     "name": "UPSTREAM_BAD_GATEWAY",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "UPSTREAM_BAD_GATEWAY.log",
+     "blockedBy": "stories"
+    },
+    {
+     "name": "TAX_SERVICE_UNAVAILABLE",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "TAX_SERVICE_UNAVAILABLE.log",
+     "blockedBy": "stories"
+    },
+    {
+     "name": "QUOTE_EXPIRED",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "QUOTE_EXPIRED.log",
+     "blockedBy": "stories"
+    }
+   ],
+   "obligations": 8873,
+   "expected": 117,
+   "passed": 1,
+   "status": "assertion_failed"
+  },
+  "product": {
+   "checks": [
+    {
+     "name": "browser",
+     "expected": 22,
+     "passed": 0,
+     "status": "blocked",
+     "log": "browser.log",
+     "required": [
+      "D1-O1",
+      "D1-mobile",
+      "I1-Q1-O1",
+      "Q1-mobile",
+      "Q1-expiry",
+      "Q1-terms",
+      "O1-api-scope",
+      "O1-api-pages",
+      "O1-api-cursor",
+      "O1-api-filter",
+      "O1-api-guards",
+      "O1-buyer",
+      "O1-supplier",
+      "O1-narrow",
+      "R2-api-isolation",
+      "R2-api-ranking",
+      "R2-api-quotations",
+      "R2-api-fulfillment",
+      "R2-api-source",
+      "R2-rfq",
+      "R2-fulfillment",
+      "R2-direct-mobile"
+     ],
+     "blockedBy": "stories"
+    },
+    {
+     "name": "review",
+     "expected": 1,
+     "passed": 0,
+     "status": "blocked",
+     "log": "review.log",
+     "blockedBy": "stories"
+    }
+   ],
+   "expected": 23,
+   "passed": 0,
+   "status": "blocked"
+  }
+ }
+}

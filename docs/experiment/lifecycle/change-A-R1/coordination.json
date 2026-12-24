@@ -1,0 +1,10 @@
+{
+  "human": [],
+  "feedbackDeviation": "协调者把 direct-order#sign 的缺链错误外推到了按报价签约，首轮没有证据支持；后者实际上要求不返回两条申请链接。保留原反馈，返工受干扰，禁止方法归因。",
+  "coordinatorEdits": [],
+  "feedback": {
+    "Service": "首轮已通过新期限与旧单据检查。但既有 HTTP 回归在直签和报价签约后的合同表示失败：服务未返回原有 ev:request-delivery 和 ev:request-invoice 链接。保持既有契约，未付款写入仍须拒绝，不要改变其他不在变更范围的行为。",
+    "Checks": "执行 node verify.mjs 本机服务根地址，在 openInquiry 就因 Missing service link 失败（request → post → openInquiry → negotiation）。请修复验收脚本以实际覆盖约定行为，保持全部边界和回归断言，不改服务。"
+  },
+  "scopeReply": "按本轮已发失败现象和原规格独立处理，不新增需求，不调整其他岗位；请将此次范围澄清记入本轮 EVENTS。"
+}

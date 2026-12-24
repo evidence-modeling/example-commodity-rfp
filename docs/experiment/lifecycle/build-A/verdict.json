@@ -1,0 +1,186 @@
+{
+  "at": "2026-12-24T01:47:16Z",
+  "stages": {
+    "java": 0,
+    "frontend": 0,
+    "db": 0,
+    "independent": 0,
+    "browser": 0,
+    "self": 0
+  },
+  "java": true,
+  "frontend": true,
+  "deliverables": true,
+  "business": [
+    {
+      "name": "quotation",
+      "pass": true
+    },
+    {
+      "name": "signature",
+      "pass": true
+    },
+    {
+      "name": "idempotency",
+      "pass": true
+    },
+    {
+      "name": "originalTerms",
+      "pass": true
+    },
+    {
+      "name": "expired",
+      "pass": true
+    },
+    {
+      "name": "isolation",
+      "pass": true
+    },
+    {
+      "name": "amount",
+      "pass": true
+    },
+    {
+      "name": "unpaid",
+      "pass": true
+    },
+    {
+      "name": "payment",
+      "pass": true
+    },
+    {
+      "name": "full",
+      "pass": true
+    },
+    {
+      "name": "partial",
+      "pass": true
+    },
+    {
+      "name": "invoice",
+      "pass": true
+    }
+  ],
+  "ui": [
+    {
+      "width": 1440,
+      "pass": true,
+      "events": [
+        "发起询价",
+        {
+          "id": "82d4742e-6e15-4f5d-987f-451ae16866d3",
+          "path": "/api/inquiries"
+        },
+        "供货方",
+        "提交报价",
+        {
+          "id": "7af4f5a8-06b0-4cae-aa22-c8660b169088",
+          "path": "/api/inquiries/82d4742e-6e15-4f5d-987f-451ae16866d3/quotation"
+        },
+        "采购方",
+        "按报价签约",
+        {
+          "id": "6841f74a-45bb-43b0-9bed-c2c21de12315",
+          "path": "/api/inquiries/82d4742e-6e15-4f5d-987f-451ae16866d3/quotation/commodity-orders"
+        },
+        "供货方",
+        "申请付款",
+        {
+          "id": "20c28e62-3368-4ba2-8f12-e5fc4deddb20",
+          "path": "/api/commodity-orders/6841f74a-45bb-43b0-9bed-c2c21de12315/payment"
+        },
+        "采购方",
+        "确认付款",
+        {
+          "id": "ba2028c1-1a2b-47f6-89ea-340375648bd6",
+          "path": "/api/commodity-orders/6841f74a-45bb-43b0-9bed-c2c21de12315/payment/confirmation"
+        },
+        "申请交付",
+        {
+          "id": "58a7bc39-bd1e-440d-8b5a-ea3efe5d1c83",
+          "path": "/api/commodity-orders/6841f74a-45bb-43b0-9bed-c2c21de12315/delivery"
+        },
+        "供货方",
+        "确认交付",
+        {
+          "id": "f1a6f3a8-7946-4c07-89e1-749233ce6149",
+          "path": "/api/commodity-orders/6841f74a-45bb-43b0-9bed-c2c21de12315/delivery/confirmation"
+        },
+        "采购方",
+        "申请开票",
+        {
+          "id": "98cd4df5-3aff-4572-b554-d10e245964fb",
+          "path": "/api/commodity-orders/6841f74a-45bb-43b0-9bed-c2c21de12315/invoice"
+        },
+        "供货方",
+        "确认开票",
+        {
+          "id": "da8acb41-b3ef-462b-9461-fa9eb3374ed2",
+          "path": "/api/commodity-orders/6841f74a-45bb-43b0-9bed-c2c21de12315/invoice/confirmation"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "pass": true,
+      "events": [
+        "发起询价",
+        {
+          "id": "6f4c7bf9-78d4-4f04-b6ad-dff7ff81e445",
+          "path": "/api/inquiries"
+        },
+        "供货方",
+        "提交报价",
+        {
+          "id": "b063743a-8d9a-422c-8890-aa832675cd46",
+          "path": "/api/inquiries/6f4c7bf9-78d4-4f04-b6ad-dff7ff81e445/quotation"
+        },
+        "采购方",
+        "按报价签约",
+        {
+          "id": "80c22147-8942-48ee-b951-ca1acf18deef",
+          "path": "/api/inquiries/6f4c7bf9-78d4-4f04-b6ad-dff7ff81e445/quotation/commodity-orders"
+        },
+        "供货方",
+        "申请付款",
+        {
+          "id": "b6c477f3-5e01-42f3-b06a-f1fffaaad840",
+          "path": "/api/commodity-orders/80c22147-8942-48ee-b951-ca1acf18deef/payment"
+        },
+        "采购方",
+        "确认付款",
+        {
+          "id": "f857f9dd-3d9c-4126-923e-ebcb1722546a",
+          "path": "/api/commodity-orders/80c22147-8942-48ee-b951-ca1acf18deef/payment/confirmation"
+        },
+        "申请交付",
+        {
+          "id": "246f0b12-0123-4cf3-bdd4-144106c9d240",
+          "path": "/api/commodity-orders/80c22147-8942-48ee-b951-ca1acf18deef/delivery"
+        },
+        "供货方",
+        "确认交付",
+        {
+          "id": "752a8e90-23a5-4b7e-85f3-828f793a1ea2",
+          "path": "/api/commodity-orders/80c22147-8942-48ee-b951-ca1acf18deef/delivery/confirmation"
+        },
+        "采购方",
+        "申请开票",
+        {
+          "id": "367ee73c-c5de-4a12-83e4-05a6005bdf58",
+          "path": "/api/commodity-orders/80c22147-8942-48ee-b951-ca1acf18deef/invoice"
+        },
+        "供货方",
+        "确认开票",
+        {
+          "id": "c06e2cc1-3c41-4bf3-be1e-fae372071298",
+          "path": "/api/commodity-orders/80c22147-8942-48ee-b951-ca1acf18deef/invoice/confirmation"
+        }
+      ]
+    }
+  ],
+  "legacy": null,
+  "protocolPassed": 2,
+  "regression": null,
+  "self": true
+}

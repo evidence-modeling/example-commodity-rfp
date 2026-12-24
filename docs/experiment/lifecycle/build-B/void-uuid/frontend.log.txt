@@ -1,0 +1,14 @@
+
+> commodity-rfp-frontend@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 16 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.47 kB │ gzip:  0.33 kB
+dist/assets/index-Cslv-X2j.css   5.41 kB │ gzip:  1.81 kB
+dist/assets/index-BexZAu-j.js   83.20 kB │ gzip: 31.63 kB
+
+✓ built in 134ms

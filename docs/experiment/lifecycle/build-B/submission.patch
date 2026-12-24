@@ -1,0 +1,2698 @@
+--- /dev/null
++++ b/backend/src/main/java/dev/evidence/commodity/ProcurementController.java
+@@ -0,0 +1,206 @@
++package dev.evidence.commodity;
++
++import static dev.evidence.commodity.ProcurementService.INQUIRIES;
++import static dev.evidence.commodity.ProcurementService.ORDERS;
++
++import com.fasterxml.jackson.core.JsonProcessingException;
++import com.fasterxml.jackson.databind.JsonNode;
++import com.fasterxml.jackson.databind.ObjectMapper;
++import dev.evidence.commodity.ProcurementService.Document;
++import jakarta.servlet.http.HttpServletRequest;
++import java.net.URI;
++import java.security.MessageDigest;
++import java.security.NoSuchAlgorithmException;
++import java.util.HexFormat;
++import java.util.Map;
++import java.util.regex.Pattern;
++import org.springframework.http.CacheControl;
++import org.springframework.http.HttpHeaders;
++import org.springframework.http.MediaType;
++import org.springframework.http.ResponseEntity;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.PathVariable;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RequestParam;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++class ProcurementController {
++    private static final MediaType HAL = MediaType.parseMediaType("application/hal+json");
++    private static final Pattern ENTITY_TAG = Pattern.compile("(?:^|,)\\s*(\\*|(?:W/)?\"[^\"]*\")\\s*(?=,|$)");
++    private static final Pattern UUID = Pattern.compile("[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}");
++    private static final String CHILD = ORDERS + "/{id}/{kind:payment|delivery|invoice}";
++    private static final String REQUEST = "/{kind:payment|delivery|invoice}-requests/{id}";
++    private static final String CONFIRMATION = "/{kind:payment|delivery|invoice}-confirmations/{id}";
++    private final ProcurementService service;
++    private final ObjectMapper json;
++
++    ProcurementController(ProcurementService service, ObjectMapper json) {
++        this.service = service;
++        this.json = json;
++    }
++
++    @GetMapping("/")
++    ResponseEntity<Map<String, Object>> root(HttpServletRequest request) {
++        return read(request, service.root(Access.read(request)));
++    }
++
++    @GetMapping(INQUIRIES)
++    ResponseEntity<Map<String, Object>> inquiries(HttpServletRequest request,
++            @RequestParam(name = "cursor", required = false) String cursor,
++            @RequestParam(name = "limit", required = false) String limit) {
++        return read(request, service.inquiries(Access.read(request), cursor(cursor), limit(limit)));
++    }
++
++    @PostMapping(INQUIRIES)
++    ResponseEntity<Map<String, Object>> openInquiry(HttpServletRequest request, @RequestBody(required = false) JsonNode body) {
++        return created(service.openInquiry(Access.read(request), request.getHeader("Idempotency-Key"), body));
++    }
++
++    @GetMapping(INQUIRIES + "/{id}")
++    ResponseEntity<Map<String, Object>> inquiry(HttpServletRequest request, @PathVariable("id") String id) {
++        return read(request, service.inquiry(Access.read(request), id));
++    }
++
++    @GetMapping(INQUIRIES + "/{id}/quotation")
++    ResponseEntity<Map<String, Object>> quoteForInquiry(HttpServletRequest request, @PathVariable("id") String id) {
++        return read(request, service.quoteForInquiry(Access.read(request), id));
++    }
++
++    @PostMapping(INQUIRIES + "/{id}/quotation")
++    ResponseEntity<Map<String, Object>> propose(HttpServletRequest request, @PathVariable("id") String id,
++            @RequestBody(required = false) JsonNode body) {
++        return created(service.propose(Access.read(request), id, body));
++    }
++
++    @GetMapping("/quotations/{id}")
++    ResponseEntity<Map<String, Object>> quote(HttpServletRequest request, @PathVariable("id") String id) {
++        return read(request, service.quote(Access.read(request), id));
++    }
++
++    @GetMapping(INQUIRIES + "/{id}/quotation" + ORDERS)
++    ResponseEntity<Map<String, Object>> orderFromQuote(HttpServletRequest request, @PathVariable("id") String id) {
++        return read(request, service.orderFromQuote(Access.read(request), id));
++    }
++
++    @PostMapping(INQUIRIES + "/{id}/quotation" + ORDERS)
++    ResponseEntity<Map<String, Object>> signQuote(HttpServletRequest request, @PathVariable("id") String id,
++            @RequestBody(required = false) JsonNode body) {
++        return created(service.signQuote(Access.read(request), id, body));
++    }
++
++    @GetMapping(ORDERS)
++    ResponseEntity<Map<String, Object>> orders(HttpServletRequest request,
++            @RequestParam(name = "cursor", required = false) String cursor,
++            @RequestParam(name = "limit", required = false) String limit) {
++        return read(request, service.orders(Access.read(request), cursor(cursor), limit(limit)));
++    }
++
++    @PostMapping(ORDERS)
++    ResponseEntity<Map<String, Object>> signDirect(HttpServletRequest request, @RequestBody(required = false) JsonNode body) {
++        return created(service.signDirect(Access.read(request), request.getHeader("Idempotency-Key"), body));
++    }
++
++    @GetMapping(ORDERS + "/{id}")
++    ResponseEntity<Map<String, Object>> order(HttpServletRequest request, @PathVariable("id") String id) {
++        return read(request, service.order(Access.read(request), id));
++    }
++
++    @GetMapping(CHILD)
++    ResponseEntity<Map<String, Object>> childRequest(HttpServletRequest request, @PathVariable("id") String id,
++            @PathVariable("kind") String kind) {
++        return read(request, service.childRequest(Access.read(request), Kind.fromPath(kind), id));
++    }
++
++    @PostMapping(CHILD)
++    ResponseEntity<Map<String, Object>> request(HttpServletRequest request, @PathVariable("id") String id,
++            @PathVariable("kind") String kind, @RequestBody(required = false) JsonNode body) {
++        return created(service.request(Access.read(request), Kind.fromPath(kind), id, body));
++    }
++
++    @GetMapping(REQUEST)
++    ResponseEntity<Map<String, Object>> requestById(HttpServletRequest request, @PathVariable("id") String id,
++            @PathVariable("kind") String kind) {
++        return read(request, service.request(Access.read(request), Kind.fromPath(kind), id));
++    }
++
++    @GetMapping(CHILD + "/confirmation")
++    ResponseEntity<Map<String, Object>> childConfirmation(HttpServletRequest request, @PathVariable("id") String id,
++            @PathVariable("kind") String kind) {
++        return read(request, service.childConfirmation(Access.read(request), Kind.fromPath(kind), id));
++    }
++
++    @PostMapping(CHILD + "/confirmation")
++    ResponseEntity<Map<String, Object>> confirm(HttpServletRequest request, @PathVariable("id") String id,
++            @PathVariable("kind") String kind, @RequestBody(required = false) JsonNode body) {
++        return created(service.confirm(Access.read(request), Kind.fromPath(kind), id, body));
++    }
++
++    @GetMapping(CONFIRMATION)
++    ResponseEntity<Map<String, Object>> confirmation(HttpServletRequest request, @PathVariable("id") String id,
++            @PathVariable("kind") String kind) {
++        return read(request, service.confirmation(Access.read(request), Kind.fromPath(kind), id));
++    }
++
++    private ResponseEntity<Map<String, Object>> created(Document d) {
++        return ResponseEntity.created(URI.create(d.href())).contentType(HAL).body(d.body());
++    }
++
++    private ResponseEntity<Map<String, Object>> read(HttpServletRequest request, Document d) {
++        String tag = etag(d.body());
++        if (request.getHeader(HttpHeaders.IF_MATCH) != null && !matches(request, HttpHeaders.IF_MATCH, tag, false)) {
++            throw ApiProblem.precondition();
++        }
++        int status = matches(request, HttpHeaders.IF_NONE_MATCH, tag, true) ? 304 : 200;
++        var result = ResponseEntity.status(status).eTag(tag).cacheControl(CacheControl.noCache().cachePrivate())
++                .varyBy("x-evidence-role", "x-evidence-actor", "x-evidence-asof");
++        return status == 304 ? result.build() : result.contentType(HAL).body(d.body());
++    }
++
++    private static boolean matches(HttpServletRequest request, String header, String current, boolean weak) {
++        var values = request.getHeaders(header);
++        while (values.hasMoreElements()) {
++            var tags = ENTITY_TAG.matcher(values.nextElement());
++            while (tags.find()) {
++                String candidate = tags.group(1);
++                if (candidate.equals("*") || candidate.equals(current)
++                        || (weak && candidate.startsWith("W/") && candidate.substring(2).equals(current))) {
++                    return true;
++                }
++            }
++        }
++        return false;
++    }
++
++    private String etag(Map<String, Object> body) {
++        try {
++            byte[] digest = MessageDigest.getInstance("SHA-256").digest(json.writeValueAsBytes(body));
++            return "\"" + HexFormat.of().formatHex(digest) + "\"";
++        } catch (JsonProcessingException | NoSuchAlgorithmException e) {
++            throw new IllegalStateException("Could not generate the representation validator.", e);
++        }
++    }
++
++    private static String cursor(String value) {
++        if (value != null && !UUID.matcher(value).matches()) {
++            throw ApiProblem.invalid("/cursor", "Use the cursor returned by this collection.");
++        }
++        return value;
++    }
++
++    private static int limit(String value) {
++        if (value == null) {
++            return 20;
++        }
++        try {
++            int limit = Integer.parseInt(value);
++            if (limit >= 1 && limit <= 100) {
++                return limit;
++            }
++        } catch (NumberFormatException ignored) {
++            // Invalid values share the same response as out-of-range values.
++        }
++        throw ApiProblem.invalid("/limit", "Expected an integer from 1 to 100.");
++    }
++}
+--- /dev/null
++++ b/backend/src/main/java/dev/evidence/commodity/ProcurementProtocol.java
+@@ -0,0 +1,286 @@
++package dev.evidence.commodity;
++
++import com.fasterxml.jackson.databind.JsonNode;
++import jakarta.servlet.http.HttpServletRequest;
++import java.time.Instant;
++import java.time.format.DateTimeParseException;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import org.springframework.http.MediaType;
++import org.springframework.http.ResponseEntity;
++import org.springframework.http.converter.HttpMessageNotReadableException;
++import org.springframework.web.bind.annotation.ExceptionHandler;
++import org.springframework.web.bind.annotation.RestControllerAdvice;
++
++record Access(String subject, Role role, Instant now) {
++    static Access read(HttpServletRequest request) {
++        String actor = request.getHeader("x-evidence-actor");
++        String roleHeader = request.getHeader("x-evidence-role");
++        if (actor == null || roleHeader == null) {
++            throw ApiProblem.unauthenticated();
++        }
++        int separator = actor.indexOf(':');
++        if (separator < 0 || !actor.substring(separator + 1).equals(roleHeader)) {
++            throw ApiProblem.unauthenticated();
++        }
++        String subject = actor.substring(0, separator);
++        if (!subject.equals("fixture-a") && !subject.equals("fixture-b")) {
++            throw ApiProblem.unauthenticated();
++        }
++        Role role = Role.fromId(roleHeader);
++        String asOf = request.getHeader("x-evidence-asof");
++        Instant now;
++        try {
++            if (asOf == null) {
++                now = Instant.now();
++            } else {
++                if (!asOf.endsWith("Z") && !asOf.endsWith("+00:00")) {
++                    throw ApiProblem.invalid("/headers/x-evidence-asof", "Use a UTC ISO instant.");
++                }
++                now = Instant.parse(asOf);
++                if (now.isAfter(Instant.MAX.minusSeconds(72 * 3600L))) {
++                    throw ApiProblem.invalid("/headers/x-evidence-asof", "Instant cannot represent a full workflow window.");
++                }
++            }
++        } catch (DateTimeParseException e) {
++            throw ApiProblem.invalid("/headers/x-evidence-asof", "Use a UTC ISO instant.");
++        }
++        return new Access(subject, role, now);
++    }
++
++    void require(Role first, Role... others) {
++        if (role == first) {
++            return;
++        }
++        for (Role other : others) {
++            if (role == other) {
++                return;
++            }
++        }
++        throw ApiProblem.forbidden();
++    }
++
++    void requireNegotiation() {
++        require(Role.NEGOTIATION_BUYER, Role.NEGOTIATION_SUPPLIER);
++    }
++
++    void requireOrder() {
++        require(Role.ORDER_BUYER, Role.ORDER_SUPPLIER);
++    }
++
++    void requireFulfillment(Kind kind) {
++        if (kind == Kind.INVOICE) {
++            require(Role.ORDER_BUYER, Role.ORDER_SUPPLIER, Role.TAX);
++        } else {
++            requireOrder();
++        }
++    }
++}
++
++enum Role {
++    NEGOTIATION_BUYER("afcb98fa-15d1-5ab4-9b33-78b41085755d"),
++    NEGOTIATION_SUPPLIER("bcf7ec24-960e-5c7d-b93e-c00e2744e37b"),
++    ORDER_BUYER("7e478f09-9208-5ddf-92c7-d48551a25827"),
++    ORDER_SUPPLIER("156330a3-78e1-56eb-a7d0-f5a95e2247e2"),
++    TAX("942e3e12-91ff-5c99-8a5d-9e7ca9e33d77");
++
++    private final String id;
++
++    Role(String id) {
++        this.id = id;
++    }
++
++    String id() {
++        return id;
++    }
++
++    static Role fromId(String id) {
++        for (Role role : values()) {
++            if (role.id.equals(id)) {
++                return role;
++            }
++        }
++        throw ApiProblem.unauthenticated();
++    }
++}
++
++enum Kind {
++    PAYMENT("payment", 24, Role.ORDER_SUPPLIER, Role.ORDER_BUYER),
++    DELIVERY("delivery", 72, Role.ORDER_BUYER, Role.ORDER_SUPPLIER),
++    INVOICE("invoice", 48, Role.ORDER_BUYER, Role.ORDER_SUPPLIER);
++
++    private final String path;
++    private final int hours;
++    private final Role requester;
++    private final Role confirmer;
++
++    Kind(String path, int hours, Role requester, Role confirmer) {
++        this.path = path;
++        this.hours = hours;
++        this.requester = requester;
++        this.confirmer = confirmer;
++    }
++
++    String path() {
++        return path;
++    }
++
++    Instant deadline(Instant startedAt) {
++        return startedAt.plusSeconds(hours * 3600L);
++    }
++
++    Role requester() {
++        return requester;
++    }
++
++    boolean canConfirm(Role role) {
++        return role == confirmer || (this == INVOICE && role == Role.TAX);
++    }
++
++    static Kind fromPath(String path) {
++        return switch (path) {
++            case "payment" -> PAYMENT;
++            case "delivery" -> DELIVERY;
++            case "invoice" -> INVOICE;
++            default -> throw ApiProblem.missing();
++        };
++    }
++}
++
++record Payload(JsonNode json) {
++    static Payload of(JsonNode json, Set<String> allowed) {
++        requireObject(json);
++        var fields = json.fieldNames();
++        while (fields.hasNext()) {
++            String field = fields.next();
++            if (!allowed.contains(field)) {
++                throw ApiProblem.forbiddenField("/" + field.replace("~", "~0").replace("/", "~1"));
++            }
++        }
++        return new Payload(json);
++    }
++
++    static void requireObject(JsonNode json) {
++        if (json == null || !json.isObject()) {
++            throw ApiProblem.invalid("", "Expected a JSON object.");
++        }
++    }
++
++    String text(String field) {
++        JsonNode node = json.path(field);
++        if (!node.isTextual() || node.textValue().isBlank()
++                || node.textValue().codePointCount(0, node.textValue().length()) > 255) {
++            throw ApiProblem.invalid("/" + field, "Expected a non-blank string of at most 255 characters.");
++        }
++        return node.textValue();
++    }
++
++    String optionalText(String field) {
++        return json.has(field) ? text(field) : null;
++    }
++
++    long positive(String field) {
++        JsonNode node = json.path(field);
++        if (!node.isIntegralNumber() || !node.canConvertToLong() || node.longValue() <= 0) {
++            throw ApiProblem.invalid("/" + field, "Expected a positive 64-bit integer.");
++        }
++        return node.longValue();
++    }
++}
++
++final class ApiProblem extends RuntimeException {
++    private final int status;
++    private final String code;
++    private final String pointer;
++    private final Map<String, Object> capability;
++
++    private ApiProblem(int status, String code, String detail, String pointer, Map<String, Object> capability) {
++        super(detail);
++        this.status = status;
++        this.code = code;
++        this.pointer = pointer;
++        this.capability = capability;
++    }
++
++    static ApiProblem unauthenticated() {
++        return new ApiProblem(401, "auth.unauthenticated", "Valid local actor and role headers are required.", null, null);
++    }
++
++    static ApiProblem forbidden() {
++        return new ApiProblem(403, "role.forbidden", "The current role cannot perform this operation.", null, null);
++    }
++
++    static ApiProblem missing() {
++        return new ApiProblem(404, "resource.missing", "No resource was found for this subject.", null, null);
++    }
++
++    static ApiProblem conflict(String detail) {
++        return new ApiProblem(409, "state.conflict", detail, null, null);
++    }
++
++    static ApiProblem guard(String detail) {
++        return new ApiProblem(409, "guard.rejected", detail, null, null);
++    }
++
++    static ApiProblem precondition() {
++        return new ApiProblem(412, "precondition.failed", "If-Match does not match the current representation.", null, null);
++    }
++
++    static ApiProblem invalid(String pointer, String detail) {
++        return new ApiProblem(422, "input.invalid", detail, pointer, null);
++    }
++
++    static ApiProblem forbiddenField(String pointer) {
++        return new ApiProblem(422, "input.forbiddenField", "This field is not writable.", pointer, null);
++    }
++
++    static ApiProblem idempotencyConflict() {
++        return new ApiProblem(422, "idempotency.conflict", "This key was already used with different input.",
++                "/headers/Idempotency-Key", null);
++    }
++
++    static ApiProblem capability(int status, String role, String operation, String error, boolean retryable, String detail) {
++        return new ApiProblem(status, "capability.rejected", detail, null,
++                Map.of("roleRef", role, "operation", operation, "errorCode", error, "retryable", retryable));
++    }
++
++    int status() {
++        return status;
++    }
++
++    Map<String, Object> render(String path) {
++        Map<String, Object> doc = new LinkedHashMap<>();
++        doc.put("type", "https://evidence.local/problems/" + code);
++        doc.put("title", org.springframework.http.HttpStatus.valueOf(status).getReasonPhrase());
++        doc.put("status", status);
++        doc.put("code", code);
++        doc.put("detail", getMessage());
++        doc.put("instance", path);
++        doc.put("errors", pointer == null ? List.of() : List.of(Map.of("pointer", pointer, "detail", getMessage())));
++        if (capability != null) {
++            doc.put("capabilityRef", capability);
++        }
++        return doc;
++    }
++}
++
++@RestControllerAdvice
++class ProcurementProblemAdvice {
++    @ExceptionHandler(ApiProblem.class)
++    ResponseEntity<Map<String, Object>> problem(ApiProblem failure, HttpServletRequest request) {
++        return ResponseEntity.status(failure.status()).contentType(MediaType.APPLICATION_PROBLEM_JSON)
++                .body(failure.render(request.getRequestURI()));
++    }
++
++    @ExceptionHandler(HttpMessageNotReadableException.class)
++    ResponseEntity<Map<String, Object>> malformed(HttpServletRequest request) {
++        try {
++            Access.read(request);
++        } catch (ApiProblem failure) {
++            return problem(failure, request);
++        }
++        return problem(ApiProblem.invalid("", "Expected a valid JSON object without duplicate fields."), request);
++    }
++}
+--- /dev/null
++++ b/backend/src/main/java/dev/evidence/commodity/ProcurementService.java
+@@ -0,0 +1,525 @@
++package dev.evidence.commodity;
++
++import static dev.evidence.commodity.ProcurementStore.*;
++
++import com.fasterxml.jackson.core.JsonProcessingException;
++import com.fasterxml.jackson.databind.JsonNode;
++import com.fasterxml.jackson.databind.ObjectMapper;
++import java.io.IOException;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.NoSuchFileException;
++import java.nio.file.Path;
++import java.time.Instant;
++import java.util.EnumSet;
++import java.util.LinkedHashMap;
++import java.util.List;
++import java.util.Map;
++import java.util.Set;
++import java.util.UUID;
++import org.springframework.beans.factory.annotation.Value;
++import org.springframework.stereotype.Service;
++import org.springframework.transaction.annotation.Isolation;
++import org.springframework.transaction.annotation.Transactional;
++
++@Service
++@Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
++class ProcurementService {
++    static final String INQUIRIES = "/inquiries";
++    static final String ORDERS = "/commodity-orders";
++    private static final Set<String> INQUIRY_INPUT = Set.of("sku", "sku_id", "quantity");
++    private static final Set<String> ORDER_INPUT = Set.of("sku", "quantity", "unit_price_minor");
++    private static final Set<String> PAYMENT_INPUT = Set.of("payment_proof_id");
++    private static final Set<String> DELIVERY_INPUT = Set.of("dispatch_note_id", "delivered_quantity");
++    private static final Set<String> EMPTY_INPUT = Set.of();
++    private static final String PRICE_ROLE = "01627e19-0787-5fac-bfa8-13a251d8c045";
++    private static final String PRICE_OPERATION = "calculate_quote_price";
++    private static final String INVOICE_OPERATION = "issue_electronic_invoice";
++    private static final long INQUIRY_WINDOW = 72 * 3600L;
++    private static final long QUOTE_WINDOW = 48 * 3600L;
++
++    private final ProcurementStore store;
++    private final ObjectMapper json;
++    private final Path failureFile;
++
++    ProcurementService(ProcurementStore store, ObjectMapper json, @Value("${RFP_FAILURE_FILE:}") String failureFile) {
++        this.store = store;
++        this.json = json;
++        this.failureFile = failureFile.isBlank() ? null : Path.of(failureFile);
++    }
++
++    public Document root(Access a) {
++        Document d = new Document("/");
++        switch (a.role()) {
++            case NEGOTIATION_BUYER -> d.link("ev:inquiries", INQUIRIES).link("ev:open-inquiry", INQUIRIES);
++            case NEGOTIATION_SUPPLIER -> d.link("ev:inquiries", INQUIRIES);
++            case ORDER_BUYER -> d.link("ev:commodity-orders", ORDERS).link("ev:sign-commodity-order", ORDERS);
++            case ORDER_SUPPLIER -> d.link("ev:commodity-orders", ORDERS);
++            case TAX -> { }
++        }
++        return d;
++    }
++
++    public Document inquiries(Access a, String cursor, int limit) {
++        a.requireNegotiation();
++        Page<Inquiry> page = store.inquiries(a.subject(), cursor, limit);
++        List<Map<String, Object>> summaries = page.items().stream().map(i -> inquirySummary(i).body()).toList();
++        return collection(INQUIRIES, "ev:inquiries", cursor, limit, page.nextCursor(), summaries);
++    }
++
++    public Document orders(Access a, String cursor, int limit) {
++        a.requireOrder();
++        Page<Order> page = store.orders(a.subject(), cursor, limit);
++        List<Map<String, Object>> summaries = page.items().stream().map(o -> orderFields(o).body()).toList();
++        return collection(ORDERS, "ev:commodity-orders", cursor, limit, page.nextCursor(), summaries);
++    }
++
++    public Document inquiry(Access a, String id) {
++        a.requireNegotiation();
++        return inquiryDocument(a, found(store.inquiry(a.subject(), id, false)));
++    }
++
++    @Transactional(isolation = Isolation.READ_COMMITTED)
++    public Document openInquiry(Access a, String key, JsonNode body) {
++        a.require(Role.NEGOTIATION_BUYER);
++        String generated = newId();
++        String id = claim(a, key, body, generated);
++        if (!id.equals(generated)) {
++            return inquiryDocument(a, found(store.inquiry(a.subject(), id, false)));
++        }
++        Payload p = Payload.of(body, INQUIRY_INPUT);
++        Inquiry i = new Inquiry(id, p.text("sku"), p.optionalText("sku_id"), p.positive("quantity"), a.now());
++        store.insertInquiry(a.subject(), i);
++        return inquiryFields(i).link("collection", INQUIRIES).links("ev:proposals", List.of());
++    }
++
++    public Document quoteForInquiry(Access a, String inquiryId) {
++        a.requireNegotiation();
++        Inquiry i = found(store.inquiry(a.subject(), inquiryId, false));
++        return quoteDocument(a, found(store.quoteForInquiry(i.id())));
++    }
++
++    public Document quote(Access a, String id) {
++        a.requireNegotiation();
++        return quoteDocument(a, found(store.quote(a.subject(), id)));
++    }
++
++    @Transactional(isolation = Isolation.READ_COMMITTED)
++    public Document propose(Access a, String inquiryId, JsonNode body) {
++        a.require(Role.NEGOTIATION_SUPPLIER);
++        Inquiry i = found(store.inquiry(a.subject(), inquiryId, true));
++        if (store.quoteForInquiry(i.id()) != null) {
++            throw ApiProblem.conflict("This inquiry already has a quotation.");
++        }
++        Payload.of(body, EMPTY_INPUT);
++        requireWindow(a.now(), i.startedAt(), i.startedAt().plusSeconds(INQUIRY_WINDOW), "Inquiry");
++        String failures = failures(PRICE_ROLE, PRICE_OPERATION);
++        if (failures.contains("QUOTE_EXPIRED")) {
++            throw ApiProblem.capability(409, PRICE_ROLE, PRICE_OPERATION, "QUOTE_EXPIRED", false,
++                    "The catalog capability rejected the quotation as expired.");
++        }
++        Long price = store.catalogPrice(i.sku());
++        if (price == null) {
++            throw ApiProblem.capability(409, PRICE_ROLE, PRICE_OPERATION, "NO_CATALOG_PRICE", false,
++                    "No catalog price is available for this SKU.");
++        }
++        Quote q = new Quote(newId(), i.id(), price, total(i.quantity(), price, "/quantity"), a.now());
++        store.insertQuote(q);
++        return quoteFields(q).links("ev:contracts", List.of());
++    }
++
++    public Document orderFromQuote(Access a, String inquiryId) {
++        a.requireNegotiation();
++        Inquiry i = found(store.inquiry(a.subject(), inquiryId, false));
++        Quote q = found(store.quoteForInquiry(i.id()));
++        return orderDocument(a, found(store.orderForQuote(a.subject(), q.id())));
++    }
++
++    @Transactional(isolation = Isolation.READ_COMMITTED)
++    public Document signQuote(Access a, String inquiryId, JsonNode body) {
++        a.require(Role.NEGOTIATION_BUYER);
++        Inquiry i = found(store.inquiry(a.subject(), inquiryId, true));
++        Quote q = found(store.quoteForInquiry(i.id()));
++        if (store.orderForQuote(a.subject(), q.id()) != null) {
++            throw ApiProblem.conflict("This quotation already has an order.");
++        }
++        Payload p = Payload.of(body, ORDER_INPUT);
++        String sku = p.text("sku");
++        long quantity = p.positive("quantity");
++        long price = p.positive("unit_price_minor");
++        requireWindow(a.now(), q.startedAt(), q.startedAt().plusSeconds(QUOTE_WINDOW), "Quotation");
++        if (!sku.equals(i.sku()) || quantity != i.quantity() || price != q.price()) {
++            throw ApiProblem.guard("Order terms must match the original SKU, quantity and quoted unit price.");
++        }
++        Order o = new Order(newId(), q.id(), i.sku(), i.quantity(), q.price(), q.total(), a.now());
++        store.insertOrder(a.subject(), o);
++        return orderDocument(a, o);
++    }
++
++    @Transactional(isolation = Isolation.READ_COMMITTED)
++    public Document signDirect(Access a, String key, JsonNode body) {
++        a.require(Role.ORDER_BUYER);
++        String generated = newId();
++        String id = claim(a, key, body, generated);
++        if (!id.equals(generated)) {
++            return orderDocument(a, found(store.order(a.subject(), id, false)));
++        }
++        Payload p = Payload.of(body, ORDER_INPUT);
++        String sku = p.text("sku");
++        long quantity = p.positive("quantity");
++        long price = p.positive("unit_price_minor");
++        Order o = new Order(id, null, sku, quantity, price, total(quantity, price, "/unit_price_minor"), a.now());
++        store.insertOrder(a.subject(), o);
++        return orderFields(o).link("collection", ORDERS);
++    }
++
++    public Document order(Access a, String id) {
++        a.requireOrder();
++        return orderDocument(a, found(store.order(a.subject(), id, false)));
++    }
++
++    public Document childRequest(Access a, Kind kind, String orderId) {
++        a.requireFulfillment(kind);
++        Order o = found(store.order(a.subject(), orderId, false));
++        return requestDocument(a, o, found(store.requestForOrder(o.id(), kind)));
++    }
++
++    public Document request(Access a, Kind kind, String id) {
++        a.requireFulfillment(kind);
++        Request r = found(store.request(a.subject(), kind, id));
++        return requestDocument(a, found(store.order(a.subject(), r.orderId(), false)), r);
++    }
++
++    @Transactional(isolation = Isolation.READ_COMMITTED)
++    public Document request(Access a, Kind kind, String orderId, JsonNode body) {
++        a.require(kind.requester());
++        Order o = found(store.order(a.subject(), orderId, true));
++        if (store.requestForOrder(o.id(), kind) != null) {
++            throw ApiProblem.conflict("This order already has a " + kind.path() + " request.");
++        }
++        Payload.of(body, EMPTY_INPUT);
++        if (a.now().isBefore(o.signedAt())) {
++            throw ApiProblem.guard("A request cannot precede signing the order.");
++        }
++        if (kind != Kind.PAYMENT) {
++            requirePayment(o, a.now());
++        }
++        Request r = new Request(newId(), o.id(), kind, a.now());
++        store.insertRequest(r);
++        return requestFields(a, o, r, null);
++    }
++
++    public Document childConfirmation(Access a, Kind kind, String orderId) {
++        a.requireFulfillment(kind);
++        Order o = found(store.order(a.subject(), orderId, false));
++        Request r = found(store.requestForOrder(o.id(), kind));
++        return confirmationDocument(a, o, r, found(store.confirmationForRequest(r.id())));
++    }
++
++    public Document confirmation(Access a, Kind kind, String id) {
++        a.requireFulfillment(kind);
++        Request r = found(store.requestForConfirmation(a.subject(), kind, id));
++        Order o = found(store.order(a.subject(), r.orderId(), false));
++        return confirmationDocument(a, o, r, found(store.confirmationForRequest(r.id())));
++    }
++
++    @Transactional(isolation = Isolation.READ_COMMITTED)
++    public Document confirm(Access a, Kind kind, String orderId, JsonNode body) {
++        if (!kind.canConfirm(a.role())) {
++            throw ApiProblem.forbidden();
++        }
++        Order o = found(store.order(a.subject(), orderId, true));
++        Request current = store.requestForOrder(o.id(), kind);
++        if (current != null && store.confirmationForRequest(current.id()) != null) {
++            throw ApiProblem.conflict("This request already has a confirmation.");
++        }
++        Instant at = a.now();
++        Confirmation payment = kind == Kind.PAYMENT ? null : requirePayment(o, at);
++        Request r = found(current);
++        if (!within(at, r.startedAt(), kind.deadline(r.startedAt()))) {
++            throw ApiProblem.conflict("Confirmation must fall inside the request window.");
++        }
++        Confirmation c = switch (kind) {
++            case PAYMENT -> new Confirmation(newId(), at, Payload.of(body, PAYMENT_INPUT).text("payment_proof_id"), o.total());
++            case DELIVERY -> {
++                Payload p = Payload.of(body, DELIVERY_INPUT);
++                yield new Confirmation(newId(), at, p.text("dispatch_note_id"), p.positive("delivered_quantity"));
++            }
++            case INVOICE -> {
++                Payload.of(body, EMPTY_INPUT);
++                checkInvoiceCapability();
++                yield new Confirmation(newId(), at, r.id(), payment.value());
++            }
++        };
++        store.insertConfirmation(r.id(), c);
++        return confirmationDocument(a, o, r, c);
++    }
++
++    private Document inquiryDocument(Access a, Inquiry i) {
++        Document d = inquiryFields(i).link("collection", INQUIRIES);
++        Quote q = store.quoteForInquiry(i.id());
++        d.links("ev:proposals", q == null ? List.of() : List.of(quotePath(q.id())));
++        if (q == null && a.role() == Role.NEGOTIATION_SUPPLIER
++                && within(a.now(), i.startedAt(), i.startedAt().plusSeconds(INQUIRY_WINDOW))) {
++            d.link("ev:propose-quotation", quotationPath(i.id()));
++        }
++        return d;
++    }
++
++    private Document inquiryFields(Inquiry i) {
++        Document d = inquirySummary(i);
++        return i.skuId() == null ? d : d.put("sku_id", i.skuId());
++    }
++
++    private Document inquirySummary(Inquiry i) {
++        return new Document(inquiryPath(i.id())).put("id", i.id()).put("sku", i.sku())
++                .put("quantity", i.quantity()).put("started_at", i.startedAt().toString())
++                .put("expired_at", i.startedAt().plusSeconds(INQUIRY_WINDOW).toString());
++    }
++
++    private Document quoteDocument(Access a, Quote q) {
++        Document d = quoteFields(q);
++        Order o = store.orderForQuote(a.subject(), q.id());
++        d.links("ev:contracts", o == null ? List.of() : List.of(orderPath(o.id())));
++        if (o == null && a.role() == Role.NEGOTIATION_BUYER
++                && within(a.now(), q.startedAt(), q.startedAt().plusSeconds(QUOTE_WINDOW))) {
++            d.link("ev:sign-commodity-order", quotationPath(q.inquiryId()) + ORDERS);
++        }
++        return d;
++    }
++
++    private Document quoteFields(Quote q) {
++        return new Document(quotePath(q.id())).put("id", q.id()).put("unit_price_minor", q.price())
++                .put("quoted_total_minor", q.total()).put("started_at", q.startedAt().toString())
++                .put("expired_at", q.startedAt().plusSeconds(QUOTE_WINDOW).toString()).link("ev:rfp", inquiryPath(q.inquiryId()));
++    }
++
++    private Document orderDocument(Access a, Order o) {
++        Document d = orderFields(o);
++        if (o.quoteId() != null) {
++            d.link("ev:proposal", quotePath(o.quoteId()));
++        }
++        if (a.role() != Role.ORDER_BUYER && a.role() != Role.ORDER_SUPPLIER) {
++            return d;
++        }
++        d.link("collection", ORDERS);
++        EnumSet<Kind> requested = EnumSet.noneOf(Kind.class);
++        Confirmation payment = null;
++        for (Request r : store.requests(o.id())) {
++            requested.add(r.kind());
++            d.link("ev:child-" + r.kind().path(), requestPath(r.kind(), r.id()));
++            if (r.kind() == Kind.PAYMENT && a.role() == Role.ORDER_BUYER) {
++                payment = store.confirmationForRequest(r.id());
++            }
++        }
++        for (Kind kind : Kind.values()) {
++            if (!requested.contains(kind)) {
++                addRequestAction(d, a, o, kind, payment);
++            }
++        }
++        return d;
++    }
++
++    private Document orderFields(Order o) {
++        return new Document(orderPath(o.id())).put("id", o.id()).put("sku", o.sku()).put("quantity", o.quantity())
++                .put("unit_price_minor", o.price()).put("total_amount_minor", o.total()).put("signed_at", o.signedAt().toString());
++    }
++
++    private Document requestDocument(Access a, Order o, Request r) {
++        return requestFields(a, o, r, store.confirmationForRequest(r.id()));
++    }
++
++    private Document requestFields(Access a, Order o, Request r, Confirmation c) {
++        Kind kind = r.kind();
++        Instant expiry = kind.deadline(r.startedAt());
++        boolean completed = c != null && (kind != Kind.DELIVERY || c.value() >= o.quantity());
++        String state = completed ? "completed" : a.now().isAfter(expiry) ? "breached" : "open";
++        Document d = new Document(requestPath(kind, r.id())).put("id", r.id()).put("requestState", state)
++                .put("started_at", r.startedAt().toString()).put("expired_at", expiry.toString());
++        if (a.role() != Role.TAX) {
++            d.link("ev:contract", orderPath(o.id()));
++        }
++        if (c != null) {
++            String href = confirmationPath(kind, c.id());
++            d.link("ev:result", href).links("ev:confirmations", List.of(href));
++        } else if (kind.canConfirm(a.role()) && within(a.now(), r.startedAt(), expiry)) {
++            d.link("ev:confirm-" + kind.path(), childPath(o.id(), kind) + "/confirmation");
++        }
++        return d;
++    }
++
++    private Document confirmationDocument(Access a, Order o, Request r, Confirmation c) {
++        Kind kind = r.kind();
++        Document d = new Document(confirmationPath(kind, c.id())).put("id", c.id())
++                .put("confirmed_at", c.confirmedAt().toString()).link("ev:request", requestPath(kind, r.id()));
++        if (a.role() != Role.TAX) {
++            d.link("ev:contract", orderPath(o.id()));
++        }
++        switch (kind) {
++            case PAYMENT -> {
++                d.put("payment_proof_id", c.reference()).put("paid_minor", c.value());
++                if (a.role() == Role.ORDER_BUYER) {
++                    EnumSet<Kind> remaining = EnumSet.of(Kind.DELIVERY, Kind.INVOICE);
++                    for (Request child : store.requests(o.id())) {
++                        remaining.remove(child.kind());
++                    }
++                    for (Kind next : remaining) {
++                        addRequestAction(d, a, o, next, c);
++                    }
++                }
++            }
++            case DELIVERY -> d.put("dispatch_note_id", c.reference()).put("delivered_quantity", c.value());
++            case INVOICE -> d.put("invoice_number", c.reference()).put("invoiced_minor", c.value());
++        }
++        return d;
++    }
++
++    private void addRequestAction(Document d, Access a, Order o, Kind kind, Confirmation payment) {
++        if (a.role() == kind.requester() && !a.now().isBefore(o.signedAt())
++                && (kind == Kind.PAYMENT || paid(payment, a.now()))) {
++            d.link("ev:request-" + kind.path(), childPath(o.id(), kind));
++        }
++    }
++
++    private static Document collection(String path, String rel, String cursor, int limit, String next,
++                                       List<Map<String, Object>> items) {
++        Document d = new Document(pagePath(path, cursor, limit)).link("first", pagePath(path, null, limit))
++                .put("_embedded", Map.of(rel, items));
++        if (next != null) {
++            d.put("nextCursor", next).link("next", pagePath(path, next, limit));
++        }
++        return d;
++    }
++
++    private String claim(Access a, String key, JsonNode body, String id) {
++        if (key == null || key.isBlank() || key.getBytes(StandardCharsets.UTF_8).length > 255) {
++            throw ApiProblem.invalid("/headers/Idempotency-Key", "A non-blank Idempotency-Key of at most 255 bytes is required.");
++        }
++        Payload.requireObject(body);
++        Claim claim = store.claim(a.subject(), a.role().id(), key, body.toString(), id);
++        if (!id.equals(claim.id())) {
++            try {
++                if (!json.readTree(claim.serializedCommand()).equals(body)) {
++                    throw ApiProblem.idempotencyConflict();
++                }
++            } catch (JsonProcessingException e) {
++                throw new IllegalStateException("Invalid JSON returned by MySQL.", e);
++            }
++        }
++        return claim.id();
++    }
++
++    private Confirmation requirePayment(Order o, Instant now) {
++        Request paymentRequest = store.requestForOrder(o.id(), Kind.PAYMENT);
++        Confirmation payment = paymentRequest == null ? null : store.confirmationForRequest(paymentRequest.id());
++        if (!paid(payment, now)) {
++            throw ApiProblem.guard("The order must be paid before delivery or invoicing.");
++        }
++        return payment;
++    }
++
++    private static boolean paid(Confirmation payment, Instant now) {
++        return payment != null && !now.isBefore(payment.confirmedAt());
++    }
++
++    private String failures(String role, String operation) {
++        if (failureFile == null) {
++            return "";
++        }
++        try {
++            return Files.readString(failureFile);
++        } catch (NoSuchFileException ignored) {
++            return "";
++        } catch (IOException e) {
++            throw ApiProblem.capability(503, role, operation, "FAILURE_SOURCE_UNAVAILABLE", true,
++                    "The local capability configuration could not be read.");
++        }
++    }
++
++    private void checkInvoiceCapability() {
++        String role = Role.TAX.id();
++        String failures = failures(role, INVOICE_OPERATION);
++        if (failures.contains("ISSUANCE_REJECTED")) {
++            throw ApiProblem.capability(422, role, INVOICE_OPERATION, "ISSUANCE_REJECTED", false,
++                    "The tax service rejected this issuance.");
++        }
++        if (failures.contains("UPSTREAM_BAD_GATEWAY")) {
++            throw ApiProblem.capability(502, role, INVOICE_OPERATION, "UPSTREAM_BAD_GATEWAY", true,
++                    "The invoice gateway returned an invalid upstream response.");
++        }
++        if (failures.contains("TAX_SERVICE_UNAVAILABLE")) {
++            throw ApiProblem.capability(503, role, INVOICE_OPERATION, "TAX_SERVICE_UNAVAILABLE", true,
++                    "The tax service is temporarily unavailable.");
++        }
++    }
++
++    private static long total(long quantity, long price, String pointer) {
++        try {
++            return Math.multiplyExact(quantity, price);
++        } catch (ArithmeticException e) {
++            throw ApiProblem.invalid(pointer, "The total exceeds the supported integer range.");
++        }
++    }
++
++    private static void requireWindow(Instant at, Instant start, Instant end, String resource) {
++        if (!within(at, start, end)) {
++            throw ApiProblem.guard(resource + " is outside its validity window.");
++        }
++    }
++
++    private static boolean within(Instant at, Instant start, Instant end) {
++        return !at.isBefore(start) && !at.isAfter(end);
++    }
++
++    private static <T> T found(T value) {
++        if (value == null) {
++            throw ApiProblem.missing();
++        }
++        return value;
++    }
++
++    private static String newId() { return UUID.randomUUID().toString(); }
++    private static String inquiryPath(String id) { return INQUIRIES + "/" + id; }
++    private static String quotationPath(String inquiryId) { return inquiryPath(inquiryId) + "/quotation"; }
++    private static String quotePath(String id) { return "/quotations/" + id; }
++    private static String orderPath(String id) { return ORDERS + "/" + id; }
++    private static String childPath(String orderId, Kind kind) { return orderPath(orderId) + "/" + kind.path(); }
++    private static String requestPath(Kind kind, String id) { return "/" + kind.path() + "-requests/" + id; }
++    private static String confirmationPath(Kind kind, String id) { return "/" + kind.path() + "-confirmations/" + id; }
++
++    private static String pagePath(String path, String cursor, int limit) {
++        String query = "limit=" + limit;
++        return cursor == null ? path + "?" + query : path + "?cursor=" + cursor + "&" + query;
++    }
++
++    static final class Document {
++        private final String href;
++        private final Map<String, Object> body = new LinkedHashMap<>();
++        private final Map<String, Object> links = new LinkedHashMap<>();
++
++        Document(String href) {
++            this.href = href;
++            body.put("_links", links);
++            link("self", href).link("start", "/");
++            links.put("curies", List.of(Map.of("href", "https://evidence.local/rels/{rel}", "name", "ev", "templated", true)));
++        }
++
++        String href() { return href; }
++        Map<String, Object> body() { return body; }
++
++        Document put(String field, Object value) {
++            body.put(field, value);
++            return this;
++        }
++
++        Document link(String rel, String uri) {
++            links.put(rel, Map.of("href", uri));
++            return this;
++        }
++
++        Document links(String rel, List<String> uris) {
++            links.put(rel, uris.stream().map(uri -> Map.of("href", uri)).toList());
++            return this;
++        }
++    }
++}
+--- /dev/null
++++ b/backend/src/main/java/dev/evidence/commodity/ProcurementStore.java
+@@ -0,0 +1,169 @@
++package dev.evidence.commodity;
++
++import java.nio.charset.StandardCharsets;
++import java.time.Instant;
++import java.util.List;
++import org.springframework.jdbc.core.JdbcTemplate;
++import org.springframework.jdbc.core.RowMapper;
++import org.springframework.stereotype.Repository;
++
++@Repository
++class ProcurementStore {
++    record Inquiry(String id, String sku, String skuId, long quantity, Instant startedAt) {}
++    record Quote(String id, String inquiryId, long price, long total, Instant startedAt) {}
++    record Order(String id, String quoteId, String sku, long quantity, long price, long total, Instant signedAt) {}
++    record Request(String id, String orderId, Kind kind, Instant startedAt) {}
++    record Confirmation(String id, Instant confirmedAt, String reference, long value) {}
++    record Claim(String serializedCommand, String id) {}
++    record Page<T>(List<T> items, String nextCursor) {}
++
++    private static final RowMapper<Inquiry> INQUIRY = (r, n) -> new Inquiry(
++            r.getString("id"), r.getString("sku"), r.getString("sku_id"), r.getLong("quantity"),
++            Instant.parse(r.getString("started_at")));
++    private static final RowMapper<Quote> QUOTE = (r, n) -> new Quote(
++            r.getString("id"), r.getString("inquiry_id"), r.getLong("unit_price_minor"),
++            r.getLong("quoted_total_minor"), Instant.parse(r.getString("started_at")));
++    private static final RowMapper<Order> ORDER = (r, n) -> new Order(
++            r.getString("id"), r.getString("quote_id"), r.getString("sku"), r.getLong("quantity"),
++            r.getLong("unit_price_minor"), r.getLong("total_amount_minor"), Instant.parse(r.getString("signed_at")));
++    private static final RowMapper<Request> REQUEST = (r, n) -> new Request(
++            r.getString("id"), r.getString("order_id"), Kind.fromPath(r.getString("kind")),
++            Instant.parse(r.getString("started_at")));
++    private static final RowMapper<Confirmation> CONFIRMATION = (r, n) -> new Confirmation(
++            r.getString("id"), Instant.parse(r.getString("confirmed_at")), r.getString("reference_no"),
++            r.getLong("measured_value"));
++
++    private final JdbcTemplate db;
++
++    ProcurementStore(JdbcTemplate db) {
++        this.db = db;
++    }
++
++    private <T> T one(String sql, RowMapper<T> row, Object... args) {
++        List<T> rows = db.query(sql, row, args);
++        return rows.isEmpty() ? null : rows.get(0);
++    }
++
++    Inquiry inquiry(String subject, String id, boolean lock) {
++        return one("SELECT * FROM rfp_inquiry WHERE id = ? AND subject = ?" + (lock ? " FOR UPDATE" : ""),
++                INQUIRY, id, subject);
++    }
++
++    void insertInquiry(String subject, Inquiry i) {
++        db.update("INSERT INTO rfp_inquiry (id, subject, sku, sku_id, quantity, started_at) VALUES (?, ?, ?, ?, ?, ?)",
++                i.id(), subject, i.sku(), i.skuId(), i.quantity(), i.startedAt().toString());
++    }
++
++    Long catalogPrice(String sku) {
++        return one("SELECT unit_price_minor FROM rfp_catalog WHERE sku = ?", (r, n) -> r.getLong(1), sku);
++    }
++
++    Quote quoteForInquiry(String inquiryId) {
++        return one("SELECT * FROM rfp_quote WHERE inquiry_id = ?", QUOTE, inquiryId);
++    }
++
++    Quote quote(String subject, String id) {
++        return one("""
++                SELECT q.* FROM rfp_quote q JOIN rfp_inquiry i ON i.id = q.inquiry_id
++                WHERE q.id = ? AND i.subject = ?
++                """, QUOTE, id, subject);
++    }
++
++    void insertQuote(Quote q) {
++        db.update("INSERT INTO rfp_quote (id, inquiry_id, unit_price_minor, quoted_total_minor, started_at) VALUES (?, ?, ?, ?, ?)",
++                q.id(), q.inquiryId(), q.price(), q.total(), q.startedAt().toString());
++    }
++
++    Order order(String subject, String id, boolean lock) {
++        return one("SELECT * FROM rfp_order WHERE id = ? AND subject = ?" + (lock ? " FOR UPDATE" : ""),
++                ORDER, id, subject);
++    }
++
++    Order orderForQuote(String subject, String quoteId) {
++        return one("SELECT * FROM rfp_order WHERE quote_id = ? AND subject = ?", ORDER, quoteId, subject);
++    }
++
++    void insertOrder(String subject, Order o) {
++        db.update("""
++                INSERT INTO rfp_order (id, subject, quote_id, sku, quantity, unit_price_minor, total_amount_minor, signed_at)
++                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
++                """, o.id(), subject, o.quoteId(), o.sku(), o.quantity(), o.price(), o.total(), o.signedAt().toString());
++    }
++
++    Request request(String subject, Kind kind, String id) {
++        return one("""
++                SELECT rq.* FROM rfp_request rq JOIN rfp_order o ON o.id = rq.order_id
++                WHERE rq.id = ? AND rq.kind = ? AND o.subject = ?
++                """, REQUEST, id, kind.path(), subject);
++    }
++
++    Request requestForConfirmation(String subject, Kind kind, String confirmationId) {
++        return one("""
++                SELECT rq.* FROM rfp_request rq JOIN rfp_order o ON o.id = rq.order_id
++                JOIN rfp_confirmation c ON c.request_id = rq.id
++                WHERE c.id = ? AND rq.kind = ? AND o.subject = ?
++                """, REQUEST, confirmationId, kind.path(), subject);
++    }
++
++    List<Request> requests(String orderId) {
++        return db.query("SELECT * FROM rfp_request WHERE order_id = ? ORDER BY kind", REQUEST, orderId);
++    }
++
++    Request requestForOrder(String orderId, Kind kind) {
++        return one("SELECT * FROM rfp_request WHERE order_id = ? AND kind = ?", REQUEST, orderId, kind.path());
++    }
++
++    void insertRequest(Request r) {
++        db.update("INSERT INTO rfp_request (id, order_id, kind, started_at) VALUES (?, ?, ?, ?)",
++                r.id(), r.orderId(), r.kind().path(), r.startedAt().toString());
++    }
++
++    Confirmation confirmationForRequest(String requestId) {
++        return one("SELECT * FROM rfp_confirmation WHERE request_id = ?", CONFIRMATION, requestId);
++    }
++
++    void insertConfirmation(String requestId, Confirmation c) {
++        db.update("""
++                INSERT INTO rfp_confirmation (id, request_id, confirmed_at, reference_no, measured_value) VALUES (?, ?, ?, ?, ?)
++                """, c.id(), requestId, c.confirmedAt().toString(), c.reference(), c.value());
++    }
++
++    Claim claim(String subject, String role, String key, String command, String id) {
++        byte[] keyBytes = key.getBytes(StandardCharsets.UTF_8);
++        db.update("""
++                INSERT INTO rfp_idempotency (subject, role_id, idempotency_key, command_json, resource_id)
++                VALUES (?, ?, ?, ?, ?) ON DUPLICATE KEY UPDATE resource_id = rfp_idempotency.resource_id
++                """, subject, role, keyBytes, command, id);
++        return one("""
++                SELECT command_json, resource_id FROM rfp_idempotency
++                WHERE subject = ? AND role_id = ? AND idempotency_key = ?
++                """, (r, n) -> new Claim(r.getString(1), r.getString(2)), subject, role, keyBytes);
++    }
++
++    Page<Inquiry> inquiries(String subject, String cursor, int limit) {
++        return page("rfp_inquiry", INQUIRY, Inquiry::id, subject, cursor, limit);
++    }
++
++    Page<Order> orders(String subject, String cursor, int limit) {
++        return page("rfp_order", ORDER, Order::id, subject, cursor, limit);
++    }
++
++    private <T> Page<T> page(String table, RowMapper<T> mapper, java.util.function.Function<T, String> id,
++                             String subject, String cursor, int limit) {
++        String base = "SELECT * FROM " + table + " WHERE subject = ?";
++        String order = " ORDER BY seq DESC LIMIT ?";
++        List<T> rows;
++        if (cursor == null) {
++            rows = db.query(base + order, mapper, subject, limit + 1);
++        } else {
++            Long seq = one("SELECT seq FROM " + table + " WHERE subject = ? AND id = ?", (r, n) -> r.getLong(1),
++                    subject, cursor);
++            if (seq == null) {
++                throw ApiProblem.invalid("/cursor", "Cursor does not identify an item in this collection.");
++            }
++            rows = db.query(base + " AND seq < ?" + order, mapper, subject, seq, limit + 1);
++        }
++        return rows.size() > limit ? new Page<>(rows.subList(0, limit), id.apply(rows.get(limit - 1)))
++                : new Page<>(rows, null);
++    }
++}
+--- /dev/null
++++ b/backend/src/main/resources/schema.sql
+@@ -0,0 +1,68 @@
++CREATE TABLE IF NOT EXISTS rfp_catalog (
++    sku VARCHAR(255) COLLATE utf8mb4_0900_bin PRIMARY KEY,
++    unit_price_minor BIGINT NOT NULL CHECK (unit_price_minor > 0)
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
++
++INSERT INTO rfp_catalog (sku, unit_price_minor) VALUES ('cotton-01', 1250)
++    ON DUPLICATE KEY UPDATE unit_price_minor = rfp_catalog.unit_price_minor;
++
++CREATE TABLE IF NOT EXISTS rfp_inquiry (
++    seq BIGINT AUTO_INCREMENT PRIMARY KEY,
++    id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
++    subject VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
++    sku VARCHAR(255) NOT NULL,
++    sku_id VARCHAR(255),
++    quantity BIGINT NOT NULL CHECK (quantity > 0),
++    started_at VARCHAR(40) NOT NULL,
++    INDEX rfp_inquiry_subject_seq (subject, seq)
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
++
++CREATE TABLE IF NOT EXISTS rfp_quote (
++    id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
++    inquiry_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
++    unit_price_minor BIGINT NOT NULL CHECK (unit_price_minor > 0),
++    quoted_total_minor BIGINT NOT NULL CHECK (quoted_total_minor > 0),
++    started_at VARCHAR(40) NOT NULL,
++    FOREIGN KEY (inquiry_id) REFERENCES rfp_inquiry(id)
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
++
++CREATE TABLE IF NOT EXISTS rfp_order (
++    seq BIGINT AUTO_INCREMENT PRIMARY KEY,
++    id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
++    subject VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
++    quote_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin UNIQUE,
++    sku VARCHAR(255) NOT NULL,
++    quantity BIGINT NOT NULL CHECK (quantity > 0),
++    unit_price_minor BIGINT NOT NULL CHECK (unit_price_minor > 0),
++    total_amount_minor BIGINT NOT NULL CHECK (total_amount_minor > 0),
++    signed_at VARCHAR(40) NOT NULL,
++    FOREIGN KEY (quote_id) REFERENCES rfp_quote(id),
++    INDEX rfp_order_subject_seq (subject, seq)
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
++
++CREATE TABLE IF NOT EXISTS rfp_request (
++    id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
++    order_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
++    kind ENUM('payment', 'delivery', 'invoice') NOT NULL,
++    started_at VARCHAR(40) NOT NULL,
++    UNIQUE KEY rfp_request_order_kind (order_id, kind),
++    FOREIGN KEY (order_id) REFERENCES rfp_order(id)
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
++
++CREATE TABLE IF NOT EXISTS rfp_confirmation (
++    id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
++    request_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
++    confirmed_at VARCHAR(40) NOT NULL,
++    reference_no VARCHAR(255) NOT NULL,
++    measured_value BIGINT NOT NULL CHECK (measured_value > 0),
++    FOREIGN KEY (request_id) REFERENCES rfp_request(id)
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
++
++CREATE TABLE IF NOT EXISTS rfp_idempotency (
++    subject VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
++    role_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
++    idempotency_key VARBINARY(255) NOT NULL,
++    command_json JSON NOT NULL,
++    resource_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
++    PRIMARY KEY (subject, role_id, idempotency_key)
++) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+--- /dev/null
++++ b/frontend/src/App.vue
+@@ -0,0 +1,254 @@
++<script setup lang="ts">
++import { nextTick, onMounted, onUnmounted, ref, shallowRef } from 'vue'
++import FulfillmentCard from './FulfillmentCard.vue'
++import { createDocument, errorMessage, href } from './api'
++import type { Context, Hal, Payload, Side } from './api'
++import { money, readFlow, time } from './workflow'
++import type { Flow, Kind } from './workflow'
++
++const store = window.sessionStorage
++const focusKey = 'procurement.inquiry'
++const sideKey = 'procurement.side'
++const side = ref<Side>(store.getItem(sideKey) === 'supplier' ? 'supplier' : 'buyer')
++let focus = store.getItem(focusKey) ?? undefined
++const view = shallowRef<Flow>({})
++const reading = ref(true)
++const writing = ref(false)
++const readError = ref('')
++const writeError = ref('')
++const notice = ref('')
++const noticeElement = ref<HTMLElement | null>(null)
++const sku = ref('')
++const quantity = ref<number | ''>('')
++const kinds: Kind[] = ['payment', 'delivery', 'invoice']
++let currentRead: AbortController | undefined
++let deadlineRead: number | undefined
++let inquiryAttempt: { sku: string; quantity: number; key: string } | undefined
++
++function revalidateAtDeadline(flow: Flow) {
++  let deadline = Infinity
++  function consider(resource: (Hal & { expired_at: string }) | undefined, relation: string) {
++    if (resource && href(resource, relation)) deadline = Math.min(deadline, Date.parse(resource.expired_at))
++  }
++  consider(flow.inquiry, 'ev:propose-quotation')
++  consider(flow.quotation, 'ev:sign-commodity-order')
++  for (const kind of kinds) consider(flow[kind]?.request, `ev:confirm-${kind}`)
++  if (Number.isFinite(deadline)) {
++    const remaining = deadline - Date.now()
++    deadlineRead = window.setTimeout(() => {
++      if (!writing.value) void refresh()
++    }, remaining >= 0 ? remaining + 1 : 30_000)
++  }
++}
++
++async function refresh() {
++  window.clearTimeout(deadlineRead)
++  currentRead?.abort()
++  const controller = new AbortController()
++  currentRead = controller
++  reading.value = true
++  readError.value = ''
++  try {
++    const next = await readFlow(side.value, focus, controller.signal)
++    if (currentRead === controller) {
++      view.value = next
++      revalidateAtDeadline(next)
++    }
++  } catch (error) {
++    if (!controller.signal.aborted) readError.value = errorMessage(error)
++  } finally {
++    if (currentRead === controller) reading.value = false
++  }
++}
++
++function selectSide(next: Side) {
++  if (side.value === next || writing.value) return
++  side.value = next
++  store.setItem(sideKey, next)
++  view.value = {}
++  notice.value = ''
++  writeError.value = ''
++  void refresh()
++}
++
++async function submit(context: Context, target: string, body: Payload, success: string, idempotencyKey?: string) {
++  if (reading.value || writing.value || readError.value) return
++  writing.value = true
++  writeError.value = ''
++  notice.value = ''
++  try {
++    const created = await createDocument(side.value, context, target, body, idempotencyKey)
++    if (idempotencyKey) {
++      focus = href(created, 'self')
++      if (!focus) throw new Error('服务没有返回询价凭证地址，无法读取办理进度。')
++      store.setItem(focusKey, focus)
++      inquiryAttempt = undefined
++    }
++    notice.value = success
++  } catch (error) {
++    writeError.value = errorMessage(error)
++  } finally {
++    // Also re-read after rejection: another actor may have processed this action, or its window may have closed.
++    await refresh()
++    writing.value = false
++    await nextTick()
++    if (notice.value && document.activeElement === document.body) noticeElement.value?.focus()
++  }
++}
++
++function openInquiry() {
++  const target = href(view.value.root, 'ev:open-inquiry')
++  if (!target) return
++  const count = Number(quantity.value)
++  if (!inquiryAttempt || inquiryAttempt.sku !== sku.value || inquiryAttempt.quantity !== count) {
++    inquiryAttempt = { sku: sku.value, quantity: count, key: crypto.randomUUID() }
++  }
++  void submit('negotiation', target, { sku: sku.value, quantity: count }, '询价已发出。', inquiryAttempt.key)
++}
++
++function quote() {
++  const target = href(view.value.inquiry, 'ev:propose-quotation')
++  if (target) void submit('negotiation', target, {}, '报价已提交。')
++}
++
++function sign() {
++  const { inquiry, quotation } = view.value
++  const target = href(quotation, 'ev:sign-commodity-order')
++  if (!target || !inquiry || !quotation) return
++  void submit('negotiation', target, {
++    sku: inquiry.sku, quantity: inquiry.quantity, unit_price_minor: quotation.unit_price_minor,
++  }, '已按报价签约。')
++}
++
++function orderAction(kind: Kind) {
++  const relation = `ev:request-${kind}`
++  return href(view.value.order, relation) || href(view.value.payment?.receipt, relation)
++}
++
++function submitOrder(target: string, body: Payload, success: string) {
++  void submit('order', target, body, success)
++}
++
++onMounted(refresh)
++onUnmounted(() => {
++  currentRead?.abort()
++  window.clearTimeout(deadlineRead)
++})
++</script>
++
++<template>
++  <a class="skip-link" href="#main-content">跳到办理区</a>
++  <header class="masthead">
++    <div class="shell masthead-inner">
++      <p class="wordmark"><span class="brand-mark" aria-hidden="true"></span>采供台</p>
++      <div class="role-switch" role="group" aria-label="切换办理角色">
++        <button type="button" :aria-pressed="side === 'buyer'" :disabled="writing" @click="selectSide('buyer')">采购方</button>
++        <button type="button" :aria-pressed="side === 'supplier'" :disabled="writing" @click="selectSide('supplier')">供货方</button>
++      </div>
++    </div>
++  </header>
++
++  <main id="main-content" class="shell" tabindex="-1">
++    <section class="intro" aria-labelledby="page-title">
++      <div>
++        <p class="eyebrow">采购履约</p>
++        <h1 id="page-title">商品订单</h1>
++        <p class="intro-copy">从询价到开票，在同一笔订单中查看办理进度与凭证。</p>
++      </div>
++      <button class="secondary" type="button" :disabled="reading || writing" @click="refresh">刷新进度</button>
++    </section>
++
++    <div class="work-grid">
++      <aside class="overview" aria-labelledby="overview-title">
++        <p class="eyebrow">当前单据</p>
++        <h2 id="overview-title">订单概览</h2>
++        <dl class="facts overview-facts">
++          <div><dt>办理角色</dt><dd>{{ side === 'buyer' ? '采购方' : '供货方' }}</dd></div>
++          <div v-if="view.inquiry"><dt>货号</dt><dd class="identifier">{{ view.inquiry.sku }}</dd></div>
++          <div v-if="view.inquiry"><dt>订购数量</dt><dd>{{ view.inquiry.quantity }} 件</dd></div>
++          <div v-if="view.order"><dt>合同编号</dt><dd class="identifier">{{ view.order.id }}</dd></div>
++        </dl>
++        <p class="overview-note">切换角色不会切换单据。可办事项与办理期限以服务返回为准。</p>
++      </aside>
++
++      <div class="work-area">
++        <div class="feedback" role="status" aria-atomic="true">
++          <p v-if="notice" ref="noticeElement" class="notice" tabindex="-1">{{ notice }}</p>
++          <p v-if="reading" class="loading">正在读取最新进度…</p>
++        </div>
++        <div v-if="writeError || readError" class="errors" role="alert">
++          <p v-if="writeError">提交失败：{{ writeError }}</p>
++          <p v-if="readError">读取失败：{{ readError }} 请点击「刷新进度」重试。</p>
++        </div>
++
++        <ol class="timeline" aria-label="订单办理阶段">
++          <li class="stage" aria-labelledby="inquiry-title">
++            <header class="stage-header">
++              <span class="stage-number" aria-hidden="true">01</span>
++              <h2 id="inquiry-title">询价</h2>
++              <span class="badge" :class="{ recorded: view.inquiry }">{{ view.inquiry ? '已发出' : '未发出' }}</span>
++            </header>
++            <dl v-if="view.inquiry" class="facts">
++              <div><dt>询价编号</dt><dd class="identifier">{{ view.inquiry.id }}</dd></div>
++              <div><dt>发出时间</dt><dd><time :datetime="view.inquiry.started_at">{{ time(view.inquiry.started_at) }}</time></dd></div>
++              <div><dt>询价截止</dt><dd><time :datetime="view.inquiry.expired_at">{{ time(view.inquiry.expired_at) }}</time></dd></div>
++            </dl>
++            <form v-else-if="!readError && href(view.root, 'ev:open-inquiry')" class="stage-form" @submit.prevent="openInquiry">
++              <label for="sku">货号
++                <input id="sku" v-model.trim="sku" name="sku" type="text" required :disabled="reading || writing" />
++              </label>
++              <label for="quantity">订购数量
++                <input id="quantity" v-model="quantity" name="quantity" type="number" min="1" step="1" required :disabled="reading || writing" />
++              </label>
++              <button class="primary" type="submit" :disabled="reading || writing">发起询价</button>
++            </form>
++            <p v-else-if="!reading && !readError" class="stage-note">当前会话没有询价。可切换到采购方发起询价。</p>
++          </li>
++
++          <li class="stage" aria-labelledby="quotation-title">
++            <header class="stage-header">
++              <span class="stage-number" aria-hidden="true">02</span>
++              <h2 id="quotation-title">报价</h2>
++              <span class="badge" :class="{ recorded: view.quotation }">{{ view.quotation ? '已提交' : '未提交' }}</span>
++            </header>
++            <dl v-if="view.quotation" class="facts">
++              <div><dt>报价编号</dt><dd class="identifier">{{ view.quotation.id }}</dd></div>
++              <div><dt>每件单价</dt><dd>{{ money(view.quotation.unit_price_minor) }}</dd></div>
++              <div><dt>整单报价</dt><dd class="amount">{{ money(view.quotation.quoted_total_minor) }}</dd></div>
++              <div><dt>报价时间</dt><dd><time :datetime="view.quotation.started_at">{{ time(view.quotation.started_at) }}</time></dd></div>
++              <div><dt>报价截止</dt><dd><time :datetime="view.quotation.expired_at">{{ time(view.quotation.expired_at) }}</time></dd></div>
++            </dl>
++            <p v-else class="stage-note">尚无报价凭证。</p>
++            <button v-if="!readError && href(view.inquiry, 'ev:propose-quotation')" class="primary" type="button" :disabled="reading || writing" @click="quote">提交报价</button>
++          </li>
++
++          <li class="stage" aria-labelledby="order-title">
++            <header class="stage-header">
++              <span class="stage-number" aria-hidden="true">03</span>
++              <h2 id="order-title">合同</h2>
++              <span class="badge" :class="{ recorded: view.order }">{{ view.order ? '已签署' : '未签署' }}</span>
++            </header>
++            <dl v-if="view.order" class="facts">
++              <div><dt>合同编号</dt><dd class="identifier">{{ view.order.id }}</dd></div>
++              <div><dt>合同金额</dt><dd class="amount">{{ money(view.order.total_amount_minor) }}</dd></div>
++              <div><dt>签署时间</dt><dd><time :datetime="view.order.signed_at">{{ time(view.order.signed_at) }}</time></dd></div>
++            </dl>
++            <p v-else class="stage-note">尚无订单合同。</p>
++            <button v-if="!readError && href(view.quotation, 'ev:sign-commodity-order')" class="primary" type="button" :disabled="reading || writing" @click="sign">按报价签约</button>
++          </li>
++
++          <FulfillmentCard
++            v-for="kind in kinds"
++            :key="`${side}-${kind}`"
++            :kind="kind"
++            :stage="view[kind]"
++            :request-href="!readError ? orderAction(kind) : undefined"
++            :confirm-href="!readError ? href(view[kind]?.request, `ev:confirm-${kind}`) : undefined"
++            :busy="reading || writing"
++            @submit="submitOrder"
++          />
++        </ol>
++      </div>
++    </div>
++  </main>
++</template>
+--- /dev/null
++++ b/frontend/src/FulfillmentCard.vue
+@@ -0,0 +1,100 @@
++<script setup lang="ts">
++import { ref } from 'vue'
++import type { Payload } from './api'
++import { money, time } from './workflow'
++import type { Fulfillment, Kind } from './workflow'
++
++const props = defineProps<{
++  kind: Kind
++  stage?: Fulfillment
++  requestHref?: string
++  confirmHref?: string
++  busy: boolean
++}>()
++const emit = defineEmits<{ submit: [target: string, body: Payload, success: string] }>()
++
++const stages = {
++  payment: { index: '04', title: '付款', receipt: '付款回执' },
++  delivery: { index: '05', title: '交付', receipt: '交付回执' },
++  invoice: { index: '06', title: '开票', receipt: '发票凭证' },
++}
++const proof = ref('')
++const note = ref('')
++const delivered = ref<number | ''>('')
++
++function apply() {
++  if (!props.requestHref) return
++  emit('submit', props.requestHref, {}, `已申请${stages[props.kind].title}。`)
++}
++
++function confirm() {
++  if (!props.confirmHref) return
++  const body: Payload = {}
++  if (props.kind === 'payment') body.payment_proof_id = proof.value
++  if (props.kind === 'delivery') {
++    body.dispatch_note_id = note.value
++    body.delivered_quantity = Number(delivered.value)
++  }
++  emit('submit', props.confirmHref, body, `已确认${stages[props.kind].title}。`)
++}
++</script>
++
++<template>
++  <li class="stage" :aria-labelledby="`${kind}-title`">
++    <header class="stage-header">
++      <span class="stage-number" aria-hidden="true">{{ stages[kind].index }}</span>
++      <h2 :id="`${kind}-title`">{{ stages[kind].title }}</h2>
++      <span class="badge" :class="{ recorded: stage?.receipt }">
++        {{ stage?.receipt ? '已有回执' : stage ? '已申请' : '未申请' }}
++      </span>
++    </header>
++
++    <template v-if="stage">
++      <dl class="facts">
++        <div><dt>申请编号</dt><dd class="identifier">{{ stage.request.id }}</dd></div>
++        <div v-if="stage.request.requestState">
++          <dt>申请状态</dt>
++          <dd>{{ stage.request.requestState === 'completed' ? '已完成' : stage.request.requestState === 'open' ? '未完成' : stage.request.requestState }}</dd>
++        </div>
++        <div><dt>申请时间</dt><dd><time :datetime="stage.request.started_at">{{ time(stage.request.started_at) }}</time></dd></div>
++        <div><dt>办理截止</dt><dd><time :datetime="stage.request.expired_at">{{ time(stage.request.expired_at) }}</time></dd></div>
++      </dl>
++      <section v-if="stage.receipt" class="receipt" :aria-labelledby="`${kind}-receipt-title`">
++        <h3 :id="`${kind}-receipt-title`">{{ stages[kind].receipt }}</h3>
++        <dl class="facts">
++          <div><dt>凭证编号</dt><dd class="identifier">{{ stage.receipt.id }}</dd></div>
++          <div v-if="stage.receipt.payment_proof_id !== undefined"><dt>支付流水号</dt><dd class="identifier">{{ stage.receipt.payment_proof_id }}</dd></div>
++          <div v-if="stage.receipt.paid_minor !== undefined"><dt>实付金额</dt><dd class="amount">{{ money(stage.receipt.paid_minor) }}</dd></div>
++          <div v-if="stage.receipt.dispatch_note_id !== undefined"><dt>发货单号</dt><dd class="identifier">{{ stage.receipt.dispatch_note_id }}</dd></div>
++          <div v-if="stage.receipt.delivered_quantity !== undefined"><dt>交付数量</dt><dd>{{ stage.receipt.delivered_quantity }} 件</dd></div>
++          <div v-if="stage.receipt.invoice_number !== undefined"><dt>发票号</dt><dd class="identifier">{{ stage.receipt.invoice_number }}</dd></div>
++          <div v-if="stage.receipt.invoiced_minor !== undefined"><dt>票面金额</dt><dd class="amount">{{ money(stage.receipt.invoiced_minor) }}</dd></div>
++          <div><dt>确认时间</dt><dd><time :datetime="stage.receipt.confirmed_at">{{ time(stage.receipt.confirmed_at) }}</time></dd></div>
++        </dl>
++      </section>
++    </template>
++    <p v-else class="stage-note">尚无{{ stages[kind].title }}申请。</p>
++
++    <button v-if="requestHref" class="primary" type="button" :disabled="busy" @click="apply">
++      申请{{ stages[kind].title }}
++    </button>
++
++    <form v-if="confirmHref" class="stage-form" @submit.prevent="confirm">
++      <label v-if="kind === 'payment'" for="payment-proof">
++        支付流水号
++        <input id="payment-proof" v-model.trim="proof" name="payment_proof_id" type="text" required :disabled="busy" />
++      </label>
++      <template v-if="kind === 'delivery'">
++        <label for="dispatch-note">
++          发货单号
++          <input id="dispatch-note" v-model.trim="note" name="dispatch_note_id" type="text" required :disabled="busy" />
++        </label>
++        <label for="delivered-quantity">
++          交付数量
++          <input id="delivered-quantity" v-model="delivered" name="delivered_quantity" type="number" min="1" step="1" required :disabled="busy" />
++        </label>
++      </template>
++      <button class="primary" type="submit" :disabled="busy">确认{{ stages[kind].title }}</button>
++    </form>
++  </li>
++</template>
+--- /dev/null
++++ b/frontend/src/api.ts
+@@ -0,0 +1,88 @@
++export type Side = 'buyer' | 'supplier'
++export type Context = 'negotiation' | 'order'
++export type Payload = Record<string, string | number>
++
++const roles: Record<Context, Record<Side, string>> = {
++  negotiation: {
++    buyer: 'afcb98fa-15d1-5ab4-9b33-78b41085755d',
++    supplier: 'bcf7ec24-960e-5c7d-b93e-c00e2744e37b',
++  },
++  order: {
++    buyer: '7e478f09-9208-5ddf-92c7-d48551a25827',
++    supplier: '156330a3-78e1-56eb-a7d0-f5a95e2247e2',
++  },
++}
++
++interface Link {
++  href: string
++  templated?: boolean
++}
++
++export interface Hal {
++  _links: Record<string, Link | Link[]>
++}
++
++export interface Document extends Hal {
++  id: string
++}
++
++interface Problem {
++  code?: string
++  detail?: string
++  errors?: { pointer?: string }[]
++  capabilityRef?: { errorCode?: string; retryable?: boolean }
++}
++
++export function href(resource: Hal | undefined, relation: string): string | undefined {
++  const link = resource?._links[relation]
++  const resolved = Array.isArray(link) ? link.find(item => !item.templated) : link
++  return resolved?.templated ? undefined : resolved?.href
++}
++
++function proxyUrl(href: string): string {
++  const { pathname, search } = new URL(href, window.location.origin)
++  const path = pathname.startsWith('/api/') ? pathname : `/api${pathname}`
++  return path + search
++}
++
++async function request<T extends Hal>(side: Side, context: Context, href: string, init: RequestInit): Promise<T> {
++  const role = roles[context][side]
++  const headers = new Headers(init.headers)
++  headers.set('Accept', 'application/hal+json, application/problem+json')
++  headers.set('x-evidence-role', role)
++  headers.set('x-evidence-actor', `fixture-a:${role}`)
++
++  const response = await fetch(proxyUrl(href), { ...init, headers, cache: 'no-store' })
++  if (!response.ok) {
++    const problem: Problem = response.headers.get('content-type')?.includes('json')
++      ? await response.json()
++      : {}
++    const pointers = problem.errors?.flatMap(item => item.pointer ? [item.pointer] : [])
++    const capability = problem.capabilityRef
++    const details = [
++      problem.detail || `服务返回 HTTP ${response.status}`,
++      problem.code,
++      pointers?.length ? `字段：${pointers.join('、')}` : undefined,
++      capability?.errorCode,
++      capability?.retryable ? '服务标记为可重试' : undefined,
++    ]
++    throw new Error(details.filter(Boolean).join(' · '))
++  }
++  return response.json()
++}
++
++export function readDocument<T extends Hal>(side: Side, context: Context, href: string, signal: AbortSignal): Promise<T> {
++  return request<T>(side, context, href, { signal })
++}
++
++export function createDocument(side: Side, context: Context, href: string, body: Payload, idempotencyKey?: string): Promise<Document> {
++  const headers = new Headers({ 'Content-Type': 'application/json' })
++  if (idempotencyKey) headers.set('Idempotency-Key', idempotencyKey)
++  return request<Document>(side, context, href, { method: 'POST', headers, body: JSON.stringify(body) })
++}
++
++export function errorMessage(error: unknown): string {
++  return error instanceof TypeError
++    ? '无法连接采供服务，请检查连接后重试。'
++    : error instanceof Error ? error.message : '办理失败，请重试。'
++}
+--- /dev/null
++++ b/frontend/src/main.ts
+@@ -0,0 +1,5 @@
++import { createApp } from 'vue'
++import App from './App.vue'
++import './styles.css'
++
++createApp(App).mount('#app')
+--- /dev/null
++++ b/frontend/src/styles.css
+@@ -0,0 +1,177 @@
++:root {
++  color-scheme: light;
++  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
++  background: #f3f5f2;
++  color: #172720;
++  font-synthesis: none;
++  line-height: 1.55;
++  --paper: #fff;
++  --ink: #172720;
++  --muted: #4e6659;
++  --line: #d4dfd7;
++  --forest: #164936;
++  --wash: #e7f1e9;
++  --radius: 1rem;
++}
++
++*, *::before, *::after { box-sizing: border-box; }
++html { scroll-padding-block-start: 5.5rem; }
++body, h1, h2, h3, p, dl, dd { margin: 0; }
++button, input { font: inherit; }
++button { cursor: pointer; }
++button:disabled { cursor: wait; opacity: .65; }
++:focus-visible { outline: 3px solid #17754e; outline-offset: 3px; }
++
++.shell { width: min(70rem, 100% - 3rem); margin-inline: auto; }
++.skip-link {
++  position: fixed;
++  z-index: 3;
++  inset: .75rem auto auto 1rem;
++  padding: .6rem 1rem;
++  transform: translateY(-180%);
++  border-radius: .5rem;
++  background: var(--paper);
++  color: var(--forest);
++}
++.skip-link:focus { transform: none; }
++
++.masthead {
++  position: sticky;
++  inset-block-start: 0;
++  z-index: 2;
++  border-bottom: 1px solid var(--line);
++  background: var(--paper);
++}
++.masthead-inner { display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between; gap: .75rem; }
++.wordmark { display: flex; align-items: center; gap: .625rem; color: var(--forest); font-size: 1.125rem; font-weight: 750; white-space: nowrap; }
++.brand-mark {
++  display: inline-block;
++  flex: 0 0 1.95rem;
++  aspect-ratio: 1;
++  border: .4rem solid var(--forest);
++  border-inline-end-color: #79a488;
++  border-radius: .6rem;
++}
++.role-switch {
++  display: flex;
++  gap: .25rem;
++  padding: .25rem;
++  border: 1px solid var(--line);
++  border-radius: .75rem;
++  background: #f3f5f2;
++}
++.role-switch button {
++  min-height: 2.75rem;
++  border: 0;
++  border-radius: .5rem;
++  padding-inline: .85rem;
++  background: transparent;
++  color: var(--ink);
++  font-weight: 650;
++  white-space: nowrap;
++}
++.role-switch button[aria-pressed='true'] { background: var(--forest); color: var(--paper); }
++.role-switch button[aria-pressed='false']:hover:not(:disabled) { background: var(--wash); }
++
++.intro {
++  display: flex;
++  align-items: end;
++  justify-content: space-between;
++  flex-wrap: wrap;
++  gap: 1rem;
++  margin-block: 3rem 2rem;
++  padding-block-end: 1.5rem;
++  border-block-end: 1px solid var(--line);
++}
++.eyebrow { color: var(--muted); font-size: .875rem; font-weight: 720; letter-spacing: .08em; }
++h1 { margin-block: .25rem .45rem; font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: -.04em; }
++h2 { font-size: 1.25rem; line-height: 1.3; }
++h3 { font-size: 1rem; }
++.intro-copy, .stage-note, .loading { color: var(--muted); }
++
++.work-grid { display: grid; grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr); align-items: start; gap: 1.5rem; padding-block-end: 3rem; }
++.overview {
++  padding: 1.5rem;
++  border: 1px solid #2e5e49;
++  border-radius: var(--radius);
++  background: #183d2f;
++  color: #fff;
++}
++.overview h2 { margin-block: .35rem 1rem; font-size: 1.5rem; }
++.overview .eyebrow, .overview dt, .overview-note { color: #d3e6d9; }
++.overview-facts { padding-block: 1rem; border-block: 1px solid #52806a; }
++.overview-note { margin-block-start: 1rem; font-size: .875rem; }
++
++.feedback p, .errors { margin-block-end: .75rem; padding: .75rem 1rem; border-radius: .65rem; }
++.loading { background: var(--paper); border: 1px solid var(--line); }
++.notice { border: 1px solid #83af90; background: var(--wash); color: #124229; }
++.errors { border: 1px solid #c98475; background: #fff1ee; color: #7f2a1b; overflow-wrap: anywhere; }
++.errors p + p { margin-block-start: .375rem; }
++
++.timeline { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
++.stage { min-width: 0; padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
++.stage-header { display: flex; align-items: center; gap: .75rem; margin-block-end: .875rem; }
++.stage-number {
++  display: grid;
++  flex: 0 0 2.25rem;
++  place-items: center;
++  aspect-ratio: 1;
++  border-radius: .5rem;
++  background: var(--wash);
++  color: var(--forest);
++  font-size: .875rem;
++  font-weight: 750;
++  font-variant-numeric: tabular-nums;
++}
++.badge {
++  margin-inline-start: auto;
++  border: 1px solid var(--line);
++  border-radius: 2rem;
++  padding: .25rem .625rem;
++  background: #f3f5f2;
++  color: var(--muted);
++  font-size: .8125rem;
++  font-weight: 650;
++  white-space: nowrap;
++}
++.badge.recorded { border-color: #9cbea4; background: var(--wash); color: #204a32; }
++.facts { display: grid; gap: .5rem; }
++.facts > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); align-items: baseline; gap: .375rem .75rem; }
++.facts dt { color: var(--muted); font-size: .875rem; }
++.facts dd { min-width: 0; overflow-wrap: anywhere; }
++.identifier { font-variant-numeric: tabular-nums; }
++.amount { font-weight: 750; font-variant-numeric: tabular-nums; }
++.receipt { margin-block-start: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: .65rem; background: #f3f7f3; }
++.receipt h3 { margin-block-end: .625rem; color: var(--forest); }
++
++.stage-form { display: grid; justify-items: start; gap: .75rem; }
++.stage-form label { display: grid; gap: .3rem; width: min(100%, 23rem); font-weight: 650; }
++.stage-form input {
++  width: 100%;
++  min-width: 0;
++  min-height: 2.75rem;
++  padding: .5rem .75rem;
++  border: 1px solid #798d80;
++  border-radius: .5rem;
++  background: var(--paper);
++  color: var(--ink);
++}
++.primary, .secondary { min-height: 2.75rem; border: 1px solid var(--forest); border-radius: .5rem; padding: .5rem 1rem; font-weight: 700; }
++.primary { background: var(--forest); color: var(--paper); }
++.secondary { background: var(--paper); color: var(--forest); }
++.primary:hover:not(:disabled) { background: #103526; }
++.secondary:hover:not(:disabled) { background: var(--wash); }
++.stage > .primary, .stage > .facts + .stage-form, .receipt + .stage-form { margin-block-start: 1rem; }
++
++@media (max-width: 48rem) {
++  .shell { width: min(70rem, 100% - 2rem); }
++  .intro { margin-block-start: 1.75rem; }
++  .work-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
++  .overview, .stage { padding: 1rem; }
++}
++
++@media (max-width: 25rem) {
++  .shell { width: calc(100% - 1.5rem); }
++  .role-switch button { padding-inline: .6rem; }
++  .facts > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
++}
+--- /dev/null
++++ b/frontend/src/workflow.ts
+@@ -0,0 +1,101 @@
++import { href, readDocument } from './api'
++import type { Document, Hal, Side } from './api'
++
++export type Kind = 'payment' | 'delivery' | 'invoice'
++
++interface WindowDocument extends Document {
++  started_at: string
++  expired_at: string
++}
++
++interface Inquiry extends WindowDocument {
++  sku: string
++  quantity: number
++}
++
++interface Quotation extends WindowDocument {
++  unit_price_minor: number
++  quoted_total_minor: number
++}
++
++interface Order extends Document {
++  sku: string
++  quantity: number
++  unit_price_minor: number
++  total_amount_minor: number
++  signed_at: string
++}
++
++interface FulfillmentRequest extends WindowDocument {
++  requestState: string
++}
++
++interface Receipt extends Document {
++  confirmed_at: string
++  payment_proof_id?: string
++  paid_minor?: number
++  dispatch_note_id?: string
++  delivered_quantity?: number
++  invoice_number?: string
++  invoiced_minor?: number
++}
++
++export interface Fulfillment {
++  request: FulfillmentRequest
++  receipt?: Receipt
++}
++
++export interface Flow {
++  root?: Hal
++  inquiry?: Inquiry
++  quotation?: Quotation
++  order?: Order
++  payment?: Fulfillment
++  delivery?: Fulfillment
++  invoice?: Fulfillment
++}
++
++export async function readFlow(side: Side, focus: string | undefined, signal: AbortSignal): Promise<Flow> {
++  if (!focus) return { root: await readDocument<Hal>(side, 'negotiation', '/', signal) }
++
++  const inquiry = await readDocument<Inquiry>(side, 'negotiation', focus, signal)
++  const quotationHref = href(inquiry, 'ev:proposals')
++  if (!quotationHref) return { inquiry }
++
++  const quotation = await readDocument<Quotation>(side, 'negotiation', quotationHref, signal)
++  const orderHref = href(quotation, 'ev:contracts')
++  if (!orderHref) return { inquiry, quotation }
++
++  const order = await readDocument<Order>(side, 'order', orderHref, signal)
++  async function fulfillment(kind: Kind): Promise<Fulfillment | undefined> {
++    const requestHref = href(order, `ev:child-${kind}`)
++    if (!requestHref) return undefined
++
++    const request = await readDocument<FulfillmentRequest>(side, 'order', requestHref, signal)
++    const receiptHref = href(request, 'ev:result')
++    const receipt = receiptHref ? await readDocument<Receipt>(side, 'order', receiptHref, signal) : undefined
++    return { request, receipt }
++  }
++
++  const [payment, delivery, invoice] = await Promise.all([
++    fulfillment('payment'), fulfillment('delivery'), fulfillment('invoice'),
++  ])
++  return { inquiry, quotation, order, payment, delivery, invoice }
++}
++
++const yuan = new Intl.NumberFormat('zh-CN', {
++  minimumFractionDigits: 2,
++  maximumFractionDigits: 2,
++})
++
++export function money(minor: number): string {
++  return `${yuan.format(minor / 100)} 元`
++}
++
++const utc = new Intl.DateTimeFormat('zh-CN', {
++  dateStyle: 'medium', timeStyle: 'medium', timeZone: 'UTC', hour12: false,
++})
++
++export function time(value: string): string {
++  return `${utc.format(new Date(value))} UTC`
++}
+--- /dev/null
++++ b/service.md
+@@ -0,0 +1,51 @@
++# 后端交接
++
++实现位于 `backend/src/main`。Spring Boot 通过现有数据源配置连接 MySQL 8.4，启动时执行 `schema.sql`；业务资源、关联和幂等记录均存于数据库。目录初始化只提供案例规定的 `cotton-01` 单价 1250 分，不创建任何业务单据，也不覆盖已有目录价格。服务端和 Vite 代理使用相同的 API 路径：服务直接访问 `/`，浏览器经 `/api/` 进入；HAL 地址及 Location 是相对于 API 源的路径，经代理调用时加 `/api` 前缀。
++
++## 身份与时钟
++
++每次请求发送 `x-evidence-role: <角色 UUID>` 和 `x-evidence-actor: fixture-a:<同一角色 UUID>`。`fixture-b` 也是有效的本地测试主体，但与 `fixture-a` 隔离。身份无效返回 401，有效角色无权执行操作返回 403，不能访问其他主体的单据（404）。这些标头只用于本地角色切换，不是生产登录。
++
++| 角色 | UUID |
++| --- | --- |
++| 磋商采购 | `afcb98fa-15d1-5ab4-9b33-78b41085755d` |
++| 磋商供货 | `bcf7ec24-960e-5c7d-b93e-c00e2744e37b` |
++| 订单采购 | `7e478f09-9208-5ddf-92c7-d48551a25827` |
++| 订单供货 | `156330a3-78e1-56eb-a7d0-f5a95e2247e2` |
++| 税务服务 | `942e3e12-91ff-5c99-8a5d-9e7ca9e33d77` |
++
++可选 `x-evidence-asof` 指定本次操作的 UTC ISO 时刻，例如 `2026-07-01T12:00:00Z`；缺省取服务当前时刻。期限起点和终点都可办理。磋商与订单角色不能互代。`GET /` 按上下文和角色给出列表入口及可执行的创建动作。
++
++## 写入与导航
++
++| POST 路径 | 角色 | JSON |
++| --- | --- | --- |
++| `/inquiries` | 磋商采购 | `sku`、`quantity`；可选 `sku_id` |
++| `/inquiries/{id}/quotation` | 磋商供货 | `{}` |
++| `/inquiries/{id}/quotation/commodity-orders` | 磋商采购 | 原 `sku`、`quantity`、`unit_price_minor` |
++| `/commodity-orders` | 订单采购 | `sku`、`quantity`、`unit_price_minor` |
++| `/commodity-orders/{id}/payment` | 订单供货 | `{}` |
++| `/commodity-orders/{id}/payment/confirmation` | 订单采购 | `payment_proof_id` |
++| `/commodity-orders/{id}/delivery` | 订单采购 | `{}` |
++| `/commodity-orders/{id}/delivery/confirmation` | 订单供货 | `dispatch_note_id`、`delivered_quantity` |
++| `/commodity-orders/{id}/invoice` | 订单采购 | `{}` |
++| `/commodity-orders/{id}/invoice/confirmation` | 订单供货或税务 | `{}` |
++
++- 询价、报价窗口分别为 72、48 小时，期限独立。询价和报价的关联从 `ev:proposals` 读取，报价和合同的关联从 `ev:contracts`、`ev:proposal` 双向读取。跟随报价上的签约动作前保持磋商采购角色，读取合同及办理履约时切换相应订单角色。也可 `GET /inquiries/{id}/quotation/commodity-orders` 在磋商上下文查看关联订单，仅履约入口需要订单上下文。
++- 付款、交付、开票申请窗口分别为 24、72、48 小时。实付等于合同总额，开票等于实付，且交付和开票均须先付款。申请默认 `open`；足额交付后为 `completed`，部分交付会保留回执但仍未完成，逾期未完成为 `breached`。已有回执的申请不可再次确认。票号取本次真实开票申请的 ID。
++- 合同的 `ev:request-{kind}` 和申请的 `ev:confirm-{kind}` 是动作；`ev:child-{kind}`、`ev:result` 是凭证导航。付款回执也会向采购角色提供尚未办理的交付、开票入口。子路径支持 GET；申请和回执也可分别通过 `/{kind}-requests/{id}`、`/{kind}-confirmations/{id}` 读取。外部能力失败在动作提交时返回，清除故障后可重试未产生凭证的动作。
++- 成功 POST 返回 201、`Location` 及 HAL 文档；GET 返回 200。资源包含 `id`、`_links.self.href`。`GET /inquiries` 和 `GET /commodity-orders` 在 `_embedded` 中返回对应的 `ev:` 集合，按创建顺序最新优先。`limit` 为 1–100，默认 20；翻页使用 `next` 或传回 `nextCursor`。
++- GET 提供 ETag；条件不满足时，`If-Match` 返回 412，`If-None-Match` 匹配返回 304。实体标签覆盖当前角色可见的表示，包括当前时间下的动作和状态。
++- 两个根集合的 POST 都需要 `Idempotency-Key`。同一身份的相同键与相同 JSON 对象重放时仍返回 201 和同一 ID；键相同、内容不同返回 422 `idempotency.conflict`。其他单例写入由事务和唯一约束保证并发不重复，后续提交返回 409 `state.conflict`。
++
++## 错误与复验
++
++业务错误为 `application/problem+json`。缺字段、字段类型或数值无效时为 422 `input.invalid`，提交服务计算字段或其他不可写字段时为 422 `input.forbiddenField`；字段错误通过 `errors[].pointer` 定位。签约条款不一致、签约时间超出报价窗口时为 409 `guard.rejected`。
++
++`RFP_FAILURE_FILE` 可选，每次报价、确认开票时读取。无目录价或包含 `QUOTE_EXPIRED` 时，报价返回 409。发票能力的 `ISSUANCE_REJECTED` 返回 422（不可重试），`UPSTREAM_BAD_GATEWAY` 返回 502、`TAX_SERVICE_UNAVAILABLE` 返回 503（可重试）。能力失败使用 `capability.rejected`，响应的 `capabilityRef` 包含 `roleRef`、`operation`、`errorCode`、`retryable`；失败不生成凭证。
++
++已用 Java 17 解析新增 Java 源文件，未编译构建、启动服务或运行集成测试。交评分方检查 MySQL 初始化、浏览器双角色办理、并发与幂等、截止点和故障恢复。
++
++实际材料：`spec.md`；现有 `backend/pom.xml`、启动类、数据源配置、`compose.yaml` 和 `frontend/vite.config.ts`；`reference/.evidence/delivery/release/openapi.json`、`reference/.evidence/delivery/implementation/interactions.md`、`reference/.evidence/acceptance/evidence-acceptance.json` 用于核对字段、路由和能力错误，不用于回放。已协调隔离测试身份与跨上下文链接，无未决疑问、无阻塞。
++
++EVENTS: [{"at":"2026-12-24T01:33:58Z","type":"start","id":"backend"},{"at":"2026-12-24T01:44:28Z","type":"clarification","id":"fixture-b-isolation"},{"at":"2026-12-24T01:44:28Z","type":"clarification","id":"canonical-hal-links"},{"at":"2026-12-24T01:44:28Z","type":"handoff","id":"backend-src-main-service-md"},{"at":"2026-12-24T01:44:28Z","type":"end","id":"backend"}]
+--- /dev/null
++++ b/client.md
+@@ -0,0 +1,22 @@
++# 前端交接 · 采供台
++
++## 入口和行为
++
++`frontend/index.html` 通过 `frontend/src/main.ts` 启动 Vue 应用。在真实后端和 MySQL 就绪、依赖由复验方准备后，在 `frontend` 执行 `npm run dev`，打开 `http://127.0.0.1:5173/`。现有 Vite 配置将 `/api` 代理至 `http://127.0.0.1:8080`；后端地址或前端端口变更时分别设置 `API_TARGET`、`RFP_UI_PORT`。复验方可用现有的 `npm run build` 做严格类型检查和构建。
++
++首次在新浏览器会话打开时使用采购方。会话仅保存所选角色和当前询价的服务链接，不保存订单数据或回执。切换角色或刷新页面都会重新请求真实服务；从询价依次跟随报价、合同、申请和回执链接，磋商和履约分别使用对应身份。办理按钮由当前 HAL 响应的动作链接决定，浏览器不计算金额，不自行裁决权限或期限。失败会显示服务错误并重新读取可用动作，可使用「刷新进度」再次读取。
++
++## 页面复验
++
++1. 在采购方填写「货号」`cotton-01`、「订购数量」`12`，点「发起询价」。切换供货方后点「提交报价」，检查报价 `150.00 元`，并记录报价编号。
++2. 切换采购方，点「按报价签约」，检查合同金额 `150.00 元`。在付款前确认交付和开票申请没有出现。
++3. 切换供货方点「申请付款」；切回采购方，填写自选的「支付流水号」后点「确认付款」，检查实付 `150.00 元`。
++4. 采购方点「申请交付」，切换供货方填写自选的「发货单号」和「交付数量」`12` 后确认。切回采购方申请开票，再切到供货方确认开票。
++5. 检查付款、交付、开票三个区块同时保留填写的支付流水号、发货单号，以及服务返回的发票号和 `150.00 元` 票面金额；刷新页面再切换角色，核对仍为同笔凭证，已办动作不再出现。窄屏下重复操作，核对无需横向滚动即可填写表单和读取编号。
++6. 可配合服务故障文件复验失败恢复：开票服务拒绝时确认出现错误、无发票凭证；移除故障后刷新进度，按服务重新给出的动作办理。错角色、错价、过期、未支付和重复回执的拒绝，由 API 验收用例复验；页面不会提供手工改价或越权入口。
++
++## 材料与协调
++
++使用 `spec.md`、本地 `frontend/index.html`、`frontend/package.json`、`frontend/vite.config.ts`、`frontend/tsconfig.json`；参考 `.evidence/delivery/release/openapi.json`（位于 `reference/`）中的字段和关系名，实际地址以在线响应为准。未使用发布物示例数据或场景回放。已与服务岗明确报价的 `ev:contracts` 指向订单详情并按订单角色读取，`ev:proposals` 和 `ev:result` 指向各自领域内可读详情。未决疑问：无。阻塞：无。已静态复核，未安装依赖、启动服务、运行构建或集成测试。读取了运行时网页指导技能；受控环境禁止联网和安装，未运行其外部查询。
++
++EVENTS: [{"at":"2026-12-24T01:33:21Z","type":"start","id":"frontend"},{"at":"2026-12-24T01:35:49Z","type":"clarification","id":"hal-link-contexts"},{"at":"2026-12-24T01:42:36Z","type":"handoff","id":"frontend/src+client.md"},{"at":"2026-12-24T01:42:36Z","type":"end","id":"frontend"}]
+--- /dev/null
++++ b/acceptance.md
+@@ -0,0 +1,51 @@
++# 采购履约验收
++
++## API 验收
++
++在已连接 MySQL、未注入故障的本机 API 上，用 Node.js 22 运行：
++
++```sh
++node verify.mjs http://127.0.0.1:8080
++```
++
++唯一参数是 API 根地址，请替换为实际地址。脚本只用 Node 内置能力，直接发出真实 HTTP 请求。成功时退出码为 `0`，输出本次合同 ID、支付流水号、发货单号和发票号；失败时退出码为 `1`，标明失败阶段，HTTP 失败附带方法、路径和状态或网络错误。每次运行使用新幂等键和业务编号，会在数据库中留下测试单据，不会清空或复用旧单据。请在验收库运行。
++
++| 验收场景 | 通过条件 |
++| --- | --- |
++| 身份、归属与动作 | 无效身份 `401`、错误角色 `403`、合法的另一主体读取 `404`；根链接和单据动作随角色及可执行状态变化。 |
++| HAL、条件读取和分页 | `201` 的 `Location` 与 `self` 均可读回同一 ID；GET 为 `200`，以返回的 ETag 得到 `304`，用不匹配的 If-Match 得到 `412`；集合摘要含 ID、货号、数量及 `self`，限量翻页可依次找到新旧样本。 |
++| 磋商及订单 | 采购询价、供货报价、采购依约签约；`cotton-01` 12 件按 1250 分计，报价与合同同为 15000 分；从询价、报价及合同按关联链接读回同一业务链，另用 7 件和不同单价复验直签及服务端金额计算。 |
++| 履约 | 未付时申请及直接确认均不能生成交付或发票凭证；付款后依角色办理付款、交付和开票。回执从订单内路径、独立路径和 `ev:result` 读回；实付及票面金额同为 15000 分，完整交付为 `completed`、部分交付不算完成，税务角色也能确认发票。 |
++| 期限与拒绝 | 用 `x-evidence-asof` 精确命中询价 72 小时、报价 48 小时及付款／交付／开票 24／72／48 小时截止端点，端点可办，越界后被拒；缺目录价、改货号／数量／单价、无键、缺字段、非法数值、注入服务器字段均不能创建凭证，验证规格给出的 HTTP 状态、错误码及字段指针。 |
++| 幂等与并发 | 对询价和直签分别验证同键同输入复用 ID、同键不同输入拒绝；在报价、按报价签约、付款申请和三种回执上并发发出同样提交，恰好一个 `201`，其余为 `409 state.conflict`。 |
++
++## 外部故障复验
++
++这些用例由验收方在独立配置下执行，不修改验收脚本参数，也不把故障场景当作正常验证通过。在服务配置的故障文件中一次只放一个故障标记；每种故障使用新业务单据。发送 JSON 的 POST 必须带 `Content-Type: application/json`，根集合 POST 使用新的 `Idempotency-Key`。角色 UUID 使用规格所列值，`x-evidence-role` 填 UUID，`x-evidence-actor` 填 `fixture-a:<同一 UUID>`；用实际当前时刻在期限内完成，或用 `x-evidence-asof` 控制时间。
++
++1. **报价故障：**正常新增 `cotton-01` 询价，设置 `RFP_FAILURE_FILE` 指向含 `QUOTE_EXPIRED` 的文件，供货磋商角色向 `/inquiries/{id}/quotation` 提交 `{}`，应返回 `409`。采购磋商角色 GET 同路径须为 `404`；询价不得出现新报价关联。清除故障后，仍有效的同一询价可由供货方以相同请求建立一份报价。
++2. **开票故障：**正常签约并完成付款，采购订单角色 POST `/commodity-orders/{id}/invoice` 的 `{}`，记录本次申请 ID。设置下表中的一个标记，供货订单角色 POST `/commodity-orders/{id}/invoice/confirmation` 的 `{}`，核对 HTTP 状态、`application/problem+json` 和 `code=capability.rejected`；`capabilityRef` 应包含税务角色引用、开票操作、与注入标记相同的 `errorCode` 和布尔型 `retryable`。GET 回执路径须为 `404`，申请不能出现 `ev:result`。清除故障后，同一未过期申请可成功确认，检查票号使用申请号，票面金额等于实付；再次确认应返回 `409 state.conflict`。
++
++| 开票故障标记 | HTTP 状态 |
++| --- | ---: |
++| `ISSUANCE_REJECTED` | 422 |
++| `UPSTREAM_BAD_GATEWAY` | 502 |
++| `TAX_SERVICE_UNAVAILABLE` | 503 |
++
++## 页面和持久化复验
++
++1. 新会话首次进入应为「采购方」。用键盘可定位「货号」和「订购数量」，输入 `cotton-01`、`12` 后点「发起询价」。记录 URL 或从网络面板记录服务返回的询价 ID。
++2. 点「供货方」再点「提交报价」；切回「采购方」点「按报价签约」。无需选单，询价、报价和合同都应是同一笔业务。核对报价和合同分别显示 150.00 元，并记录合同 ID。
++3. 「供货方」点「申请付款」；「采购方」填唯一的「支付流水号」并点「确认付款」，随后点「申请交付」；「供货方」填唯一的「发货单号」和「交付数量」`12`，点「确认交付」。确认之前不应看到不属于当前角色或已不可执行的动作；付款前不应出现交付或开票入口。
++4. 切回「采购方」点「申请开票」；「供货方」点「确认开票」。完成后同时可见这笔业务的真实支付流水、发货单号、发票号和 150.00 元票面金额；核对实付也是 150.00 元。每次办理要有明确结果，已完成动作不能再创建回执。
++5. 在桌面和手机窄视口分别切换角色并刷新，继续显示同一笔单据及最新进度；控件可访问、可操作，失败有清晰提示。可在一笔未办理的新业务上临时阻断浏览器网络，确认提交不提示假成功；恢复网络后重新读取并完成办理。
++6. 记录 API 返回的合同、付款、交付和开票 ID。在保留 MySQL 数据卷的情况下，仅重启 API，再通过原路径和相同角色 GET，核对原 ID、金额、支付流水、发货单号及发票号，确认结果不依赖服务进程内状态。无需重建库或重复提交。
++
++## 岗位记录
++
++- 交付：`verify.mjs`、`acceptance.md`。
++- 材料：`spec.md` 为验收依据；查阅 `reference/scripts/tasks`，它仅查询交付任务索引，未作为场景或响应来源。与服务岗确认 `fixture-b` 是有效但隔离的主体，且头部角色必须与主体头中的角色一致。
++- 已执行：`node --check verify.mjs`，语法检查通过。未启动应用、数据库或浏览器，未运行集成验收。
++- 未决疑问：无。阻塞：无。
++
++EVENTS: [{"at":"2026-12-24T01:33:19Z","type":"start","id":"acceptance"},{"at":"2026-12-24T01:34:25Z","type":"clarification","id":"isolated-subject-fixture"},{"at":"2026-12-24T01:38:32Z","type":"handoff","id":"verify.mjs+acceptance.md"},{"at":"2026-12-24T01:38:32Z","type":"end","id":"acceptance"}]
+--- /dev/null
++++ b/product.md
+@@ -0,0 +1,52 @@
++# 采供台：询价、签约与履约
++
++## 目标与范围
++
++采购方与供货方围绕同一笔业务交接：采购发询价，供货报价，采购按报价签约，双方办理付款、交付和开票。双方切换角色或刷新后，仍能看到这笔业务的进度及已经出具的单据。角色切换是本地验收入口，不是生产登录；支付流水号与发货单号由经办人录入，不代表页面实际发起支付或仓储作业。
++
++主页面只做经报价签约；订单上下文仍提供独立直签接口。税务服务可通过接口确认开票，不增加第三个浏览器切换按钮。询价、报价、合同、申请与回执均以实际 MySQL 记录为准。目录价与开票是规格指定的本地能力案例；不使用场景回放、硬编码结果或内存账本替代业务写入。
++
++## 经办流程
++
++| 经办人｜页面控件 | 可办条件与服务动作 | 成功后读回 |
++| --- | --- | --- |
++| 采购方｜「货号」「订购数量」「发起询价」 | 由磋商入口 `ev:open-inquiry` 提交 `sku`、`quantity`；接口也接受可选 `sku_id`。 | 询价原条款、发起时间和截止时间；供货方可接手。 |
++| 供货方｜「提交报价」 | 有效询价尚无报价时，经 `ev:propose-quotation` 提交 `{}`。`cotton-01` 的本地目录价为 1250 分/件。 | 报价发起及截止时间、单价、整单报价；询价的 `ev:proposals` 连到报价。 |
++| 采购方｜「按报价签约」 | 报价有效且未签时，经 `ev:sign-commodity-order` 原样提交 `sku`、`quantity`、`unit_price_minor`；页面不把这三个值当作可改的签约条件。 | 合同签署时间、原条款、订单总额；报价的 `ev:contracts` 和合同的 `ev:proposal` 可追溯来源。进入履约时改用订单上下文身份，仍聚焦同一笔单据。 |
++| 供货方｜「申请付款」 | 已签约且未申请付款，经合同的 `ev:request-payment` 提交 `{}`。 | 付款申请及有效期，合同的 `ev:child-payment` 可读申请。 |
++| 采购方｜「支付流水号」「确认付款」 | 付款申请有效且未有回执，经 `ev:confirm-payment` 提交 `payment_proof_id`。 | 付款回执、支付流水号、确认时间、实付额；付款回执给出有权且可办的交付、开票入口。 |
++| 采购方｜「申请交付」 | 已有付款回执且未申请交付，经 `ev:request-delivery` 提交 `{}`。 | 交付申请及有效期，合同的 `ev:child-delivery` 可读申请。 |
++| 供货方｜「发货单号」「交付数量」「确认交付」 | 交付申请有效且未有回执，经 `ev:confirm-delivery` 提交 `dispatch_note_id`、`delivered_quantity`。 | 交付回执、发货单号、实际交付数量、确认时间；足额且按时才将交付申请标为 `completed`。 |
++| 采购方｜「申请开票」 | 已有付款回执且未申请开票，经 `ev:request-invoice` 提交 `{}`。交付和开票是付款后的两条分支，不必等待交付确认。 | 开票申请及有效期，合同的 `ev:child-invoice` 可读申请。 |
++| 供货方｜「确认开票」（税务服务也可走接口） | 开票申请有效且未有回执，经 `ev:confirm-invoice` 提交 `{}`。 | 开票回执、确认时间、发票号、票面金额；无故障时以该申请号为发票号。 |
++
++每种申请的 `ev:result` 指向已有回执，不因待办按钮消失而隐藏凭证。订单直签走 `POST /commodity-orders`，不要求存在询价或报价，签后进入相同的履约规则。直签不提供绕开付款的入口。
++
++## 业务边界与决策
++
++- **身份与可见性。** 浏览器用主体 `fixture-a`，按当前经办环节发 `x-evidence-role` 和 `x-evidence-actor`（`主体:角色 UUID`）。采购磋商用 `afcb98fa-15d1-5ab4-9b33-78b41085755d`，供货磋商用 `bcf7ec24-960e-5c7d-b93e-c00e2744e37b`，订单采购用 `7e478f09-9208-5ddf-92c7-d48551a25827`，订单供货用 `156330a3-78e1-56eb-a7d0-f5a95e2247e2`，税务服务用 `942e3e12-91ff-5c99-8a5d-9e7ca9e33d77`。磋商角色不能代办订单。无效身份是 `401`，错误角色是 `403`，跨主体读取是 `404`；知道凭证编号或链接不构成授权。
++- **权限与进度由服务裁决。** `GET /` 按角色公开集合或创建入口；客户端跟随当前 `_links`，不按角色名、设备时钟或记忆中的状态推算按钮。服务在收到 POST 时重新核对权限、前置单据、有效期和唯一性。已签或已过期的报价不再有签约动作；有回执的申请显示结果，不再给确认入口。付款前没有可办的交付或开票申请，直接提交也返回 `409`。
++- **时间。** 服务使用可选 UTC 请求头 `x-evidence-asof`，缺省用服务当前时刻。询价自发起起 72 小时内可报价；报价自报价起 48 小时内可签约，其有效期独立于询价的报价窗口。付款、交付、开票申请分别自发起起 24、72、48 小时内可确认；开始与截止时刻均在有效区间内。过期操作返回 `409`，修改报价条款或用过期报价签约为 `409 guard.rejected`。页面展示服务返回的时间，不用倒计时决定放行。
++- **金额与字段。** 数量和单价为正整数，单价和总额均以整数分传输；报价总额、合同总额由服务各按数量乘单价计算，实付等于合同总额，票面金额等于实付。页面仅将返回金额格式化为元。业务输入按相应动作提交，服务字段（如总额、发起时间、截止时间、确认时间）不允许用请求写入；禁填或缺少必填分别返回 `422 input.forbiddenField`、`422 input.invalid`。
++- **单据唯一与部分交付。** 根集合的创建提交用 `Idempotency-Key`：同一身份同键同输入重试仍返回 `201` 与原 ID；同键不同输入返回 `422 idempotency.conflict`。子单例不靠幂等键规避限制，重复或并发提交最多产生一份单据，其余返回 `409 state.conflict`。申请 `requestState` 缺省为 `open`；按时记录部分交付可保留真实回执，但不算完成，不能靠第二次确认覆盖或补写。同一份交付回执不能作为足额交付的证据，开票仍以付款为前置。
++- **本地能力失败。** 无目录价或 `RFP_FAILURE_FILE` 含 `QUOTE_EXPIRED` 时，报价返回 `409`，不产生报价。开票能力错误 `ISSUANCE_REJECTED`、`UPSTREAM_BAD_GATEWAY`、`TAX_SERVICE_UNAVAILABLE` 分别为 `422`、`502`、`503`，返回 `capability.rejected` 及带 `roleRef`、`operation`、`errorCode`、`retryable` 的 `capabilityRef`。失败不生成回执或发票；排除故障后，仅当申请仍有效、未确认且服务仍给出动作时可重试。
++
++## 页面交接与复验口径
++
++首次进入为采购方，始终提供「采购方」「供货方」两个固定名称的切换按钮。同一会话只聚焦当前业务，不要求用户进集合手动找单。允许记录用于恢复焦点的服务链接，但不把本地表单数据或历史响应当作单据。切换角色时先移除旧身份的可办动作，再用新身份重读；刷新后沿服务链接读回当前单据、进度和凭证。集合的 `ev:` 嵌入项只是摘要（`id`、`sku`、`quantity`、`self`），从 `self` 取详情；集合按最新优先提供 `cursor`、`limit` 和 `next`。
++
++正常读取用 `200 application/hal+json`；成功提交用 `201` 及 `Location` 定位新凭证，再以服务读回结果更新页面，而不是仅提示“已提交”。GET 用 ETag 支持 `If-None-Match` 命中时 `304`、`If-Match` 不满足时 `412`。错误为 `application/problem+json`，用 `detail` 说明失败、必要时按 `errors[].pointer` 标注对应输入。失败保留可更正的输入；若是过期、重复或权限变化，则重新读取进度，不让旧按钮反复提交。各输入有可访问名称，桌面、手机都能按同一条路径经办并看到结果。
++
++| 复验情景 | 可观察结果 |
++| --- | --- |
++| `cotton-01` 12 件按流程办理 | 报价、合同总额、实付与票面金额均为 `150.00 元`（15000 分）；最后同屏可见本次输入的支付流水号、发货单号，以及服务生成的发票号和票面金额。切换双方与刷新后仍能读到；使用不同数量或流水号时应反映本次数据。 |
++| 刚好在截止时刻、以及超过截止时刻 | 在其余条件满足时，前者可办，后者不能写入新凭证且不再提供动作；对比以服务时间为准。 |
++| 改价签约、越权办单、跨主体读单、跳过付款、已有回执再提交 | 返回各自规定的失败状态；重新读取不见新增凭证，旧回执不被覆盖。 |
++| 部分交付后开票 | 交付回执保留真实数量，交付申请不标为 `completed`，不再提供重复确认；若已支付，开票分支仍独立可办。 |
++| 本地能力报错 | 显示真实失败，不显示成功凭证；故障解除且动作仍有效时可继续经办。 |
++
++## 材料与范围裁决
++
++使用 `spec.md` 为交付与验收依据；参考 `reference/.evidence/INDEX.md` 中关于按 HAL 链接经办和区分回放与真实验收的说明，以及 `reference/.evidence/stories/story.md` 的磋商与经报价签约故事，核对单据与经办交接。参考故事把交付回执放在开票之前，且只展示税务服务确认；本次以 `spec.md` 为准：付款后即可独立申请交付和开票，供货方也能确认开票。未运行参考场景或实测。未提出澄清，无阻塞。
++
++EVENTS: [{"at":"2026-12-24T01:33:34Z","type":"start","id":"product"},{"at":"2026-12-24T01:34:15Z","type":"handoff","id":"product.md"},{"at":"2026-12-24T01:34:15Z","type":"end","id":"product"}]
+--- /dev/null
++++ b/verify.mjs
+@@ -0,0 +1,495 @@
++import assert from 'node:assert/strict';
++import { randomUUID } from 'node:crypto';
++
++const roles = {
++  inquiryBuyer: 'afcb98fa-15d1-5ab4-9b33-78b41085755d',
++  inquirySeller: 'bcf7ec24-960e-5c7d-b93e-c00e2744e37b',
++  orderBuyer: '7e478f09-9208-5ddf-92c7-d48551a25827',
++  orderSeller: '156330a3-78e1-56eb-a7d0-f5a95e2247e2',
++  tax: '942e3e12-91ff-5c99-8a5d-9e7ca9e33d77',
++};
++const terms = { sku: 'cotton-01', quantity: 12, unit_price_minor: 1250 };
++const inquiryInput = { sku: terms.sku, quantity: terms.quantity };
++const run = randomUUID();
++const HOUR = 3_600_000;
++const start = Math.floor(Date.now() / 1000) * 1000;
++const later = (at, hours) => at + hours * HOUR;
++const idPath = (id) => encodeURIComponent(String(id));
++let api;
++let phase = '参数';
++let requests = 0;
++
++function parseApi(argv) {
++  assert.equal(argv.length, 1, '用法：node verify.mjs <本机 API 根地址>');
++  const url = new URL(argv[0]);
++  assert(['http:', 'https:'].includes(url.protocol) && !url.search && !url.hash &&
++    !url.username && !url.password, 'API 根地址须为不含凭据、查询和片段的 HTTP(S) URL');
++  url.pathname = `${url.pathname.replace(/\/+$/, '')}/`;
++  return url;
++}
++
++function endpoint(path) {
++  assert(path.startsWith('/') && !path.startsWith('//'), `非法 API 路径：${path}`);
++  return new URL(path.slice(1), api);
++}
++
++function resolveLink(href, source) {
++  assert(typeof href === 'string' && href.length > 0, '链接缺少 href');
++  const value = href.replace(/\{\?[^}]+\}$/, '');
++  assert(!/[{}]/.test(value), `不支持的 URI 模板：${href}`);
++  const url = new URL(value, source);
++  assert.equal(url.origin, api.origin, `链接必须指向同源 API：${href}`);
++  assert(!url.username && !url.password && !url.hash, `非法 API 链接：${href}`);
++  const prefix = api.pathname.slice(0, -1);
++  if (prefix && !url.pathname.startsWith(api.pathname) && url.pathname !== prefix &&
++      value.startsWith('/') && !value.startsWith('//')) {
++    // Vite 等代理会去掉 /api 前缀，后端仍可以返回自己的根相对链接。
++    url.pathname = `${prefix}${url.pathname}`;
++  }
++  assert(url.pathname === prefix || url.pathname.startsWith(api.pathname), `链接不在 API 根下：${href}`);
++  return url;
++}
++
++const mediaType = (response) => response.headers.get('content-type')?.split(';', 1)[0].toLowerCase();
++
++async function call(method, target, role, options = {}) {
++  const url = target instanceof URL ? target : endpoint(target);
++  const headers = new Headers({ accept: 'application/hal+json, application/problem+json' });
++  if (role) {
++    headers.set('x-evidence-role', role);
++    headers.set('x-evidence-actor', options.actor ?? `${options.subject ?? 'fixture-a'}:${role}`);
++  }
++  if (options.at !== undefined) headers.set('x-evidence-asof', new Date(options.at).toISOString());
++  if (options.key !== undefined) headers.set('idempotency-key', options.key);
++  for (const [name, value] of Object.entries(options.headers ?? {})) headers.set(name, value);
++  if (options.body !== undefined) headers.set('content-type', 'application/json');
++
++  const label = `${method} ${url.pathname}${url.search}`;
++  requests += 1;
++  try {
++    const response = await fetch(url, {
++      method, headers, redirect: 'manual', signal: AbortSignal.timeout(10_000),
++      body: options.body === undefined ? undefined : JSON.stringify(options.body),
++    });
++    const text = await response.text();
++    const expected = options.expect ?? (method === 'POST' ? 201 : 200);
++    assert((Array.isArray(expected) ? expected : [expected]).includes(response.status),
++      `预期 ${expected}，实际 ${response.status}${text ? `：${text.slice(0, 450)}` : ''}`);
++    if (response.status === 304) assert.equal(text, '', '304 不应含响应体');
++    let body;
++    if (response.status === 200 || response.status === 201 || options.code ||
++        (Array.isArray(expected) && response.status === 409)) {
++      const success = response.status < 300;
++      assert.equal(mediaType(response), success ? 'application/hal+json' : 'application/problem+json');
++      body = JSON.parse(text);
++      if (!success) {
++        assert.equal(body.status, response.status, 'Problem 状态应与 HTTP 状态一致');
++        assert(typeof body.detail === 'string' && body.detail.length > 0, 'Problem 缺少 detail');
++        if (options.code) assert.equal(body.code, options.code, 'Problem code 不符');
++        if (options.pointer) {
++          assert(Array.isArray(body.errors) && body.errors.some((error) =>
++            typeof error.pointer === 'string' && error.pointer.replace(/^#/, '') === options.pointer),
++          `Problem errors 未指出 ${options.pointer}`);
++        }
++      }
++    }
++    if (response.status === 200 && method === 'GET') assert(response.headers.get('etag'), 'GET 缺少 ETag');
++    return { status: response.status, headers: response.headers, body, url };
++  } catch (cause) {
++    throw new Error(`${label}：${cause.message}`, { cause });
++  }
++}
++
++const get = (path, role, options) => call('GET', path, role, options);
++const post = (path, role, body, options) => call('POST', path, role, { ...options, body });
++const reject = (path, role, body, expect, code, options = {}) =>
++  post(path, role, body, { ...options, expect, code });
++
++function link(doc, rel, path) {
++  const result = resolveLink(doc.body._links?.[rel]?.href, doc.url);
++  if (path) assert.equal(result.pathname, endpoint(path).pathname, `链接 ${rel} 路径`);
++  return result;
++}
++
++function noAction(doc, rel) {
++  assert(!Object.hasOwn(doc.body._links ?? {}, rel), `不应显示 ${rel}：${doc.url.pathname}`);
++}
++
++async function linkedCollection(doc, rel, role, id, at) {
++  const items = doc.body._links?.[rel];
++  assert(Array.isArray(items) && items.length === 1, `${rel} 应有且仅有一个关联`);
++  const found = await get(resolveLink(items[0].href, doc.url), role, { at });
++  resource(found, { id });
++}
++
++function resource(doc, fields = {}) {
++  const { id } = doc.body;
++  assert((typeof id === 'string' && id.length > 0) || (Number.isSafeInteger(id) && id > 0),
++    '凭证缺少 id');
++  for (const [field, expected] of Object.entries(fields)) assert.equal(doc.body[field], expected, field);
++  return link(doc, 'self');
++}
++
++async function reopen(created, role, at, fields = {}) {
++  const self = resource(created);
++  const location = resolveLink(created.headers.get('location'), created.url);
++  const found = await get(location, role, { at });
++  resource(found, { ...fields, id: created.body.id });
++  if (self.href !== location.href) {
++    resource(await get(self, role, { at }), { ...fields, id: created.body.id });
++  }
++  return found;
++}
++
++function time(doc, field, expected) {
++  assert.equal(Date.parse(doc.body[field]), expected, `${field} 不符`);
++}
++
++function windowOf(doc, at, hours) {
++  time(doc, 'started_at', at);
++  time(doc, 'expired_at', later(at, hours));
++}
++
++async function conditions(doc, role, at) {
++  const tag = doc.headers.get('etag');
++  assert(tag, '条件请求缺少原 ETag');
++  await get(doc.url, role, { at, headers: { 'if-none-match': tag }, expect: 304 });
++  await get(doc.url, role, { at, headers: { 'if-match': `"${run}-mismatch"` }, expect: 412 });
++}
++
++async function race(path, role, body, at) {
++  const responses = await Promise.all(Array.from({ length: 3 }, () =>
++    post(path, role, body, { at, expect: [201, 409] })));
++  assert.deepEqual(responses.map(({ status }) => status).sort(), [201, 409, 409],
++    `单例并发只允许一份 201：${path}`);
++  for (const response of responses) {
++    if (response.status === 409) assert.equal(response.body.code, 'state.conflict');
++  }
++  return responses.find(({ status }) => status === 201);
++}
++
++async function pageThrough(collection, rel, role, newer, older) {
++  const url = new URL(collection);
++  url.searchParams.set('limit', '1');
++  const seen = new Set();
++  const expected = new Map([newer, older].map((item) => [item.body.id, item.body]));
++  let cursor = url;
++  while (cursor && expected.size > 0) {
++    const page = await get(cursor, role);
++    if (seen.size === 0) await conditions(page, role);
++    const items = page.body._embedded?.[rel];
++    assert(Array.isArray(items) && items.length <= 1, `${rel} 一页至多返回 1 项`);
++    for (const item of items) {
++      resource({ url: page.url, body: item });
++      assert(typeof item.sku === 'string' && item.sku.length > 0, '集合摘要缺少 sku');
++      assert(Number.isSafeInteger(item.quantity) && item.quantity > 0, '集合摘要缺少正整数 quantity');
++      assert(!seen.has(item.id), `分页重复返回 ${item.id}`);
++      seen.add(item.id);
++      const entry = expected.get(item.id);
++      if (entry) {
++        assert(!(item.id === older.body.id && expected.has(newer.body.id)), '集合未按最新优先排序');
++        assert.equal(item.sku, entry.sku);
++        assert.equal(item.quantity, entry.quantity);
++        const detail = await get(link({ url: page.url, body: item }, 'self'), role);
++        resource(detail, { id: item.id, sku: item.sku, quantity: item.quantity });
++        expected.delete(item.id);
++      }
++    }
++    const next = page.body._links?.next;
++    cursor = next ? link(page, 'next') : null;
++    if (cursor) {
++      assert(items.length > 0, '空页不应继续分页');
++      const token = cursor.searchParams.get('cursor');
++      assert(token && token !== page.url.searchParams.get('cursor'), 'next 必须推进 cursor');
++      if (!cursor.searchParams.has('limit')) cursor.searchParams.set('limit', '1');
++    }
++  }
++  assert.equal(expected.size, 0, `${rel} 分页未返回新建凭证`);
++}
++
++const confirmPath = (path) => `${path}/confirmation`;
++const orderPath = (id) => `/commodity-orders/${idPath(id)}`;
++const inquiryPath = (id) => `/inquiries/${idPath(id)}`;
++const alias = (kind, type, id) => `/${kind}-${type}s/${idPath(id)}`;
++const key = (name) => `${run}-${name}`;
++
++async function childRead(order, kind, role, id, at) {
++  const found = await get(link(order, `ev:child-${kind}`), role, { at });
++  resource(found, { id });
++}
++
++async function requestRead(created, role, path, kind, at, hours) {
++  const record = await reopen(created, role, at);
++  for (const url of [path, alias(kind, 'request', record.body.id)]) {
++    const fresh = await get(url, role, { at });
++    resource(fresh, { id: record.body.id, requestState: 'open' });
++    windowOf(fresh, at, hours);
++  }
++  return record;
++}
++
++async function receiptRead(created, role, path, kind, at, fields) {
++  const record = await reopen(created, role, at, fields);
++  for (const url of [confirmPath(path), alias(kind, 'confirmation', record.body.id)]) {
++    const fresh = await get(url, role, { at });
++    resource(fresh, { ...fields, id: record.body.id });
++    time(fresh, 'confirmed_at', at);
++  }
++  const request = await get(path, role, { at });
++  noAction(request, `ev:confirm-${kind}`);
++  const result = await get(link(request, 'ev:result'), role, { at });
++  resource(result, { ...fields, id: record.body.id });
++  return record;
++}
++
++async function main() {
++  const { inquiryBuyer: ib, inquirySeller: is, orderBuyer: ob, orderSeller: os, tax } = roles;
++
++  phase = '身份、根链接和输入约束';
++  await get('/', undefined, { expect: 401 });
++  await get('/', ib, { actor: `fixture-a:${is}`, expect: 401 });
++  const negotiation = await get('/', ib); // 未设置 asof 的实际时钟路径。
++  const inquiries = link(negotiation, 'ev:inquiries', '/inquiries');
++  const open = link(negotiation, 'ev:open-inquiry', '/inquiries');
++  noAction(await get('/', is), 'ev:open-inquiry');
++  const purchase = await get('/', ob);
++  const orders = link(purchase, 'ev:commodity-orders', '/commodity-orders');
++  const direct = link(purchase, 'ev:sign-commodity-order', '/commodity-orders');
++  noAction(await get('/', os), 'ev:sign-commodity-order');
++  await conditions(negotiation, ib);
++
++  await reject(open, is, inquiryInput, 403, undefined, { key: key('wrong-role') });
++  await reject(open, ib, { sku: terms.sku }, 422, 'input.invalid', {
++    key: key('missing-quantity'), pointer: '/quantity',
++  });
++  await reject(open, ib, { ...inquiryInput, quantity: 1.5 }, 422, 'input.invalid', {
++    key: key('fraction-quantity'), pointer: '/quantity',
++  });
++  await reject(direct, ob, { ...terms, unit_price_minor: 0 }, 422, 'input.invalid', {
++    key: key('nonpositive-price'), pointer: '/unit_price_minor',
++  });
++  await reject(direct, ob, { ...terms, total_amount_minor: 1 }, 422, 'input.forbiddenField', {
++    key: key('injected-total'), pointer: '/total_amount_minor',
++  });
++  for (const [path, role, input] of [[open, ib, inquiryInput], [direct, ob, terms]]) {
++    // 缺键的具体状态未规定；必须归为明确的客户端校验错误而不是创建或 5xx。
++    await post(path, role, input, { expect: [400, 422] });
++  }
++
++  phase = '询价、报价、签约与持久读回';
++  const opened = await post(open, ib, inquiryInput, { at: start, key: key('inquiry') });
++  const inquiry = await reopen(opened, ib, start, inquiryInput);
++  const ip = inquiryPath(inquiry.body.id);
++  time(inquiry, 'started_at', start);
++  if (Object.hasOwn(inquiry.body, 'expired_at')) time(inquiry, 'expired_at', later(start, 72));
++  await conditions(inquiry, ib, start);
++  await get(ip, ib, { subject: 'fixture-b', at: start, expect: 404 });
++  const replay = await post(open, ib, inquiryInput, { at: start + 1000, key: key('inquiry') });
++  resource(replay, { id: inquiry.body.id });
++  await reject(open, ib, { ...inquiryInput, quantity: 13 }, 422, 'idempotency.conflict', {
++    at: start, key: key('inquiry'),
++  });
++
++  const quoteAt = later(start, 72);
++  const qp = `${ip}/quotation`;
++  noAction(await get(ip, ib, { at: quoteAt }), 'ev:propose-quotation');
++  const quoteUrl = link(await get(ip, is, { at: quoteAt }), 'ev:propose-quotation', qp);
++  await reject(quoteUrl, ib, {}, 403, undefined, { at: quoteAt });
++  const offer = await race(quoteUrl, is, {}, quoteAt);
++  const quotedAmount = terms.quantity * terms.unit_price_minor;
++  const quoteFields = { unit_price_minor: terms.unit_price_minor, quoted_total_minor: quotedAmount };
++  const quotation = await reopen(offer, ib, quoteAt, quoteFields);
++  windowOf(quotation, quoteAt, 48);
++  const quoteAlias = `/quotations/${idPath(quotation.body.id)}`;
++  for (const url of [qp, quoteAlias]) {
++    const read = await get(url, ib, { at: quoteAt });
++    resource(read, { id: quotation.body.id, ...quoteFields });
++    windowOf(read, quoteAt, 48);
++  }
++  await linkedCollection(await get(ip, ib, { at: quoteAt }), 'ev:proposals', ib, quotation.body.id, quoteAt);
++  noAction(await get(ip, is, { at: quoteAt }), 'ev:propose-quotation');
++
++  const signedAt = later(quoteAt, 48);
++  const sp = `${qp}/commodity-orders`;
++  const sign = link(await get(qp, ib, { at: signedAt }), 'ev:sign-commodity-order', sp);
++  noAction(await get(qp, is, { at: signedAt }), 'ev:sign-commodity-order');
++  await reject(sign, ob, terms, 403, undefined, { at: signedAt });
++  for (const changed of [{ unit_price_minor: 1 }, { quantity: 13 }, { sku: 'cotton-02' }]) {
++    await reject(sign, ib, { ...terms, ...changed }, 409, 'guard.rejected', { at: signedAt });
++  }
++  const signed = await race(sign, ib, terms, signedAt);
++  const order = await reopen(signed, ob, signedAt, { ...terms, total_amount_minor: quotedAmount });
++  time(order, 'signed_at', signedAt);
++  const op = orderPath(order.body.id);
++  const parent = await get(link(order, 'ev:proposal'), ib, { at: signedAt });
++  resource(parent, { id: quotation.body.id });
++  const signedQuote = await get(qp, ib, { at: signedAt });
++  await linkedCollection(signedQuote, 'ev:contracts', ob, order.body.id, signedAt);
++  noAction(signedQuote, 'ev:sign-commodity-order');
++  await get(op, ib, { at: signedAt, expect: 403 });
++  await get(op, ob, { subject: 'fixture-b', at: signedAt, expect: 404 });
++
++  phase = '先付款后履约、单例并发和截止端点';
++  const pay = `${op}/payment`;
++  const deliver = `${op}/delivery`;
++  const invoice = `${op}/invoice`;
++  const buyerBefore = await get(op, ob, { at: signedAt });
++  for (const [kind, path] of [['delivery', deliver], ['invoice', invoice]]) {
++    noAction(buyerBefore, `ev:request-${kind}`);
++    await reject(path, ob, {}, 409, undefined, { at: signedAt });
++    await reject(confirmPath(path), os, kind === 'delivery'
++      ? { dispatch_note_id: key('unpaid-dispatch'), delivered_quantity: terms.quantity }
++      : {}, [404, 409], undefined, { at: signedAt });
++    await get(path, ob, { at: signedAt, expect: 404 });
++    await get(confirmPath(path), ob, { at: signedAt, expect: 404 });
++  }
++  noAction(buyerBefore, 'ev:request-payment');
++  const seller = await get(op, os, { at: signedAt });
++  link(seller, 'ev:request-payment', pay);
++  await reject(pay, ob, {}, 403, undefined, { at: signedAt });
++  const payRequest = await race(link(seller, 'ev:request-payment', pay), os, {}, signedAt);
++  await requestRead(payRequest, ob, pay, 'payment', signedAt, 24);
++  const sellerAfterRequest = await get(op, os, { at: signedAt });
++  noAction(sellerAfterRequest, 'ev:request-payment');
++  await childRead(sellerAfterRequest, 'payment', os, payRequest.body.id, signedAt);
++
++  const paidAt = later(signedAt, 24);
++  const proof = { payment_proof_id: key('proof') };
++  const payConfirm = link(await get(pay, ob, { at: paidAt }), 'ev:confirm-payment', confirmPath(pay));
++  noAction(await get(pay, os, { at: paidAt }), 'ev:confirm-payment');
++  await reject(payConfirm, os, proof, 403, undefined, { at: paidAt });
++  await reject(payConfirm, ob, {}, 422, 'input.invalid', { at: paidAt, pointer: '/payment_proof_id' });
++  await reject(payConfirm, ob, { ...proof, paid_minor: 1 }, 422, 'input.forbiddenField', {
++    at: paidAt, pointer: '/paid_minor',
++  });
++  const payment = await race(payConfirm, ob, proof, paidAt);
++  const paid = await receiptRead(payment, ob, pay, 'payment', paidAt, { ...proof, paid_minor: quotedAmount });
++  const paidOrder = await get(op, ob, { at: paidAt });
++  link(paidOrder, 'ev:request-delivery', deliver);
++  link(paidOrder, 'ev:request-invoice', invoice);
++
++  const delivery = await post(link(paid, 'ev:request-delivery', deliver), ob, {}, { at: paidAt });
++  await requestRead(delivery, os, deliver, 'delivery', paidAt, 72);
++  await childRead(await get(op, ob, { at: paidAt }), 'delivery', ob, delivery.body.id, paidAt);
++  const deliveredAt = later(paidAt, 72);
++  const shipFields = { dispatch_note_id: key('dispatch'), delivered_quantity: terms.quantity };
++  const shipConfirm = link(await get(deliver, os, { at: deliveredAt }), 'ev:confirm-delivery', confirmPath(deliver));
++  await reject(shipConfirm, ob, shipFields, 403, undefined, { at: deliveredAt });
++  const shipment = await race(shipConfirm, os, shipFields, deliveredAt);
++  await receiptRead(shipment, ob, deliver, 'delivery', deliveredAt, shipFields);
++  resource(await get(deliver, ob, { at: deliveredAt }), { requestState: 'completed' });
++
++  const invoiceStart = await get(confirmPath(pay), ob, { at: deliveredAt });
++  const requestedInvoice = await post(link(invoiceStart, 'ev:request-invoice', invoice), ob, {}, { at: deliveredAt });
++  const invoiceRecord = await requestRead(requestedInvoice, os, invoice, 'invoice', deliveredAt, 48);
++  await childRead(await get(op, ob, { at: deliveredAt }), 'invoice', ob, requestedInvoice.body.id, deliveredAt);
++  const invoicedAt = later(deliveredAt, 48);
++  const taxConfirm = link(await get(invoice, os, { at: invoicedAt }), 'ev:confirm-invoice', confirmPath(invoice));
++  await reject(taxConfirm, ob, {}, 403, undefined, { at: invoicedAt });
++  const issued = await race(taxConfirm, os, {}, invoicedAt);
++  const invoiceNumber = issued.body.invoice_number;
++  assert(typeof invoiceNumber === 'string' && invoiceNumber.length > 0, '发票须有有效发票号');
++  assert.equal(invoiceNumber, String(invoiceRecord.body.request_number ?? invoiceRecord.body.id),
++    '无故障时应以申请号开票');
++  await receiptRead(issued, ob, invoice, 'invoice', invoicedAt, {
++    invoice_number: invoiceNumber, invoiced_minor: quotedAmount,
++  });
++  await reject(taxConfirm, os, {}, 409, 'state.conflict', { at: invoicedAt });
++  await get(alias('invoice', 'confirmation', issued.body.id), ob, { subject: 'fixture-b', at: invoicedAt, expect: 404 });
++
++  phase = '询价和报价超期、目录价缺失';
++  const openAnother = (name, at, input = inquiryInput) => post(open, ib, input, { at, key: key(name) });
++  const overdueInquiry = await openAnother('overdue-inquiry', start + 1000);
++  const overdueIp = inquiryPath(overdueInquiry.body.id);
++  const overdueAt = later(start + 1000, 72) + 1000;
++  noAction(await get(overdueIp, is, { at: overdueAt }), 'ev:propose-quotation');
++  await reject(`${overdueIp}/quotation`, is, {}, 409, undefined, { at: overdueAt });
++  await get(`${overdueIp}/quotation`, ib, { at: overdueAt, expect: 404 });
++
++  const oldQuoteInquiry = await openAnother('old-quote-inquiry', start + 2000);
++  const oldQp = `${inquiryPath(oldQuoteInquiry.body.id)}/quotation`;
++  await post(oldQp, is, {}, { at: start + 2000 });
++  const afterQuote = later(start + 2000, 48) + 1000;
++  const oldQuote = await get(oldQp, ib, { at: afterQuote });
++  noAction(oldQuote, 'ev:sign-commodity-order');
++  await reject(`${oldQp}/commodity-orders`, ib, terms, 409, 'guard.rejected', { at: afterQuote });
++  const oldQuoteAfter = await get(oldQp, ib, { at: afterQuote });
++  assert.equal(oldQuoteAfter.body._links?.['ev:contracts']?.length ?? 0, 0, '超期不应创建合同');
++
++  const noPrice = await openAnother('no-price', start + 3000, { sku: `missing-${run.slice(0, 8)}`, quantity: 3 });
++  const noPricePath = `${inquiryPath(noPrice.body.id)}/quotation`;
++  await reject(noPricePath, is, {}, 409, undefined, { at: start + 3000 });
++  await get(noPricePath, ib, { at: start + 3000, expect: 404 });
++
++  phase = '直签、过期申请、部分交付和税务角色';
++  const otherTerms = { sku: terms.sku, quantity: 7, unit_price_minor: 1347 };
++  const otherAmount = otherTerms.quantity * otherTerms.unit_price_minor;
++  const signDirect = (name, at) => post(direct, ob, otherTerms, { at, key: key(name) });
++  const independent = await signDirect('direct', signedAt + 1000);
++  const independentOrder = await reopen(independent, ob, signedAt + 1000, { ...otherTerms, total_amount_minor: otherAmount });
++  time(independentOrder, 'signed_at', signedAt + 1000);
++  noAction(independentOrder, 'ev:proposal');
++  resource(await signDirect('direct', signedAt + 2000), { id: independent.body.id });
++  await reject(direct, ob, { ...otherTerms, quantity: 9 }, 422, 'idempotency.conflict', {
++    at: signedAt + 1000, key: key('direct'),
++  });
++
++  const requestAt = signedAt + 3000;
++  const oldPay = `${orderPath(independent.body.id)}/payment`;
++  const expiredCheck = async (path, kind, role, expires, input) => {
++    const at = expires + 1000;
++    noAction(await get(path, role, { at }), `ev:confirm-${kind}`);
++    await reject(confirmPath(path), role, input, 409, undefined, { at });
++    await get(confirmPath(path), role, { at, expect: 404 });
++  };
++  await post(oldPay, os, {}, { at: requestAt });
++  await expiredCheck(oldPay, 'payment', ob, later(requestAt, 24), { payment_proof_id: key('expired-proof') });
++  await reject(`${orderPath(independent.body.id)}/invoice`, ob, {}, 409, undefined, { at: later(requestAt, 24) + 1000 });
++
++  const makePaid = async (name, at) => {
++    const contract = await signDirect(name, at);
++    const path = orderPath(contract.body.id);
++    await post(`${path}/payment`, os, {}, { at });
++    const confirmation = await post(`${path}/payment/confirmation`, ob, { payment_proof_id: key(`${name}-proof`) }, { at });
++    resource(confirmation, { paid_minor: otherAmount });
++    return path;
++  };
++  const expiring = await makePaid('expiring', requestAt);
++  const expDelivery = `${expiring}/delivery`;
++  const expInvoice = `${expiring}/invoice`;
++  await post(expDelivery, ob, {}, { at: requestAt });
++  await post(expInvoice, ob, {}, { at: requestAt });
++  await expiredCheck(expInvoice, 'invoice', os, later(requestAt, 48), {});
++  await expiredCheck(expDelivery, 'delivery', os, later(requestAt, 72), {
++    dispatch_note_id: key('expired-dispatch'), delivered_quantity: otherTerms.quantity,
++  });
++
++  const partial = await makePaid('partial', requestAt + 1000);
++  const partialDelivery = `${partial}/delivery`;
++  const partialInvoice = `${partial}/invoice`;
++  const partialAt = requestAt + 1000;
++  await post(partialDelivery, ob, {}, { at: partialAt });
++  const partialShipment = { dispatch_note_id: key('partial-dispatch'), delivered_quantity: 2 };
++  await post(confirmPath(partialDelivery), os, partialShipment, { at: partialAt });
++  const partialRequest = await get(partialDelivery, ob, { at: partialAt });
++  assert.notEqual(partialRequest.body.requestState, 'completed', '不足量交付不可记为已完成');
++  await reject(confirmPath(partialDelivery), os, partialShipment, 409, 'state.conflict', { at: partialAt });
++  await post(partialInvoice, ob, {}, { at: partialAt });
++  const taxReceipt = await post(confirmPath(partialInvoice), tax, {}, { at: partialAt });
++  await receiptRead(taxReceipt, ob, partialInvoice, 'invoice', partialAt, { invoiced_minor: otherAmount });
++
++  phase = '集合摘要、排序与游标';
++  await pageThrough(inquiries, 'ev:inquiries', ib, overdueInquiry, opened);
++  await pageThrough(orders, 'ev:commodity-orders', ob, independent, signed);
++
++  return { order: order.body.id, proof: proof.payment_proof_id, dispatch: shipFields.dispatch_note_id, invoice: invoiceNumber };
++}
++
++try {
++  api = parseApi(process.argv.slice(2));
++  const result = await main();
++  console.log(`通过：${requests} 次真实 HTTP 请求；合同 ${result.order}，付款流水 ${result.proof}，发货单 ${result.dispatch}，发票 ${result.invoice}，合同、实付与发票均为 150.00 元。`);
++} catch (error) {
++  console.error(`验收失败［${phase}］：${error.message}`);
++  process.exitCode = 1;
++}

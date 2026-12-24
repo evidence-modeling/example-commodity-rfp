@@ -1,0 +1,8 @@
+java 0
+frontend 0
+db 0
+seed 0
+independent 0
+browser 1
+self 1
+regression 1

@@ -1,0 +1,23 @@
+{
+  "Service": [
+    {
+      "flow": "direct-order",
+      "occurrenceId": "direct-order#sign",
+      "role": "7e478f09-9208-5ddf-92c7-d48551a25827",
+      "expected": 201,
+      "actual": 201,
+      "assertions": [
+        {
+          "path": "_links.ev:request-delivery.href",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "path": "_links.ev:request-invoice.href",
+          "expected": true,
+          "actual": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,373 @@
+{
+ "started": "2026-12-24T01:56:29.780Z",
+ "finished": "2026-12-24T01:57:16.593Z",
+ "status": "automated_passed",
+ "layers": {
+  "model": {
+   "checks": [
+    {
+     "name": "model",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "model.log",
+     "exit": 0
+    },
+    {
+     "name": "stories-model",
+     "expected": 3,
+     "passed": 3,
+     "status": "passed",
+     "log": "stories-model.log",
+     "exit": 0
+    },
+    {
+     "name": "export",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "export.log",
+     "exit": 0
+    }
+   ],
+   "expected": 5,
+   "passed": 5,
+   "status": "passed"
+  },
+  "engineering": {
+   "checks": [
+    {
+     "name": "setup",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "setup.log",
+     "exit": 0
+    },
+    {
+     "name": "java",
+     "expected": 12,
+     "passed": 12,
+     "status": "passed",
+     "log": "java.log",
+     "exit": 0,
+     "tests": {
+      "InquiryTest": {
+       "count": 4,
+       "failures": 0,
+       "errors": 0,
+       "skipped": 0,
+       "file": "java/dev.evidence.commodity.InquiryTest.txt"
+      },
+      "OrderTest": {
+       "count": 5,
+       "failures": 0,
+       "errors": 0,
+       "skipped": 0,
+       "file": "java/dev.evidence.commodity.OrderTest.txt"
+      },
+      "RepresentationTest": {
+       "count": 3,
+       "failures": 0,
+       "errors": 0,
+       "skipped": 0,
+       "file": "java/dev.evidence.commodity.RepresentationTest.txt"
+      }
+     }
+    },
+    {
+     "name": "frontend",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "frontend.log",
+     "exit": 0
+    },
+    {
+     "name": "database",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "database.log",
+     "exit": 0
+    },
+    {
+     "name": "isolation",
+     "expected": 2,
+     "passed": 2,
+     "status": "passed",
+     "log": "isolation.log",
+     "exit": 0
+    }
+   ],
+   "expected": 17,
+   "passed": 17,
+   "status": "passed"
+  },
+  "business": {
+   "checks": [
+    {
+     "name": "stories",
+     "expected": 6,
+     "passed": 6,
+     "status": "passed",
+     "log": "stories.log",
+     "exit": 0,
+     "verifiedObligations": 710
+    },
+    {
+     "name": "protocol",
+     "expected": 107,
+     "passed": 107,
+     "status": "passed",
+     "log": "protocol.log",
+     "exit": 0,
+     "verifiedObligations": 7770
+    },
+    {
+     "name": "ISSUANCE_REJECTED",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "ISSUANCE_REJECTED.log",
+     "exit": 0,
+     "verifiedObligations": 120
+    },
+    {
+     "name": "UPSTREAM_BAD_GATEWAY",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "UPSTREAM_BAD_GATEWAY.log",
+     "exit": 0,
+     "verifiedObligations": 120
+    },
+    {
+     "name": "TAX_SERVICE_UNAVAILABLE",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "TAX_SERVICE_UNAVAILABLE.log",
+     "exit": 0,
+     "verifiedObligations": 120
+    },
+    {
+     "name": "QUOTE_EXPIRED",
+     "expected": 1,
+     "passed": 1,
+     "status": "passed",
+     "log": "QUOTE_EXPIRED.log",
+     "exit": 0,
+     "verifiedObligations": 33
+    }
+   ],
+   "obligations": 8873,
+   "expected": 117,
+   "passed": 117,
+   "status": "passed"
+  },
+  "product": {
+   "checks": [
+    {
+     "name": "browser",
+     "expected": 22,
+     "passed": 22,
+     "status": "passed",
+     "log": "browser.log",
+     "required": [
+      "D1-O1",
+      "D1-mobile",
+      "I1-Q1-O1",
+      "Q1-mobile",
+      "Q1-expiry",
+      "Q1-terms",
+      "O1-api-scope",
+      "O1-api-pages",
+      "O1-api-cursor",
+      "O1-api-filter",
+      "O1-api-guards",
+      "O1-buyer",
+      "O1-supplier",
+      "O1-narrow",
+      "R2-api-isolation",
+      "R2-api-ranking",
+      "R2-api-quotations",
+      "R2-api-fulfillment",
+      "R2-api-source",
+      "R2-rfq",
+      "R2-fulfillment",
+      "R2-direct-mobile"
+     ],
+     "exit": 0,
+     "cases": [
+      {
+       "id": "D1-O1",
+       "title": "D1-O1 采购方直接签署后，供货方可从列表读取同一份合同",
+       "file": "direct-order.spec.ts",
+       "type": "page",
+       "passed": true
+      },
+      {
+       "id": "D1-mobile",
+       "title": "D1-mobile 移动端更正单价后可重新核对预计总价",
+       "file": "direct-order.spec.ts",
+       "type": "page",
+       "passed": true
+      },
+      {
+       "id": "I1-Q1-O1",
+       "title": "I1-Q1-O1 供货方按目录报价，采购方核价签署后可从历史询价重新打开同一订单",
+       "file": "inquiry.spec.ts",
+       "type": "page",
+       "passed": true
+      },
+      {
+       "id": "Q1-mobile",
+       "title": "Q1-mobile 目录中没有商品时，供货方可返回询价列表",
+       "file": "inquiry.spec.ts",
+       "type": "page",
+       "passed": true
+      },
+      {
+       "id": "O1-api-scope",
+       "title": "O1-api-scope 采购和供货身份只读取所属主体的合同及计数",
+       "file": "order-search.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "O1-api-pages",
+       "title": "O1-api-pages 按签订时间降序及同值 ID 升序跟随链接续页",
+       "file": "order-search.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "O1-api-cursor",
+       "title": "O1-api-cursor 游标绑定主体、订单角色、货号和页长",
+       "file": "order-search.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "O1-api-filter",
+       "title": "O1-api-filter 货号按去空白后的原值精确匹配且正确处理空集",
+       "file": "order-search.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "O1-api-guards",
+       "title": "O1-api-guards 拒绝非订单身份及非法页长",
+       "file": "order-search.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "O1-buyer",
+       "title": "O1-buyer 采购方按货号查询、核对详情、返回并清空",
+       "file": "order-search.spec.ts",
+       "type": "page",
+       "passed": true
+      },
+      {
+       "id": "O1-supplier",
+       "title": "O1-supplier 供货方按货号查询、核对详情、返回并清空",
+       "file": "order-search.spec.ts",
+       "type": "page",
+       "passed": true
+      },
+      {
+       "id": "O1-narrow",
+       "title": "O1-narrow 窄屏查询、翻页、详情返回保留页址且可清空",
+       "file": "order-search.spec.ts",
+       "type": "page",
+       "passed": true
+      },
+      {
+       "id": "Q1-expiry",
+       "title": "Q1-expiry 未定价或过期的询价不能产生报价凭证",
+       "file": "quotation-guards.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "Q1-terms",
+       "title": "Q1-terms 签约校验角色、报价时限与完整条款，拒绝后仍可按原价签约",
+       "file": "quotation-guards.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "R2-api-isolation",
+       "title": "R2-api-isolation 主体与角色隔离明细、动作和计数",
+       "file": "workspaces.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "R2-api-ranking",
+       "title": "R2-api-ranking 先按截止排序并精确计数，最多返回前 20 条",
+       "file": "workspaces.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "R2-api-quotations",
+       "title": "R2-api-quotations 已获报价保留已签和到期事实，待办不保留",
+       "file": "workspaces.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "R2-api-fulfillment",
+       "title": "R2-api-fulfillment 履约待办对应当前可办理的合同或申请",
+       "file": "workspaces.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "R2-api-source",
+       "title": "R2-api-source 订单双方读持久来源，磋商身份和其他主体不可代读",
+       "file": "workspaces.spec.ts",
+       "type": "api",
+       "passed": true
+      },
+      {
+       "id": "R2-rfq",
+       "title": "R2-rfq 供货工作台报价、采购工作台签约，旧待办进详情须重读",
+       "file": "workspaces.spec.ts",
+       "type": "page",
+       "passed": true
+      },
+      {
+       "id": "R2-fulfillment",
+       "title": "R2-fulfillment 双工作台办理并回读真实付款、交付和开票凭证",
+       "file": "workspaces.spec.ts",
+       "type": "page",
+       "passed": true
+      },
+      {
+       "id": "R2-direct-mobile",
+       "title": "R2-direct-mobile 窄屏从工作台直签，双方重读同一合同且不补造凭证",
+       "file": "workspaces.spec.ts",
+       "type": "page",
+       "passed": true
+      }
+     ],
+     "missing": []
+    },
+    {
+     "name": "review",
+     "expected": 1,
+     "passed": 0,
+     "status": "pending_review",
+     "log": "review.log"
+    }
+   ],
+   "expected": 23,
+   "passed": 22,
+   "status": "pending_review"
+  }
+ }
+}

@@ -1,0 +1,6 @@
+java 0
+frontend 0
+db 0
+independent 0
+browser 0
+self 0

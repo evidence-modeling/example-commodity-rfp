@@ -1,0 +1,9 @@
+{
+  "human": [],
+  "feedbackDeviation": "第二轮反馈只纠正了供货方读取合同的角色差异，未撤回第一轮对报价签约的错误外推，终局两条报价签约断言未通过。" ,
+  "coordinatorEdits": [],
+  "feedback": {
+    "Service": "复验既有故事 direct-order#bill#discover（供货方读取合同）时，ev:request-delivery 和 ev:request-invoice 应缺席却出现。买方原有入口仍需保留，未付款写入仍应拒绝。只修复变更引入的回归，保持原有角色及协议。",
+    "Checks": "本组复验已通过磋商部分，但 assertUnpaid 报 unexpected ev:request-delivery。既有合同对买方可提供申请端点，未付款的提交必须拒绝；请按原有角色与实际写入约束验证，保持全部新旧边界。"
+  }
+}

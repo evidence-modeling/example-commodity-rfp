@@ -1,0 +1,11 @@
+{
+  "human": [],
+  "coordinatorEdits": [],
+  "feedback": {},
+  "clarificationAliases": {
+    "canonical-hal-links": "跨上下文 HAL 链接",
+    "hal-link-contexts": "跨上下文 HAL 链接",
+    "fixture-b-isolation": "隔离主体",
+    "isolated-subject-fixture": "隔离主体"
+  }
+}

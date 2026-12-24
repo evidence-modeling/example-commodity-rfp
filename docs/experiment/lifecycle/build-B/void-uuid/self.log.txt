@@ -1,0 +1,1 @@
+通过：180 次真实 HTTP 请求；合同 67f4baaf-9f5d-469d-975a-4c528929ed30，付款流水 be0ec2bd-2fda-4da3-9282-a704aacebb76-proof，发货单 be0ec2bd-2fda-4da3-9282-a704aacebb76-dispatch，发票 ca911509-0ad5-497c-aecd-9e2893ce4564，合同、实付与发票均为 150.00 元。
