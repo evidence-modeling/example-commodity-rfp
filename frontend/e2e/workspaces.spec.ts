@@ -1,4 +1,4 @@
-import { randomInt, randomUUID } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import type { APIRequestContext, Locator, Page } from '@playwright/test'
 import { expect, test } from './page-test'
 
@@ -47,6 +47,11 @@ function fixture(request: APIRequestContext, subject: string = randomUUID(), def
     expect(response.headers()['x-evidence-mock']).toBeUndefined()
     return await response.json() as T
   }
+  async function projection<T>(href: string, roleRef: string, at = defaultTime) {
+    const { _links, ...facts } = await get<T & Pick<Resource, '_links'>>(href, roleRef, at)
+    expect(_links.self.href).toBe(href)
+    return facts
+  }
   async function post<T extends Resource>(href: string, roleRef: string, data = {}, at = defaultTime) {
     const response = await request.post(api(href), {
       headers: { ...headers(subject, roleRef, at), 'Idempotency-Key': randomUUID() }, data,
@@ -58,7 +63,7 @@ function fixture(request: APIRequestContext, subject: string = randomUUID(), def
     return resource
   }
   return {
-    get, post, subject,
+    get, post, projection, subject,
     open: (sku: string, at?: string) => post<Timed>('/inquiries', role.inquirer, { sku, quantity: terms.quantity }, at),
     quote: async (inquiry: Timed, at = defaultTime) => {
       const detail = await get<Timed>(inquiry._links.self.href, role.quoter, at)
@@ -71,7 +76,7 @@ function fixture(request: APIRequestContext, subject: string = randomUUID(), def
         { sku: catalogSku, quantity: terms.quantity, unit_price_minor: quote.unit_price_minor }, at)
     },
     workspace: (roleRef: string, at?: string, quoted = false) =>
-      get<Workspace>(`/app/workspace${quoted ? '?filter=quoted' : ''}`, roleRef, at),
+      projection<Workspace>(`/app/workspace${quoted ? '?filter=quoted' : ''}`, roleRef, at),
   }
 }
 
@@ -111,6 +116,16 @@ test('R2-api-isolation 主体与角色隔离明细、动作和计数', async ({ 
   const empty = fixture(request)
   for (const roleRef of Object.values(role)) expectRows(await empty.workspace(roleRef))
   expect((await request.get(api('/app/workspace'))).status()).toBe(401)
+  for (const roleRef of [role.buyer, role.supplier, role.quoter]) {
+    const denied = await request.get(api('/app/workspace?filter=quoted'), {
+      headers: headers(subjects[0].actor.subject, roleRef, time()),
+    })
+    expect(denied.status()).toBe(403)
+  }
+  const invalid = await request.get(api('/app/workspace?filter=unknown'), {
+    headers: headers(subjects[0].actor.subject, role.inquirer, time()),
+  })
+  expect(invalid.status()).toBe(400)
 })
 
 test('R2-api-ranking 先按截止排序并精确计数，最多返回前 20 条', async ({ request }) => {
@@ -157,6 +172,8 @@ test('R2-api-quotations 已获报价保留已签和到期事实，待办不保�
     timedRow(liveQuote, liveInquiry, catalogSku, 'ev:sign-commodity-order'))
   await actor.signOffer(signedQuote, time(2))
   expectRows(await actor.workspace(role.inquirer, time(2)), timedRow(liveQuote, liveInquiry, catalogSku, 'ev:sign-commodity-order'))
+  expectRows(await actor.workspace(role.inquirer, liveQuote.expired_at),
+    timedRow(liveQuote, liveInquiry, catalogSku, 'ev:sign-commodity-order'))
   expectRows(await actor.workspace(role.inquirer, time(50)))
   expectRows(await actor.workspace(role.quoter, time(73)))
   expectRows(await actor.workspace(role.inquirer, time(73), true),
@@ -213,7 +230,7 @@ test('R2-api-source 订单双方读持久来源，磋商身份和其他主体不
   ] as const) {
     const sourceHref = `/app/orders/${order.id}/source`
     for (const roleRef of [role.buyer, role.supplier]) {
-      expect(await actor.get(sourceHref, roleRef, time(80))).toEqual(origin)
+      expect(await actor.projection(sourceHref, roleRef, time(80))).toEqual(origin)
       expect((await request.get(api(sourceHref), { headers: headers(stranger, roleRef, time()) })).status()).toBe(404)
       expect((await request.get(api(`/app/orders/${randomUUID()}/source`), {
         headers: headers(stranger, roleRef, time()),
@@ -240,10 +257,10 @@ async function expectNoRow(page: Page, sku: string, id: string) {
   await expect(rowLink(page, sku, id)).toHaveCount(0)
 }
 
-// Use only the service's fixture clock, not identity overrides or mocked responses. A historical
-// day keeps active deadlines away from the live suite's fixture-a traffic and completed retries.
-async function useFixtureDay(page: Page) {
-  const at = new Date(Date.UTC(2000, 0, randomInt(1, 8000))).toISOString()
+// The isolated run shares fixture-a with live-clock page tests. Separate the three
+// historical action windows without mocking any response or changing identities.
+async function useFixtureDay(page: Page, month: number) {
+  const at = new Date(Date.UTC(2000, month, 1)).toISOString()
   await page.setExtraHTTPHeaders({ 'x-evidence-asof': at })
   return at
 }
@@ -290,7 +307,7 @@ async function orderFromList(page: Page, sku: string, id: string) {
 }
 
 test('R2-rfq 供货工作台报价、采购工作台签约，旧待办进详情须重读', async ({ page, context }) => {
-  const at = await useFixtureDay(page)
+  const at = await useFixtureDay(page, 0)
   await page.goto('/?view=workspace')
   await expect(page.getByRole('heading', { level: 1, name: '采购工作台' })).toBeVisible()
   await nav(page, '发起询价').click()
@@ -349,7 +366,7 @@ test('R2-rfq 供货工作台报价、采购工作台签约，旧待办进详情�
 })
 
 test('R2-fulfillment 双工作台办理并回读真实付款、交付和开票凭证', async ({ page, request }) => {
-  const at = await useFixtureDay(page)
+  const at = await useFixtureDay(page, 1)
   const actor = fixture(request, uiSubject, at)
   const sku = unique()
   const order = await actor.sign(sku)
@@ -418,7 +435,7 @@ test('R2-fulfillment 双工作台办理并回读真实付款、交付和开票�
 
 test('R2-direct-mobile 窄屏从工作台直签，双方重读同一合同且不补造凭证', async ({ page }) => {
   const sku = unique()
-  await useFixtureDay(page)
+  await useFixtureDay(page, 2)
   await page.setViewportSize({ width: 375, height: 812 })
   await page.goto('/?view=workspace')
   const purchase = page.getByRole('heading', { level: 1, name: '采购工作台' })

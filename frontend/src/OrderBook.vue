@@ -6,8 +6,10 @@ import { dateTime, money } from './format'
 import { useResource } from './useResource'
 import { useDocumentLink } from './useDocumentLink'
 import OrderReceipt from './OrderReceipt.vue'
+import FulfillmentTimeline from './FulfillmentTimeline.vue'
 
 const props = defineProps<{ role: Role; signed?: Order }>()
+const busy = defineModel<boolean>('busy', { required: true })
 const ordersPath = '/app/orders'
 const heading = ref<HTMLElement>()
 const rowButtons = ref<HTMLButtonElement[]>([])
@@ -85,7 +87,7 @@ onMounted(() => {
       <h2 id="book-title" ref="heading" tabindex="-1">
         <ClipboardList aria-hidden="true" />{{ selected ? '订单详情' : '订单列表' }}
       </h2>
-      <button v-if="selected" type="button" class="text-action" @click="open()">
+      <button v-if="selected" type="button" class="text-action" :disabled="busy" @click="open()">
         <ArrowLeft aria-hidden="true" />返回列表
       </button>
       <button v-else type="button" class="text-action" @click="firstPage()">
@@ -116,7 +118,10 @@ onMounted(() => {
       <button v-if="!selected && pages.length > 1" type="button" class="text-action"
         @click="applySearch(activeSku); focusHeading()">返回第一页</button>
     </div>
-    <OrderReceipt v-else-if="order" :order="order" />
+    <template v-else-if="order">
+      <OrderReceipt :order="order" />
+      <FulfillmentTimeline :key="order.id" v-model:busy="busy" :order="order" :role="role" />
+    </template>
     <template v-else-if="collection">
       <ul v-if="rows?.length" role="list" aria-label="已签署的订单">
         <li v-for="item in rows" :key="item.id">

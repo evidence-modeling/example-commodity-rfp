@@ -58,7 +58,7 @@ function changeRole(index: number) {
       <PurchaseForm v-if="root._links['ev:sign-commodity-order']" :key="role.id"
         v-model:busy="busy" :role="role" :href="root._links['ev:sign-commodity-order'].href"
         @signed="signed = $event" />
-      <OrderBook v-if="root._links['ev:commodity-orders']" :key="role.id" :role="role" :signed="signed" />
+      <OrderBook v-if="root._links['ev:commodity-orders']" :key="role.id" v-model:busy="busy" :role="role" :signed="signed" />
       <p v-else class="panel feedback">当前角色暂无订单查看权限。</p>
     </div>
   </main>
