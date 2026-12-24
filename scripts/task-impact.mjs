@@ -221,7 +221,7 @@ function project(root, role) {
       const call = {
         flowId: flow.id, occurrenceId: step.occurrenceId, operationId: operation.operationId, sliceKey: slice.sliceKey,
         ref: `${paths.acceptance}#/data/flows/${flowIndex}/steps/${stepIndex}`,
-        primary: flow.storyKind === 'primary', stepIndex, step,
+        authored: flow.origin === 'authored', stepIndex, step,
       };
       calls.set(key, call);
       slice.calls.push(call);
@@ -297,19 +297,19 @@ function project(root, role) {
       dependsOn: slice.dependsOn.map(key => ({ sliceKey: key, scope: scopeOf(key), ref: slices.get(key).ref })),
       requiredBy: (requiredBy.get(sliceKey) ?? []).map(key => ({ sliceKey: key, scope: scopeOf(key), ref: slices.get(key).ref })),
       operations: slice.operations.map(({ operationId, method, path, ref, apiRef }) => ({ operationId, method, path, ref, apiRef })),
-      primaryCalls: slice.calls.filter(call => call.primary).map(completedCallRef),
-      derivedCallCount: slice.calls.filter(call => !call.primary).length,
+      primaryCalls: slice.calls.filter(call => call.authored).map(completedCallRef),
+      derivedCallCount: slice.calls.filter(call => !call.authored).length,
       tasks: selected.map(task => ({
         ...taskRef(task), objective: task.objective, operationRefs: task.operationRefs,
         requires: task.requires.map(id => taskRef(tasks.get(id))),
-        primaryCalls: task.calls.filter(call => call.primary).map(callRef),
+        primaryCalls: task.calls.filter(call => call.authored).map(callRef),
         callCount: task.calls.length, occurrencesRef: `${task.ref}/occurrences`,
       })),
     };
   });
   const signing = signingCalls.map(([label, flowId, occurrenceId, operationId, retestFocus]) => {
     const call = lookup(calls, callKey(flowId, occurrenceId), '签约调用');
-    requireThat(call.primary && call.operationId === operationId, `签约调用与发布操作不一致：${flowId} / ${occurrenceId}`);
+    requireThat(call.authored && call.operationId === operationId, `签约调用与发布操作不一致：${flowId} / ${occurrenceId}`);
     const operation = operationById.get(operationId);
     return { label, ...completedCallRef(call), sliceKey: call.sliceKey, scope: scopeOf(call.sliceKey),
       method: operation.method, path: operation.path, operationRef: operation.ref, status: call.step.status, retestFocus,
