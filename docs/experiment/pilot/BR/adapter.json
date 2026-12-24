@@ -1,0 +1,9 @@
+{
+  "all": "/commodity-orders?source=all",
+  "direct": "/commodity-orders?source=direct",
+  "quote": "/commodity-orders?source=quotation",
+  "control": "radio",
+  "label": "签约来源",
+  "empty": "没有符合当前条件的订单",
+  "back": "返回列表"
+}

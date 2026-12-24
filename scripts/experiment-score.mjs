@@ -194,9 +194,14 @@ async function score() {
                 } else {
                   await row(tail[0]).click()
                   await expect(page.getByRole('heading', { name: '订单详情' })).toBeVisible()
-                  await expect(row(tail[0])).toBeVisible()
-                  await expect(row('¥25.00')).toBeVisible()
-                  await button('返回列表').click()
+                  const detail = page.getByRole('region', { name: '订单详情' })
+                  await expect(
+                    detail.getByText(tail[0], { exact: true }).filter({ visible: true }),
+                  ).toBeVisible()
+                  await expect(
+                    detail.getByText('¥25.00', { exact: true }).filter({ visible: true }),
+                  ).toBeVisible()
+                  await button(adapter.back).click()
                   await visible(tail)
                   await button('上一页').click()
                   await visible(expected.quote.slice(0, 20))
