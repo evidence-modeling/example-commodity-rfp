@@ -115,7 +115,7 @@ onMounted(() => {
         <button type="button" class="text-action" @click="retry(reloadDetail)">重试</button>
       </div>
       <OrderReceipt v-else-if="order" :order="order" />
-      <p v-else class="feedback" role="status">正在读取订单详情…</p>
+      <p v-else class="feedback" :role="justSigned ? undefined : 'status'">正在读取订单详情…</p>
     </template>
     <div v-else>
       <fieldset class="order-source">
