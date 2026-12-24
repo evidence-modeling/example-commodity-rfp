@@ -1,0 +1,10 @@
+9:54:42 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+[
+  [
+    1280,
+    false,
+    'locator.fill: Timeout 5500ms exceeded.\n' +
+      'Call log:\n' +
+      "  - waiting for getByLabel('订购货号', { exact: true })\n"
+  ]
+]

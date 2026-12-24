@@ -1,0 +1,100 @@
+#!/usr/bin/env bash
+# Run in a disposable checkout of the frozen case. Never overwrite an existing application.
+set -euo pipefail
+scripts=$(cd "$(dirname "$0")" && pwd)
+mode=$1 input=$2 out=$3 port=$4
+[[ $mode == build || $mode == change ]]
+[[ $input == /* && $out == /* && -s $input/spec.md ]]
+mkdir "$out"
+mkdir "$out/app"
+app=$out/app
+for f in backend frontend; do mkdir "$app/$f"; done
+cp "$input"/backend/pom.xml "$app/backend/"
+cp "$input"/frontend/{package*.json,index.html,*.config.ts,tsconfig.json} "$app/frontend/"
+(cd "$input"; tar cf - backend/src/main frontend/src frontend/public) | tar xf - -C "$app"
+ln -s "$PWD/frontend/node_modules" "$app/frontend/node_modules"
+if [[ $mode == change ]]; then
+  mkdir -p "$app/.evidence/delivery/development/types"
+  cp "$input/.evidence/delivery/development/types/api.d.ts" "$app/.evidence/delivery/development/types/"
+  ln -s "$PWD/.evidence/delivery/release" "$app/.evidence/delivery/release"
+fi
+record(){
+  local name=$1 status=0;shift
+  "$@" > "$out/$name.log" 2>&1 || status=$?
+  printf '%s %s\n' "$name" "$status" | tee -a "$out/stages.txt"
+  if ((status)); then tail -18 "$out/$name.log"; fi
+  return "$status"
+}
+export COMPOSE_PROJECT_NAME=judge-$(basename "$out" | tr '[:upper:]' '[:lower:]')-$port RFP_DB_PORT=0 RFP_UI_PORT=$port
+stop(){ if [[ -n ${pid:-} ]]; then kill "$pid" 2>/dev/null || :; wait "$pid" || :; unset pid; fi; }
+finish(){ stop; docker compose down -v >> "$out/db.log" 2>&1; date -u +%FT%TZ > "$out/end"; }
+trap finish EXIT
+record java mvn -q -f "$app/backend/pom.xml" package || :
+record frontend npm --prefix "$app/frontend" run build || :
+grep -qx 'java 0' "$out/stages.txt" || exit 1
+record db docker compose up -d --wait
+export SPRING_DATASOURCE_URL="jdbc:mysql://$(docker compose port db 3306)/commodity?allowPublicKeyRetrieval=true&useSSL=false"
+export RFP_FAILURE_FILE=$out/failure
+: > "$RFP_FAILURE_FILE"
+launch(){
+  java -jar "$1" --server.port=0 > "$out/$2.log" 2>&1 & pid=$!
+  local p
+  for ((i=0;i<150;i++)); do
+    p=$(sed -nE 's/.*Tomcat started on port ([0-9]+).*/\1/p' "$out/$2.log")
+    if [[ -n $p ]]; then export API_TARGET=http://127.0.0.1:$p; return; fi
+    kill -0 "$pid" 2>/dev/null || break
+    sleep .2
+  done
+  tail -30 "$out/$2.log"; exit 1
+}
+if [[ $mode == change ]]; then
+  launch "$5" original
+  record seed node "$scripts/lifecycle-http.mjs" "$API_TARGET" seed "$out"
+  stop
+fi
+launch "$app"/backend/target/commodity-rfp-*.jar server
+record independent node "$scripts/lifecycle-http.mjs" "$API_TARGET" "$mode" "$out" || :
+(cd "$app"; record browser node "$scripts/lifecycle-browser.mjs" "$out" "$mode") || :
+record self node "$input/verify.mjs" "$API_TARGET" || :
+if [[ $mode == change ]]; then
+  stop
+  # Reuse the frozen case's grader in the disposable checkout, not the participants' tests.
+  test -d backend/src/test && test -d frontend/e2e && test ! -e "$out/original-main"
+  mv backend/src/main "$out/original-main"; mv frontend/src "$out/original-client"
+  mv "$app/backend/src/main" backend/src/main; mv "$app/frontend/src" frontend/src
+  mv backend/target "$out/old-target" || :
+  record regression scripts/accept --with-ui || :
+  summary=$(sed -n 's/^Summary: //p' "$out/regression.log" | head -1)
+  cp "$summary" "$out/regression.json"
+  mv backend/src/main "$app/backend/src/main"; mv frontend/src "$app/frontend/src"
+  mv "$out/original-main" backend/src/main; mv "$out/original-client" frontend/src
+else
+  plan=.evidence/acceptance/evidence-acceptance.json
+  export EVIDENCE_ACCEPTANCE_AUTH_PROFILES=$(jq -c '[.data.flows[].steps[].actingRoleRef]|unique|def a($t):map({key:.,value:{actor:("fixture-"+$t+":"+.)}})|from_entries;{primary:a("a"),foreign:a("b")}' "$plan")
+  args=()
+  while read -r rule; do args+=(--rule "$rule"); done < <(jq -r '[.data.flows[].derivation.rule|select(. and .!="capability.error")]|unique[]' "$plan")
+  protocol(){
+    local name=$1;shift
+    scripts/evidence test --target "$API_TARGET" --concurrency 1 --json "$@" > "$out/$name.json" || :
+  }
+  protocol stories --tier smoke --tier happy --tier rule_counterexample
+  protocol protocol "${args[@]}"
+  for error in ISSUANCE_REJECTED UPSTREAM_BAD_GATEWAY TAX_SERVICE_UNAVAILABLE QUOTE_EXPIRED; do
+    echo "$error" > "$RFP_FAILURE_FILE"
+    protocol "$error" --rule capability.error --filter "*capability-error*$error"
+  done
+  printf '%s' "$API_TARGET" > "$out/target"
+  node --input-type=module - "$out" <<'NODE'
+import {errors,group,inspectHttp,planPath} from './scripts/http-report.mjs'
+import {readFileSync,writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+const plan=readFileSync(planPath),base={suiteDigest:createHash('sha256').update(plan).digest('hex')}
+const result=['stories','protocol',...errors].map(name=>{
+  const check={name,expected:JSON.parse(plan).data.flows.filter(f=>group(f)===name).length,passed:0}
+  const status=inspectHttp(process.argv[2],check,base,0)
+  return {name,status,expected:check.expected,passed:check.passed,first:check.first,reason:check.reason,failed:[...new Set(check.defects?.map(d=>d.flow))]}
+})
+writeFileSync(process.argv[2]+'/regression.json',JSON.stringify(result))
+console.log('protocol',result.reduce((s,c)=>s+c.passed,0))
+NODE
+fi

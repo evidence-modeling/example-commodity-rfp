@@ -1,5 +1,7 @@
 # 两个新的 SDD 配对试跑
 
+[实验报告](report.md) · [Cost-to-Green、过程与逐岗明细](tables.md) · [预登记计算口径](metrics.md) · [复算与重放](replay.md)
+
 [从空白应用交付采购流程](build.md)与[存量系统改政策](change.md)各比较两种输入：A 有完整 SDD，B 除共同材料外还有同版 Evidence 发布物；变更题的 B 另有 [impact](impact.json) 与 [diff 摘要](diff.json)。不比较不同 LLM、单人与团队，或建模和写规格的总成本。不复用前一题的输出。规格中的操作名称、接口和示例是共同产品与协议约束，不给两组业务实现答案。
 
 ## 固定起点与隔离

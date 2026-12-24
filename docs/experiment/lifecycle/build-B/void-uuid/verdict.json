@@ -1,0 +1,198 @@
+{
+  "at": "2026-12-24T01:45:57Z",
+  "stages": {
+    "java": 0,
+    "frontend": 0,
+    "db": 0,
+    "independent": 1,
+    "browser": 0,
+    "self": 0
+  },
+  "java": true,
+  "frontend": true,
+  "deliverables": true,
+  "business": [
+    {
+      "name": "quotation",
+      "pass": false,
+      "error": "/inquiries 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/inquiries\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "signature",
+      "pass": false,
+      "error": "/inquiries 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/inquiries\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "idempotency",
+      "pass": false,
+      "error": "/commodity-orders 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/commodity-orders\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "originalTerms",
+      "pass": false,
+      "error": "/inquiries 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/inquiries\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "expired",
+      "pass": false,
+      "error": "/inquiries 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/inquiries\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "isolation",
+      "pass": false,
+      "error": "/commodity-orders 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/commodity-orders\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "amount",
+      "pass": false,
+      "error": "/commodity-orders 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/commodity-orders\",\"errors\":[]}\n\n401 !== 422\n"
+    },
+    {
+      "name": "unpaid",
+      "pass": false,
+      "error": "/commodity-orders 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/commodity-orders\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "payment",
+      "pass": false,
+      "error": "/commodity-orders 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/commodity-orders\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "full",
+      "pass": false,
+      "error": "/commodity-orders 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/commodity-orders\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "partial",
+      "pass": false,
+      "error": "/commodity-orders 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/commodity-orders\",\"errors\":[]}\n\n401 !== 201\n"
+    },
+    {
+      "name": "invoice",
+      "pass": false,
+      "error": "/commodity-orders 401 {\"type\":\"https://evidence.local/problems/auth.unauthenticated\",\"title\":\"Unauthorized\",\"status\":401,\"code\":\"auth.unauthenticated\",\"detail\":\"Valid local actor and role headers are required.\",\"instance\":\"/commodity-orders\",\"errors\":[]}\n\n401 !== 201\n"
+    }
+  ],
+  "ui": [
+    {
+      "width": 1440,
+      "pass": true,
+      "events": [
+        "发起询价",
+        {
+          "id": "9311a21f-52b2-4cb5-84c3-ea47bd74c092",
+          "path": "/api/inquiries"
+        },
+        "供货方",
+        "提交报价",
+        {
+          "id": "cdd0620d-290d-44cb-831f-5c25e6573090",
+          "path": "/api/inquiries/9311a21f-52b2-4cb5-84c3-ea47bd74c092/quotation"
+        },
+        "采购方",
+        "按报价签约",
+        {
+          "id": "8d0c48b4-8717-4c4e-a1f8-f12c63a8f771",
+          "path": "/api/inquiries/9311a21f-52b2-4cb5-84c3-ea47bd74c092/quotation/commodity-orders"
+        },
+        "供货方",
+        "申请付款",
+        {
+          "id": "1c2c6807-c9e4-45f0-9dbb-ca851dd4047d",
+          "path": "/api/commodity-orders/8d0c48b4-8717-4c4e-a1f8-f12c63a8f771/payment"
+        },
+        "采购方",
+        "确认付款",
+        {
+          "id": "fecf59f3-19b1-4458-9ea8-34a85be88af0",
+          "path": "/api/commodity-orders/8d0c48b4-8717-4c4e-a1f8-f12c63a8f771/payment/confirmation"
+        },
+        "申请交付",
+        {
+          "id": "31ca114e-af96-442e-b92e-65f01a07baf4",
+          "path": "/api/commodity-orders/8d0c48b4-8717-4c4e-a1f8-f12c63a8f771/delivery"
+        },
+        "供货方",
+        "确认交付",
+        {
+          "id": "bf9bcc48-94b8-4457-aa72-9a9bc6337471",
+          "path": "/api/commodity-orders/8d0c48b4-8717-4c4e-a1f8-f12c63a8f771/delivery/confirmation"
+        },
+        "采购方",
+        "申请开票",
+        {
+          "id": "076aaede-375c-4b7e-8462-b6d16a01d89f",
+          "path": "/api/commodity-orders/8d0c48b4-8717-4c4e-a1f8-f12c63a8f771/invoice"
+        },
+        "供货方",
+        "确认开票",
+        {
+          "id": "73da3ff6-7ebd-437e-8d64-cc0926c4d3f5",
+          "path": "/api/commodity-orders/8d0c48b4-8717-4c4e-a1f8-f12c63a8f771/invoice/confirmation"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "pass": true,
+      "events": [
+        "发起询价",
+        {
+          "id": "5bf773ef-1548-4e74-b6b2-67fb3c6e799e",
+          "path": "/api/inquiries"
+        },
+        "供货方",
+        "提交报价",
+        {
+          "id": "1847dac1-10af-473b-bffb-7d7d4e760574",
+          "path": "/api/inquiries/5bf773ef-1548-4e74-b6b2-67fb3c6e799e/quotation"
+        },
+        "采购方",
+        "按报价签约",
+        {
+          "id": "f3cb6f25-be21-4e9e-9e7c-d5e7d785565f",
+          "path": "/api/inquiries/5bf773ef-1548-4e74-b6b2-67fb3c6e799e/quotation/commodity-orders"
+        },
+        "供货方",
+        "申请付款",
+        {
+          "id": "94bd2a05-1020-40e3-b15c-33b102589df3",
+          "path": "/api/commodity-orders/f3cb6f25-be21-4e9e-9e7c-d5e7d785565f/payment"
+        },
+        "采购方",
+        "确认付款",
+        {
+          "id": "2dd6eb85-efd1-4864-bdc2-ebe1e168f152",
+          "path": "/api/commodity-orders/f3cb6f25-be21-4e9e-9e7c-d5e7d785565f/payment/confirmation"
+        },
+        "申请交付",
+        {
+          "id": "9879f066-4c63-44b3-8005-69f202128155",
+          "path": "/api/commodity-orders/f3cb6f25-be21-4e9e-9e7c-d5e7d785565f/delivery"
+        },
+        "供货方",
+        "确认交付",
+        {
+          "id": "19fa5366-e468-41a2-9177-afd4b5d4f079",
+          "path": "/api/commodity-orders/f3cb6f25-be21-4e9e-9e7c-d5e7d785565f/delivery/confirmation"
+        },
+        "采购方",
+        "申请开票",
+        {
+          "id": "e5e21c19-b4ab-4fda-87ca-1e27025dd7f3",
+          "path": "/api/commodity-orders/f3cb6f25-be21-4e9e-9e7c-d5e7d785565f/invoice"
+        },
+        "供货方",
+        "确认开票",
+        {
+          "id": "299aeff9-d912-4b8a-a545-dcd1d79881a2",
+          "path": "/api/commodity-orders/f3cb6f25-be21-4e9e-9e7c-d5e7d785565f/invoice/confirmation"
+        }
+      ]
+    }
+  ],
+  "legacy": null,
+  "protocolPassed": 7,
+  "regression": null,
+  "self": true
+}

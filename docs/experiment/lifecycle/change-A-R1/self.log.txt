@@ -1,0 +1,14 @@
+PASS: 72h inquiry, 24h quotation, signature boundaries, terms, roles, and history
+AssertionError [ERR_ASSERTION]: 2a125135-5413-4609-9411-c4e9850f9d8a: unexpected ev:request-delivery
+    at noLink (file:///private<local-path>
+    at assertUnpaid (file:///private<local-path>
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async fulfillment (file:///private<local-path>
+    at async file:///private<local-path> {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
