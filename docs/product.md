@@ -65,6 +65,14 @@
 
 **待办展示约定（B1/S1）**：仅在有同一认证身份和主体的完整查询结果时显示计数。按可见关联的截止时间升序，无截止时间放末尾；同值按单据编号、动作关系名升序，展示前 20 条，列表入口可继续查阅。不得以汇总行的时间或顺序判断可办理资格；点击待办重读实际单据再操作。暂不做提醒推送或根据故事反推“等谁”的计时、分配逻辑。
 
+### E3 签约、办理与凭证的判定
+
+| 要判定什么 | 依据和页面行为 |
+| --- | --- |
+| **已经签约，接下来到哪里看** | 两条路径均以签约 POST 的 `201` 为成功，沿 `Location` 以当前获准的订单身份重读合同。Q1 从磋商切到详情由用户点击“查看已签订单”；历史报价仍可沿 `ev:contracts` 进入。订单不可访问时保留签约成功，不展示旧合同，不重发签约。直签回执里的 `ev:request-delivery`、`ev:request-invoice` 是发布契约要求的发现链接，不表示未付时可提交；按报价签约的回执有 `ev:proposal`，不提供三个履约申请动作。见 [工作条目][handoff]和[调用义务][accept]的 `direct-order#sign`、`order-from-quotation#sign`。 |
+| **当前可以办理什么** | 单据重读后的合同或申请显示当前身份的办理动作；工作台只按同一业务条件给待办入口，不从签约回执凑待办。未确认付款时，订单详情与采购工作台都不提供申请交付或开票；即使手动沿直签回执的链接尝试提交，服务仍拒绝（`409`），不产生申请。付款确认后，采购方可从详情或相应待办发起尚不存在的申请；提交服务再次校验当前身份和条件。供货方沿其当前动作申请付款或确认可办理的交付、开票，工作台不替代详情的判断。 |
+| **凭证尚未产生还是暂不可确认** | 订单双方从各自身份读取合同、申请和确认；只有真正读到单据才加入时间线。应用读取 `/app/orders/{id}/fulfillment` 只给本主体合同的已存事实：无申请时申请及凭证均尚未产生，有申请而未存确认时凭证尚未产生（即使当前身份或时间不允许操作）。缺动作不指示凭证是否存在。有关联但读取无权或失败，或缺少凭证链接且无明确未产生事实，显示“读取失败”或“暂不可确认”，不补造时间、编号、结果或操作；重新读取可以恢复。来源以已存记录为准；直签的询价/报价依据不适用，按报价签约但依据不可读时保留来源、不拼地址补读。 |
+
 ## 双向追踪表
 
 按 [#50 最小引用][50]：版本见页首；能力按[清单][manifest]的 `data.slices[].operations[].operationId` 找 `file`，再在卡片的 `data.cases[]` 同查 `flowId + occurrenceId`，读 `step.route.operationId` 与义务。表内 `F#步骤` 即调用 ID，除派生流程外 `#` 前为流程 ID。以下简称只用于压缩表格：`N`＝`order-from-quotation-procurement-negotiation`，`Q`＝`order-from-quotation`，`D`＝`direct-order`，`RN`＝`read.context-procurement-negotiation-6d284460912e`，`RC`＝`read.context-commodity-order-6c9ecf5e9388`。`D/Q#x` 表示分别查两对引用，不是一个调用。
@@ -73,24 +81,24 @@
 
 | 引用键 · 功能／页面 | 能力（清单定位操作） | 流程／调用 | 实现任务 | 验收依据／[#51][51] 结果 |
 | --- | --- | --- | --- | --- |
-| P-BS · B1/S1 工作台导航、空态、切换 | —，本页[信息架构](#目标导航与用词)及[待办展示](#读取需求) | — | [#49][49] 工作台及范围聚合 | E1、E3；[结果][results]，待验证 |
-| N-L · I1 列表与询价详情，B1/S1 的询价数据 | `listRfpInquiry` / `readRfpInquiry` | `RN#get-1/-2`（列表）、`RN#get-7/-8`（详情） | 列表 `c:6ac0f97d/s:9c8d0a4e/v:20fe39e7`；详情 `c:bd5c9da3/s:4d46245f/v:1ba219f8` | [读取义务][accept]；E1、E3；[结果][results]，基础读取已实测，工作台待验 |
-| N-I · I1 发起，B1 入口 | `openRfpInquiry` | `N#inquire` | `c:acd55bfe/s:e812150b/v:2974a1ba` | [该调用义务][accept]；E1；[结果][results]，发起询价已实测，B1 待验 |
-| N-Q · Q1 报价，I1 明细／S1 待办入口 | `readRfpInquiry` / `proposeProposalQuotation` / `read-from-rfp.inquiryProposalQuotation` | `N#quote#discover` / `N#quote` / `RN#get-3/-4` | 发现 `s:4d46245f/v:1ba219f8`；报价 `c:0e9164b6/s:03a66f20/v:76cc46dc`；关联读取 `c:bf5fcfe0/s:3d30f970/v:07b5c36b` | [报价及关联义务][accept]；E1、E3；[结果][results]，报价与无目录价恢复已实测，S1 待验 |
-| Q-R · Q1 报价详情核对，B1 待办入口／O1、T1 来源回查 | `readProposalQuotation` | `Q#sign#discover`、`RN#get-5/-6` | `c:af9d616a/s:096ce199/v:9193ef00` | [发现与读取义务][accept]、[试用稿][trial]；E1、E3；[结果][results]，读取已实测，新核对页待验 |
-| SIGN-Q · Q1 报价签约 → O1 合同与 T1 签约节点；B1 从工作台进入 | **共用签约卡**，此实例操作 `sign-from-proposal.quotationContractCommodityOrder` | `order-from-quotation` / `order-from-quotation#sign`（先查 `Q#sign#discover`） | 共用 `c:b89a82d0/s:22479d54/v:f433ea4b`，按该调用领取；[工作条目][handoff] | [报价签约义务][accept]；E1、E3；[结果][results]，两角色报价签约已实测，B1/T1 待验 |
-| SIGN-D · D1 直接签约 → 同一 O1 合同与 T1 签约节点；B1 独立入口 | **同一签约卡**，此实例操作 `signContractCommodityOrder` | `direct-order` / `direct-order#sign` | 共用 `c:b89a82d0/s:22479d54/v:f433ea4b`，按该调用领取；[工作条目][handoff] | [直签义务][accept]；E2、E3；[结果][results]，直签与合同回读已实测，B1/T1 待验 |
-| O-L · O1 列表与详情；B1/S1 的订单数据、T1 父单据 | `listContractCommodityOrder` / `readContractCommodityOrder`；按货号查询是应用需求 | `RC#get-1/-2`（列表）、`RC#get-21/-22`（详情） | 列表 `c:7f1b37b9/s:7efb8c71/v:84a61b58`；详情 `c:89c3c7c8/s:36632e6f/v:f2d79e60`；[#49 应用查询][49] | [列表详情义务][accept]、[O1 读取需求](#o1-首个交接项在本主体的订单中按货号查找)；E1–E3；[结果][results]，基础列表与详情已实测，新查询待验 |
-| O-R · Q1 报价的关联合同入口 → O1 详情 | `read-from-proposal.quotationContractCommodityOrder` | `read.context-procurement-negotiation-459f1e9bae1c` / 该流程的 `#get-1`、`#get-2` | `c:25121cf3/s:79970d63/v:910fd2da` | [关联读取义务][accept]；E1、E3；[结果][results]，从历史询价重开订单已实测，新增导航待验 |
-| T-P · T1 付款；B1/S1 履约待办 | `requestRequestPayment` / `confirmConfirmationPayment`；申请、结果关联读取 `read-from-contract.commodity-orderRequestPayment` / `read-from-request.paymentConfirmationPayment` | `D/Q#bill`、`D/Q#pay`；`RC#get-7/-8`、`RC#get-13/-14` | 按调用用 `scripts/tasks`；[#49][49] 聚合 | [付款义务][accept]；E3；[结果][results]，HTTP 已实测，时间线待验 |
-| T-D · T1 交付；B1/S1 履约待办 | `requestRequestDelivery` / `confirmConfirmationDelivery`；关联读取 `read-from-contract.commodity-orderRequestDelivery` / `read-from-request.deliveryConfirmationDelivery` | `D/Q#ship`、`D/Q#deliver`；`RC#get-3/-4`、`RC#get-9/-10` | 按调用用 `scripts/tasks`；[#49][49] 聚合 | [交付义务][accept]；E3；[结果][results]，HTTP 已实测，时间线待验 |
-| T-I · T1 开票；B1/S1 履约单据 | `requestRequestInvoice` / `confirmConfirmationInvoice`；关联读取 `read-from-contract.commodity-orderRequestInvoice` / `read-from-request.invoiceConfirmationInvoice` | `D/Q#invoice`、`D/Q#issued`；`RC#get-5/-6`、`RC#get-11/-12` | 按调用用 `scripts/tasks`；[#49][49] 聚合 | [开票义务][accept]；E3；[结果][results]，HTTP 已实测，时间线待验 |
+| P-BS · B1/S1 工作台导航、空态、切换 | —，本页[信息架构](#目标导航与用词)及[待办展示](#读取需求) | — | [#49][49] 工作台及范围聚合 | E1、E3；[自动验收][workbench]：R2-rfq、R2-direct-mobile |
+| N-L · I1 列表与询价详情，B1/S1 的询价数据 | `listRfpInquiry` / `readRfpInquiry` | `RN#get-1/-2`（列表）、`RN#get-7/-8`（详情） | 列表 `c:6ac0f97d/s:9c8d0a4e/v:20fe39e7`；详情 `c:bd5c9da3/s:4d46245f/v:1ba219f8` | [读取义务][accept]；E1、E3；[自动验收][workbench]：R2-api-isolation、R2-rfq |
+| N-I · I1 发起，B1 入口 | `openRfpInquiry` | `N#inquire` | `c:acd55bfe/s:e812150b/v:2974a1ba` | [该调用义务][accept]；E1；[自动验收][workbench]：I1-Q1-O1 |
+| N-Q · Q1 报价，I1 明细／S1 待办入口 | `readRfpInquiry` / `proposeProposalQuotation` / `read-from-rfp.inquiryProposalQuotation` | `N#quote#discover` / `N#quote` / `RN#get-3/-4` | 发现 `s:4d46245f/v:1ba219f8`；报价 `c:0e9164b6/s:03a66f20/v:76cc46dc`；关联读取 `c:bf5fcfe0/s:3d30f970/v:07b5c36b` | [报价及关联义务][accept]；E1、E3；[自动验收][workbench]：R2-rfq、Q1-mobile |
+| Q-R · Q1 报价详情核对，B1 待办入口／O1、T1 来源回查 | `readProposalQuotation` | `Q#sign#discover`、`RN#get-5/-6` | `c:af9d616a/s:096ce199/v:9193ef00` | [发现与读取义务][accept]、[试用稿][trial]；E1、E3；[自动验收][workbench]：R2-api-quotations、R2-rfq |
+| SIGN-Q · Q1 报价签约 → O1 合同与 T1 签约节点；B1 从工作台进入 | **共用签约卡**，此实例操作 `sign-from-proposal.quotationContractCommodityOrder` | `order-from-quotation` / `order-from-quotation#sign`（先查 `Q#sign#discover`） | 共用 `c:b89a82d0/s:22479d54/v:f433ea4b`，按该调用领取；[工作条目][handoff] | [报价签约义务][accept]；E1、E3；[自动验收][workbench]：R2-rfq、R2-api-source |
+| SIGN-D · D1 直接签约 → 同一 O1 合同与 T1 签约节点；B1 独立入口 | **同一签约卡**，此实例操作 `signContractCommodityOrder` | `direct-order` / `direct-order#sign` | 共用 `c:b89a82d0/s:22479d54/v:f433ea4b`，按该调用领取；[工作条目][handoff] | [直签义务][accept]；E2、E3；[自动验收][workbench]：R2-direct-mobile、D1-O1 |
+| O-L · O1 列表与详情；B1/S1 的订单数据、T1 父单据 | `listContractCommodityOrder` / `readContractCommodityOrder`；按货号查询是应用需求 | `RC#get-1/-2`（列表）、`RC#get-21/-22`（详情） | 列表 `c:7f1b37b9/s:7efb8c71/v:84a61b58`；详情 `c:89c3c7c8/s:36632e6f/v:f2d79e60`；[#49 应用查询][49] | [列表详情义务][accept]、[O1 读取需求](#o1-首个交接项在本主体的订单中按货号查找)；E1–E3；[自动验收][workbench]：O1-buyer、O1-supplier、O1-narrow、O1-api-* |
+| O-R · Q1 报价的关联合同入口 → O1 详情 | `read-from-proposal.quotationContractCommodityOrder` | `read.context-procurement-negotiation-459f1e9bae1c` / 该流程的 `#get-1`、`#get-2` | `c:25121cf3/s:79970d63/v:910fd2da` | [关联读取义务][accept]；E1、E3；[自动验收][workbench]：I1-Q1-O1、R2-api-source |
+| T-P · T1 付款；B1/S1 履约待办 | `requestRequestPayment` / `confirmConfirmationPayment`；申请、结果关联读取 `read-from-contract.commodity-orderRequestPayment` / `read-from-request.paymentConfirmationPayment` | `D/Q#bill`、`D/Q#pay`；`RC#get-7/-8`、`RC#get-13/-14` | 按调用用 `scripts/tasks`；[#49][49] 聚合 | [付款义务][accept]；E3；[自动验收][workbench]：R2-api-fulfillment、R2-fulfillment |
+| T-D · T1 交付；B1/S1 履约待办 | `requestRequestDelivery` / `confirmConfirmationDelivery`；关联读取 `read-from-contract.commodity-orderRequestDelivery` / `read-from-request.deliveryConfirmationDelivery` | `D/Q#ship`、`D/Q#deliver`；`RC#get-3/-4`、`RC#get-9/-10` | 按调用用 `scripts/tasks`；[#49][49] 聚合 | [交付义务][accept]；E3；[自动验收][workbench]：R2-api-fulfillment、R2-fulfillment |
+| T-I · T1 开票；B1/S1 履约单据 | `requestRequestInvoice` / `confirmConfirmationInvoice`；关联读取 `read-from-contract.commodity-orderRequestInvoice` / `read-from-request.invoiceConfirmationInvoice` | `D/Q#invoice`、`D/Q#issued`；`RC#get-5/-6`、`RC#get-11/-12` | 按调用用 `scripts/tasks`；[#49][49] 聚合 | [开票义务][accept]；E3；[自动验收][workbench]：R2-api-fulfillment、R2-fulfillment |
 
 **怎样反查：** 从 Q1 报价详情先找 `Q-R` 读当次动作，再找 `SIGN-Q` 的 `order-from-quotation#sign`；从共用签约卡、任一签约 `operationId` 或任务 `implementation-task-f433ea4b…` 查 `SIGN-Q`、`SIGN-D`，分别回 Q1 与 D1，沿表回 B1、O1、T1。报价有效期变动从报价卡查 `N-Q`、`Q-R`，再看 B1/S1 待办与 `SIGN-Q` 的失效恢复，核对 O1/T1 来源展示，保留 `SIGN-D` 共卡回归但不加报价前置。报告从 `flow + occurrenceId` 或功能 ID 定位相同行；同一能力多调用、同一功能多卡、同一真实页面覆盖两种签约均保留，不以任一路径替代另一条。
 
 ## 演示与正式验收
 
-上表的[历史结果][results]只覆盖对应提交。当前版本在 `scripts/accept --with-ui` 的 `layers.product.checks` 中按以下编号查执行证据，未运行的检查不计通过。详见[工作台查询与复验](../README.md#工作台查询与复验)。
+上表按功能关联 [a2ee139 的自动验收][workbench]。用例编号说明哪些路径跑过，不代表整行需求或人工评审均通过。复验其他版本时，从 `scripts/accept --with-ui` 的 `layers.product.checks` 按以下编号查本次结果，不沿用[旧报告][results]。详见[工作台查询与复验](../README.md#工作台查询与复验)。
 
 | 从功能查验收 | 真实服务检查 | 页面检查 |
 | --- | --- | --- |
@@ -135,6 +143,7 @@
 [handoff]: signing-handoff.md
 [drills]: change-drills.md
 [results]: acceptance-results.md
+[workbench]: acceptance-results.md#工作台与履约时间线
 [index]: ../.evidence/INDEX.md
 [story]: ../.evidence/stories/story.md
 [api]: ../.evidence/delivery/release/openapi.json

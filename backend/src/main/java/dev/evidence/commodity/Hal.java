@@ -101,7 +101,15 @@ final class Hal {
                 .map(order -> summary(order, Map.of("self", link(contract(order.id()))))).toList()), "total", page.total());
     }
 
+    static Map<String, ?> signingReceipt(Caller caller, Order order) {
+        return orderRepresentation(caller, order, true);
+    }
+
     static Map<String, ?> order(Caller caller, Order order) {
+        return orderRepresentation(caller, order, false);
+    }
+
+    private static Map<String, ?> orderRepresentation(Caller caller, Order order, boolean signingReceipt) {
         Map<String, Object> links = links(contract(order.id()));
         links.put("collection", link(ORDERS));
         if (order.quotationId() != null) links.put("ev:proposal", link(InquiryHal.quotationPath(order.quotationId())));
@@ -109,7 +117,8 @@ final class Hal {
             String path = contract(order.id()) + "/" + kind.slug();
             if (order.requests().containsKey(kind)) {
                 links.put("ev:child-" + kind.slug(), link(path));
-            } else if (kind.canRequest(caller)) {
+            } else if (signingReceipt ? kind.canRequest(caller) : order.canOpen(caller, kind)) {
+                // The published signing response exposes discovery; only a fresh detail advertises eligibility.
                 links.put("ev:request-" + kind.slug(), link(path));
             }
         }
@@ -158,8 +167,10 @@ final class Hal {
         if (result.details() instanceof Payment payment) {
             body.put("payment_proof_id", payment.paymentProofId());
             body.put("paid_minor", payment.paidMinor());
+            // On POST the locked order snapshot predates this confirmation; GET supplies the same receipt.
             for (Kind next : List.of(Kind.DELIVERY, Kind.INVOICE)) {
-                if (next.canRequest(caller) && !order.requests().containsKey(next)) {
+                if (next.canRequest(caller) && Order.requestBlock(next, caller.now(), order.signedAt(),
+                        order.requests().containsKey(next), result.confirmedAt()) == null) {
                     links.put("ev:request-" + next.slug(), link(contract(order.id()) + "/" + next.slug()));
                 }
             }

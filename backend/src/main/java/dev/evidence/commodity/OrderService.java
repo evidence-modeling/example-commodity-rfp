@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiFunction;
 
@@ -60,6 +61,11 @@ class OrderService {
     public String sourceQuotationId(Caller caller, String id) {
         caller.requireTradingParty();
         return store.sourceQuotationId(caller.tenant(), id);
+    }
+
+    public Map<String, String> fulfillmentStages(Caller caller, String id) {
+        caller.requireTradingParty();
+        return store.fulfillmentStages(caller.tenant(), id);
     }
 
     public Order readChild(Caller caller, Kind kind, String id, boolean confirmation) {

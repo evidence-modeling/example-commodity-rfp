@@ -52,7 +52,7 @@ export function apiPath(href: string) {
   return '/api' + url.pathname + url.search
 }
 
-export async function request<T>(role: Role, href: string, init: RequestInit = {}): Promise<T> {
+async function send(role: Role, href: string, init: RequestInit = {}) {
   const response = await fetch(apiPath(href), {
     cache: 'no-store',
     ...init,
@@ -69,18 +69,27 @@ export async function request<T>(role: Role, href: string, init: RequestInit = {
     }
     throw new Error(response.statusText)
   }
-  return response.json()
+  return response
 }
 
-export function post<T>(role: Role, href: string, input: object, key?: string) {
-  return request<T>(role, href, {
+export async function request<T>(role: Role, href: string, init?: RequestInit): Promise<T> {
+  return (await send(role, href, init)).json()
+}
+
+function postInit(input: object, key?: string): RequestInit {
+  return {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(key ? { 'Idempotency-Key': key } : {}) },
     body: JSON.stringify(input),
     signal: AbortSignal.timeout(15000),
-  })
+  }
 }
 
-export function signOrder(role: Role, href: string, input: SignInput, key?: string) {
-  return post<Order>(role, href, input, key)
+export function post<T>(role: Role, href: string, input: object, key?: string) {
+  return request<T>(role, href, postInit(input, key))
+}
+
+export async function signOrder(role: Role, href: string, input: SignInput, key?: string) {
+  const response = await send(role, href, postInit(input, key))
+  return response.headers.get('Location')
 }

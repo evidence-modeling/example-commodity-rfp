@@ -67,7 +67,7 @@ class InquiryController {
     ResponseEntity<?> sign(Caller caller, @PathVariable String inquiryId, @RequestBody JsonNode body) {
         if (!Caller.INQUIRER.equals(caller.role())) throw Rejection.forbidden();
         Order order = service.sign(caller, inquiryId, Inputs.terms(body));
-        return responses.created(Hal.contract(order.id()), Hal.order(caller, order));
+        return responses.created(Hal.contract(order.id()), Hal.signingReceipt(caller, order));
     }
 
     @GetMapping(CONTRACT)

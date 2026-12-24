@@ -2,7 +2,21 @@
 
 [应用与脚本 `4523d52`](https://github.com/evidence-modeling/example-commodity-rfp/tree/4523d527799b186877d6dbfb3146ccb33200ef56) · [同提交的应用 CI 与原始报告](https://github.com/evidence-modeling/example-commodity-rfp/actions/runs/51377032050) · [签约工作条目](signing-handoff.md) · [产品追踪表](product.md#双向追踪表) · [验收任务 #51](https://github.com/evidence-modeling/Evidence/issues/51)
 
+## 工作台与履约时间线
+
+[集成提交 a2ee139](https://github.com/evidence-modeling/example-commodity-rfp/tree/a2ee1398cdcb00e3dfbc5dac941164faeb122d29) · [应用 CI](https://github.com/evidence-modeling/example-commodity-rfp/actions/runs/51474558042) · [原始报告](https://github.com/evidence-modeling/example-commodity-rfp/actions/runs/51474558042/artifacts/17721573276) · [功能与用例](product.md#双向追踪表)
+
+在这次干净检出的 `scripts/accept --with-ui` 报告中，模型 5/5、工程 17/17、业务 117/117。产品 22/23，状态为 `pending_review`：22 项 Playwright 自动检查通过，其中 10 项页面、12 项 API；尚缺人工评审。按 `summary.json → layers.product.checks` 的用例编号回查：
+
+- D1、I1、Q1：原有 4 项页面和 2 项报价防护检查在此提交重跑。
+- O1：5 项 API 检查核对范围、翻页、游标、筛选和拒绝；采购、供货和窄屏 3 项页面检查验证按货号查询与回读合同。
+- B1、S1、T1：5 项 API 检查核对隔离、排序、报价、履约动作与来源。3 项页面检查覆盖工作台询报价签约、双角色办理并回读三类凭证，以及窄屏直签。没有据此认定所有异常恢复、键盘体验或生产授权都已验证。
+
+[独立部署验收](https://github.com/evidence-modeling/example-commodity-rfp/actions/runs/51474568940)缺少获授权的测试地址，未发出请求。上述应用结果不能替代部署验收，也不适用于后续修改。
+
 ## 同一提交的两次独立运行
+
+以下为旧版 `4523d52` 的分层演练，不含工作台。
 
 以下是两次本机执行的 `summary.json` 摘录。两次均为干净检出，使用独立的 MySQL 8.4 和实际 Spring Boot 服务，没有启用 Mock。模型、策略摘要同工作条目，验收计划 SHA-256 为 `7eb1e54e53e07b808a63aac31775f71fa590f81494089535ab9c56371912bc7b`。环境：macOS arm64、Node 22.23.4、npm 10.9.9、Evidence CLI 0.1.0-rc.1、Temurin 17.0.21、Maven 3.9.16、Docker Compose 5.6.1、jq 1.7.1；页面使用 Playwright 1.66.1 的 Chromium。CI 使用自己的环境和独立报告，不与本机拼接。
 
