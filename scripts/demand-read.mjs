@@ -41,6 +41,10 @@ const pageBytes = 8_000;
 const sourceLimit = 16 * 1024 * 1024;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const noOutput = Buffer.alloc(0);
+const batchSchema = 'demand-read-batch/v1';
+const batchMaxItems = 128;
+const batchItemBytes = 8_192;
+const batchTotalBytes = 64 * 1024;
 
 class RequestError extends Error {}
 const reject = message => { throw new RequestError(message); };
@@ -208,6 +212,102 @@ function boundedArg(arg, limit) {
   return bytes <= limit ? arg : { bytes, sha256: hash(arg) };
 }
 
+function batchLimit(value, fallback, name, maximum) {
+  if (value === undefined) return fallback;
+  if (!Number.isSafeInteger(value) || value < 0 || value > maximum) reject(`${name} 超出范围`);
+  return value;
+}
+
+function batchError(error) {
+  const message = error instanceof RequestError ? error.message : '无法读取冻结发布物';
+  let code = 'read_failed';
+  if (/页码超出范围/.test(message)) code = 'page_out_of_range';
+  else if (/未知读取键|发布物不在白名单|JSON 引用不存在/.test(message)) code = 'unknown_key';
+  else if (/JSON 指针无效/.test(message)) code = 'invalid_reference';
+  return { code, message };
+}
+
+function parseBatch(raw) {
+  let request;
+  try {
+    request = JSON.parse(raw);
+  } catch {
+    reject('batch 请求必须是 JSON');
+  }
+  if (Array.isArray(request)) request = { items: request };
+  if (!request || typeof request !== 'object' || Array.isArray(request)) reject('batch 请求格式无效');
+  const items = request.items;
+  if (!Array.isArray(items) || items.length > batchMaxItems) reject('batch 项数超出范围');
+  const maxItems = batchLimit(request.maxItems, batchMaxItems, 'maxItems', batchMaxItems);
+  if (items.length > maxItems) reject('batch 项数超出范围');
+  return {
+    items,
+    maxItemBytes: batchLimit(request.maxItemBytes, batchItemBytes, 'maxItemBytes', batchItemBytes),
+    maxTotalBytes: batchLimit(request.maxTotalBytes, batchTotalBytes, 'maxTotalBytes', batchTotalBytes),
+  };
+}
+
+function batchResponse(root, role, request) {
+  const cache = new Map();
+  let totalBytes = 0;
+  let cacheHits = 0;
+  const items = request.items.map((entry, index) => {
+    const key = entry && typeof entry === 'object' ? entry.key : undefined;
+    const page = entry && typeof entry === 'object' && entry.page === undefined ? 1 : entry?.page;
+    const base = { key: typeof key === 'string' ? key : null, page: page ?? null };
+    if (typeof key !== 'string' || !key || /[\u0000-\u001f\u007f]/.test(key) || Buffer.byteLength(key) > 1024) {
+      return { ...base, status: 'failed', ok: false, sha256: null, bytes: 0,
+        error: { code: 'invalid_key', message: '读取键无效' } };
+    }
+    if (!Number.isInteger(page) || page <= 0 || page > 999_999_999) {
+      return { ...base, status: 'failed', ok: false, sha256: null, bytes: 0,
+        error: { code: 'invalid_page', message: '页码必须为正整数' } };
+    }
+    const cacheKey = `${key}\u0000${page}`;
+    const cached = cache.get(cacheKey);
+    if (cached) {
+      const bytes = cached.length;
+      if (totalBytes + bytes > request.maxTotalBytes) {
+        return { ...base, status: 'failed', ok: false, sha256: null, bytes: 0,
+          error: { code: 'total_bytes_limit', message: 'batch 总字节上限' } };
+      }
+      totalBytes += bytes;
+      cacheHits++;
+      return { ...base, status: 'ok', ok: true, sha256: hash(cached), bytes, content: cached.toString(), cacheHit: true };
+    }
+    let output;
+    try {
+      output = response(root, role, key, page);
+    } catch (error) {
+      return { ...base, status: 'failed', ok: false, sha256: null, bytes: 0, error: batchError(error) };
+    }
+    if (output.length > request.maxItemBytes) {
+      return { ...base, status: 'failed', ok: false, sha256: null, bytes: 0,
+        error: { code: 'item_bytes_limit', message: 'batch 单项字节上限' } };
+    }
+    if (totalBytes + output.length > request.maxTotalBytes) {
+      return { ...base, status: 'failed', ok: false, sha256: null, bytes: 0,
+        error: { code: 'total_bytes_limit', message: 'batch 总字节上限' } };
+    }
+    cache.set(cacheKey, output);
+    totalBytes += output.length;
+    return { ...base, status: 'ok', ok: true, sha256: hash(output), bytes: output.length, content: output.toString(), cacheHit: false };
+  });
+  const fingerprintItems = items.map(({ key, page, status, sha256, bytes, error }) =>
+    ({ key, page, status, sha256, bytes, ...(error ? { error: error.code } : {}) }));
+  const fingerprint = hash(JSON.stringify({ schema: batchSchema, role, maxItemBytes: request.maxItemBytes,
+    maxTotalBytes: request.maxTotalBytes, items: fingerprintItems }));
+  return { schema: batchSchema, role, fingerprint, items, totalBytes, cacheHits };
+}
+
+function batchLogs(root, role, fingerprint, items) {
+  items.forEach((item, index) => writeLog(root, {
+    mode: 'batch', role: boundedArg(role, 64), key: typeof item.key === 'string' ? boundedArg(item.key, 1024) : item.key, page: item.page,
+    bytes: item.bytes, sha256: item.sha256, ok: item.ok, status: item.status,
+    cacheHit: item.cacheHit === true, index, fingerprint,
+  }));
+}
+
 function main([inputRoot, role, key, pageArg, ...extra]) {
   let root;
   try {
@@ -218,24 +318,34 @@ function main([inputRoot, role, key, pageArg, ...extra]) {
     process.exitCode = 2;
     return;
   }
+  const batchMode = key === '--batch';
   const page = pageArg === undefined ? 1 : Number(pageArg);
   const validPage = Number.isInteger(page) && page > 0 && page <= 999_999_999 &&
     (pageArg === undefined || String(page) === pageArg);
   const loggedKey = boundedArg(key, 1024);
   let output = noOutput;
   let failure;
+  let batchResult;
   try {
-    if (extra.length) reject('用法 ROOT ROLE KEY [PAGE]');
+    if (extra.length) reject(batchMode ? '用法 ROOT ROLE --batch JSON' : '用法 ROOT ROLE KEY [PAGE]');
     if (!roleGuides.has(role)) reject('岗位无效');
-    if (typeof loggedKey !== 'string' || !loggedKey || /[\u0000-\u001f\u007f]/.test(loggedKey)) reject('读取键无效');
-    if (!validPage) reject('页码必须为无前导零的正整数');
-    output = response(root, role, key, page);
+    if (batchMode) {
+      const raw = pageArg === undefined ? readFileSync(0, 'utf8') : pageArg;
+      const request = parseBatch(raw);
+      batchResult = batchResponse(root, role, request);
+      output = Buffer.from(`${JSON.stringify(batchResult)}\n`);
+    } else {
+      if (typeof loggedKey !== 'string' || !loggedKey || /[\u0000-\u001f\u007f]/.test(loggedKey)) reject('读取键无效');
+      if (!validPage) reject('页码必须为无前导零的正整数');
+      output = response(root, role, key, page);
+    }
   } catch (error) {
     failure = error instanceof RequestError ? error : new Error('无法读取冻结发布物');
     process.exitCode = error instanceof RequestError ? 2 : 1;
   }
   try {
-    writeLog(root, {
+    if (batchResult && !failure) batchLogs(root, role, batchResult.fingerprint, batchResult.items);
+    else writeLog(root, {
       role: boundedArg(role, 64), key: loggedKey, page: validPage ? page : boundedArg(pageArg, 32),
       bytes: output.length, sha256: hash(output), ok: !failure,
     });

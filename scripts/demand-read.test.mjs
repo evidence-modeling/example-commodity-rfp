@@ -230,3 +230,63 @@ test('all four roles can start, locate impact and calls, and follow frozen E6 pu
   for (const role of roles) assert.equal(rows.find(row => row.role === role).key, 'start');
   assert.ok(rows.every(row => !JSON.stringify(row).includes(root)));
 });
+
+test('batch mode preserves ordered items, duplicates, and explicit per-item failures', t => {
+  const root = temporary(t);
+  put(root, '.evidence/INDEX.md', 'first page');
+  put(root, 'impact.json', JSON.stringify({ value: 'x' }));
+  const request = JSON.stringify({ items: [
+    { key: 'ref:impact.json#/value', page: 1 },
+    { key: 'ref:.evidence/INDEX.md', page: 1 },
+    { key: 'ref:.evidence/INDEX.md', page: 1 },
+    { key: 'ref:missing.json', page: 1 },
+    { key: 'ref:impact.json#/value', page: 2 },
+  ] });
+  const result = cli(root, 'product', '--batch', request);
+  const output = success(result);
+  const batch = JSON.parse(output);
+  assert.equal(batch.schema, 'demand-read-batch/v1');
+  assert.deepEqual(batch.items.map(item => [item.key, item.page]), JSON.parse(request).items.map(item => [item.key, item.page]));
+  assert.deepEqual(batch.items.map(item => item.status), ['ok', 'ok', 'ok', 'failed', 'failed']);
+  assert.equal(batch.items[2].cacheHit, true);
+  assert.equal(batch.items[3].error.code, 'unknown_key');
+  assert.equal(batch.items[4].error.code, 'page_out_of_range');
+  assert.equal(batch.cacheHits, 1);
+  assert.equal(records(root).length, 5);
+  assert.equal(records(root)[2].cacheHit, true);
+});
+
+test('batch mode enforces item and total byte limits without aborting later items', t => {
+  const root = temporary(t);
+  put(root, '.evidence/INDEX.md', '1234567890');
+  put(root, 'impact.json', JSON.stringify({ value: 'x' }));
+  const itemLimited = JSON.parse(success(cli(root, 'product', '--batch', JSON.stringify({
+    items: [{ key: 'ref:.evidence/INDEX.md', page: 1 }, { key: 'ref:impact.json#/value', page: 1 }], maxItemBytes: 5,
+  }))));
+  assert.equal(itemLimited.items[0].status, 'failed');
+  assert.equal(itemLimited.items[0].error.code, 'item_bytes_limit');
+  assert.equal(itemLimited.items[1].status, 'ok');
+  const totalLimited = JSON.parse(success(cli(root, 'product', '--batch', JSON.stringify({
+    items: [{ key: 'ref:.evidence/INDEX.md', page: 1 }, { key: 'ref:.evidence/INDEX.md', page: 1 }], maxTotalBytes: 10,
+  }))));
+  assert.equal(totalLimited.items[0].status, 'ok');
+  assert.equal(totalLimited.items[1].status, 'failed');
+  assert.equal(totalLimited.items[1].error.code, 'total_bytes_limit');
+  assert.equal(totalLimited.totalBytes, 10);
+});
+
+test('batch replay fingerprints are stable for identical ordered requests', t => {
+  const root = temporary(t);
+  put(root, 'impact.json', JSON.stringify({ value: 'stable' }));
+  const request = JSON.stringify({ items: [
+    { key: 'ref:impact.json#/value', page: 1 },
+    { key: 'ref:impact.json#/value', page: 1 },
+  ], maxItemBytes: 8192, maxTotalBytes: 65536 });
+  const first = JSON.parse(success(cli(root, 'product', '--batch', request)));
+  const second = JSON.parse(success(cli(root, 'product', '--batch', request)));
+  assert.equal(first.fingerprint, second.fingerprint);
+  assert.deepEqual(first.items.map(({ key, page, status, sha256, bytes }) => ({ key, page, status, sha256, bytes })),
+    second.items.map(({ key, page, status, sha256, bytes }) => ({ key, page, status, sha256, bytes })));
+  assert.equal(first.items[1].cacheHit, true);
+  assert.equal(second.items[1].cacheHit, true);
+});
